@@ -97,7 +97,7 @@ Hay un archivo por dominio, y cada id empieza por el prefijo de su dominio:
 | `subordinacion.json` | `sub-` |
 | `estilo.json` | `estilo-` (registros, cortesía y estilo del [capítulo 13](13_estilo_y_adecuacion.md)) |
 
-Son 163 reglas: 23 contrastadas con la norma, 4 con «⚠ comprobar» (`estilo-saludos`, `orto-a-organica`, `verbo-ari-izan` y `verbo-ari-vs-egon`) y 3 con `noCorregir`.
+Son 163 reglas: 23 contrastadas con la norma, 4 con «⚠ comprobar» (`estilo-saludos`, `orto-a-organica`, `verbo-ari-izan` y `verbo-ari-vs-egon`), 3 con `noCorregir` y 1 con `variantes`.
 
 Cada regla tiene estos campos:
 
@@ -112,6 +112,7 @@ Cada regla tiene estos campos:
 | `ejemplos` | Pares euskera–castellano, copiados de la fuente |
 | `errorTipico` | Forma incorrecta, forma correcta y explicación (opcional) |
 | `noCorregir` | Frases correctas que el tutor nunca debe marcar como error, aunque lo parezcan (opcional). Como los ejemplos, deben aparecer tal cual en las fuentes |
+| `variantes` | Variantes descritas en una fuente: `forma`, `nota` y `fuente` (opcional). No son error, pero el tutor puede proponer la forma habitual. La forma debe aparecer tal cual en las fuentes |
 | `anclaVisual` | Color del código (`NORK`, `NORI`, `NOR`, `verbo`), esquema y truco para recordar (opcional) |
 | `pronunciacion` | Solo en pronunciación: grafema, fonema en AFI, con qué se confunde, pares mínimos, variantes válidas, asimilaciones y consejo articulatorio |
 | `fuentes` | Documento y sección de la base de donde sale; `norma`, si se contrastó con una norma oficial |

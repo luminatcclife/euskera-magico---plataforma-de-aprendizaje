@@ -147,26 +147,42 @@
     },
     {
       "id": "verbo-ari-izan",
-      "titulo": "ari izan: con NOR; con el tiempo atmosférico, ari du",
+      "titulo": "ari izan: sujeto sin -k, auxiliar izan; ari du, como variante",
       "nivel": "B1",
       "capa": "norma",
       "prerrequisitos": ["verbo-da-du"],
-      "etiquetas": ["ari", "accion en curso", "NOR", "tiempo atmosferico"],
-      "regla": "ari izan + verbo en -tzen expresa la acción en curso. El auxiliar normal es izan (NOR), aunque haya objeto, y el sujeto va sin -k: ari naiz, ari zara, ari da… Excepción: con fenómenos meteorológicos (euria, elurra, haizea…) se dice ari du (también dihardu).",
-      "porque": "Con fenómenos meteorológicos ari izan toma el régimen de du: EGLU II (elurra urtzen ari du, eguna luzatzen ari du) y la Gramática Laburra (muy habitual en el oeste con los verbos del tiempo). Aunque normalmente le corresponde da, Euria ari du no es un error.",
+      "etiquetas": ["ari", "accion en curso", "NOR", "tiempo atmosferico", "variantes"],
+      "regla": "ari izan + verbo en -tzen expresa la acción en curso. Su sujeto va siempre en absolutivo, sin -k, aunque el verbo tenga objeto. El auxiliar habitual es izan (NOR): ari naiz, ari zara, ari da… Existe también ari du, una variante que EGLU II describe; con fenómenos meteorológicos (euria, elurra, haizea…) es lo habitual: Euria ari du (también dihardu).",
+      "porque": "Con un verbo transitivo hay dos «nor»: el sujeto de ari izan y el objeto del verbo (Ni gramatika ikasten ari naiz). EGLU II no da ari du por incorrecta: tiende a aparecer en el este (Gizona sendatzen ari du) y también en el oeste con el tiempo (Elurra urtzen ari du). El tutor puede proponer la forma habitual con izan, pero no debe marcar ari du como error si el sujeto va sin -k.",
       "comprobar": "⚠ comprobar: si con fenómenos meteorológicos se admite también ari da. EGLU II (págs. 437-438) y la Gramática Laburra (págs. 272-273 y 412) confirman ari du con el tiempo, pero ninguna fuente consultada da ari da con euria, elurra o haizea. Por eso la regla solo da ari du; Euria ari da no se marca como error porque sigue la regla general (ari izan + NOR).",
       "ejemplos": [
+        { "eu": "Ni gramatika ikasten ari naiz.", "es": "Estoy estudiando gramática." },
         { "eu": "Ni liburua irakurtzen ari naiz.", "es": "Estoy leyendo el libro." },
         { "eu": "Miren lanean ari da.", "es": "Miren está trabajando." },
-        { "eu": "Euria ari du.", "es": "Está lloviendo." },
-        { "eu": "Elurra urtzen ari du.", "es": "La nieve se está derritiendo." },
-        { "eu": "Eguna luzatzen ari du.", "es": "El día se está alargando." }
+        { "eu": "Euria ari du.", "es": "Está lloviendo." }
       ],
       "errorTipico": {
         "incorrecto": "Nik irakurtzen ari dut.",
         "correcto": "Ni irakurtzen ari naiz.",
-        "explicacion": "La forma estándar es ari naiz (NOR, sujeto sin -k). Ari dut se oye en hablas orientales (ikusten ari du), pero no es la forma recomendada."
+        "explicacion": "El error es la -k: el sujeto de ari izan va siempre en absolutivo (EGLU II, pág. 438). Ari dut, con el sujeto sin -k, es una variante descrita, sobre todo en el este, pero lo habitual en batua es ari naiz."
       },
+      "variantes": [
+        {
+          "forma": "Gizona sendatzen ari du.",
+          "nota": "ari du en lugar de ari da, con el sujeto sin -k: tiende a aparecer en el este. Lo habitual es Gizona sendatzen ari da.",
+          "fuente": "[EGLU] II, pág. 438"
+        },
+        {
+          "forma": "Elurra urtzen ari du.",
+          "nota": "ari du también en el oeste, salvo en vizcaíno. Con el tiempo atmosférico es lo habitual.",
+          "fuente": "[EGLU] II, pág. 438; [EGLB], pág. 412"
+        },
+        {
+          "forma": "Eguna luzatzen ari du.",
+          "nota": "ari du también en el oeste, salvo en vizcaíno. Con el tiempo atmosférico es lo habitual.",
+          "fuente": "[EGLU] II, pág. 438; [EGLB], pág. 412"
+        }
+      ],
       "noCorregir": [
         { "eu": "Euria ari du.", "es": "Está lloviendo." },
         { "eu": "Euria ari da.", "es": "Está lloviendo." }
@@ -176,7 +192,7 @@
         {
           "documento": "kb-08-verbo",
           "seccion": "Ari izan: la acción en curso",
-          "norma": "[EGLU] II, §8.2.2 y §15.1.1 (págs. 437-440); Euskal Gramatika Laburra (1993), págs. 272-273 y 412; [EGLU] VII, §7.3.1.1.d (págs. 477-478); [EBE] «ari izan ≠ egon»"
+          "norma": "[EGLU] II, §8.2.2 (pág. 161), §15.1.1 (págs. 437-440) y pág. 158; Euskal Gramatika Laburra (1993), págs. 272-273 y 412; [EGLU] VII, §7.3.1.1.d (págs. 477-478); [EBE] «ari izan ≠ egon»"
         },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
       ],
@@ -567,7 +583,7 @@
       "prerrequisitos": ["verbo-ari-izan"],
       "etiquetas": ["tiempo atmosferico", "ari", "egon"],
       "regla": "El tiempo atmosférico se dice con expresiones fijas: Euria ari du (está lloviendo), Elurra egin du (ha nevado), Bero egiten du o Bero dago (hace calor).",
-      "porque": "Con euria, elurra o haizea, ari lleva du: es la excepción de verbo-ari-izan. No se dice *Euria dago (ver verbo-ari-vs-egon).",
+      "porque": "Con euria, elurra o haizea, lo habitual es ari du, la variante con edun que describe verbo-ari-izan. No se dice *Euria dago (ver verbo-ari-vs-egon).",
       "ejemplos": [
         { "eu": "Euria ari du.", "es": "Está lloviendo." },
         { "eu": "Elurra egin du.", "es": "Ha nevado." },

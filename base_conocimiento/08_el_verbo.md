@@ -156,17 +156,25 @@ El auxiliar recoge hasta tres participantes: quién (NOR), a quién (NORI) y qui
 
 ### *Ari izan*: la acción en curso
 
-*Ari* se conjuga con el auxiliar NOR (*ari naiz*, *ari zara*, *ari da*…), aunque el verbo tenga objeto, y el sujeto va sin *-k*:
+El sujeto de *ari izan* va siempre en absolutivo (NOR), sin *-k*, aunque el verbo tenga objeto. Con un verbo transitivo hay dos «nor»: el sujeto de *ari izan* y el objeto del verbo [EGLU II, pág. 438]:
 
+- *Ni gramatika ikasten ari naiz.* · Estoy estudiando gramática.
 - *Ni liburua irakurtzen ari naiz.* · Estoy leyendo el libro.
 - *Miren lanean ari da.* · Miren está trabajando.
 
-**Excepción: el tiempo atmosférico.** Con *euria*, *elurra*, *haizea*… lo habitual y correcto es *ari du*: *Euria ari du.* (Está lloviendo.) El sujeto sigue sin *-k*. Así lo dicen el [EBE] («ari izan ≠ egon») y [EGLU] II, §15.1.1; la tabla de aspecto de *ari izan* está en el §8.2.2. Con los verbos del tiempo, *ari du* es muy habitual en el oeste [EGLB, pág. 412]:
+El auxiliar habitual es *izan*: *ari naiz*, *ari zara*, *ari da*… La tabla de EGLU II lo conjuga así también con un verbo transitivo: *erosten ari da* (§8.2.2, pág. 161).
 
+**Variante con *edun*: *ari du*.** Además de *izan*, que es la forma más usada, a veces se usa *edun*. Tiende a aparecer en el este, frente a *Gizona sendatzen ari da*, y hay también casos occidentales, salvo en vizcaíno. EGLU II describe esta variación y no la da por incorrecta [EGLU II, pág. 438]:
+
+- *Gizona sendatzen ari du.* · Está curando al hombre (variante oriental).
 - *Elurra urtzen ari du.* · La nieve se está derritiendo.
 - *Eguna luzatzen ari du.* · El día se está alargando.
 
+**Con el tiempo atmosférico** (*euria*, *elurra*, *haizea*…), *ari du* es lo habitual: *Euria ari du.* (Está lloviendo.) [EBE, «ari izan ≠ egon»]. Con los verbos del tiempo es muy habitual en el oeste [EGLB, pág. 412]. El sujeto sigue sin *-k*.
+
 Se admite también *ari da* (*Euria ari da.*), aunque es menos habitual. ⚠ comprobar: el EBE dice que *ari izan* toma normalmente *da*, pero ningún texto consultado da un ejemplo de *ari da* con estos sujetos.
+
+Para las formas de aspecto (*aritu da* o *ari izan da*; *ariko*, *arituko* o *ari izango da*…), EGLU II dice que no se pueden dar reglas estrictas, porque todas son buenas (pág. 158). No se ha encontrado ninguna norma numerada de Euskaltzaindia que prohíba *ari du*: EGLU describe el uso. Comprobado por la usuaria el 22-11-2026 en EGLU II, págs. 158, 161, 437 y 438.
 
 **Ari izan y egon.** Para la acción en curso se usan *ari izan*, *ibili* o *jardun*; *egon* es estático [EBE, «ari izan ≠ egon»]:
 

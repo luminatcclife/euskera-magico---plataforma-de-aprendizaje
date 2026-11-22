@@ -41,6 +41,8 @@ interface Rule {
   errorTipico?: { incorrecto: string; correcto: string; explicacion: string };
   /** Frases correctas que el tutor nunca debe marcar como error. */
   noCorregir?: Example[];
+  /** Variantes descritas en una fuente: no son error, pero el tutor puede proponer la forma habitual. */
+  variantes?: { forma: string; nota: string; fuente: string }[];
   anclaVisual?: { color?: string; esquema?: string; mnemotecnia?: string };
   pronunciacion?: {
     grafema?: string;
@@ -151,6 +153,13 @@ test('cada regla tiene nivel, capa, texto, ejemplos y estado válidos', () => {
         assert.notEqual(ok.eu, rule.errorTipico?.incorrecto, `${rule.id}: «${ok.eu}» no puede ser a la vez el error típico`);
       }
     }
+    if (rule.variantes !== undefined) {
+      assert.ok(rule.variantes.length > 0, `${rule.id}: variantes vacías`);
+      for (const v of rule.variantes) {
+        assert.ok(v.forma && v.nota && v.fuente, `${rule.id}: cada variante lleva forma, nota y fuente`);
+        assert.notEqual(v.forma, rule.errorTipico?.incorrecto, `${rule.id}: «${v.forma}» no puede ser a la vez el error típico`);
+      }
+    }
   }
 });
 
@@ -197,6 +206,7 @@ test('los ejemplos y errores aparecen literalmente en las fuentes citadas', () =
       ...rule.ejemplos.map((e) => e.eu),
       ...(rule.errorTipico ? [rule.errorTipico.incorrecto, rule.errorTipico.correcto] : []),
       ...(rule.noCorregir ?? []).map((e) => e.eu),
+      ...(rule.variantes ?? []).map((v) => v.forma),
       ...(rule.pronunciacion?.paresMinimos ?? []).flatMap((p) => [p.esperado.eu, p.contraste.eu]),
       ...(rule.pronunciacion?.asimilaciones ?? []).map((a) => a.escrito),
     ];

@@ -81,6 +81,7 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
 | 14 | `puntuar.ts` reescribía `revision_humana.csv` entera: al volver a puntuar se perdía lo rellenado a mano | **Hecho** (21-11-2026): se conserva si la respuesta es la misma, y si cambió se aparta a `revision_humana_descartada.csv` | [README de la prueba](evaluacion/tutor/README.md) |
 | 15 | La regla `verbo-ari-izan` dice que *ari izan* va «siempre» con NOR, pero el cap. 08 da *Euria ari du*. La regla nueva `verbo-tiempo-atmosferico` lleva «⚠ comprobar» por eso. No se ha cambiado el texto de `verbo-ari-izan`, porque lo usa la prueba del tutor | **Hecho** (21-11-2026), por decisión de la usuaria. `verbo-ari-izan` dice ahora: con NOR; con fenómenos meteorológicos, lo habitual es *ari du* (también se admite *ari da*). Lleva *Euria ari du.* en el campo nuevo `noCorregir`. Excepción añadida al cap. 08 y contrastada con EGLU II (§8.2.2 y §15.1.1) y el EBE. Solo queda «⚠ comprobar» para *ari da*, que ninguna de las dos fuentes ilustra | `reglas/verbo.json` · [cap. 08](base_conocimiento/08_el_verbo.md), «*Ari izan*: la acción en curso» |
 | 16 | Bibliografía y rigor de las reglas: meter la base bibliográfica de la usuaria como datos (`bibliografia.json`, unida al cap. 17), clasificar el peso de cada fuente (norma, descriptiva, didáctica), poner en cada regla citas con su ubicación («II, §15.1.1, p. 437») y un test que solo deje «verificada» una regla con cita de norma consultada directamente | En cola. Falta ver el formato de la base de la usuaria | [Especificación](especificaciones/2026-11-22_bibliografia_y_rigor_de_las_reglas.md) |
+| 17 | *ari izan*: *ari du* como variante, no como error (EGLU II, pp. 437, 438 y 158) | **Hecho** (22-11-2026). `verbo-ari-izan` dice ahora: sujeto siempre en absolutivo, auxiliar habitual *izan* y *ari du* como variante descrita (lo habitual con el tiempo atmosférico). Campo nuevo `variantes`, con test. Cap. 08 al día | `reglas/verbo.json` · [cap. 08](base_conocimiento/08_el_verbo.md), «*Ari izan*: la acción en curso» |
 
 ## Decisiones tomadas
 
@@ -260,3 +261,20 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
     - Tarea 15: no hay contradicción, pero sí un matiz. La regla dice ahora que *Euria ari da* no se marca como error porque sigue la regla general; el cap. 08 mantiene «se admite también *ari da*», con su aviso. Las dos protegen *Euria ari da.*
     - Cifras al día en «Estado actual», la fila 1 de la cola y el README de la base: 163 reglas en 12 dominios, 23 verificadas, 4 con «⚠ comprobar» (`estilo-saludos`, `orto-a-organica`, `verbo-ari-izan`, `verbo-ari-vs-egon`) y 3 con `noCorregir`.
     - `evaluacion/tutor/` sin tocar. Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27.
+  - Tarea 17: *ari du* como variante, no como error. Lo pidió la usuaria tras revisar EGLU II.
+    - Comprobado en el PDF de EGLU II (reimpresión de 1997), con la página impresa:
+      - pág. 437: *ni euskal gramatika ikasten ari naiz*;
+      - pág. 438: el sujeto de *ari izan* va siempre en absolutivo; con verbo transitivo hay dos «nor» (*ni gramatika ikasten ari naiz*). Además de *izan*, «la forma más usada», a veces se usa *edun*: *gizona sendatzen ari du*, con tendencia al este, y *elurra urtzen ari du*, *eguna luzatzen ari du*, en el oeste salvo en vizcaíno;
+      - pág. 161: la tabla de §8.2.2 conjuga *erosten ari da*;
+      - pág. 158: «Ez dugu uste arau estuegirik eman daitekeenik hemen» se refiere a las formas de aspecto de *ari* (*aritu da / ari izan da*, *ariko / arituko / ari izango da*), no a *ari da* frente a *ari du*. Así se cita en el cap. 08.
+    - `verbo-ari-izan`:
+      - regla: sujeto en absolutivo, auxiliar habitual *izan* y *ari du* como variante, lo habitual con el tiempo;
+      - nuevo ejemplo: *Ni gramatika ikasten ari naiz.*;
+      - error típico: la misma frase, pero ahora explica que el error es la *-k* y que *ari dut* es una variante descrita. Quitado «no es la forma recomendada»: no hay norma numerada que lo respalde.
+    - Campo nuevo `variantes` (forma, nota y fuente), con test. Son variantes descritas en una fuente: no son error, pero el tutor puede proponer la forma habitual. En `verbo-ari-izan`: *Gizona sendatzen ari du.*, *Elurra urtzen ari du.* y *Eguna luzatzen ari du.*
+    - `verbo-tiempo-atmosferico`: ya no habla de «la excepción», sino de la variante. `verbo-ari-vs-egon`, sin cambios: *Ardiak zaintzen dago* sigue con «⚠ comprobar».
+    - Cap. 08, «*Ari izan*»: sujeto en absolutivo, la tabla, la variante con *edun*, el tiempo atmosférico y la pág. 158, con sus páginas y «comprobado por la usuaria el 22-11-2026».
+    - Revisión para la tarea 16, sin cambiar nada:
+      - con «recomienda», «recomendada» o «la norma es» y sin norma numerada: solo `estilo-verbos-no-nombres` («los libros de estilo recomiendan evitar»);
+      - con «la norma», «se prefiere» o «preferible»: `pron-j` y `pron-ez-verbo` (citan reglas de [EBAZ], es decir, la norma 87, pero sin el número), `sub-enik-negado`, `verbo-ari-vs-egon` y `verbo-subjuntivo`, estas tres sin norma.
+    - Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27. `evaluacion/tutor/` y `especificaciones/` sin tocar.
