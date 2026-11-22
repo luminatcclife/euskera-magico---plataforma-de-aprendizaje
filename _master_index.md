@@ -114,6 +114,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
 - **Deberes (19-11-2026):** el tutor fija la fecha, corrige solo y lo cuenta al empezar la clase siguiente. Formulario solo si el enunciado viene estructurado.
 - **Cuándo marca error el tutor (22-11-2026):** con una araua numerada, o cuando todas las fuentes de consulta de Euskaltzaindia (EGLU, EG2021, EBE, EH y la Gramática Laburra, EGLB) lo dan por incorrecto. Si describen variación, es una variante: no se marca como error, y el tutor puede decir cuál es la forma habitual. Es la regla de la tarea 16 (§2 bis); el borrador del alcance v2 está alineado. «Todas las fuentes» quiere decir: al menos una obra de consulta de Euskaltzaindia lo da expresamente por incorrecto, y ninguna de las consultadas describe variación; mínimo dos obras consultadas, anotadas en el campo `consultadas` de la regla (alcance v2, §4).
 - **Unidades de la v1 (22-11-2026):** solo la Unidad 1, *Lehen urratsak*, con una segunda clase de saludos y números. Esa clase no sirve para el hito: el hito exige que el tutor corrija *Ane ura edan du* con `decl-nork` (alcance v2, §3.4). Justo después de la v1, la Unidad 6, *Zer ordu da?*, adelantada. La v1 sirve para comprobar la plataforma, no el curso entero.
+- **Se trabaja según este índice (22-11-2026):** el documento de alcance v2.0 no se toca. Las decisiones nuevas, las fechas, las cifras y los avances se anotan aquí. Si algo deja de coincidir con el alcance, se apunta aquí y se avisa a la usuaria.
 
 ## Registro de sesiones
 
