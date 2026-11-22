@@ -310,3 +310,10 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
     - Las tres siguen `pendiente-especialista`: según la tarea 16, la Laburra es de consulta, no norma.
     - La misma sección matiza las reglas: *afaldu*, *irakin*, *lo egin*… llevan ergativo y *du* sin objeto (págs. 10-12), y en una zona amplia se dice *bazkaldu naiz*. El texto de las reglas no se ha tocado, porque la prueba del tutor lo envía.
     - Ahora 33 de 164 reglas citan una fuente externa. Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27.
+  - Reglas: matizado el texto de `decl-nor`, `decl-nork` y `verbo-da-du`, a petición de la usuaria, que levanta para ellas la restricción de no tocar las 99 anteriores.
+    - Las tres dicen ahora que hay excepciones: los verbos formados con *egin*, los de las comidas e *irakin* llevan *-k* y *du* sin objeto. Remiten a `verbo-nork-sin-objeto`.
+    - `decl-nor`: la explicación del error típico ya no dice «sin objeto, NOR», sino que *etorri* no es de los verbos que piden *-k*. La frase del error (*Mirenek etorri da*) no cambia.
+    - Variante *bazkaldu naiz* (con `variantes`, [EGLB] §1.2.2, pág. 10) en `verbo-da-du` y en `verbo-nork-sin-objeto`. Esta última cita ahora la Laburra (págs. 10-12).
+    - Base: remisión a la excepción en el cap. 05 (capa 1) y en el cap. 08 («El auxiliar depende de si hay objeto»), y *bazkaldu naiz* en «Verbos con sujeto en NORK y sin objeto».
+    - La prueba del tutor envía el texto nuevo en las rondas que se hagan a partir de ahora. `casos.json` no cambia.
+    - Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27.

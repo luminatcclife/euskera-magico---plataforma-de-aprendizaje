@@ -34,8 +34,8 @@
       "capa": "esencial",
       "prerrequisitos": [],
       "etiquetas": ["casos", "NOR", "absolutivo"],
-      "regla": "El sujeto de un verbo sin objeto, y también el objeto, van en NOR: sin marca de caso, solo con el artículo -a.",
-      "porque": "El euskera marca a quien actúa sobre algo. Quien no actúa sobre nada va igual que el objeto: sin -k.",
+      "regla": "El sujeto de un verbo sin objeto, y también el objeto, van en NOR: sin marca de caso, solo con el artículo -a. Hay excepciones: algunos verbos sin objeto llevan el sujeto en NORK (ver verbo-nork-sin-objeto).",
+      "porque": "El euskera marca a quien actúa sobre algo. Quien no actúa sobre nada va igual que el objeto: sin -k. Pero los verbos formados con egin, los de las comidas e irakin llevan -k aunque no tengan objeto: Nik lan egin dut, Urak irakin du.",
       "ejemplos": [
         { "eu": "Gizona etorri da.", "es": "El hombre ha venido." },
         { "eu": "Miren etorri da.", "es": "Miren ha venido." }
@@ -43,7 +43,7 @@
       "errorTipico": {
         "incorrecto": "Mirenek etorri da.",
         "correcto": "Miren etorri da.",
-        "explicacion": "Sin objeto, el sujeto va en NOR, sin -k."
+        "explicacion": "etorri no tiene objeto ni es de los verbos que piden -k: el sujeto va en NOR, sin -k."
       },
       "anclaVisual": { "color": "NOR", "esquema": "Esquema 4 · ¿Hay objeto?" },
       "fuentes": [
@@ -53,7 +53,8 @@
           "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-10 (2.ª ed., 2002): el sujeto de la intransitiva y el objeto de la transitiva van en absolutivo. En las págs. 10-12, verbos con ergativo y sin objeto (afaldu, irakin, lo egin…)"
         },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
-        { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" }
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" },
+        { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -64,8 +65,8 @@
       "capa": "esencial",
       "prerrequisitos": ["decl-nor"],
       "etiquetas": ["casos", "NORK", "ergativo"],
-      "regla": "El sujeto de un verbo con objeto lleva -k (NORK). Tras consonante, -ek.",
-      "porque": "Quien hace algo sobre algo se marca con -k. Por eso se dice Miren etorri da, pero Mirenek liburua erosi du.",
+      "regla": "El sujeto de un verbo con objeto lleva -k (NORK). Tras consonante, -ek. También lo llevan algunos verbos sin objeto: los formados con egin, los de las comidas e irakin.",
+      "porque": "Quien hace algo sobre algo se marca con -k. Por eso se dice Miren etorri da, pero Mirenek liburua erosi du. Con lan egin, bazkaldu o irakin el sujeto lleva -k aunque no se vea objeto: Nik lan egin dut, Urak irakin du (ver verbo-nork-sin-objeto).",
       "ejemplos": [
         { "eu": "Gizonak liburua erosi du.", "es": "El hombre ha comprado el libro." },
         { "eu": "Mirenek liburua erosi du.", "es": "Miren ha comprado el libro." }
@@ -87,7 +88,8 @@
           "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-10 (2.ª ed., 2002): la oración transitiva lleva ergativo. En las págs. 10-12, verbos con ergativo y sin objeto (afaldu, irakin, lo egin…)"
         },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
-        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" }
+        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
+        { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }
       ],
       "estado": "pendiente-especialista"
     },

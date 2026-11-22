@@ -37,6 +37,8 @@ Las tablas completas están en el [capítulo 09](09_tablas_de_conjugacion.md).
 
 El auxiliar concuerda también con el objeto: si el objeto es plural, cambia (*dut → ditut*).
 
+Hay verbos que llevan *du* aunque no tengan objeto visible, como *lan egin* o *bazkaldu*. Ver «Verbos con sujeto en NORK y sin objeto», más abajo [EGLB, §1.2.2, págs. 10-12].
+
 ### Tres formas del verbo principal
 
 | Forma | *etorri* (venir) | *erosi* (comprar) | Significado |
@@ -208,6 +210,8 @@ Algunos verbos piden sujeto con *-k* aunque no haya objeto visible:
 - Los formados con *egin*: *Nik lan egin dut.* · *Umeak negar egin du.* · *Lo egin dut.*
 - Las comidas: *Bazkaldu dut.* (He comido.) · *Afaldu dugu.* · *Gosaldu duzu?*
 - Otros: *Urak irakin du.* (El agua ha hervido.) · *Filmak bi ordu iraun du.* (La película ha durado dos horas.) · *Mirenek ondo dantzatzen du.*
+
+En una zona amplia se dice también *bazkaldu naiz*, con *izan*: es una variante, no un error [EGLB, §1.2.2, pág. 10].
 
 ### Verbos con dos usos
 

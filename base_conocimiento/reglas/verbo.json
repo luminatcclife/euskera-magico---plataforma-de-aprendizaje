@@ -11,11 +11,18 @@
       "capa": "esencial",
       "prerrequisitos": ["decl-nork"],
       "etiquetas": ["auxiliar", "izan", "ukan", "NOR", "NOR-NORK"],
-      "regla": "Si el verbo actúa sobre algo, el auxiliar es du; si no hay objeto, es da.",
-      "porque": "El auxiliar repite quién participa: con objeto, el sujeto va en NORK y el auxiliar es de la serie de du.",
+      "regla": "Si el verbo actúa sobre algo, el auxiliar es du; si no hay objeto, normalmente es da. Excepción: algunos verbos sin objeto llevan du, como los formados con egin (lan egin), los de las comidas (bazkaldu) e irakin.",
+      "porque": "El auxiliar repite quién participa: con objeto, el sujeto va en NORK y el auxiliar es de la serie de du. En los verbos de la excepción el sujeto también va en NORK: Nik lan egin dut, Urak irakin du. En una zona amplia se dice también bazkaldu naiz, que es una variante.",
       "ejemplos": [
         { "eu": "Miren etorri da.", "es": "Miren ha venido." },
         { "eu": "Mirenek liburua erosi du.", "es": "Miren ha comprado el libro." }
+      ],
+      "variantes": [
+        {
+          "forma": "bazkaldu naiz",
+          "nota": "Con izan en lugar de du. Se usa en una zona amplia; la base da Bazkaldu dut.",
+          "fuente": "[EGLB] §1.2.2, pág. 10"
+        }
       ],
       "anclaVisual": {
         "color": "verbo",
@@ -29,7 +36,8 @@
           "documento": "kb-08-verbo",
           "seccion": "El auxiliar depende de si hay objeto",
           "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-9 (2.ª ed., 2002): transitiva con *edun, intransitiva con izan. En las págs. 10-12, verbos con du y sin objeto (afaldu, irakin, lo egin…)"
-        }
+        },
+        { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -281,8 +289,21 @@
         { "eu": "Nik lan egin dut.", "es": "He trabajado." },
         { "eu": "Bazkaldu dut.", "es": "He comido." }
       ],
+      "variantes": [
+        {
+          "forma": "bazkaldu naiz",
+          "nota": "Con izan en lugar de du. Se usa en una zona amplia; la base da Bazkaldu dut.",
+          "fuente": "[EGLB] §1.2.2, pág. 10"
+        }
+      ],
       "anclaVisual": { "color": "NORK" },
-      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }],
+      "fuentes": [
+        {
+          "documento": "kb-08-verbo",
+          "seccion": "Verbos con sujeto en NORK y sin objeto",
+          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 10-12 (2.ª ed., 2002)"
+        }
+      ],
       "estado": "pendiente-especialista"
     },
     {
