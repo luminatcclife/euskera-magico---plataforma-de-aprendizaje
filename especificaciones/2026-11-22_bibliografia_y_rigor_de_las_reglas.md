@@ -9,9 +9,9 @@
 ## Punto de partida (contado el 22-11-2026)
 
 - **Cap. 17** ([bibliografía](../base_conocimiento/17_bibliografia.md)): unas 30 fuentes con clave ([EG2021], [EGLU], [EBE], [EH], [OEH], [HO2003]…). Hay una columna que dice si cada fuente se consultó, si solo se comprobó que existe o si se cita «de memoria».
-- **Reglas** (`base_conocimiento/reglas/`, 163 en 12 dominios):
+- **Reglas** (`base_conocimiento/reglas/`, 164 en 12 dominios):
   - La norma se cita en un campo de texto libre (`fuentes[].norma`), y solo lo tienen 30 reglas.
-  - Estado: 23 verificadas y 140 pendientes de especialista.
+  - Estado: 23 verificadas y 141 pendientes de especialista.
   - Claves que aparecen en ese campo: Arauak (14), EBAZ (9), EGLU (7) y EBE (5).
 - **Lo que ya vigila un test** (`src/utils/knowledgeRules.test.ts`): que cada regla salga de un capítulo de la base y que sus ejemplos aparezcan en él.
 - **Lo que no vigila:** que la fuente citada exista y diga lo que afirma la regla.

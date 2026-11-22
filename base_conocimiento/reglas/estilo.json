@@ -11,14 +11,30 @@
       "capa": "esencial",
       "prerrequisitos": [],
       "etiquetas": ["saludos", "despedidas", "cortesia"],
-      "regla": "Egun on por la mañana, Arratsalde on por la tarde y Gabon por la noche. Kaixo (hola) vale a cualquier hora; Agur (adiós) tampoco depende de la hora. Aupa y Epa, entre conocidos.",
-      "comprobar": "⚠ comprobar: es una regla de uso, no gramatical. Las gramáticas de Euskaltzaindia que he revisado solo clasifican kaixo como interjección propia y agur como palabra usada como interjección (EGLU I, pág. 349; Laburra, pág. 529); no tratan la hora ni el registro. Falta confirmar en el diccionario (EH) el valor de agur y el registro de aupa y epa.",
+      "regla": "Egun on por la mañana, Arratsalde on por la tarde y Gabon por la noche. Kaixo (hola) vale a cualquier hora; Agur (adiós) tampoco depende de la hora.",
+      "comprobar": "⚠ comprobar: es una regla de uso, no gramatical. Las gramáticas de Euskaltzaindia que he revisado solo clasifican kaixo como interjección propia y agur como palabra usada como interjección (EGLU I, pág. 349; Laburra, pág. 529); no tratan la hora ni el registro. Falta confirmar en el diccionario (EH) egun on, arratsalde on, gabon, kaixo y agur. El registro de aupa y epa va aparte, en estilo-saludos-informales.",
       "porque": "Al saludo se suele responder con el mismo saludo o con Baita zuri ere (igualmente).",
       "ejemplos": [
         { "eu": "Egun on!", "es": "¡Buenos días!" },
         { "eu": "Arratsalde on!", "es": "¡Buenas tardes!" },
         { "eu": "Gabon!", "es": "¡Buenas noches!" },
         { "eu": "Agur!", "es": "¡Adiós!" }
+      ],
+      "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Saludar y despedirse" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-saludos-informales",
+      "titulo": "Saludos informales: Aupa y Epa",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["estilo-saludos"],
+      "etiquetas": ["saludos", "registro", "cortesia"],
+      "regla": "Aupa y Epa son saludos informales, para usar entre conocidos. Con desconocidos o en un contexto formal, mejor Kaixo o el saludo según la hora.",
+      "comprobar": "⚠ comprobar: el registro informal de aupa y epa no lo tratan las gramáticas de Euskaltzaindia que se han revisado. Falta confirmarlo en el diccionario (EH). Se separó de estilo-saludos el 22-11-2026 para que esa duda no bloquee la Unidad 1.",
+      "ejemplos": [
+        { "eu": "Aupa!", "es": "¡Hola! (entre conocidos)" },
+        { "eu": "Epa!", "es": "¡Hola! (entre conocidos)" }
       ],
       "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Saludar y despedirse" }],
       "estado": "pendiente-especialista"

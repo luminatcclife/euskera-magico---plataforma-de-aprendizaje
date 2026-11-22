@@ -48,14 +48,14 @@ Sesión de ~45 min en **chat de burbujas con una sola activa**. Las seis fases s
 Pantalla propia con la estructura actual: lista desplegable + «Añadir deberes»; deber desplegado con respuesta en la misma pantalla y guardado automático; **formulario por pasos solo si el enunciado viene estructurado**, si no, un cuadro de texto. El tutor fija la fecha, corrige solo tras entregar y lo cuenta al empezar la clase siguiente. Salidas por atraso: Hacer ahora · Mover fecha · Dejarlo.
 
 ### 3.4 Hito de la primera versión: tramo completo de punta a punta
-La v1 no se da por buena hasta que ocurra esto, de principio a fin y con una regla real: **el alumno empieza una clase en Hoy, el tutor consulta una regla verificada de la base, corrige o explica con ella y la clase queda guardada**. Incluye conectar el tutor a las reglas (hoy no hay ninguna conexión). Cualquier trabajo que no acerque a este hito (por ejemplo, nuevos lotes de reglas fuera de las unidades de la v1) se aplaza.
+La v1 no se da por buena hasta que ocurra esto, de principio a fin y con una regla real: **el alumno empieza una clase en Hoy, escribe *Ane ura edan du* y el tutor lo corrige con `decl-nork` (la regla central de la Unidad 1) y explica el porqué, y la clase queda guardada**. No basta una regla de sonidos o de números: esas ya están verificadas y no demuestran lo que enseña la unidad. Incluye conectar el tutor a las reglas (hoy no hay ninguna conexión). Cualquier trabajo que no acerque a este hito (por ejemplo, nuevos lotes de reglas fuera de las unidades de la v1) se aplaza.
 
 ### 3.5 Áreas en pausa
 Se diseñan después de validar Hoy, Aula y Deberes. Lo que dice la Matriz sobre ellas es propuesta.
 
 ## 4. Base de conocimientos (fuente de verdad)
 
-Estado comprobado en los archivos el 22-11-2026: 21 capítulos (`00`–`20`), `indice.json`, **163 reglas** en 12 dominios (23 `verificado`, 140 `pendiente-especialista`, 4 con «⚠ comprobar», 3 con `noCorregir`) y diccionario en red de **24 familias y 117 palabras** con AFI, fuente y audio (117 WAV sin escuchar; 5 palabras con «⚠ comprobar»).
+Estado comprobado en los archivos el 22-11-2026: 21 capítulos (`00`–`20`), `indice.json`, **164 reglas** en 12 dominios (23 `verificado`, 141 `pendiente-especialista`, 5 con «⚠ comprobar», 3 con `noCorregir`) y diccionario en red de **24 familias y 117 palabras** con AFI, fuente y audio (117 WAV sin escuchar; 5 palabras con «⚠ comprobar»).
 - Falta la **revisión por un especialista** (filólogo o docente de euskaltegi). Es **imprescindible** para dar la v1 por fiable (§4).
 - Faltan las capas 2–3 de subordinadas, oración, pronombres, sintagma, formación de palabras y conectores (quinto lote).
 - **Tarea 16 (bibliografía y rigor):** cada regla con cita localizada; solo «verificada» si cita una araua consultada directamente. En especificación, sin implementar.
@@ -73,13 +73,13 @@ Cada regla lleva el nivel de respaldo de lo que afirma, y el alumno lo ve junto 
 | **2 · Descrito** | Euskaltzaindia lo describe (EGLU, EG2021, EBE, EH), pero no dicta norma | Explicarlo citando la fuente. Marcar error **solo** si todas las fuentes de consulta lo dan por incorrecto. Si describen variación, es una variante: decir «lo habitual es…» y **nunca** marcarla como error | «Descrito en EGLU II, p. 438 · no es norma» |
 | **3 · Sin verificar** | Redactado por IA y pendiente de comprobar | **No enseñarlo como hecho.** Decir que no tiene la regla verificada y apuntarlo como duda | «Sin verificar» |
 
-Hoy hay **23 de 163** reglas con estado «verificado». **No está clasificado** cuántas llegan al nivel 1 (araua) y cuántas solo al 2 (descrito): puede que sean menos de 23 en el nivel 1. Las 140 restantes están en el nivel 3. Clasificarlas es lo primero que hace la tarea 16.
+Hoy hay **23 de 164** reglas con estado «verificado». **No está clasificado** cuántas llegan al nivel 1 (araua) y cuántas solo al 2 (descrito): puede que sean menos de 23 en el nivel 1. Las 141 restantes están en el nivel 3. Clasificarlas es lo primero que hace la tarea 16.
 
 ### Ruta crítica de verificación (propuesta)
 1. Fijar qué **unidades A1** forman la v1. Decidido el 22-11-2026: la Unidad 1, *Lehen urratsak* (§10).
 2. Listar las reglas que esas unidades usan y el nivel de cada una.
 3. **Una unidad solo entra en la v1 si todas sus reglas están en el nivel 1 o 2.** Las que dependan del nivel 3 esperan a ser verificadas.
-4. El resto de las 163 no bloquea la v1: sin una regla que permita marcar error, el tutor no corrige, y sin regla de nivel 1 o 2 no explica como hecho.
+4. El resto de las 164 no bloquea la v1: sin una regla que permita marcar error, el tutor no corrige, y sin regla de nivel 1 o 2 no explica como hecho.
 
 ### Límite que no resuelve ningún nivel
 «Verificada» significa hoy que **una IA, con ayuda de Sol en algunos casos, leyó la fuente**. No ha pasado por una persona con formación en euskera. Por eso la **revisión por un especialista (tarea 6) es imprescindible antes de dar la v1 por fiable**: sin ella, ni el nivel 1 asegura que el alumno aprende correctamente. Hasta entonces, el material debe presentarse como «en revisión».
@@ -144,7 +144,7 @@ wav2vec2 + alineación CTC + GOP, calibrado con Common Voice 27.0 (CC0). Solo en
 | Latencia del modelo local | Elegir modelo con la medición del equipo definitivo; plan B en servidor |
 | Evaluador sin calibrar da falsos negativos | No puntuar hasta calibrar |
 | Sobrecarga del equipo de una persona | Primera versión limitada a Hoy, Aula y Deberes |
-| Solo 23 de 163 reglas están contrastadas con la norma: el tutor casi no corregiría | Ruta crítica acotada a las unidades A1 de la v1 (§4) |
+| Solo 23 de 164 reglas están contrastadas con la norma: el tutor casi no corregiría | Ruta crítica acotada a las unidades A1 de la v1 (§4) |
 | «Verificada» significa que una IA leyó la fuente, no que un especialista la revisó | Revisión de especialista imprescindible antes de dar la v1 por fiable; material «en revisión» hasta entonces |
 | La base crece más rápido que el producto | Hito de punta a punta (§3.4); sin lotes nuevos de reglas fuera de la v1 hasta cumplirlo |
 
@@ -152,7 +152,7 @@ wav2vec2 + alineación CTC + GOP, calibrado con Common Voice 27.0 (CC0). Solo en
 
 1. Hoy, Aula y Deberes funcionan de principio a fin: empezar clase → entregar deber → corrección contada al inicio de la clase siguiente.
 2. El tutor solo marca error con respaldo de nivel 1, o de nivel 2 si todas las fuentes de consulta lo dan por incorrecto. Las variantes las explica citando la fuente y, sin regla, apunta una duda. Todas las reglas de las unidades A1 de la v1 están en el nivel 1 o 2, y la etiqueta de la fuente se ve en pantalla.
-3. **Hito de punta a punta** cumplido (§3.4): una clase real en la que el tutor consulta una regla de nivel 1 de la base.
+3. **Hito de punta a punta** cumplido (§3.4): una clase real en la que el tutor corrige *Ane ura edan du* con `decl-nork` (respaldo de nivel 1, o de nivel 2 con las fuentes coincidiendo) y la clase queda guardada. Una regla de sonidos o de números (por ejemplo `num-veintenas`) no basta para cumplirlo.
 3b. Contenido de la v1 **revisado por un especialista**; hasta entonces, marcado como «en revisión».
 4. Ninguna pantalla usa rachas que se reinician, ni rojo agresivo ni «fuera de plazo».
 5. Los casos de la prueba del tutor se superan con el umbral que se fije (Por decidir).

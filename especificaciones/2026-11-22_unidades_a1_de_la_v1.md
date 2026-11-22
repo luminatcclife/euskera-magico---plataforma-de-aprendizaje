@@ -192,8 +192,8 @@ Objetivos (propuesta):
 - **Encaja con el borrador:** la primera versión se limita a Hoy, Aula y Deberes, y no se hacen lotes nuevos de reglas fuera de la v1 (§3.4 y §11).
 
 **Le falta una segunda clase.** El criterio 1 del borrador (§12) pide una «corrección contada al inicio de la clase siguiente», y hoy el Aula tiene una sola clase.
-- **La segunda puede ser la de saludos y números.** Hoy esos dos objetivos no se practican en el Aula: solo en el repaso, en los deberes y, los números, en un juego.
-- **Esa clase sirve también para el hito de punta a punta (§3.4).** Basta con una regla verificada, y `num-veintenas` ya lo está, con la norma 203.
+- **La segunda puede ser la de saludos y números, con los números como parte firme.** Hoy esos dos objetivos no se practican en el Aula: solo en el repaso, en los deberes y, los números, en un juego.
+- **Esa clase no sirve para el hito de punta a punta (§3.4), que se corrigió el 22-11-2026.** El hito exige que el tutor corrija *Ane ura edan du* con `decl-nork`. `num-veintenas` está verificada (norma 203) y sirve para esta segunda clase, pero no demuestra lo que enseña la unidad.
 
 **Las otras opciones:**
 - **B** suma una unidad con solo dos reglas más por verificar. Su hora en punto (`num-hora-en-punto`) ya está verificada y tiene un caso en la prueba del tutor.
@@ -204,10 +204,10 @@ Objetivos (propuesta):
 1. **Hecho (22-11-2026): con qué respaldo marca error el tutor** (punto 5.1). A `decl-nor`, `decl-nork` y `verbo-da-du` les basta una araua o fuentes de consulta de Euskaltzaindia que coincidan.
 2. **Verificar las tres reglas centrales:** `decl-nor`, `decl-nork` y `verbo-da-du`. La fuente está por localizar (tarea 16).
 3. **Verificar las reglas de forma:** `decl-e-epentetica` (*Mirenek*), `sint-articulo-final` y `orto-r-final` (*Anderrek*).
-4. **Resolver el ⚠ de `estilo-saludos`.**
+4. **Resolver el ⚠ de `estilo-saludos`.** Partida el 22-11-2026: en A1 queda *egun on, arratsalde on, gabon, kaixo* y *agur*; *aupa* y *epa* pasan a `estilo-saludos-informales` (A2, fuera de la v1).
    - Es una regla de uso, no de gramática.
    - EGLU I (p. 349) y la Gramática Laburra (p. 529) solo clasifican *kaixo* y *agur* como interjecciones. No dicen nada de la hora ni del registro.
-   - Falta mirar en el diccionario de Euskaltzaindia (EH) *agur*, *aupa* y *epa*.
+   - Falta mirar en el diccionario de Euskaltzaindia (EH) *egun on*, *arratsalde on*, *gabon*, *kaixo* y *agur*. *Aupa* y *epa* ya no bloquean la unidad.
 5. **Verificar `orto-signos-final`.**
 6. **Pasar la unidad entera, textos incluidos, por la revisión del especialista** (tarea 6).
 
