@@ -4,7 +4,7 @@ Actualizado: 22-11-2026
 
 ## Estado actual
 
-> Base de conocimientos de euskera batua, de A1 a B2, en `base_conocimiento/`: 21 capítulos por capas, `indice.json`, 162 reglas en JSON (`reglas/`, 12 dominios; 23 contrastadas con la norma y 1 con «⚠ comprobar»), y un diccionario en red de 24 familias y 117 palabras con transcripción AFI y fuente (lo que la base no recoge, contrastado en [EH], Elhuyar, OEH y EBE); 5 piezas llevan «⚠ comprobar». Tienen test propio. El audio del diccionario está generado (117 archivos, voz Maider de Pocket TTS, CC BY 4.0), pero falta escucharlo.
+> Base de conocimientos de euskera batua, de A1 a B2, en `base_conocimiento/`: 21 capítulos por capas, `indice.json`, 163 reglas en JSON (`reglas/`, 12 dominios; 23 contrastadas con la norma y 4 con «⚠ comprobar»), y un diccionario en red de 24 familias y 117 palabras con transcripción AFI y fuente (lo que la base no recoge, contrastado en [EH], Elhuyar, OEH y EBE); 5 piezas llevan «⚠ comprobar». Tienen test propio. El audio del diccionario está generado (117 archivos, voz Maider de Pocket TTS, CC BY 4.0), pero falta escucharlo.
 > La aplicación todavía no consulta las reglas. La interfaz está en espera de wireframes.
 > Tutor: terminada la prueba automática de los tres modelos abiertos. Con reglas: Gemma-Kimu-9B 87 %, Latxa-Qwen3.5-4B (Q4_K_M) 84 % y Latxa-Llama-8B 82 % (cada caso vale unos 4 puntos). Faltan la revisión manual y la elección.
 
@@ -65,7 +65,7 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
 
 | # | Tarea | Estado | Dónde está el detalle |
 | :--- | :--- | :--- | :--- |
-| 1 | Reglas en JSON + capa pedagógica (nivel, prerrequisitos, color, ancla visual, mnemotecnia, error típico, par mínimo) | Cuatro lotes hechos: 162 reglas en 12 dominios (23 verificadas con norma, 1 con «⚠ comprobar»). Cubren los 17 errores frecuentes del cap. 13. El cuarto (21-11-2026) añade números, verbo y ortografía de capas 2–3 y el dominio `estilo` (registros y cortesía del cap. 13). Faltan las capas 2–3 de subordinadas, oración, pronombres, sintagma, formación y conectores | [base_conocimiento/README.md](base_conocimiento/README.md) · `reglas/` |
+| 1 | Reglas en JSON + capa pedagógica (nivel, prerrequisitos, color, ancla visual, mnemotecnia, error típico, par mínimo) | Cuatro lotes hechos, más los cambios de la usuaria del 21-11-2026: 163 reglas en 12 dominios (23 verificadas con norma, 4 con «⚠ comprobar», 3 con `noCorregir`). Cubren los 17 errores frecuentes del cap. 13. El cuarto (21-11-2026) añade números, verbo y ortografía de capas 2–3 y el dominio `estilo` (registros y cortesía del cap. 13). Faltan las capas 2–3 de subordinadas, oración, pronombres, sintagma, formación y conectores | [base_conocimiento/README.md](base_conocimiento/README.md) · `reglas/` |
 | 2 | Prototipo del evaluador GOP: wav2vec2 + alineación CTC, calibrado con Common Voice | En cola | Especificaciones §1 · [cap. 19](base_conocimiento/19_pronunciacion_y_tecnologia_del_habla.md) |
 | 3 | Ampliar el diccionario en red con transcripción y audio | **Hecho en parte** (21-11-2026): de 12 a 24 familias y de 66 a 117 palabras. Cada palabra lleva su transcripción (AFI, guía de lectura y variantes válidas) y la sección de la base de donde sale. Test `networkDictionary.test.ts`: 8 en verde. Verificadas el mismo día 37 de las 40 palabras con «⚠ comprobar»; quedan 5 piezas por explicar (*-zia*, *-kari*, *-kizun*, *-zpa-* de *hiruzpalau* y el origen de *elkarrizketa*). **Audio generado** (22-11-2026): 117 WAV en `public/audio/diccionario/` (4,3 MB), con la voz Maider de Pocket TTS (itzune, CC BY 4.0). Falta escucharlos y marcar `revisado` (guía en `evaluacion/audio_diccionario/README.md`) | [cap. 19](base_conocimiento/19_pronunciacion_y_tecnologia_del_habla.md), «Diccionario con transcripción y audio» · [README de la base](base_conocimiento/README.md), «Diccionario en red» |
 | 4 | Arquitectura técnica: FastAPI, PostgreSQL + pgvector, Redis, WebSockets | En cola · por decidir | Especificaciones §3 |
@@ -243,9 +243,20 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
       - Hay 14 formas en 4 reglas que no aparecen en sus fuentes: *deshidratazio* y *oinarri* (`orto-h-sin-regla`), *zirimiri* (`orto-guion-parejas`), tres ejemplos de `verbo-ari-izan` y todo `verbo-ari-vs-egon`. El test solo enseña la primera.
       - Cambia también el texto de reglas anteriores: `orto-a-organica`, `orac-ere-detras` y `verbo-ari-izan`. La prueba del tutor envía ese texto en cada ronda nueva.
       - Hay que decidir si se completan, citando las fuentes en los capítulos, o se quitan. Lo decide la usuaria o la sesión que hizo los cambios.
+      - **Resuelto el mismo día:** los cambios son de la usuaria y están completados (ver «Cambios de la usuaria en las reglas», más abajo).
     - Tests con `node --test` de reglas y diccionario: 15/16. Falla el de `orto-h-sin-regla` que ya está anotado arriba.
   - Control de versiones (tarea 9): repositorio git local en `main`, con un primer commit (`22f8617`, 266 archivos) firmado como sol, con su correo de la cuenta, solo en este repositorio.
     - El `.gitignore` deja fuera `.claude/settings.local.json`, `*.zip` (la copia `euskera-magico-proyecto.zip` sigue en la carpeta) y las capturas temporales de AI Studio (`.aistudio/**/.tempmediaStorage/`). El documento de alcance sí se versiona.
     - Comprobado antes del commit: no entra ninguna clave (solo `.env.example`) y el archivo más grande ocupa 77 KB.
     - Sin repositorio remoto. A partir de ahora, conviene hacer un commit al cerrar cada tarea.
   - Puesta en cola la tarea 16, bibliografía y rigor de las reglas, por petición de la usuaria. Está en `especificaciones/2026-11-22_bibliografia_y_rigor_de_las_reglas.md`. Punto de partida contado hoy: 30 de 163 reglas citan la norma, y 23 están verificadas.
+  - Cambios de la usuaria en las reglas (21-11-2026, de 19:47 a 19:50), completados a petición suya:
+    - Las 14 formas que no estaban en la base, llevadas a los capítulos con su fuente:
+      - cap. 02, «La h»: la *h* tras consonante pasa de «nunca» a «casi nunca» (*alha*, *deshidratazio*, *inhibizio*), y la *h* se pierde en los compuestos (*oinarri*, *onartu*; pero *behaztopa-harri*). Fuente: EBE, «h letra (hatxe)».
+      - cap. 02, «El guion»: *apurka-apurka*, *bor-bor* y *handi-mandi* (norma 25, II.2). Las reduplicaciones lexicalizadas como nombre, juntas: *zirimiri*, *dardara*, *zurrumurru*, *tirabira* (norma 202, §2.1.2.2.1).
+      - cap. 08, «*Ari izan*»: *Elurra urtzen ari du* y *Eguna luzatzen ari du* ([EGLB], pág. 412) y *Euria ari da*, con su «⚠ comprobar». Apartado nuevo «*Ari izan* y *egon*», con los ejemplos de `verbo-ari-vs-egon` (EBE, «ari izan ≠ egon»; [EGLB], pág. 413).
+    - Sin confirmar: *Ardiak zaintzen dago*. Se atribuye a EGLU VII (págs. 483-484), que no está en línea. Lleva «⚠ comprobar» en el cap. 08 y en el aviso de `verbo-ari-vs-egon`.
+    - Contrastado en línea, sin guardar nada en el proyecto: el EBE, las normas 25 y 202 y [EGLB] (2.ª ed., 2002, mismo texto que la de 1993).
+    - Tarea 15: no hay contradicción, pero sí un matiz. La regla dice ahora que *Euria ari da* no se marca como error porque sigue la regla general; el cap. 08 mantiene «se admite también *ari da*», con su aviso. Las dos protegen *Euria ari da.*
+    - Cifras al día en «Estado actual», la fila 1 de la cola y el README de la base: 163 reglas en 12 dominios, 23 verificadas, 4 con «⚠ comprobar» (`estilo-saludos`, `orto-a-organica`, `verbo-ari-izan`, `verbo-ari-vs-egon`) y 3 con `noCorregir`.
+    - `evaluacion/tutor/` sin tocar. Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27.

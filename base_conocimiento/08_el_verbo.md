@@ -161,7 +161,26 @@ El auxiliar recoge hasta tres participantes: quién (NOR), a quién (NORI) y qui
 - *Ni liburua irakurtzen ari naiz.* · Estoy leyendo el libro.
 - *Miren lanean ari da.* · Miren está trabajando.
 
-**Excepción: el tiempo atmosférico.** Con *euria*, *elurra*, *haizea*… lo habitual y correcto es *ari du*: *Euria ari du.* (Está lloviendo.) El sujeto sigue sin *-k*. Así lo dicen el [EBE] («ari izan ≠ egon») y [EGLU] II, §15.1.1; la tabla de aspecto de *ari izan* está en el §8.2.2. Se admite también *ari da*, aunque es menos habitual. ⚠ comprobar: el EBE dice que *ari izan* toma normalmente *da*, pero ninguno de los dos textos da un ejemplo de *ari da* con estos sujetos.
+**Excepción: el tiempo atmosférico.** Con *euria*, *elurra*, *haizea*… lo habitual y correcto es *ari du*: *Euria ari du.* (Está lloviendo.) El sujeto sigue sin *-k*. Así lo dicen el [EBE] («ari izan ≠ egon») y [EGLU] II, §15.1.1; la tabla de aspecto de *ari izan* está en el §8.2.2. Con los verbos del tiempo, *ari du* es muy habitual en el oeste [EGLB, pág. 412]:
+
+- *Elurra urtzen ari du.* · La nieve se está derritiendo.
+- *Eguna luzatzen ari du.* · El día se está alargando.
+
+Se admite también *ari da* (*Euria ari da.*), aunque es menos habitual. ⚠ comprobar: el EBE dice que *ari izan* toma normalmente *da*, pero ningún texto consultado da un ejemplo de *ari da* con estos sujetos.
+
+**Ari izan y egon.** Para la acción en curso se usan *ari izan*, *ibili* o *jardun*; *egon* es estático [EBE, «ari izan ≠ egon»]:
+
+- *Korrika doa.* / *Korrika dabil.* / *Korrika ari da.* · Va corriendo.
+- *Beti ari da gauza bera esaten.* · Siempre está diciendo lo mismo.
+- *Txarto jokatzen dihardu.* · Se está portando mal.
+- Con el tiempo atmosférico no se dice \*_Euria dago._, sino *Euria ari du.*
+
+Pero *egon* + *-tzen* también existe, sobre todo en el oeste y en vizcaíno, con el mismo sentido que *ari izan*:
+
+- *Bazkaltzen dago.* · Está comiendo ([EH], 5.ª acepción, según el EBE).
+- *Tenpluan otoitz egiten nengoen.* · Estaba rezando en el templo [EBE].
+- *Neska hori ikasten dago.* · Esa chica está estudiando [EGLB, pág. 413].
+- *Ardiak zaintzen dago.* · Está cuidando las ovejas. ⚠ comprobar: este ejemplo se atribuye a [EGLU] VII, págs. 483-484, que no se ha podido leer en línea.
 
 ### Querer, deber, poder
 

@@ -40,7 +40,7 @@ prerrequisitos: [kb-01-fonetica]
 
 No hay regla que permita deducirla: se aprende con cada palabra. Euskaltzaindia fija la lista en su diccionario [EH]. Tres orientaciones:
 
-1. **Nunca tras consonante:** *etorri*, *alaba*, *urte*, *elkar*.
+1. **Casi nunca tras consonante:** *etorri*, *alaba*, *urte*, *elkar*. Hay pocas excepciones: palabras que sin la *h* se confundirían con otra (*alha* frente a *ala*) y préstamos recientes (*deshidratazio*, *inhibizio*). En los compuestos, si queda consonante + *h*, la *h* se quita (*oinarri*, *onartu*), salvo si se escribe con guion o por separado (*behaztopa-harri*) [EBE, «h letra (hatxe)»].
 2. **Palabras muy frecuentes con h:** *hau, hori, hura* (este, ese, aquel); *hemen, hor, han* (aquí, ahí, allí); *hiru, hamar, hogei, ehun*; *bihar* (mañana); *ahal, behar, nahi*; *herri, hiri, harri, haur, hitz, handi, hartu, hasi, hil, hobe*; *bihotz, zahar, lehen, leiho, mahai, ohe, aho*.
 3. **Palabras muy frecuentes sin h:** *etxe, ume, ur, ama, aita, anaia, alaba, ordu, egun, aste, urte, ate, eder, ikasi, irakurri, etorri, erori, ogi, esne*.
 
@@ -141,7 +141,8 @@ Las cifras llevan la terminación del caso pegada, sin guion, según cómo se le
 ### El guion
 
 - **Siempre** en las parejas de palabras del mismo rango: *seme-alabak* (hijos e hijas), *aita-amak* (padre y madre), *joan-etorri* (ida y vuelta), *gora-behera*.
-- **Siempre** en las repeticiones: *poliki-poliki* (despacito), *gorri-gorria*.
+- **Siempre** en las repeticiones: *poliki-poliki* (despacito), *gorri-gorria*, *apurka-apurka*, *bor-bor*, *handi-mandi* ([Arauak], norma 25, II.2).
+- **Juntas**, en cambio, las reduplicaciones que se han lexicalizado como nombre: *zirimiri* (llovizna), *dardara*, *zurrumurru*, *tirabira* ([Arauak], norma 202, §2.1.2.2.1).
 - **En los demás compuestos** de nombre + nombre, se admite el guion o la separación (*liburu-denda* o *liburu denda*). Se escriben juntos los que el diccionario da juntos: *euskaltegi, liburutegi, udaletxe, itsasontzi*. Ver [capítulo 03](03_formacion_de_palabras.md).
 
 ### Abreviaturas frecuentes

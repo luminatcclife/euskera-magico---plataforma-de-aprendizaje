@@ -97,7 +97,7 @@ Hay un archivo por dominio, y cada id empieza por el prefijo de su dominio:
 | `subordinacion.json` | `sub-` |
 | `estilo.json` | `estilo-` (registros, cortesía y estilo del [capítulo 13](13_estilo_y_adecuacion.md)) |
 
-Son 162 reglas: 23 contrastadas con la norma y 1 con «⚠ comprobar» (`verbo-ari-izan`: si con el tiempo atmosférico se admite también *ari da*).
+Son 163 reglas: 23 contrastadas con la norma, 4 con «⚠ comprobar» (`estilo-saludos`, `orto-a-organica`, `verbo-ari-izan` y `verbo-ari-vs-egon`) y 3 con `noCorregir`.
 
 Cada regla tiene estos campos:
 
