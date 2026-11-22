@@ -73,7 +73,7 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
 | 6 | Revisión del contenido por un especialista (filólogo o docente de euskaltegi) | Pendiente · humano | — |
 | 7 | Contenidos B1–C2 y exámenes propios | Enlazados los de Ikasbil; propios pendientes | cap. 18, tabla de Ikasbil |
 | 8 | Añadir la base a `analisis_psicopedagogico.md` (§6) y al documento de alcance | **Hecho** (22-11-2026): el §6 del análisis tiene una tabla nueva que relaciona cada principio o función con lo que aporta la base y su estado. El documento de alcance pasa a la versión 1.2, con el apartado 3.5 y la base entre los entregables. Cifras comprobadas en los archivos | [Análisis, §6](analisis_psicopedagogico.md) · `.aistudio/artifacts/brain/d9d6b643-06d0-4d40-ba73-bd0cb1375703/documento_alcance.md`, §3.5 |
-| 9 | Control de versiones (la carpeta no tiene git) | Pendiente | — |
+| 9 | Control de versiones (la carpeta no tiene git) | **Hecho** (22-11-2026): repositorio git local en la rama `main`, con un primer commit (`22f8617`, 266 archivos). Sin repositorio remoto: subirlo a GitHub queda por decidir | `.gitignore` |
 | 10 | Instalar dependencias para poder ejecutar `npm test` (los tests de reglas y del diccionario sí se ejecutan ya con `node --test`; `knowledgeBase` y `euskeraPhonetics` necesitan `tsx`) | Pendiente | — |
 | 11 | El cap. 02 escribe los millares con punto (*12.500*); la norma 203 recomienda un espacio (*12 500*), aunque admite que el punto está muy extendido | Por decidir | [cap. 02](base_conocimiento/02_ortografia.md) · norma 203, §3.2.1.1 |
 | 12 | Contrastes sin par mínimo en la base: *tz / tx* y *s / x*. Hacen falta pares para que el evaluador los distinga | Pendiente | `reglas/pronunciacion.json` |
@@ -243,3 +243,7 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
       - Cambia también el texto de reglas anteriores: `orto-a-organica`, `orac-ere-detras` y `verbo-ari-izan`. La prueba del tutor envía ese texto en cada ronda nueva.
       - Hay que decidir si se completan, citando las fuentes en los capítulos, o se quitan. Lo decide la usuaria o la sesión que hizo los cambios.
     - Tests con `node --test` de reglas y diccionario: 15/16. Falla el de `orto-h-sin-regla` que ya está anotado arriba.
+  - Control de versiones (tarea 9): repositorio git local en `main`, con un primer commit (`22f8617`, 266 archivos) firmado como sol, con su correo de la cuenta, solo en este repositorio.
+    - El `.gitignore` deja fuera `.claude/settings.local.json`, `*.zip` (la copia `euskera-magico-proyecto.zip` sigue en la carpeta) y las capturas temporales de AI Studio (`.aistudio/**/.tempmediaStorage/`). El documento de alcance sí se versiona.
+    - Comprobado antes del commit: no entra ninguna clave (solo `.env.example`) y el archivo más grande ocupa 77 KB.
+    - Sin repositorio remoto. A partir de ahora, conviene hacer un commit al cerrar cada tarea.
