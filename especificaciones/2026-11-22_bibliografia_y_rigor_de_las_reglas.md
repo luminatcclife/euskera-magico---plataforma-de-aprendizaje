@@ -32,13 +32,31 @@ El cap. 17 sigue siendo la versión legible. Un test comprueba que el capítulo 
 
 ### 2. El peso de cada fuente
 
+*Corregido el 22-11-2026 con lo que encontró la usuaria en EGLU II. EGLU es de Euskaltzaindia, pero describe; no dicta norma.*
+
 | Peso | Para qué sirve | Ejemplos |
 | :--- | :--- | :--- |
-| Norma | Decide qué es correcto | Arauak, EBE, EH, EG2021/EGLU, EBAZ (norma 87) |
+| Norma | Decide qué es correcto y qué es error | Solo las arauak numeradas de Euskaltzaindia, como la norma 87 (EBAZ) o la 203 |
+| Euskaltzaindia, de consulta | Describe el batua: lo que existe y lo más habitual | EGLU, EG2021, EBE, EH. El EBE cuenta como norma solo cuando remite a una araua |
 | Descriptiva | Explica cómo funciona | HO2003, deRijk2008, EGEO, SEG |
 | Didáctica | Ayuda a enseñarlo | Zubiri1995, King1994, Ikasbil |
 
-Si dos fuentes no coinciden, manda la norma, y la discrepancia queda anotada en la regla. Ejemplo: *ari du* / *ari da* con el tiempo atmosférico (tarea 15).
+- **Antes de escribir «Euskaltzaindia recomienda…»**, comprobar que lo respalda una araua numerada. Si no la hay, la regla dice «lo más habitual en batua es…», no «la norma es…».
+- **El riesgo que se quiere evitar:** los manuales didácticos y los resúmenes de IA suelen convertir «lo más habitual» en «la norma obligatoria».
+- **El ejemplo:** EGLU II describe *ari du* como variante y no la da por incorrecta (p. 438). Ninguna araua prohíbe *ari du* (tareas 15 y 17). Para las formas de aspecto de *ari* (*aritu da* / *ari izan da*…), EGLU II dice además que no se pueden dar reglas estrictas (p. 158).
+- **Sin comprobar:** la usuaria cita como ejemplo de araua numerada la 0114, sobre *nahi izan*. No está comprobada en este proyecto.
+
+Si dos fuentes no coinciden, manda la de más peso, y la discrepancia queda anotada en la regla.
+
+### 2 bis. Error, variante o correcto
+
+Con estos pesos, el tutor distingue tres casos:
+
+| Caso | Cuándo | Qué hace el tutor |
+| :--- | :--- | :--- |
+| Error | Va contra una araua, o todas las fuentes de consulta lo dan por incorrecto. Ejemplo: sujeto con *-k* en *ari izan* (EGLU II, p. 438) | Lo corrige y explica el porqué |
+| Variante | Existe y está descrita, pero no es lo más habitual en batua. Ejemplo: *ari du* con un sujeto de persona | No lo marca como error. Puede decir cuál es la forma más habitual y por qué |
+| Correcto | Lo habitual | Nada (`noCorregir` protege los casos delicados) |
 
 ### 3. Citas con su ubicación en cada regla
 
@@ -48,7 +66,7 @@ El texto libre de `fuentes[].norma` se sustituye por citas estructuradas. Por ej
 "citas": [
   {
     "clave": "EGLU",
-    "ubicacion": "II, §15.1.1, p. 437",
+    "ubicacion": "II, §15.1.1, p. 438",
     "consultado": "2026-11-21",
     "dice": "El sujeto de ari izan va en absolutivo; a veces se usa edun (elurra urtzen ari du)."
   }
@@ -63,12 +81,14 @@ El texto libre de `fuentes[].norma` se sustituye por citas estructuradas. Por ej
 Se amplía `knowledgeRules.test.ts`, o se añade un test nuevo, para que compruebe tres cosas:
 
 - Toda clave citada existe en `bibliografia.json`.
-- Una regla solo puede estar «verificada» si tiene al menos una cita de peso «norma», con su ubicación y consultada directamente (no «de memoria»).
+- Una regla solo puede estar «verificada con la norma» si tiene al menos una cita de una araua numerada, con su ubicación y consultada directamente (no «de memoria»). Una regla con cita de EGLU, EBE o EH queda como «descrita por Euskaltzaindia».
+- Una regla que llama «error» a algo debe apoyarse en una araua o en fuentes de consulta que coincidan. Si las fuentes describen variación, se trata como variante.
 - Un resumen cuenta cuántas reglas hay en cada nivel:
-  1. verificada con la norma;
-  2. apoyada en una gramática descriptiva;
-  3. «⚠ comprobar»;
-  4. pendiente de especialista.
+  1. verificada con la norma (araua numerada);
+  2. descrita por Euskaltzaindia (EGLU, EG2021, EBE, EH);
+  3. apoyada en una gramática descriptiva externa;
+  4. «⚠ comprobar»;
+  5. pendiente de especialista.
 
 ## Qué gana el proyecto
 
