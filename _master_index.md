@@ -317,3 +317,11 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
     - Base: remisión a la excepción en el cap. 05 (capa 1) y en el cap. 08 («El auxiliar depende de si hay objeto»), y *bazkaldu naiz* en «Verbos con sujeto en NORK y sin objeto».
     - La prueba del tutor envía el texto nuevo en las rondas que se hagan a partir de ahora. `casos.json` no cambia.
     - Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27.
+  - Reglas: más fuente para `verbo-nork-sin-objeto`, a petición de la usuaria. Comprobado en el PDF de [EGLB].
+    - Cita ahora tres secciones:
+      - §9.2.1 «Nor eta nor-nork», pág. 207: *bazkaldu*, *gosaldu*, *afaldu*, *irakin*… no tienen objeto, pero llevan *du*. En el este, *bazkaldu* y *gosaldu* pueden llevar *izan*;
+      - §1.2.2, págs. 10-15 (el cuadro de la pág. 15 da *irakin*, *iraun* y *hitz egin*);
+      - §9.1.2 «Aditz elkartuak», págs. 203-204: nombre + *egin* y *ez du lan egin*.
+    - Quedan respaldados todos los ejemplos de la regla y del cap. 08 salvo *Mirenek ondo dantzatzen du*, que no aparece en esas secciones.
+    - Variante *bazkaldu naiz*, en `verbo-da-du` y `verbo-nork-sin-objeto`: la nota dice ahora que es de los dialectos del este (pág. 207); la pág. 10 decía «en una zona amplia». Lo mismo en el cap. 08, que además amplía la línea de [EGLB] en sus «Fuentes».
+    - Siguen `pendiente-especialista`: la Laburra es de consulta, no norma. Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27.

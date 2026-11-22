@@ -20,8 +20,8 @@
       "variantes": [
         {
           "forma": "bazkaldu naiz",
-          "nota": "Con izan en lugar de du. Se usa en una zona amplia; la base da Bazkaldu dut.",
-          "fuente": "[EGLB] §1.2.2, pág. 10"
+          "nota": "Con izan en lugar de du. Se usa en los dialectos del este (pág. 207); la pág. 10 dice «en una zona amplia». La base da Bazkaldu dut.",
+          "fuente": "[EGLB] §1.2.2, pág. 10; §9.2.1, pág. 207"
         }
       ],
       "anclaVisual": {
@@ -292,8 +292,8 @@
       "variantes": [
         {
           "forma": "bazkaldu naiz",
-          "nota": "Con izan en lugar de du. Se usa en una zona amplia; la base da Bazkaldu dut.",
-          "fuente": "[EGLB] §1.2.2, pág. 10"
+          "nota": "Con izan en lugar de du. Se usa en los dialectos del este (pág. 207); la pág. 10 dice «en una zona amplia». La base da Bazkaldu dut.",
+          "fuente": "[EGLB] §1.2.2, pág. 10; §9.2.1, pág. 207"
         }
       ],
       "anclaVisual": { "color": "NORK" },
@@ -301,7 +301,7 @@
         {
           "documento": "kb-08-verbo",
           "seccion": "Verbos con sujeto en NORK y sin objeto",
-          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 10-12 (2.ª ed., 2002)"
+          "norma": "[EGLB] §9.2.1 «Nor eta nor-nork», pág. 207; §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 10-15; §9.1.2 «Aditz elkartuak», págs. 203-204 (2.ª ed., 2002)"
         }
       ],
       "estado": "pendiente-especialista"

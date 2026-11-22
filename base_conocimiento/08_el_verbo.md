@@ -211,7 +211,7 @@ Algunos verbos piden sujeto con *-k* aunque no haya objeto visible:
 - Las comidas: *Bazkaldu dut.* (He comido.) · *Afaldu dugu.* · *Gosaldu duzu?*
 - Otros: *Urak irakin du.* (El agua ha hervido.) · *Filmak bi ordu iraun du.* (La película ha durado dos horas.) · *Mirenek ondo dantzatzen du.*
 
-En una zona amplia se dice también *bazkaldu naiz*, con *izan*: es una variante, no un error [EGLB, §1.2.2, pág. 10].
+En los dialectos del este, *bazkaldu*, *gosaldu* y otros como ellos pueden llevar *izan*: *bazkaldu naiz*. Es una variante, no un error [EGLB, §9.2.1, pág. 207; la pág. 10 dice que se usa «en una zona amplia»].
 
 ### Verbos con dos usos
 
@@ -407,7 +407,8 @@ Con *hi*, además de las formas de segunda persona (*haiz, duk, dun*), el verbo 
 ## Fuentes
 
 - [EG2021], parte del verbo; [EGLU] II.
-- [EGLB], §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-12 (2.ª ed., 2002): elección del auxiliar. La transitiva lleva *edun* y ergativo; la intransitiva, *izan* (págs. 8-9). Algunos verbos llevan *du* sin objeto: *afaldu*, *irakin*, *lo egin*… (págs. 10-12).
+- [EGLB], §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-12 (2.ª ed., 2002): elección del auxiliar. La transitiva lleva *edun* y ergativo; la intransitiva, *izan* (págs. 8-9). Algunos verbos llevan *du* sin objeto: *afaldu*, *irakin*, *lo egin*… (págs. 10-12); el cuadro de la pág. 15 cuenta entre ellos *irakin*, *iraun* y *hitz egin*.
+- [EGLB], §9.2.1 «Nor eta nor-nork», pág. 207: *bazkaldu*, *gosaldu*, *afaldu*, *irakin*… no tienen objeto, pero llevan *du*. En los dialectos del este, *bazkaldu* y *gosaldu* pueden llevar *izan*. Y §9.1.2 «Aditz elkartuak», págs. 203-204: verbos de nombre + *egin* (*negar egin*, *lo egin*, *hitz egin*) y *ez du lan egin*.
 - [HO2003], capítulos del verbo y de la estructura de la oración.
 - [deRijk2008], capítulos de conjugación, aspecto y modo.
 - [Zubiri1995], temas del verbo; [ZubiriOsoa].
