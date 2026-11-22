@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "dominio": "pronombres",
+  "descripcion": "Reglas de pronombres, demostrativos, interrogativos e indefinidos para el tutor.",
+  "estado": "Extraído de la base el 17-11-2026. Pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "pronom-sujeto-omitido",
+      "titulo": "El pronombre sujeto se suele omitir",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["pronombres", "sujeto", "auxiliar"],
+      "regla": "El pronombre sujeto suele omitirse, porque el verbo ya indica quién es.",
+      "porque": "Cada participante aparece también dentro del auxiliar: naiz ya dice «yo».",
+      "ejemplos": [{ "eu": "Etorri naiz", "es": "He venido" }],
+      "anclaVisual": { "esquema": "Esquema 1 · Cada participante aparece dos veces" },
+      "fuentes": [
+        { "documento": "kb-06-pronombres", "seccion": "Pronombres personales" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 1 · Cada participante aparece dos veces" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pronom-zu-trato",
+      "titulo": "zu sirve para cualquier persona",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["pronombres", "trato", "zu"],
+      "regla": "zu es la forma normal para dirigirse a una persona, conocida o no. No hay una distinción como «tú / usted».",
+      "porque": "Existe un trato familiar (hika), pero el curso usa siempre zu.",
+      "ejemplos": [
+        { "eu": "zu", "es": "tú, usted" },
+        { "eu": "zure", "es": "tu, su (de usted)" }
+      ],
+      "fuentes": [{ "documento": "kb-06-pronombres", "seccion": "Pronombres personales" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pronom-hura-sin-genero",
+      "titulo": "hura: «él» y «ella»",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["pronombres", "genero"],
+      "regla": "No hay género gramatical: hura es «él» y «ella»; haiek, «ellos» y «ellas».",
+      "ejemplos": [
+        { "eu": "hura", "es": "él, ella" },
+        { "eu": "haiek", "es": "ellos, ellas" }
+      ],
+      "fuentes": [
+        { "documento": "kb-06-pronombres", "seccion": "Pronombres personales" },
+        { "documento": "kb-13-estilo", "seccion": "Hablar de personas" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pronom-declinacion-personales",
+      "titulo": "Los pronombres llevan las terminaciones de siempre",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-nork", "decl-noren"],
+      "etiquetas": ["pronombres", "casos", "posesivos"],
+      "regla": "Los pronombres personales toman las mismas terminaciones de caso que los nombres: nik, niri, nirekin.",
+      "porque": "La forma de NOREN hace de posesivo: nire (mi), zure (tu).",
+      "ejemplos": [
+        { "eu": "nik", "es": "yo (quien actúa)" },
+        { "eu": "niri", "es": "a mí" },
+        { "eu": "nirekin", "es": "conmigo" }
+      ],
+      "fuentes": [{ "documento": "kb-06-pronombres", "seccion": "Pronombres personales" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pronom-demostrativos",
+      "titulo": "hau, hori, hura van detrás del nombre",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["demostrativos", "orden"],
+      "regla": "Los demostrativos tienen tres grados, como en castellano, y van detrás del nombre.",
+      "porque": "La misma serie de tres distancias da los adverbios de lugar: hemen (aquí), hor (ahí), han (allí).",
+      "ejemplos": [
+        { "eu": "etxe hau", "es": "esta casa" },
+        { "eu": "liburu hori", "es": "ese libro" },
+        { "eu": "mendi hura", "es": "aquel monte" }
+      ],
+      "anclaVisual": { "esquema": "Esquema 11 · Tres distancias, la misma serie" },
+      "fuentes": [
+        { "documento": "kb-06-pronombres", "seccion": "Demostrativos" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 11 · Tres distancias, la misma serie" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pronom-interrogativos",
+      "titulo": "Los interrogativos básicos",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["interrogativos", "preguntas"],
+      "regla": "nor (quién), zer (qué), non (dónde), nora (adónde), noiz (cuándo), nola (cómo), zenbat (cuánto), zergatik (por qué), zein (cuál).",
+      "porque": "Llevan las mismas terminaciones que las respuestas: Nork? → Mirenek.",
+      "ejemplos": [
+        { "eu": "Nor da?", "es": "¿Quién es?" },
+        { "eu": "Nola zaude?", "es": "¿Cómo estás?" }
+      ],
+      "anclaVisual": { "esquema": "Esquema 2 · La pregunta te da la terminación" },
+      "fuentes": [{ "documento": "kb-06-pronombres", "seccion": "Interrogativos básicos" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pronom-indefinidos-negacion",
+      "titulo": "En negativas y preguntas: inor, ezer, inoiz",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["orac-negacion"],
+      "etiquetas": ["indefinidos", "negacion", "preguntas"],
+      "regla": "En negaciones, preguntas y condiciones se usa la serie inor (nadie), ezer (nada), inon (en ningún sitio), inoiz (nunca). En afirmativas, norbait, zerbait…",
+      "ejemplos": [
+        { "eu": "Ez da inor etorri.", "es": "No ha venido nadie." },
+        { "eu": "Ez dut ezer erosi.", "es": "No he comprado nada." },
+        { "eu": "Inor etorri al da?", "es": "¿Ha venido alguien?" }
+      ],
+      "errorTipico": {
+        "incorrecto": "Ez dut zerbait ikusi.",
+        "correcto": "Ez dut ezer ikusi.",
+        "explicacion": "En negativa se usa ezer, no zerbait."
+      },
+      "fuentes": [
+        { "documento": "kb-06-pronombres", "seccion": "Indefinidos" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pronom-bere-haren",
+      "titulo": "bere (el suyo propio) y haren (el de otro)",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["decl-noren"],
+      "etiquetas": ["posesivos", "bere", "haren"],
+      "regla": "bere remite al sujeto de la misma oración; haren, a otra persona. En plural: beren (o euren) y haien.",
+      "ejemplos": [
+        { "eu": "Mirenek bere liburua hartu du.", "es": "Miren ha cogido su libro (el suyo)." },
+        { "eu": "Mirenek haren liburua hartu du.", "es": "Miren ha cogido su libro (el de otra persona)." }
+      ],
+      "fuentes": [{ "documento": "kb-06-pronombres", "seccion": "Bere y haren" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

@@ -1,0 +1,1007 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Las seis fases de la sesión del aula (ver classSession.ts). Cada fase muestra una sola
+ * actividad; en las listas de preguntas solo aparece la siguiente cuando se termina la anterior.
+ */
+
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, BookmarkPlus, Check, Mic, MicOff, RefreshCw, Send } from 'lucide-react';
+import { ChatMessage, LearningProfileMode, MoodCheckInEntry } from '../types';
+import {
+  COMPREHENSION_QUESTIONS,
+  ChoiceItem,
+  ClassDoubt,
+  CollectedCorrection,
+  DISCOVERY_ITEM,
+  EXTENSION_CHOICE,
+  FORM_PRACTICE_CHOICES,
+  ISSUE_PROMPTS,
+  ItemAttemptState,
+  LESSON_VOCABULARY,
+  MODEL_TEXT,
+  PRODUCTION_ITEMS,
+  ProductionItem,
+  RETRIEVAL_QUESTIONS,
+  RULE_CARD,
+  SessionSummary,
+  TASK_GOALS,
+  TASK_INFO,
+  getCorrectionSecondHint,
+  isItemFinished,
+  normalizeAnswer,
+} from '../utils/classSession';
+import {
+  ObjectiveProgress,
+  SELF_ASSESSMENT_OPTIONS,
+  SelfAssessmentRating,
+} from '../utils/courseObjectives';
+import { getInternalSpeechProtocol } from '../utils/neuroAdaptive';
+import { hasBasqueVoice, isSpeechSupported, speakBasque } from '../utils/speechSynthesis';
+import {
+  ChoiceQuestionCard,
+  Disclosure,
+  FeedbackBox,
+  ProductionCard,
+  SpeakButton,
+  useBasqueDictation,
+} from './ClassroomShared';
+import { toReadingGuide, transcribeWord } from '../utils/euskeraPhonetics';
+import { ObjectiveStatusChip, describeCalibration } from './ObjectivesPanel';
+import { SaveWordInput } from './ClassroomTools';
+
+/** Cuántos elementos mostrar: los terminados y el primero sin terminar. */
+function countVisible(ids: string[], items: Record<string, ItemAttemptState>): number {
+  const firstOpen = ids.findIndex((id) => !isItemFinished(items[id]));
+  return firstOpen === -1 ? ids.length : firstOpen + 1;
+}
+
+const PhaseIntro: React.FC<{ eyebrow: string; title: string; children?: React.ReactNode }> = ({
+  eyebrow,
+  title,
+  children,
+}) => (
+  <div className="space-y-1">
+    <p className="text-sm font-semibold uppercase tracking-wide text-[#2D5D46]">{eyebrow}</p>
+    <h3 className="font-display text-2xl text-[#1C1B1A] leading-snug">{title}</h3>
+    {children && <div className="text-base text-[#66625C] leading-relaxed">{children}</div>}
+  </div>
+);
+
+const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <h4 className="text-base font-semibold text-[#1C1B1A]">{children}</h4>
+);
+
+/* ================================================================== */
+/* 1. Inicio                                                           */
+/* ================================================================== */
+
+interface InicioPhaseProps {
+  studentName: string;
+  isFirstClass: boolean;
+  sessionObjectives: ObjectiveProgress[];
+  latestMood: MoodCheckInEntry | null;
+  items: Record<string, ItemAttemptState>;
+  onAnswer: (item: ChoiceItem, optionId: string) => void;
+}
+
+export const InicioPhase: React.FC<InicioPhaseProps> = ({
+  studentName,
+  isFirstClass,
+  sessionObjectives,
+  latestMood,
+  items,
+  onAnswer,
+}) => {
+  const visible = countVisible(
+    RETRIEVAL_QUESTIONS.map((q) => q.id),
+    items
+  );
+  const finishedAll = RETRIEVAL_QUESTIONS.every((q) => isItemFinished(items[q.id]));
+  const needsCalm = latestMood?.moodId === 'cansado' || latestMood?.moodId === 'saturado';
+  return (
+    <div className="space-y-6">
+      <PhaseIntro eyebrow="Hasiera · Inicio" title={studentName ? `Kaixo, ${studentName}!` : 'Kaixo!'}>
+        Hoy vas a contar qué has hecho durante el día. Para eso necesitas saber quién hace cada acción.
+      </PhaseIntro>
+
+      {sessionObjectives.length > 0 && (
+        <section aria-label="Objetivos de hoy" className="space-y-2">
+          <SectionTitle>Al terminar, podrás:</SectionTitle>
+          <ul className="space-y-2">
+            {sessionObjectives.map((progress) => (
+              <li key={progress.objective.id} className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <ObjectiveStatusChip status={progress.status} />
+                  <span className="text-base text-[#1C1B1A]">{progress.objective.canDoEs}</span>
+                </div>
+                <p className="font-serif text-base text-[#1C1B1A]" lang="eu">
+                  {progress.objective.exampleEu}{' '}
+                  <span className="font-sans text-sm text-[#66625C]">· {progress.objective.exampleEs}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {needsCalm && (
+        <p className="p-3 bg-[#EBF4FF] border border-[#93C5FD] rounded-xl text-sm text-[#1C1B1A]">
+          La última clase terminó con cansancio. Hoy no hay cuenta atrás: ve a tu ritmo y usa «Pausa» cuando lo necesites.
+        </p>
+      )}
+
+      {isFirstClass ? (
+        <p className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl text-sm text-[#1C1B1A]">
+          Es tu primera clase: todavía no hay nada que recordar. En las próximas, aquí empezarás con dos o tres preguntas
+          sobre la clase anterior.
+        </p>
+      ) : (
+        <section aria-label="Recuerda la clase anterior" className="space-y-3">
+          <SectionTitle>Recuerda la clase anterior</SectionTitle>
+          <p className="text-sm text-[#66625C]">
+            Intenta responder de memoria, sin mirar las herramientas: recordar es lo que más ayuda a retener.
+          </p>
+          {RETRIEVAL_QUESTIONS.slice(0, visible).map((q, index) => (
+            <ChoiceQuestionCard
+              key={q.id}
+              item={q}
+              number={index + 1}
+              state={items[q.id]}
+              onAnswer={(optionId) => onAnswer(q, optionId)}
+            />
+          ))}
+          {finishedAll && <p className="text-sm text-[#2D5D46] font-semibold">Hecho. Sigue con el texto.</p>}
+        </section>
+      )}
+    </div>
+  );
+};
+
+/* ================================================================== */
+/* 2. Texto modelo                                                     */
+/* ================================================================== */
+
+interface InputPhaseProps {
+  items: Record<string, ItemAttemptState>;
+  onAnswer: (item: ChoiceItem, optionId: string) => void;
+  isWordSaved: (wordEu: string) => boolean;
+  onSaveWord: (input: SaveWordInput) => void;
+}
+
+const cleanWord = (word: string) => word.replace(/[.,!?¡¿]/g, '');
+
+export const InputPhase: React.FC<InputPhaseProps> = ({ items, onAnswer, isWordSaved, onSaveWord }) => {
+  const [slow, setSlow] = useState(false);
+  const [selected, setSelected] = useState<{ sentenceId: string; index: number } | null>(null);
+  const [translated, setTranslated] = useState<string[]>([]);
+  const [voiceNote] = useState(() => isSpeechSupported() && !hasBasqueVoice());
+  const visible = countVisible(
+    COMPREHENSION_QUESTIONS.map((q) => q.id),
+    items
+  );
+
+  const toggleTranslation = (id: string) =>
+    setTranslated((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
+  return (
+    <div className="space-y-6">
+      <PhaseIntro eyebrow="Testua · Texto" title={`${MODEL_TEXT.titleEu} · ${MODEL_TEXT.titleEs}`}>
+        {MODEL_TEXT.introEs}
+      </PhaseIntro>
+
+      <div className="flex flex-wrap items-center gap-3">
+        {isSpeechSupported() && (
+          <button
+            type="button"
+            onClick={() =>
+              speakBasque(
+                MODEL_TEXT.sentences.map((s) => s.eu).join(' '),
+                undefined,
+                { slow }
+              )
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold border border-[#C4BCAD] rounded-xl hover:border-[#C04A38] hover:text-[#C04A38]"
+          >
+            Escuchar todo el texto
+          </button>
+        )}
+        <label className="inline-flex items-center gap-2 text-sm text-[#1C1B1A] cursor-pointer">
+          <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />
+          Más despacio
+        </label>
+      </div>
+      {voiceNote && (
+        <p className="text-sm text-[#66625C]">
+          Este navegador no tiene voz en euskera: el audio usa una voz castellana y es solo orientativo.
+        </p>
+      )}
+
+      <article lang="eu" className="space-y-3">
+        {MODEL_TEXT.sentences.map((sentence) => {
+          const selectedWord =
+            selected?.sentenceId === sentence.id ? sentence.words[selected.index] : null;
+          const isTranslated = translated.includes(sentence.id);
+          return (
+            <div key={sentence.id} className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-serif text-xl leading-relaxed text-[#1C1B1A]">
+                  {sentence.words.map((word, index) => {
+                    const isSelected = selected?.sentenceId === sentence.id && selected.index === index;
+                    return (
+                      <React.Fragment key={`${sentence.id}-${index}`}>
+                        <button
+                          type="button"
+                          onClick={() => setSelected(isSelected ? null : { sentenceId: sentence.id, index })}
+                          aria-pressed={isSelected}
+                          className={`rounded px-0.5 underline decoration-dotted decoration-[#C4BCAD] underline-offset-4 hover:bg-white ${
+                            isSelected ? 'bg-white text-[#2B6CB0]' : ''
+                          }`}
+                        >
+                          {word.eu}
+                        </button>{' '}
+                      </React.Fragment>
+                    );
+                  })}
+                </p>
+                <SpeakButton text={sentence.eu} slow={slow} />
+              </div>
+              {selectedWord && (
+                <div lang="es" className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="font-serif font-semibold" lang="eu">
+                    {cleanWord(selectedWord.eu)}
+                  </span>
+                  <span className="text-[#66625C]">· {selectedWord.es}</span>
+                  <span
+                    className="font-mono text-[#66625C]"
+                    title={`Se lee: ${toReadingGuide(selectedWord.eu)}`}
+                    aria-label={`Pronunciación: ${toReadingGuide(selectedWord.eu)}`}
+                  >
+                    {transcribeWord(selectedWord.eu)}
+                  </span>
+                  <SpeakButton text={cleanWord(selectedWord.eu)} slow={slow} />
+                  <button
+                    type="button"
+                    disabled={isWordSaved(cleanWord(selectedWord.eu))}
+                    onClick={() =>
+                      onSaveWord({
+                        wordEu: cleanWord(selectedWord.eu),
+                        translationEs: selectedWord.es,
+                        exampleEu: sentence.eu,
+                      })
+                    }
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-sm text-[#66625C] hover:text-[#2D5D46] disabled:text-[#2D5D46] disabled:font-semibold"
+                  >
+                    {isWordSaved(cleanWord(selectedWord.eu)) ? (
+                      <>
+                        <Check className="w-4 h-4" aria-hidden="true" /> Guardada
+                      </>
+                    ) : (
+                      <>
+                        <BookmarkPlus className="w-4 h-4" aria-hidden="true" /> Guardar en mi glosario
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+              <button
+                type="button"
+                lang="es"
+                onClick={() => toggleTranslation(sentence.id)}
+                aria-expanded={isTranslated}
+                className="text-sm text-[#2B6CB0] hover:underline"
+              >
+                {isTranslated ? sentence.es : 'Traducir'}
+              </button>
+            </div>
+          );
+        })}
+      </article>
+
+      <section aria-label="Comprensión" className="space-y-3">
+        <SectionTitle>¿Lo has entendido?</SectionTitle>
+        {COMPREHENSION_QUESTIONS.slice(0, visible).map((q, index) => (
+          <ChoiceQuestionCard
+            key={q.id}
+            item={q}
+            number={index + 1}
+            state={items[q.id]}
+            onAnswer={(optionId) => onAnswer(q, optionId)}
+          />
+        ))}
+      </section>
+    </div>
+  );
+};
+
+/* ================================================================== */
+/* 3. La regla                                                         */
+/* ================================================================== */
+
+interface FormaPhaseProps {
+  items: Record<string, ItemAttemptState>;
+  onAnswer: (item: ChoiceItem, optionId: string) => void;
+  onProduce: (item: ProductionItem, answer: string) => void;
+  learningProfile: LearningProfileMode;
+  onOpenRule: () => void;
+}
+
+const firstWordBold = (sentence: string) => {
+  const [first, ...rest] = sentence.split(' ');
+  return (
+    <>
+      <strong className="text-[#2B6CB0]">{first}</strong> {rest.join(' ')}
+    </>
+  );
+};
+
+export const FormaPhase: React.FC<FormaPhaseProps> = ({ items, onAnswer, onProduce, learningProfile, onOpenRule }) => {
+  const discovered = isItemFinished(items[DISCOVERY_ITEM.id]);
+  const practiceIds = [...FORM_PRACTICE_CHOICES.map((c) => c.id), ...PRODUCTION_ITEMS.map((p) => p.id)];
+  const visible = countVisible(practiceIds, items);
+  const practiceDone = practiceIds.every((id) => isItemFinished(items[id]));
+  const thinkAloudOpen = learningProfile !== 'estandar';
+
+  return (
+    <div className="space-y-6">
+      <PhaseIntro eyebrow="Araua · La regla" title="¿Cuándo lleva -k quien hace la acción?">
+        Primero descubre la regla en el texto; después practícala. Si fallas, verás una pista antes de la solución.
+      </PhaseIntro>
+
+      <section aria-label="Descubre la regla" className="space-y-3">
+        <SectionTitle>1. Descubre la regla</SectionTitle>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border border-[#E4DFD5] rounded-xl overflow-hidden">
+            <caption className="sr-only">Frases del texto sin -k y con -k</caption>
+            <thead className="bg-[#FBF9F4] text-sm text-[#66625C]">
+              <tr>
+                <th scope="col" className="px-3 py-2 font-semibold">
+                  Sin -k
+                </th>
+                <th scope="col" className="px-3 py-2 font-semibold">
+                  Con -k
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E4DFD5] font-serif text-lg" lang="eu">
+              {DISCOVERY_ITEM.pairs.map((pair) => (
+                <tr key={pair.withK}>
+                  <td className="px-3 py-2">{firstWordBold(pair.withoutK)}</td>
+                  <td className="px-3 py-2">{firstWordBold(pair.withK)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ChoiceQuestionCard
+          item={DISCOVERY_ITEM}
+          state={items[DISCOVERY_ITEM.id]}
+          onAnswer={(optionId) => onAnswer(DISCOVERY_ITEM, optionId)}
+        />
+        {discovered && (
+          <div className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-2">
+            <p className="text-sm text-[#1C1B1A]">{DISCOVERY_ITEM.noticeEs}</p>
+            <ul className="space-y-1">
+              {RULE_CARD.points.map((point) => (
+                <li key={point.labelEs} className="text-base">
+                  <strong>{point.labelEs}:</strong>{' '}
+                  <span className="font-serif" lang="eu">
+                    {point.exampleEu}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={onOpenRule} className="text-sm font-semibold text-[#2B6CB0] hover:underline">
+              Abrir la ficha de la regla
+            </button>
+          </div>
+        )}
+      </section>
+
+      {discovered && (
+        <section aria-label="Practica" className="space-y-3">
+          <SectionTitle>2. Practica</SectionTitle>
+          {FORM_PRACTICE_CHOICES.slice(0, visible).map((item, index) => {
+            const protocol = getInternalSpeechProtocol(item.sprintId);
+            return (
+              <ChoiceQuestionCard
+                key={item.id}
+                item={item}
+                number={index + 1}
+                state={items[item.id]}
+                onAnswer={(optionId) => onAnswer(item, optionId)}
+              >
+                {!isItemFinished(items[item.id]) && (
+                  <Disclosure summary="Pensarlo paso a paso" defaultOpen={thinkAloudOpen}>
+                    <ol className="space-y-1 list-decimal pl-5">
+                      {protocol.steps.map((step) => (
+                        <li key={step.id}>{step.privateSpeechPhrase}</li>
+                      ))}
+                    </ol>
+                  </Disclosure>
+                )}
+              </ChoiceQuestionCard>
+            );
+          })}
+          {PRODUCTION_ITEMS.slice(0, Math.max(0, visible - FORM_PRACTICE_CHOICES.length)).map((item, index) => (
+            <ProductionCard
+              key={item.id}
+              item={item}
+              number={FORM_PRACTICE_CHOICES.length + index + 1}
+              state={items[item.id]}
+              onSubmit={(answer) => onProduce(item, answer)}
+            />
+          ))}
+        </section>
+      )}
+
+      {practiceDone && (
+        <section aria-label="Para ir más allá" className="space-y-3">
+          <SectionTitle>3. Para ir más allá (opcional)</SectionTitle>
+          <Disclosure
+            summary="Un reto sobre cómo funciona el euskera"
+            defaultOpen={learningProfile === 'tdah_altas_capacidades'}
+          >
+            <ChoiceQuestionCard
+              item={EXTENSION_CHOICE}
+              state={items[EXTENSION_CHOICE.id]}
+              onAnswer={(optionId) => onAnswer(EXTENSION_CHOICE, optionId)}
+            />
+          </Disclosure>
+        </section>
+      )}
+    </div>
+  );
+};
+
+/* ================================================================== */
+/* 4. Tarea                                                            */
+/* ================================================================== */
+
+const TutorBubble: React.FC<{
+  message: ChatMessage;
+  isSaved: boolean;
+  onSave: () => void;
+}> = ({ message, isSaved, onSave }) => {
+  const [showEs, setShowEs] = useState(false);
+  return (
+    <div className="flex flex-col items-start">
+      <div className="max-w-[92%] p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-1.5">
+        <div className="flex items-start justify-between gap-2">
+          <p className="font-serif text-lg font-semibold text-[#1C1B1A]" lang="eu">
+            {message.text}
+          </p>
+          <span className="flex items-center shrink-0">
+            <SpeakButton text={message.text} />
+            <SpeakButton text={message.text} slow label="Más despacio" className="opacity-70" />
+            <button
+              type="button"
+              onClick={onSave}
+              disabled={isSaved}
+              className="p-1.5 rounded-lg text-[#66625C] hover:text-[#2D5D46] disabled:text-[#2D5D46]"
+              aria-label={isSaved ? 'Frase guardada en el glosario' : 'Guardar la frase en el glosario'}
+              title={isSaved ? 'Guardada' : 'Guardar en el glosario'}
+            >
+              {isSaved ? <Check className="w-4 h-4" aria-hidden="true" /> : <BookmarkPlus className="w-4 h-4" aria-hidden="true" />}
+            </button>
+          </span>
+        </div>
+        {message.translation && (
+          <button
+            type="button"
+            onClick={() => setShowEs((v) => !v)}
+            aria-expanded={showEs}
+            className="text-sm text-[#2B6CB0] hover:underline text-left"
+          >
+            {showEs ? message.translation : 'Traducir'}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+interface TareaPhaseProps {
+  messages: ChatMessage[];
+  coveredGoalIds: string[];
+  draft: string;
+  onDraftChange: (value: string) => void;
+  onSend: () => void;
+  isLoading: boolean;
+  onOpenPhrases: () => void;
+  isWordSaved: (wordEu: string) => boolean;
+  onSavePhrase: (eu: string, es: string) => void;
+  onGoToRetro: () => void;
+}
+
+export const TareaPhase: React.FC<TareaPhaseProps> = ({
+  messages,
+  coveredGoalIds,
+  draft,
+  onDraftChange,
+  onSend,
+  isLoading,
+  onOpenPhrases,
+  isWordSaved,
+  onSavePhrase,
+  onGoToRetro,
+}) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
+  const dictation = useBasqueDictation((text) =>
+    onDraftChange(draftRef.current ? `${draftRef.current} ${text}` : text)
+  );
+  const isComplete = TASK_GOALS.every((g) => coveredGoalIds.includes(g.id));
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+  }, [messages.length, isLoading]);
+
+  return (
+    <div className="space-y-5">
+      <PhaseIntro eyebrow="Ataza · Tarea" title={TASK_INFO.titleEs}>
+        {TASK_INFO.instructionsEs}
+      </PhaseIntro>
+
+      <section aria-label="Qué tienes que contar" className="space-y-2">
+        <SectionTitle>Cuenta al menos:</SectionTitle>
+        <ul className="space-y-1">
+          {TASK_GOALS.map((goal) => {
+            const done = coveredGoalIds.includes(goal.id);
+            return (
+              <li key={goal.id} className="flex items-center gap-2 text-base">
+                <span
+                  className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                    done ? 'bg-[#2D5D46] border-[#2D5D46] text-white' : 'border-[#C4BCAD]'
+                  }`}
+                  aria-hidden="true"
+                >
+                  {done && <Check className="w-3.5 h-3.5" />}
+                </span>
+                <span className={done ? 'text-[#2D5D46]' : 'text-[#1C1B1A]'}>
+                  {goal.labelEs}
+                  <span className="sr-only">{done ? ' (hecho)' : ' (pendiente)'}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <div
+        ref={scrollRef}
+        className="h-[360px] overflow-y-auto p-4 bg-white border border-[#E4DFD5] rounded-2xl space-y-3"
+        aria-live="polite"
+      >
+        {messages.map((message) =>
+          message.sender === 'tutor' ? (
+            <TutorBubble
+              key={message.id}
+              message={message}
+              isSaved={isWordSaved(message.text)}
+              onSave={() => onSavePhrase(message.text, message.translation ?? '')}
+            />
+          ) : (
+            <div key={message.id} className="flex justify-end">
+              <p className="max-w-[85%] px-4 py-3 bg-[#1C1B1A] text-white rounded-2xl font-serif text-lg" lang="eu">
+                {message.text}
+              </p>
+            </div>
+          )
+        )}
+        {isLoading && (
+          <p className="inline-flex items-center gap-2 text-sm text-[#66625C]">
+            <RefreshCw className="w-4 h-4 animate-spin" aria-hidden="true" />
+            La profesora está escribiendo…
+          </p>
+        )}
+      </div>
+
+      {isComplete && (
+        <div className="p-3 bg-[#F0FDF4] border border-[#86EFAC] rounded-xl flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-[#1C1B1A]">Has contado las tres cosas. Ahora revisa lo esencial de lo que has escrito.</p>
+          <button
+            type="button"
+            onClick={onGoToRetro}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold bg-[#2D5D46] text-white rounded-xl hover:bg-[#23503B]"
+          >
+            Ir a correcciones
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSend();
+        }}
+        className="space-y-2"
+      >
+        <label htmlFor="task-answer" className="text-sm text-[#66625C]">
+          Tu respuesta en euskera
+        </label>
+        <div className="flex items-center gap-2">
+          <input
+            id="task-answer"
+            type="text"
+            lang="eu"
+            value={draft}
+            onChange={(e) => onDraftChange(e.target.value)}
+            placeholder="Ej.: Gaur goizean kafea edan dut."
+            autoComplete="off"
+            spellCheck={false}
+            className="flex-1 min-w-0 px-4 py-3 text-base font-serif bg-white border border-[#C4BCAD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
+          />
+          {dictation.isSupported && (
+            <button
+              type="button"
+              onClick={dictation.toggle}
+              className={`p-3 rounded-xl border transition-colors ${
+                dictation.isListening
+                  ? 'bg-[#FEF2F2] border-[#C04A38] text-[#C04A38]'
+                  : 'bg-white border-[#C4BCAD] text-[#66625C] hover:text-[#1C1B1A]'
+              }`}
+              aria-label={dictation.isListening ? 'Detener el dictado' : 'Dictar en euskera'}
+              aria-pressed={dictation.isListening}
+            >
+              {dictation.isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={!draft.trim() || isLoading}
+            className="p-3 bg-[#C04A38] disabled:bg-[#C4BCAD] text-white rounded-xl hover:bg-[#A83827] transition-colors"
+            aria-label="Enviar"
+          >
+            <Send className="w-5 h-5" aria-hidden="true" />
+          </button>
+        </div>
+        <button type="button" onClick={onOpenPhrases} className="text-sm font-semibold text-[#2B6CB0] hover:underline">
+          ¿Te faltan palabras? Abre «Frases útiles»
+        </button>
+      </form>
+    </div>
+  );
+};
+
+/* ================================================================== */
+/* 5. Correcciones                                                     */
+/* ================================================================== */
+
+const CorrectionCard: React.FC<{
+  correction: CollectedCorrection;
+  number: number;
+  onReformulate: (id: string, attempt: string) => void;
+}> = ({ correction, number, onReformulate }) => {
+  const [attempt, setAttempt] = useState(correction.lastAttempt ?? correction.original);
+  const inputId = `reform-${correction.id}`;
+  const isAlternative =
+    correction.status === 'reformulada' &&
+    correction.lastAttempt !== undefined &&
+    normalizeAnswer(correction.lastAttempt) !== normalizeAnswer(correction.suggested);
+  return (
+    <div className="p-4 bg-white border border-[#E4DFD5] rounded-2xl space-y-3">
+      <div className="space-y-1">
+        <p className="text-sm text-[#66625C]">
+          <span className="tabular-nums">{number}.</span> Tu frase:
+        </p>
+        <p className="font-serif text-lg text-[#1C1B1A]" lang="eu">
+          {correction.original}
+        </p>
+      </div>
+
+      {correction.status === 'pendiente' && (
+        <>
+          <p className="text-base text-[#1C1B1A]">{ISSUE_PROMPTS[correction.issue]}</p>
+          {correction.attempts > 0 && (
+            <FeedbackBox tone="pista">{getCorrectionSecondHint(correction)}</FeedbackBox>
+          )}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (attempt.trim()) onReformulate(correction.id, attempt);
+            }}
+            className="flex flex-col sm:flex-row gap-2"
+          >
+            <label htmlFor={inputId} className="sr-only">
+              Reformula tu frase
+            </label>
+            <input
+              id={inputId}
+              type="text"
+              lang="eu"
+              value={attempt}
+              onChange={(e) => setAttempt(e.target.value)}
+              autoComplete="off"
+              spellCheck={false}
+              className="flex-1 px-3 py-2 text-base font-serif bg-white border border-[#C4BCAD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
+            />
+            <button
+              type="submit"
+              disabled={!attempt.trim()}
+              className="px-4 py-2 text-sm font-semibold bg-[#2D5D46] disabled:bg-[#C4BCAD] text-white rounded-xl hover:bg-[#23503B]"
+            >
+              Comprobar
+            </button>
+          </form>
+        </>
+      )}
+
+      {correction.status === 'reformulada' && (
+        <FeedbackBox tone="correcta">
+          <p className="font-serif" lang="eu">
+            {correction.lastAttempt}
+          </p>
+          {isAlternative && (
+            <p>
+              Tu frase es correcta. Otra forma de decirlo:{' '}
+              <span className="font-serif" lang="eu">
+                {correction.suggested}
+              </span>
+            </p>
+          )}
+        </FeedbackBox>
+      )}
+
+      {correction.status === 'vista' && (
+        <FeedbackBox tone="solucion">
+          <p>
+            Forma correcta:{' '}
+            <strong className="font-serif" lang="eu">
+              {correction.suggested}
+            </strong>
+          </p>
+          <p>{correction.explanation}</p>
+        </FeedbackBox>
+      )}
+    </div>
+  );
+};
+
+interface RetroPhaseProps {
+  corrections: CollectedCorrection[];
+  onReformulate: (id: string, attempt: string) => void;
+  doubts: ClassDoubt[];
+  onAskDoubt: (id: string) => void;
+  askingDoubtId: string | null;
+  hasTaskMessages: boolean;
+  onGoToTask: () => void;
+}
+
+export const RetroPhase: React.FC<RetroPhaseProps> = ({
+  corrections,
+  onReformulate,
+  doubts,
+  onAskDoubt,
+  askingDoubtId,
+  hasTaskMessages,
+  onGoToTask,
+}) => (
+  <div className="space-y-6">
+    <PhaseIntro eyebrow="Zuzenketak · Correcciones" title="Lo esencial de tu tarea">
+      Durante la tarea no te hemos interrumpido. Aquí tienes las frases con algún ajuste: intenta corregirlas tú. Si no
+      sale, verás otra pista y, después, la forma correcta.
+    </PhaseIntro>
+
+    {!hasTaskMessages ? (
+      <div className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-2">
+        <p className="text-base text-[#1C1B1A]">Todavía no has escrito nada en la tarea.</p>
+        <button type="button" onClick={onGoToTask} className="text-sm font-semibold text-[#2B6CB0] hover:underline">
+          Volver a la tarea
+        </button>
+      </div>
+    ) : corrections.length === 0 ? (
+      <p className="p-4 bg-[#F0FDF4] border border-[#86EFAC] rounded-2xl text-base text-[#1C1B1A]">
+        En tus frases no hemos encontrado ajustes de la marca -k. La revisión automática solo mira eso: si tienes otras
+        dudas, apúntalas en «Duda para luego».
+      </p>
+    ) : (
+      <section aria-label="Frases para reformular" className="space-y-3">
+        {corrections.map((correction, index) => (
+          <CorrectionCard
+            key={correction.id}
+            correction={correction}
+            number={index + 1}
+            onReformulate={onReformulate}
+          />
+        ))}
+      </section>
+    )}
+
+    {doubts.length > 0 && (
+      <section aria-label="Tus dudas" className="space-y-3">
+        <SectionTitle>Tus dudas de hoy</SectionTitle>
+        <ul className="space-y-2">
+          {doubts.map((doubt) => (
+            <li key={doubt.id} className="p-3 bg-white border border-[#E4DFD5] rounded-xl space-y-2">
+              <p className="text-base text-[#1C1B1A]">{doubt.text}</p>
+              {doubt.answerEs ? (
+                <div className="text-sm space-y-1">
+                  {doubt.answerEu && (
+                    <p className="font-serif text-base flex items-center gap-1" lang="eu">
+                      {doubt.answerEu}
+                      <SpeakButton text={doubt.answerEu} />
+                    </p>
+                  )}
+                  <p className="text-[#1C1B1A]">{doubt.answerEs}</p>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onAskDoubt(doubt.id)}
+                  disabled={askingDoubtId !== null}
+                  className="text-sm font-semibold text-[#2B6CB0] hover:underline disabled:text-[#8A857C]"
+                >
+                  {askingDoubtId === doubt.id ? 'Preguntando…' : 'Preguntar a la profesora'}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+);
+
+/* ================================================================== */
+/* 6. Cierre                                                           */
+/* ================================================================== */
+
+interface CierrePhaseProps {
+  sessionObjectives: ObjectiveProgress[];
+  onSelfAssess?: (objectiveId: string, rating: SelfAssessmentRating) => void;
+  summary: SessionSummary;
+  isWordSaved: (wordEu: string) => boolean;
+  onSaveWord: (input: SaveWordInput) => void;
+  nextHomework: { titleEs: string; dueDate: string } | null;
+  unansweredDoubts: number;
+  onFinish: () => void;
+}
+
+const countLabel = (n: number, total: number) => `${n} de ${total}`;
+
+export const CierrePhase: React.FC<CierrePhaseProps> = ({
+  sessionObjectives,
+  onSelfAssess,
+  summary,
+  isWordSaved,
+  onSaveWord,
+  nextHomework,
+  unansweredDoubts,
+  onFinish,
+}) => {
+  const unsaved = LESSON_VOCABULARY.filter((w) => !isWordSaved(w.eu));
+  return (
+    <div className="space-y-6">
+      <PhaseIntro eyebrow="Amaiera · Cierre" title="¿Cómo lo ves?">
+        Valora cada objetivo. Tu valoración no cambia el progreso: sirve para compararla con lo que muestra la práctica.
+      </PhaseIntro>
+
+      {sessionObjectives.length > 0 && (
+        <ul className="space-y-3">
+          {sessionObjectives.map((progress) => {
+            const calibration = describeCalibration(progress);
+            return (
+              <li key={progress.objective.id} className="p-4 bg-white border border-[#E4DFD5] rounded-2xl space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <ObjectiveStatusChip status={progress.status} />
+                  <span className="text-base text-[#1C1B1A]">{progress.objective.canDoEs}</span>
+                </div>
+                <p className="text-sm text-[#66625C]">{progress.reasonEs}</p>
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Tu valoración: ${progress.objective.canDoEs}`}>
+                  {SELF_ASSESSMENT_OPTIONS.map((option) => {
+                    const isSelected = progress.selfAssessment === option.rating;
+                    return (
+                      <button
+                        key={option.rating}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => onSelfAssess?.(progress.objective.id, option.rating)}
+                        className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+                          isSelected
+                            ? 'bg-[#1C1B1A] border-[#1C1B1A] text-white'
+                            : 'bg-white border-[#E4DFD5] text-[#1C1B1A] hover:border-[#C4BCAD]'
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {calibration && <p className="text-sm text-[#66625C]">{calibration}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <section aria-label="Lo que has hecho hoy" className="space-y-2">
+        <SectionTitle>Lo que has hecho hoy</SectionTitle>
+        <ul className="text-base text-[#1C1B1A] space-y-1 list-disc pl-5">
+          <li>
+            Comprensión del texto: {countLabel(summary.comprehension.solved, summary.comprehension.total)} preguntas.
+          </li>
+          <li>
+            Práctica de la regla: {countLabel(summary.practiceFirstTry.answered, summary.practiceFirstTry.total)} ejercicios
+            {summary.practiceFirstTry.answered > 0 && `, ${summary.practiceFirstTry.correct} a la primera`}.
+          </li>
+          <li>Tarea: {countLabel(summary.taskGoals.covered, summary.taskGoals.total)} cosas contadas.</li>
+          {summary.corrections.total > 0 && (
+            <li>Correcciones: {countLabel(summary.corrections.reformulated, summary.corrections.total)} reformuladas por ti.</li>
+          )}
+        </ul>
+      </section>
+
+      <section aria-label="Vocabulario de la lección" className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <SectionTitle>Vocabulario para tu glosario</SectionTitle>
+          {unsaved.length > 0 && (
+            <button
+              type="button"
+              onClick={() => unsaved.forEach((w) => onSaveWord({ wordEu: w.eu, translationEs: w.es }))}
+              className="text-sm font-semibold text-[#2B6CB0] hover:underline"
+            >
+              Guardar todas ({unsaved.length})
+            </button>
+          )}
+        </div>
+        <p className="text-sm text-[#66625C]">Las palabras que guardes entran en tu repaso espaciado.</p>
+        <div className="flex flex-wrap gap-1.5">
+          {LESSON_VOCABULARY.map((w) => {
+            const saved = isWordSaved(w.eu);
+            return (
+              <button
+                key={w.eu}
+                type="button"
+                disabled={saved}
+                onClick={() => onSaveWord({ wordEu: w.eu, translationEs: w.es })}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-sm ${
+                  saved
+                    ? 'bg-[#F0FDF4] border-[#86EFAC] text-[#2D5D46]'
+                    : 'bg-white border-[#C4BCAD] text-[#1C1B1A] hover:border-[#2D5D46]'
+                }`}
+                title={w.es}
+              >
+                {saved ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <BookmarkPlus className="w-3.5 h-3.5" aria-hidden="true" />}
+                <span className="font-serif" lang="eu">
+                  {w.eu}
+                </span>
+                <span className="text-[#66625C]">· {w.es}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section aria-label="Lo que viene" className="space-y-2">
+        <SectionTitle>Lo que viene</SectionTitle>
+        <ul className="text-base text-[#1C1B1A] space-y-1 list-disc pl-5">
+          <li>Las estructuras y expresiones de la unidad están en tu repaso espaciado: volverán cuando toque.</li>
+          {nextHomework && (
+            <li>
+              Tarea pendiente: {nextHomework.titleEs} ({nextHomework.dueDate.toLowerCase()}).
+            </li>
+          )}
+          {unansweredDoubts > 0 && (
+            <li>
+              {unansweredDoubts === 1 ? 'Tienes 1 duda sin preguntar' : `Tienes ${unansweredDoubts} dudas sin preguntar`}:
+              están en tus apuntes.
+            </li>
+          )}
+        </ul>
+      </section>
+
+      <button
+        type="button"
+        onClick={onFinish}
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#2D5D46] hover:bg-[#23503B] text-white text-base font-semibold rounded-xl transition-colors"
+      >
+        <Check className="w-5 h-5" aria-hidden="true" />
+        Terminar la clase
+      </button>
+    </div>
+  );
+};

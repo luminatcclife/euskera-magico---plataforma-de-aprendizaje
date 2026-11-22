@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "dominio": "estilo",
+  "descripcion": "Reglas de adecuación para el tutor: saludos y fórmulas, peticiones corteses, cartas, tratamientos, registros, hika, rasgos dialectales y recomendaciones de estilo.",
+  "estado": "Extraído de la base el 21-11-2026. Todas las reglas quedan pendientes de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "estilo-saludos",
+      "titulo": "Saludos según la hora",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["saludos", "despedidas", "cortesia"],
+      "regla": "Egun on por la mañana, Arratsalde on por la tarde y Gabon por la noche. Kaixo (hola) vale a cualquier hora; Agur (adiós) tampoco depende de la hora. Aupa y Epa, entre conocidos.",
+      "comprobar": "⚠ comprobar: es una regla de uso, no gramatical. Las gramáticas de Euskaltzaindia que he revisado solo clasifican kaixo como interjección propia y agur como palabra usada como interjección (EGLU I, pág. 349; Laburra, pág. 529); no tratan la hora ni el registro. Falta confirmar en el diccionario (EH) el valor de agur y el registro de aupa y epa.",
+      "porque": "Al saludo se suele responder con el mismo saludo o con Baita zuri ere (igualmente).",
+      "ejemplos": [
+        { "eu": "Egun on!", "es": "¡Buenos días!" },
+        { "eu": "Arratsalde on!", "es": "¡Buenas tardes!" },
+        { "eu": "Gabon!", "es": "¡Buenas noches!" },
+        { "eu": "Agur!", "es": "¡Adiós!" }
+      ],
+      "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Saludar y despedirse" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-formulas",
+      "titulo": "Fórmulas imprescindibles",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["cortesia", "gracias", "por favor", "perdon"],
+      "regla": "Mesedez es «por favor»; Eskerrik asko o Mila esker, «gracias»; Ez horregatik, «de nada»; Barkatu, «perdón».",
+      "ejemplos": [
+        { "eu": "Eskerrik asko", "es": "Muchas gracias" },
+        { "eu": "Ez horregatik", "es": "De nada" },
+        { "eu": "Barkatu", "es": "Perdón" },
+        { "eu": "Ez dut ulertzen.", "es": "No entiendo." }
+      ],
+      "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Fórmulas imprescindibles" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-hermanos",
+      "titulo": "Hermano y hermana: depende de quién habla",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["familia", "hermanos", "vocabulario"],
+      "regla": "Para «hermano» y «hermana» importa quién habla: un hombre dice anaia y arreba; una mujer, neba y ahizpa.",
+      "porque": "En buena parte del territorio anaia se usa para «hermano» en general. Para el conjunto: anai-arrebak, neba-arrebak.",
+      "ejemplos": [
+        { "eu": "anaia", "es": "hermano (de un hombre)" },
+        { "eu": "arreba", "es": "hermana (de un hombre)" },
+        { "eu": "neba", "es": "hermano (de una mujer)" },
+        { "eu": "ahizpa", "es": "hermana (de una mujer)" }
+      ],
+      "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Hablar de personas" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-pedir-cortes",
+      "titulo": "Pedir: de menos a más cortés",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["pronom-zu-trato", "verbo-imperativo-participio"],
+      "etiquetas": ["cortesia", "peticiones", "condicional", "mesedez"],
+      "regla": "Una petición gana cortesía al pasar del imperativo (Itxi atea) al imperativo con mesedez, a la pregunta en futuro y a la pregunta en condicional (Itxiko zenuke atea, mesedez?).",
+      "porque": "En euskera no hay «usted»: la cortesía la ponen las fórmulas (mesedez, barkatu) y el condicional, no el pronombre. Para pedir algo: Kafe bat nahi nuke.",
+      "ejemplos": [
+        { "eu": "Itxi atea, mesedez.", "es": "Cierra la puerta, por favor." },
+        { "eu": "Itxiko duzu atea, mesedez?", "es": "¿Cierras la puerta, por favor?" },
+        { "eu": "Itxiko zenuke atea, mesedez?", "es": "¿Cerrarías la puerta, por favor?" },
+        { "eu": "Kafe bat nahi nuke.", "es": "Querría un café." }
+      ],
+      "anclaVisual": { "mnemotecnia": "Imperativo, mesedez, futuro, condicional: cada paso, más cortés." },
+      "fuentes": [
+        { "documento": "kb-13-estilo", "seccion": "Pedir, de menos a más cortés" },
+        { "documento": "kb-13-estilo", "seccion": "A quién se trata de qué" },
+        { "documento": "kb-08-verbo", "seccion": "Condicional" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-carta-formal",
+      "titulo": "Carta formal: agurgarria al empezar, Adeitasunez al despedirse",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["pronom-zu-trato"],
+      "etiquetas": ["cartas", "correos", "registro formal"],
+      "regla": "En una carta o un correo formal se saluda con Jaun agurgarria: o Andre agurgarria: y se despide con Adeitasunez, o Begirunez,. Tras el saludo van dos puntos.",
+      "porque": "El destinatario sigue siendo zu, también en el texto más formal. En una carta informal se saluda con Kaixo, Miren: y se despide con Besarkada bat,.",
+      "ejemplos": [
+        { "eu": "Jaun agurgarria:", "es": "Estimado señor:" },
+        { "eu": "Eskertuko nizuke…", "es": "Le agradecería…" },
+        { "eu": "Adeitasunez,", "es": "Atentamente," },
+        { "eu": "Kaixo, Miren:", "es": "Hola, Miren: (informal)" }
+      ],
+      "fuentes": [
+        { "documento": "kb-13-estilo", "seccion": "Cartas y correos" },
+        { "documento": "kb-02-ortografia", "seccion": "Puntuación" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-tratamiento-detras",
+      "titulo": "jauna y andrea: detrás del apellido, en minúscula",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["orto-mayuscula-nombres-propios"],
+      "etiquetas": ["tratamientos", "cartas", "minusculas"],
+      "regla": "Los tratamientos van detrás del nombre y en minúscula: Agirre jauna (el señor Agirre), Etxeberria andrea (la señora Etxeberria).",
+      "porque": "Los cargos van también en minúscula: lehendakaria, alkatea.",
+      "ejemplos": [
+        { "eu": "Agirre jauna", "es": "el señor Agirre" },
+        { "eu": "Etxeberria andrea", "es": "la señora Etxeberria" }
+      ],
+      "fuentes": [
+        { "documento": "kb-13-estilo", "seccion": "Cartas y correos" },
+        { "documento": "kb-02-ortografia", "seccion": "Mayúsculas" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-registros",
+      "titulo": "Tres registros; batua para escribir",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["estilo-saludos"],
+      "etiquetas": ["registro", "batua", "dialectos"],
+      "regla": "El registro cambia con la situación: formal (administración, prensa, textos académicos), neutro (clase, trabajo, desconocidos) y coloquial (familia, amigos). El batua es la forma común para escribir y para los usos formales.",
+      "porque": "Los dialectos siguen vivos en el habla, y usarlos en su zona es correcto. Para el aprendiz: aprender batua y acostumbrar el oído al dialecto del lugar donde vive.",
+      "ejemplos": [
+        { "eu": "Kaixo!", "es": "¡Hola! (siempre)" },
+        { "eu": "Aupa!", "es": "¡Hola! (entre conocidos)" },
+        { "eu": "Adeitasunez,", "es": "Atentamente, (formal)" },
+        { "eu": "Besarkada bat,", "es": "Un abrazo, (informal)" }
+      ],
+      "fuentes": [
+        { "documento": "kb-13-estilo", "seccion": "Registros" },
+        { "documento": "kb-13-estilo", "seccion": "Saludar y despedirse" },
+        { "documento": "kb-13-estilo", "seccion": "Cartas y correos" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-hika",
+      "titulo": "hika: solo con mucha confianza",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["pronom-zu-trato"],
+      "etiquetas": ["hika", "trato", "confianza"],
+      "regla": "El tratamiento con hi (hika) expresa confianza estrecha: entre amigos de la misma edad, entre hermanos, de mayores a jóvenes; no con desconocidos. Usarlo sin esa confianza puede ofender.",
+      "porque": "Quien aprende no lo usa hasta que alguien de su entorno se lo proponga; por eso el curso usa siempre zu. Con hi, el verbo marca al oyente aunque no participe en la acción.",
+      "ejemplos": [
+        { "eu": "etorri duk", "es": "ha venido (dicho a un hombre, con hi)" },
+        { "eu": "etorri dun", "es": "ha venido (dicho a una mujer, con hi)" }
+      ],
+      "fuentes": [
+        { "documento": "kb-13-estilo", "seccion": "Hika: cuándo se usa" },
+        { "documento": "kb-08-verbo", "seccion": "Tratamiento familiar y formas alocutivas" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-rasgos-dialectales",
+      "titulo": "Formas dialectales: entenderlas, no escribirlas en batua",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["estilo-registros"],
+      "etiquetas": ["dialectos", "habla", "batua"],
+      "regla": "En el habla se oyen formas dialectales como dot o det (por dut), naz (naiz), ein (egin) o ta (eta). Hay que reconocerlas, pero en un texto en batua se escribe la forma batua.",
+      "porque": "En el habla de su zona no son errores: el tutor las entiende y, si el texto es en batua, propone la forma batua.",
+      "ejemplos": [
+        { "eu": "dot", "es": "dut (Bizkaia, Gipuzkoa)" },
+        { "eu": "naz", "es": "naiz (Bizkaia)" },
+        { "eu": "ein", "es": "egin (habla rápida)" },
+        { "eu": "eztakit", "es": "ez dakit" }
+      ],
+      "fuentes": [
+        { "documento": "kb-13-estilo", "seccion": "Rasgos dialectales que conviene reconocer" },
+        { "documento": "kb-13-estilo", "seccion": "Registros" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-verbo-pronto",
+      "titulo": "No amontonar todo delante del verbo",
+      "nivel": "B2",
+      "capa": "norma",
+      "prerrequisitos": ["orac-verbo-al-final", "sub-relativa-en"],
+      "etiquetas": ["estilo", "frases cortas", "orden", "relativas"],
+      "regla": "Como el verbo va al final, una frase larga obliga a retener mucho hasta saber qué pasa. Mejor frases cortas, con una idea cada una: partir la frase o adelantar el verbo.",
+      "porque": "Lo mismo vale para las relativas: una relativa larga delante del nombre se lee mal; mejor dos frases. Las dos versiones del ejemplo son gramaticales: la diferencia es de claridad.",
+      "ejemplos": [
+        {
+          "eu": "Atzo Bilbon egin zen eta hainbat herritako ordezkariak bildu zituen bileran hartutako erabakiak jakinarazi dituzte.",
+          "es": "(pesada) Han comunicado las decisiones tomadas en la reunión que se celebró ayer en Bilbao y que reunió a representantes de varios pueblos."
+        },
+        {
+          "eu": "Erabakiak jakinarazi dituzte. Atzo hartu zituzten, Bilbon egindako bileran; hainbat herritako ordezkariak bildu ziren han.",
+          "es": "(clara) Han comunicado las decisiones. Las tomaron ayer, en la reunión celebrada en Bilbao; allí se reunieron representantes de varios pueblos."
+        }
+      ],
+      "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Escribir claro: seis recomendaciones" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-verbos-no-nombres",
+      "titulo": "Mejor verbos que cadenas de nombres",
+      "nivel": "B2",
+      "capa": "norma",
+      "prerrequisitos": ["estilo-verbo-pronto"],
+      "etiquetas": ["estilo", "nominalizaciones", "calcos"],
+      "regla": "Una frase con verbos se entiende mejor que una cadena de nombres derivados.",
+      "porque": "Las nominalizaciones en cadena están también entre los calcos del castellano que los libros de estilo recomiendan evitar.",
+      "ejemplos": [
+        { "eu": "Arazoa nola konpondu aztertu dute", "es": "(clara) Han estudiado cómo resolver el problema" },
+        { "eu": "arazoaren konponbidearen azterketa egin dute", "es": "(pesada) Han hecho el estudio de la solución del problema" }
+      ],
+      "fuentes": [
+        { "documento": "kb-13-estilo", "seccion": "Escribir claro: seis recomendaciones" },
+        { "documento": "kb-13-estilo", "seccion": "Calcos del castellano que se recomienda evitar" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "estilo-una-variante",
+      "titulo": "Una variante en todo el texto",
+      "nivel": "B2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-behar-naiz-oriente"],
+      "etiquetas": ["estilo", "coherencia", "variantes"],
+      "regla": "Si el uso admite dos formas (ondo u ongi, bukatu o amaitu), se elige una y se mantiene en todo el texto.",
+      "porque": "Las dos son correctas: lo que se corrige es mezclarlas. Pasa lo mismo con Joan behar dut y Joan behar naiz.",
+      "ejemplos": [
+        { "eu": "ondo", "es": "bien" },
+        { "eu": "ongi", "es": "bien" },
+        { "eu": "bukatu", "es": "terminar" },
+        { "eu": "amaitu", "es": "terminar" }
+      ],
+      "fuentes": [
+        { "documento": "kb-13-estilo", "seccion": "Escribir claro: seis recomendaciones" },
+        { "documento": "kb-08-verbo", "seccion": "Nahi y behar con verbos sin objeto" }
+      ],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

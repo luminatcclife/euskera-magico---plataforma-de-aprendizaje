@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "dominio": "declinacion",
+  "descripcion": "Reglas de los casos para el tutor: qué terminación lleva cada papel, con su color, su esquema y el error típico de quien viene del castellano.",
+  "estado": "Extraído de la base el 17-11-2026. Pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "decl-pregunta-terminacion",
+      "titulo": "La pregunta te da la terminación",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["casos", "truco"],
+      "regla": "El interrogativo lleva la misma terminación que la respuesta: Nork? → Mirenek; Nora? → Bilbora.",
+      "porque": "No hace falta recordar el nombre del caso: basta con hacer la pregunta y copiar su final.",
+      "ejemplos": [
+        { "eu": "Mirenek", "es": "Miren (quien actúa)" },
+        { "eu": "Bilbora", "es": "a Bilbao" }
+      ],
+      "anclaVisual": {
+        "esquema": "Esquema 2 · La pregunta te da la terminación",
+        "mnemotecnia": "La pregunta te da la terminación."
+      },
+      "fuentes": [
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 2 · La pregunta te da la terminación" },
+        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-nor",
+      "titulo": "NOR: sin marca de caso",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["casos", "NOR", "absolutivo"],
+      "regla": "El sujeto de un verbo sin objeto, y también el objeto, van en NOR: sin marca de caso, solo con el artículo -a.",
+      "porque": "El euskera marca a quien actúa sobre algo. Quien no actúa sobre nada va igual que el objeto: sin -k.",
+      "ejemplos": [
+        { "eu": "Gizona etorri da.", "es": "El hombre ha venido." },
+        { "eu": "Miren etorri da.", "es": "Miren ha venido." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Mirenek etorri da.",
+        "correcto": "Miren etorri da.",
+        "explicacion": "Sin objeto, el sujeto va en NOR, sin -k."
+      },
+      "anclaVisual": { "color": "NOR", "esquema": "Esquema 4 · ¿Hay objeto?" },
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-nork",
+      "titulo": "NORK: -k para quien actúa sobre algo",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-nor"],
+      "etiquetas": ["casos", "NORK", "ergativo"],
+      "regla": "El sujeto de un verbo con objeto lleva -k (NORK). Tras consonante, -ek.",
+      "porque": "Quien hace algo sobre algo se marca con -k. Por eso se dice Miren etorri da, pero Mirenek liburua erosi du.",
+      "ejemplos": [
+        { "eu": "Gizonak liburua erosi du.", "es": "El hombre ha comprado el libro." },
+        { "eu": "Mirenek liburua erosi du.", "es": "Miren ha comprado el libro." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Miren liburua erosi du.",
+        "correcto": "Mirenek liburua erosi du.",
+        "explicacion": "Si el verbo tiene objeto, el sujeto va en NORK."
+      },
+      "anclaVisual": {
+        "color": "NORK",
+        "esquema": "Esquema 1 · Cada participante aparece dos veces",
+        "mnemotecnia": "La k de quien actúa: si alguien hace algo sobre algo, lleva -k."
+      },
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
+        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-nori",
+      "titulo": "NORI: -i, a quién",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-nor"],
+      "etiquetas": ["casos", "NORI", "dativo"],
+      "regla": "La persona a quien va algo, o a quien le pasa algo, lleva -i: -ari con artículo; -i o -ri en los nombres propios.",
+      "ejemplos": [
+        { "eu": "Gizonari eman diot.", "es": "Se lo he dado al hombre." },
+        { "eu": "Aneri", "es": "a Ane" }
+      ],
+      "errorTipico": {
+        "incorrecto": "Ni kafea gustatzen zait.",
+        "correcto": "Niri kafea gustatzen zait.",
+        "explicacion": "A quien le gusta algo va en NORI."
+      },
+      "anclaVisual": { "color": "NORI", "esquema": "Esquema 1 · Cada participante aparece dos veces" },
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-noren",
+      "titulo": "NOREN: -ren, de quién",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["casos", "NOREN", "genitivo"],
+      "regla": "El poseedor lleva -ren (-aren con artículo; -en o -ren en los nombres propios) y va delante de lo poseído.",
+      "porque": "Del genitivo salen otros casos con solo añadir una pieza: -ren + -tzat, -gatik, -gan, -gana, -gandik.",
+      "ejemplos": [
+        { "eu": "gizonaren etxea", "es": "la casa del hombre" },
+        { "eu": "Mirenen liburua", "es": "el libro de Miren" }
+      ],
+      "anclaVisual": { "esquema": "Agrupar lo que sigue un mismo patrón" },
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-14-metodo", "seccion": "Agrupar lo que sigue un mismo patrón" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-norekin",
+      "titulo": "NOREKIN: -rekin, con quién",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["casos", "NOREKIN", "comitativo"],
+      "regla": "La compañía se marca con -rekin: -arekin con artículo; -ekin o -rekin en los nombres propios.",
+      "ejemplos": [
+        { "eu": "gizonarekin", "es": "con el hombre" },
+        { "eu": "Mirenekin", "es": "con Miren" }
+      ],
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 2 · La pregunta te da la terminación" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-norentzat",
+      "titulo": "NORENTZAT: -rentzat, para quién",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-noren"],
+      "etiquetas": ["casos", "NORENTZAT", "destinativo"],
+      "regla": "El destinatario se marca con -rentzat: -arentzat con artículo; -entzat o -rentzat en los nombres propios.",
+      "porque": "Es el genitivo -ren más la pieza -tzat.",
+      "ejemplos": [
+        { "eu": "gizonarentzat", "es": "para el hombre" },
+        { "eu": "Anerentzat", "es": "para Ane" }
+      ],
+      "anclaVisual": { "esquema": "Agrupar lo que sigue un mismo patrón" },
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-14-metodo", "seccion": "Agrupar lo que sigue un mismo patrón" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-non",
+      "titulo": "NON: -n, dónde",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["casos", "NON", "inesivo", "lugar"],
+      "regla": "El lugar donde algo está o pasa lleva -n (-an o -ean).",
+      "ejemplos": [
+        { "eu": "etxean", "es": "en casa" },
+        { "eu": "Bilbon", "es": "en Bilbao" }
+      ],
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 2 · La pregunta te da la terminación" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-nora",
+      "titulo": "NORA: -ra, adónde",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-non"],
+      "etiquetas": ["casos", "NORA", "adlativo", "lugar", "movimiento"],
+      "regla": "El destino de un movimiento lleva -ra (-era tras consonante).",
+      "ejemplos": [
+        { "eu": "etxera", "es": "a casa" },
+        { "eu": "Bilbora", "es": "a Bilbao" }
+      ],
+      "errorTipico": {
+        "incorrecto": "Bilbon noa.",
+        "correcto": "Bilbora noa.",
+        "explicacion": "Con movimiento, NORA, no NON."
+      },
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-nondik",
+      "titulo": "NONDIK: -tik, de dónde",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-non"],
+      "etiquetas": ["casos", "NONDIK", "ablativo", "lugar", "movimiento"],
+      "regla": "El origen de un movimiento lleva -tik (-etik tras consonante).",
+      "ejemplos": [
+        { "eu": "etxetik", "es": "desde casa" },
+        { "eu": "Bilbotik", "es": "desde Bilbao" }
+      ],
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 2 · La pregunta te da la terminación" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-nongo",
+      "titulo": "NONGO: -ko, de dónde (junto a un nombre)",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-non"],
+      "etiquetas": ["casos", "NONGO", "lugar", "complemento del nombre"],
+      "regla": "Para decir de qué lugar es algo, el lugar lleva -ko (-eko tras consonante) y va delante del nombre.",
+      "ejemplos": [
+        { "eu": "etxeko", "es": "de casa" },
+        { "eu": "Bilboko museoa", "es": "el museo de Bilbao" }
+      ],
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-e-epentetica",
+      "titulo": "Tras consonante se añade -e-",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["casos", "sufijos", "e epentetica"],
+      "regla": "Si la palabra acaba en consonante y la terminación empieza por consonante, se añade una -e-: Miren + k → Mirenek.",
+      "ejemplos": [
+        { "eu": "Mirenek", "es": "Miren (quien actúa)" },
+        { "eu": "lanean", "es": "en el trabajo" }
+      ],
+      "fuentes": [
+        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "Sonidos que se añaden al unir un sufijo" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-caso-al-final",
+      "titulo": "El caso va una vez, al final del grupo",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["casos", "sintagma"],
+      "regla": "En un grupo de palabras, el caso se pone una sola vez, en la última palabra.",
+      "ejemplos": [{ "eu": "nire lagun onarekin", "es": "con mi buen amigo" }],
+      "fuentes": [{ "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-mugagabe-numeral",
+      "titulo": "Con número, sin artículo",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["num-bat-detras"],
+      "etiquetas": ["mugagabe", "articulo", "numerales"],
+      "regla": "Con un número, el nombre va sin artículo: bi etxe, no bi etxeak.",
+      "ejemplos": [{ "eu": "bi etxe", "es": "dos casas" }],
+      "errorTipico": {
+        "incorrecto": "Bi liburuak erosi ditut.",
+        "correcto": "Bi liburu erosi ditut.",
+        "explicacion": "Con numeral, el nombre va sin artículo."
+      },
+      "anclaVisual": { "mnemotecnia": "Con número, sin artículo." },
+      "fuentes": [
+        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-partitivo",
+      "titulo": "Partitivo -rik en negativas y preguntas",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["orac-negacion"],
+      "etiquetas": ["partitivo", "negacion", "preguntas"],
+      "regla": "En negaciones y preguntas, lo que se niega o se pregunta lleva -rik (partitivo) en lugar del artículo.",
+      "ejemplos": [
+        { "eu": "Ez dago ogirik.", "es": "No hay pan." },
+        { "eu": "Ba al dago ogirik?", "es": "¿Hay pan?" }
+      ],
+      "errorTipico": {
+        "incorrecto": "Ez dut dirua.",
+        "correcto": "Ez dut dirurik.",
+        "explicacion": "En la negación, partitivo: -rik."
+      },
+      "fuentes": [
+        { "documento": "kb-10-oracion-simple", "seccion": "Existencia y posesión" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-instrumental",
+      "titulo": "Instrumental -z: medio, modo, lengua, tema",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["casos", "instrumental", "-z"],
+      "regla": "El instrumental (-z) expresa el medio, el modo, la lengua y el tema.",
+      "ejemplos": [
+        { "eu": "autobusez", "es": "en autobús" },
+        { "eu": "oinez", "es": "a pie" },
+        { "eu": "euskaraz", "es": "en euskera" }
+      ],
+      "fuentes": [{ "documento": "kb-05-declinacion", "seccion": "Para qué sirve cada caso" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-gan-personas",
+      "titulo": "Personas y lugar: -gan",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-noren", "decl-nora"],
+      "etiquetas": ["casos", "lugar", "personas", "-gan"],
+      "regla": "Los casos de lugar no se unen directamente a nombres de persona o animal: se pone -gan sobre el genitivo (-rengana, -rengandik).",
+      "ejemplos": [
+        { "eu": "Medikuarengana joan naiz.", "es": "He ido al médico." },
+        { "eu": "Mirenengandik jaso dut.", "es": "Lo he recibido de Miren." }
+      ],
+      "fuentes": [{ "documento": "kb-05-declinacion", "seccion": "Personas y lugar: -gan" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-tiempo-non",
+      "titulo": "El tiempo se dice con los casos de lugar",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["decl-non"],
+      "etiquetas": ["casos", "tiempo", "NON"],
+      "regla": "El tiempo se expresa con los casos de lugar: NON para «cuándo», NONDIK… NORA para «desde… hasta».",
+      "ejemplos": [
+        { "eu": "goizean", "es": "por la mañana" },
+        { "eu": "astelehenean", "es": "el lunes" },
+        { "eu": "udan", "es": "en verano" },
+        { "eu": "astelehenetik ostiralera", "es": "de lunes a viernes" }
+      ],
+      "fuentes": [{ "documento": "kb-05-declinacion", "seccion": "El tiempo se expresa con los casos de lugar" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-nombres-en-r",
+      "titulo": "Nombres propios en -r: la duplican",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["decl-nork"],
+      "etiquetas": ["casos", "nombres propios", "rr"],
+      "regla": "Los nombres propios acabados en -r la duplican al declinarse.",
+      "ejemplos": [
+        { "eu": "Anderrek", "es": "Ander (quien actúa)" },
+        { "eu": "Anderri", "es": "a Ander" }
+      ],
+      "fuentes": [{ "documento": "kb-05-declinacion", "seccion": "Nombres de persona" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "decl-plural-a-organica",
+      "titulo": "Palabras en -a: el plural en e- se come la -a",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["orto-a-organica"],
+      "etiquetas": ["casos", "plural", "a organica"],
+      "regla": "En las palabras acabadas en -a, la -a se funde con el artículo y desaparece ante las terminaciones de plural que empiezan por e.",
+      "ejemplos": [
+        { "eu": "neskek", "es": "las chicas (quienes actúan)" },
+        { "eu": "neskei", "es": "a las chicas" },
+        { "eu": "elizetan", "es": "en las iglesias" }
+      ],
+      "fuentes": [{ "documento": "kb-05-declinacion", "seccion": "Modelo 4: palabra acabada en -a (neska, chica; eliza, iglesia)" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

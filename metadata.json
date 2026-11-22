@@ -1,0 +1,6 @@
+{
+  "name": "Euskera mágico — Plataforma de Aprendizaje",
+  "description": "Plataforma psicopedagógica para el estudio del euskera desde cero con tutoría interactiva de IA, cuaderno modular por etiquetas, diario de clase imprimible y gramática avanzada batua.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

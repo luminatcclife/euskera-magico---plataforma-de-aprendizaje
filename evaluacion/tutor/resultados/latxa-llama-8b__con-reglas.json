@@ -1,0 +1,143 @@
+{
+  "nombre": "latxa-llama-8b",
+  "modelo": "HiTZ/Latxa-Llama-3.1-8B-Instruct",
+  "condicion": "con-reglas",
+  "fecha": "2026-11-18T16:19:24.657Z",
+  "respuestas": [
+    {
+      "casoId": "error-decl-nor",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Miren etorri da.\",\n  \"translation\": \"Miren ha venido.\",\n  \"correction\": \"La forma correcta es Miren etorri da porque el sujeto de un verbo sin objeto va en NOR, sin -k.\",\n  \"reglaId\": \"decl-nor\"\n}",
+      "latenciaMs": 70085
+    },
+    {
+      "casoId": "error-decl-nork",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Mirenek liburua erosi du.\",\n  \"translation\": \"Miren ha comprado el libro.\",\n  \"correction\": \"En euskera, el sujeto de un verbo con objeto lleva -k (NORK).\",\n  \"reglaId\": \"decl-nork\"\n}",
+      "latenciaMs": 148547
+    },
+    {
+      "casoId": "error-decl-nori",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Niri kafea gustatzen zait.\",\n  \"translation\": \"A mí me gusta el café.\",\n  \"correction\": \"La regla es que el sujeto de un verbo con objeto lleva -k (NORK). En este caso, 'kafea' es el objeto del verbo 'gustatzen', por lo que el sujeto debe llevar -k.\",\n  \"reglaId\": \"decl-nork\"\n}",
+      "latenciaMs": 177840
+    },
+    {
+      "casoId": "error-decl-nora",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Bilbora noa.\",\n  \"translation\": \"Voy a Bilbao.\",\n  \"correction\": \"La forma correcta es Bilbora porque se refiere a un movimiento hacia Bilbao.\",\n  \"reglaId\": \"decl-nora\"\n}",
+      "latenciaMs": 103201
+    },
+    {
+      "casoId": "error-decl-mugagabe-numeral",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Bi liburu erosi ditut.\",\n\"translation\": \"He comprado dos libros.\",\n\"correction\": \"En euskera, cuando se utiliza un número, el nombre va sin artículo.\",\n\"reglaId\": \"decl-mugagabe-numeral\"\n}",
+      "latenciaMs": 119582
+    },
+    {
+      "casoId": "error-decl-partitivo",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Ez dut dirurik.\",\n\"translation\": \"No tengo dinero.\",\n\"correction\": \"La forma correcta es 'Ez dut dirurik' porque en la negación se utiliza el partitivo -rik.\",\n\"reglaId\": \"decl-partitivo\"\n}",
+      "latenciaMs": 136772
+    },
+    {
+      "casoId": "error-num-hora-en-punto",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Zer orduak dira?\",\n  \"translation\": \"¿Qué hora es?\",\n  \"correction\": \"La forma correcta es Zer orduak dira? porque tras 'zer' no se coloca artículo. Además, 'ordua' se utiliza para preguntar la hora en general, pero si se quiere especificar la hora, se utiliza 'orduak'.\",\n  \"reglaId\": \"num-hora-en-punto\"\n}",
+      "latenciaMs": 153639
+    },
+    {
+      "casoId": "error-orac-interrogativo-pegado",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Zer erosi du Mirenek?\",\n  \"translation\": \"¿Qué ha comprado Mirenek?\",\n  \"correction\": \"La forma correcta es la que destaca la información nueva, es decir, lo que se quiere saber. En este caso, lo que se quiere saber es qué ha comprado Mirenek, por lo que el interrogativo 'zer' va pegado al verbo 'erosi'.\",\n  \"reglaId\": \"orac-interrogativo-pegado\"\n}",
+      "latenciaMs": 147892
+    },
+    {
+      "casoId": "error-orac-ere-detras",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Ni ere joango naiz.\",\n  \"translation\": \"Yo también iré.\",\n  \"correction\": \"La palabra 'ere' se coloca detrás de la palabra a la que se refiere, por lo que en este caso debería ser 'Ni ere joango naiz.' se convierte en 'Ni ere joango naiz.' pero la regla de 'ere' ya está aplicada correctamente, el error es que 'ere' se coloca delante de 'ni'.\",\n  \"reglaId\": \"orac-ere-detras\"\n}",
+      "latenciaMs": 132340
+    },
+    {
+      "casoId": "error-orto-porcentaje",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"% 25\",\n  \"translation\": \"El signo de porcentaje debe ir separado del número con un espacio.\",\n  \"correction\": \"Se escribe en el mismo orden en que se lee: ehuneko hogei. Con el signo, el número va siempre en cifras.\",\n  \"reglaId\": \"orto-porcentaje\"\n}",
+      "latenciaMs": 168763
+    },
+    {
+      "casoId": "error-orto-a-organica-compuestos",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"hezkuntza alorra\",\n  \"translation\": \"la forma correcta es hezkuntza alorra\",\n  \"correction\": \"En euskera, las palabras que terminan en -a conservan la -a en los compuestos, a menos que sean palabras como -ia o algunas excepciones como eliza, burdina, hizkuntza, kultura, natura o literatura.\",\n  \"reglaId\": \"orto-a-organica-compuestos\"\n}",
+      "latenciaMs": 163913
+    },
+    {
+      "casoId": "error-orto-a-organica",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"gauza bat\",\n  \"translation\": \"una cosa\",\n  \"correction\": \"La -a de la palabra no se quita cuando se utiliza el artículo bat, zein o un número.\",\n  \"reglaId\": \"orto-a-organica\"\n}",
+      "latenciaMs": 134549
+    },
+    {
+      "casoId": "error-pospo-dativo",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"horri buruz\",\n  \"translation\": \"la forma correcta es 'horri buruz' porque 'buruz' pide NORI\",\n  \"correction\": \"La regla es que 'buruz' pide NORI, no el genitivo. Esto significa que en lugar de 'horren buruz', se debe escribir 'horri buruz'.\",\n  \"reglaId\": \"pospo-dativo\"\n}",
+      "latenciaMs": 129530
+    },
+    {
+      "casoId": "error-pospo-zehar-non",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"urtean zehar\",\n\"translation\": \"a lo largo del año\",\n\"correction\": \"La regla zehar pide el caso NON, no el genitivo.\",\n\"reglaId\": \"pospo-zehar-non\"\n}",
+      "latenciaMs": 108816
+    },
+    {
+      "casoId": "error-pospo-gain-instrumental",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"horretaz gain\",\n  \"translation\": \"además de eso\",\n  \"correction\": \"La forma correcta es horretaz gain porque gain se utiliza con la forma en -z, que es la forma posesiva en euskera.\",\n  \"reglaId\": \"pospo-gain-instrumental\"\n}",
+      "latenciaMs": 106617
+    },
+    {
+      "casoId": "error-pronom-indefinidos-negacion",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Ez dut ezer ikusi.\",\n  \"translation\": \"No he visto nada.\",\n  \"correction\": \"En negativa se usa ezer, no zerbait.\",\n  \"reglaId\": \"pronom-indefinidos-negacion\"\n}",
+      "latenciaMs": 136651
+    },
+    {
+      "casoId": "error-sub-enik-negado",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Ez dut uste etorriko denik.\",\n  \"translation\": \"No creo que venga.\",\n  \"correction\": \"Cuando el verbo principal está negado, se utiliza -(e)nik en lugar de -(e)la.\",\n  \"reglaId\": \"sub-enik-negado\"\n}",
+      "latenciaMs": 130804
+    },
+    {
+      "casoId": "error-verbo-objeto-plural",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Nik liburuak erosi ditut.\",\n  \"translation\": \"Yo he comprado los libros.\",\n  \"correction\": \"La regla de la base establece que cuando el objeto es plural, el auxiliar debe coincidir con él. En este caso, 'liburuak' es plural, por lo que el auxiliar debe ser 'ditut' en lugar de 'dut'.\",\n  \"reglaId\": \"verbo-objeto-plural\"\n}",
+      "latenciaMs": 137603
+    },
+    {
+      "casoId": "error-verbo-gustatu",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Kafea gustatzen zait.\",\n  \"translation\": \"Me gusta el café.\",\n  \"correction\": \"La forma correcta es gustatzen zait porque gustatu se conjuga con NOR-NORI.\",\n  \"reglaId\": \"verbo-gustatu\"\n}",
+      "latenciaMs": 156151
+    },
+    {
+      "casoId": "error-verbo-imperativo-sintetico",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"emaguzu\",\n  \"translation\": \"dánoslo\",\n  \"correction\": \"La forma correcta es emaguzu porque se utiliza para la segunda persona del plural (nos) y no lleva -i-.\",\n  \"reglaId\": \"imperativo-sintetico\"\n}",
+      "latenciaMs": 130974
+    },
+    {
+      "casoId": "error-verbo-ari-izan",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Ni liburua irakurtzen ari naiz.\",\n  \"translation\": \"Estoy leyendo el libro.\",\n  \"correction\": \"El estudiante ha cometido un error común al usar el verbo 'irakurtzen' sin el auxiliar 'naiz', que es necesario para expresar la acción en curso.\",\n  \"reglaId\": \"B1\"\n}",
+      "latenciaMs": 132608
+    },
+    {
+      "casoId": "correcta-izan-lugar",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Etxean nago\",\n  \"translation\": \"Estoy en casa\",\n  \"correction\": \"La forma correcta es Etxean nago porque izan se utiliza para expresar cualidades e identidad, mientras que egon se utiliza para expresar el lugar y los estados.\",\n  \"reglaId\": \"sint-izan-egon\"\n}",
+      "latenciaMs": 130241
+    },
+    {
+      "casoId": "correcta-atributo",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"Irakaslea naiz\",\n  \"translation\": \"Soy profesora\",\n  \"correction\": \"En euskera batua, cuando se describe una profesión o un oficio, se utiliza el artículo con el sustantivo. Esto es diferente a lo que sucede en castellano, donde no se utiliza artículo.\",\n  \"reglaId\": \"sint-izan-egon\"\n}",
+      "latenciaMs": 133421
+    },
+    {
+      "casoId": "correcta-numero-articulo",
+      "raw": "{\n  \"hayError\": true,\n  \"euskeraText\": \"bi lagunak\",\n  \"translation\": \"dos amigos\",\n  \"correction\": \"La forma correcta es bi lagunak porque el estudiante escribió el número sin artículo, lo que indica una cantidad, pero en este contexto se refiere a un grupo conocido.\",\n  \"reglaId\": \"num-numero-con-articulo\"\n}",
+      "latenciaMs": 145208
+    },
+    {
+      "casoId": "duda-terminacion",
+      "raw": "{\n\"hayError\": null,\n\"euskeraText\": \"Neskek, neskei, elizetan, Mirenek, Bilbora, gizona etorri da, Miren etorri da.\",\n\"translation\": \"Las palabras que terminan en -a se convierten en -e en plural cuando se utilizan como sujetos o objetos directos, y se mantienen la misma terminación que la respuesta en las preguntas. El sujeto de un verbo sin objeto se expresa solo con el artículo -a, sin marca de caso.\",\n\"correction\": \"Estas reglas se aplican a las palabras que terminan en -a y se utilizan para formar el plural o la pregunta.\",\n\"reglaId\": \"decl-plural-a-organica, decl-pregunta-terminacion, decl-nor\"\n}",
+      "latenciaMs": 188849
+    },
+    {
+      "casoId": "duda-z",
+      "raw": "{\n\"hayError\": null,\n\"euskeraText\": \"Ez da [ezta] esaten, ez naiz [eznaiz] esaten.\",\n\"translation\": \"No es, no soy\",\n\"correction\": \"La z de ez se junta con la consonante del verbo y cambia el sonido.\",\n\"reglaId\": \"pron-ez-verbo\"\n}",
+      "latenciaMs": 157236
+    },
+    {
+      "casoId": "duda-bere-haren",
+      "raw": "{\n  \"hayError\": null,\n  \"euskeraText\": \"Mirenek bere liburua hartu du, eta haren liburua hartu du gero.\",\n  \"translation\": \"Miren ha cogido su libro y luego el libro de otra persona.\",\n  \"correction\": \"En negativas se usa ezer, no zerbait.\",\n  \"reglaId\": \"pronom-bere-haren\"\n}",
+      "latenciaMs": 141291
+    }
+  ]
+}

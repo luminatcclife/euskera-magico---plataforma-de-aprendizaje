@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "titulo": "Base de conocimientos de euskera batua",
+  "actualizado": "2026-11-17",
+  "estado": "Redactada con asistencia de IA. Datos bibliográficos comprobados; contenido lingüístico pendiente de revisión por un especialista.",
+  "capas": [
+    { "id": "esencial", "titulo": "Capa 1 · Lo esencial", "niveles": ["A1", "A2"] },
+    { "id": "norma", "titulo": "Capa 2 · La norma", "niveles": ["A2", "B1"] },
+    { "id": "profundizacion", "titulo": "Capa 3 · Profundización", "niveles": ["B2"] },
+    { "id": "ejercicios", "titulo": "Ejercicios", "niveles": ["A1", "A2", "B1", "B2"] },
+    { "id": "soluciones", "titulo": "Soluciones", "niveles": ["A1", "A2", "B1", "B2"] },
+    { "id": "fuentes", "titulo": "Fuentes", "niveles": [] }
+  ],
+  "documentos": [
+    {
+      "id": "kb-00-mapa",
+      "archivo": "00_mapa_del_curso.md",
+      "titulo": "Mapa del curso",
+      "tipo": "apendice",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": [],
+      "temas": ["progresión", "niveles", "plan de estudio"]
+    },
+    {
+      "id": "kb-01-fonetica",
+      "archivo": "01_fonetica_y_pronunciacion.md",
+      "titulo": "Fonética y pronunciación",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B2"],
+      "prerrequisitos": [],
+      "temas": ["vocales", "sibilantes", "africadas", "cambios de sonido", "ez + verbo", "bait-", "pronunciación cuidada", "préstamos"]
+    },
+    {
+      "id": "kb-02-ortografia",
+      "archivo": "02_ortografia.md",
+      "titulo": "Ortografía",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B2"],
+      "prerrequisitos": ["kb-01-fonetica"],
+      "temas": ["alfabeto", "h", "-a orgánica", "mayúsculas", "puntuación", "números", "fecha", "hora", "guion", "abreviaturas", "topónimos", "siglas"]
+    },
+    {
+      "id": "kb-03-formacion-palabras",
+      "archivo": "03_formacion_de_palabras.md",
+      "titulo": "Formación de palabras",
+      "tipo": "capitulo",
+      "niveles": ["A2", "B1", "B2"],
+      "prerrequisitos": ["kb-01-fonetica", "kb-02-ortografia"],
+      "temas": ["derivación", "sufijos", "prefijos", "composición", "gentilicios", "verbos con egin", "préstamos"]
+    },
+    {
+      "id": "kb-04-sintagma-nominal",
+      "archivo": "04_sintagma_nominal.md",
+      "titulo": "El sintagma nominal",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-02-ortografia"],
+      "temas": ["artículo", "mugagabe", "partitivo", "adjetivo", "orden", "comparación", "izan y egon", "-ko y -ren"]
+    },
+    {
+      "id": "kb-05-declinacion",
+      "archivo": "05_declinacion.md",
+      "titulo": "La declinación",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-04-sintagma-nominal"],
+      "temas": ["casos", "NOR", "NORK", "NORI", "NOREN", "NOREKIN", "NON", "NORA", "NONDIK", "NONGO", "instrumental", "tablas", "tiempo"]
+    },
+    {
+      "id": "kb-06-pronombres",
+      "archivo": "06_pronombres_y_demostrativos.md",
+      "titulo": "Pronombres y demostrativos",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-05-declinacion"],
+      "temas": ["pronombres personales", "posesivos", "demostrativos", "interrogativos", "indefinidos", "reflexivo", "recíproco", "hika"]
+    },
+    {
+      "id": "kb-07-numerales",
+      "archivo": "07_numerales_y_cuantificadores.md",
+      "titulo": "Numerales y cuantificadores",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1"],
+      "prerrequisitos": ["kb-04-sintagma-nominal"],
+      "temas": ["números", "sistema vigesimal", "ordinales", "hora", "fecha", "edad", "precio", "cuantificadores"]
+    },
+    {
+      "id": "kb-08-verbo",
+      "archivo": "08_el_verbo.md",
+      "titulo": "El verbo",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-05-declinacion", "kb-06-pronombres"],
+      "temas": ["auxiliares", "NOR", "NOR-NORK", "NOR-NORI", "NOR-NORI-NORK", "aspecto", "tiempos", "verbos sintéticos", "imperativo", "condicional", "potencial", "subjuntivo", "perífrasis", "partículas modales"]
+    },
+    {
+      "id": "kb-09-tablas",
+      "archivo": "09_tablas_de_conjugacion.md",
+      "titulo": "Tablas de conjugación",
+      "tipo": "apendice",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-08-verbo"],
+      "temas": ["izan", "ukan", "auxiliares", "verbos sintéticos", "formas no personales"]
+    },
+    {
+      "id": "kb-10-oracion-simple",
+      "archivo": "10_la_oracion_simple.md",
+      "titulo": "La oración simple",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-05-declinacion", "kb-08-verbo"],
+      "temas": ["orden de palabras", "foco", "tema", "negación", "preguntas", "coordinación", "existencia", "exclamación"]
+    },
+    {
+      "id": "kb-11-subordinacion",
+      "archivo": "11_subordinacion.md",
+      "titulo": "Subordinación",
+      "tipo": "capitulo",
+      "niveles": ["A2", "B1", "B2"],
+      "prerrequisitos": ["kb-08-verbo", "kb-10-oracion-simple"],
+      "temas": ["completivas", "relativas", "tiempo", "causa", "finalidad", "condición", "concesión", "modo", "comparación", "consecuencia", "estilo indirecto", "nominalización"]
+    },
+    {
+      "id": "kb-12-posposiciones",
+      "archivo": "12_posposiciones_adverbios_conectores.md",
+      "titulo": "Posposiciones, adverbios y conectores",
+      "tipo": "capitulo",
+      "niveles": ["A2", "B1", "B2"],
+      "prerrequisitos": ["kb-05-declinacion", "kb-10-oracion-simple"],
+      "temas": ["posposiciones", "adverbios", "conectores", "régimen"]
+    },
+    {
+      "id": "kb-13-estilo",
+      "archivo": "13_estilo_y_adecuacion.md",
+      "titulo": "Estilo y adecuación",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-10-oracion-simple"],
+      "temas": ["saludos", "cortesía", "registro", "cartas y correos", "claridad", "errores frecuentes", "dialectos", "calcos"]
+    },
+    {
+      "id": "kb-14-metodo",
+      "archivo": "14_metodo_y_estrategias.md",
+      "titulo": "Método y estrategias de aprendizaje",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": [],
+      "temas": ["fases", "lógica", "mnemotecnia", "palabra clave", "código de colores", "traducción", "dictado", "canciones", "exámenes", "diccionarios", "familias de palabras"]
+    },
+    {
+      "id": "kb-15-esquemas",
+      "archivo": "15_esquemas_logicos.md",
+      "titulo": "Esquemas: la lógica interna del euskera",
+      "tipo": "capitulo",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-05-declinacion", "kb-08-verbo"],
+      "temas": ["esquemas", "piezas del verbo", "piezas de persona", "pasado", "condicional", "número y caso", "subordinadas", "veintenas", "demostrativos"]
+    },
+    {
+      "id": "kb-16-glosario",
+      "archivo": "16_glosario.md",
+      "titulo": "Glosario de términos gramaticales",
+      "tipo": "apendice",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": [],
+      "temas": ["terminología", "casos"]
+    },
+    {
+      "id": "kb-17-bibliografia",
+      "archivo": "17_bibliografia.md",
+      "titulo": "Bibliografía",
+      "tipo": "apendice",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": [],
+      "temas": ["fuentes", "normas", "gramáticas", "libros de estilo"]
+    },
+    {
+      "id": "kb-18-recursos",
+      "archivo": "18_recursos_y_herramientas.md",
+      "titulo": "Recursos y herramientas externas",
+      "tipo": "apendice",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": [],
+      "temas": ["cursos", "portales", "diccionarios", "corpus", "datos de voz", "reconocimiento de voz", "síntesis de voz", "licencias"]
+    },
+    {
+      "id": "kb-19-pronunciacion",
+      "archivo": "19_pronunciacion_y_tecnologia_del_habla.md",
+      "titulo": "Pronunciación y tecnología del habla",
+      "tipo": "apendice",
+      "niveles": ["A1", "A2", "B1", "B2"],
+      "prerrequisitos": ["kb-01-fonetica"],
+      "temas": ["transcripción fonética", "guía de lectura", "diccionario con audio", "reconocimiento de voz", "evaluación de pronunciación", "alineación forzada", "sibilantes", "privacidad"]
+    },
+    {
+      "id": "kb-20-traduccion-examenes",
+      "archivo": "20_traduccion_y_examenes.md",
+      "titulo": "Ejercicios de traducción y exámenes",
+      "tipo": "practica",
+      "niveles": ["A1", "A2"],
+      "prerrequisitos": ["kb-14-metodo"],
+      "temas": ["traducción directa", "traducción inversa", "examen A1", "examen A2"]
+    }
+  ],
+  "datos": [
+    {
+      "archivo": "diccionario_en_red.json",
+      "titulo": "Diccionario en red: familias de palabras",
+      "descripcion": "Raíces con sus derivados, la pieza que forma cada uno, su campo, su transcripción y la sección de la base de donde sale. Incluye el plan del audio."
+    },
+    {
+      "archivo": "reglas/pronunciacion.json",
+      "titulo": "Reglas de pronunciación",
+      "descripcion": "Sonido esperado, con qué se confunde, variantes válidas y pares mínimos. Para el tutor y el evaluador por sonidos."
+    },
+    {
+      "archivo": "reglas/declinacion.json",
+      "titulo": "Reglas de los casos",
+      "descripcion": "Terminación de cada caso, con su color, su esquema y el error típico."
+    },
+    {
+      "archivo": "reglas/verbo.json",
+      "titulo": "Reglas del verbo",
+      "descripcion": "Elección del auxiliar, concordancia con el objeto, formación de los tiempos, pasado, condicional, potencial, perífrasis, partículas y formas sintéticas frecuentes."
+    },
+    {
+      "archivo": "reglas/ortografia.json",
+      "titulo": "Reglas de escritura",
+      "descripcion": "h, mayúsculas, puntuación, cifras, signos, compuestos, préstamos, topónimos y cambios en los sufijos."
+    },
+    {
+      "archivo": "reglas/pronombres.json",
+      "titulo": "Reglas de pronombres",
+      "descripcion": "Personales, demostrativos, interrogativos, indefinidos y posesivos."
+    },
+    {
+      "archivo": "reglas/numerales.json",
+      "titulo": "Reglas de los números",
+      "descripcion": "Veintenas, posición, artículo, ordinales, hora, fecha, distributivos y cuantificadores."
+    },
+    {
+      "archivo": "reglas/oracion.json",
+      "titulo": "Reglas de la oración simple",
+      "descripcion": "Orden, foco, negación, preguntas, coordinación y existencia."
+    },
+    {
+      "archivo": "reglas/subordinacion.json",
+      "titulo": "Reglas de las subordinadas",
+      "descripcion": "Marcas -(e)la, -(e)lako, -(e)nean, -t(z)eko, ba-, -(e)nik y relativas."
+    },
+    {
+      "archivo": "reglas/sintagma.json",
+      "titulo": "Reglas del sintagma nominal",
+      "descripcion": "Artículo, orden del grupo, atributo, izan y egon, comparación y mugagabe."
+    },
+    {
+      "archivo": "reglas/posposiciones.json",
+      "titulo": "Reglas de las posposiciones",
+      "descripcion": "Dónde van, qué caso piden y cómo cambian."
+    },
+    {
+      "archivo": "reglas/formacion.json",
+      "titulo": "Reglas de formación de palabras",
+      "descripcion": "Sufijos frecuentes y verbos con egin."
+    },
+    {
+      "archivo": "reglas/estilo.json",
+      "titulo": "Reglas de estilo y adecuación",
+      "descripcion": "Saludos, peticiones corteses, cartas, tratamientos, registros, hika, rasgos dialectales y recomendaciones de estilo."
+    }
+  ],
+  "codigoDeColores": [
+    { "papel": "NORK", "significado": "quien actúa", "color": "verde", "hex": "#2D5D46" },
+    { "papel": "NORI", "significado": "a quién", "color": "ocre", "hex": "#D9822B" },
+    { "papel": "NOR", "significado": "qué o quién", "color": "azul", "hex": "#2B6CB0" },
+    { "papel": "verbo", "significado": "verbo", "color": "rojo", "hex": "#C04A38" }
+  ]
+}

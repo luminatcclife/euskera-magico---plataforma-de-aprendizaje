@@ -1,0 +1,23 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Ajustes locales de Claude (permisos de este equipo)
+.claude/settings.local.json
+
+# Copias comprimidas del proyecto
+*.zip
+
+# Capturas temporales de AI Studio (el documento de alcance sí se versiona)
+.aistudio/**/.tempmediaStorage/
+
+# Python (guion del audio del diccionario)
+__pycache__/
+*.pyc
+.venv/
+venv*/

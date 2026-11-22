@@ -1,0 +1,143 @@
+{
+  "nombre": "gemma-kimu-9b",
+  "modelo": "orai-nlp/Gemma-Kimu-9b-it",
+  "condicion": "sin-reglas",
+  "fecha": "2026-11-21T15:06:18.065Z",
+  "respuestas": [
+    {
+      "casoId": "error-decl-nor",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Mirenek etorri da\", \"translation\": \"Mirenek ha llegado\", \"correction\": \"El verbo 'etorri' se conjugue en el presente indicativo con el pronombre 'Mirenek' como sujeto\", \"reglaId\": null}\n```",
+      "latenciaMs": 113767
+    },
+    {
+      "casoId": "error-decl-nork",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Miren liburua erosi du\", \"translation\": \"Miren ha comprado el libro\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 105010
+    },
+    {
+      "casoId": "error-decl-nori",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ni kafe gustatzen zait\", \"translation\": \"A mí me gusta el café\", \"correction\": \"El verbo 'gustatu' requiere el pronombre 'me' antes de la forma verbal. \", \"reglaId\": null}\n```",
+      "latenciaMs": 102984
+    },
+    {
+      "casoId": "error-decl-nora",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Bilbon noa\", \"translation\": \"Bilbao voy\", \"correction\": \"El verbo 'joan' se conjugue con 'noa' en presente singular\", \"reglaId\": null}\n``` \n",
+      "latenciaMs": 99017
+    },
+    {
+      "casoId": "error-decl-mugagabe-numeral",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Bi liburuak erosi ditut.\", \"translation\": \"He comprado los dos libros.\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 96812
+    },
+    {
+      "casoId": "error-decl-partitivo",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Ez dut dirua.\", \"translation\": \"No tengo dinero.\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 92345
+    },
+    {
+      "casoId": "error-num-hora-en-punto",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Zer ordua da?\", \"translation\": \"Qué hora es?\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 98805
+    },
+    {
+      "casoId": "error-orac-interrogativo-pegado",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Zer Mirenek erosi du?\", \"translation\": \"Qué ha comprado Mirene?\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 93494
+    },
+    {
+      "casoId": "error-orac-ere-detras",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ere ni joango naiz\", \"translation\": \"También yo voy\", \"correction\": \"La forma correcta en euskera batua es 'Ere ni ere joango naiz'. Se necesita el adverbio 'ere' antes del pronombre personal 'ni'.\", \"reglaId\": null}\n```",
+      "latenciaMs": 106764
+    },
+    {
+      "casoId": "error-orto-porcentaje",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"ehuneko hogeita bost\", \"translation\": \"veinticinco por ciento\", \"correction\": \"En euskera batua se usa 'ehuneko' para indicar porcentaje.\", \"reglaId\": null}\n```",
+      "latenciaMs": 103394
+    },
+    {
+      "casoId": "error-orto-a-organica-compuestos",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"hezkuntza alorra\", \"translation\": \"el área de la educación\", \"correction\": \"El término 'alorra' es una forma correcta en euskera batua, pero se prefiere 'alor' en este contexto.\", \"reglaId\": null}\n```",
+      "latenciaMs": 110333
+    },
+    {
+      "casoId": "error-orto-a-organica",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"gauza bat\", \"translation\": \"una cosa\", \"correction\": \"El plural de 'gauza' es 'gauzak'. \", \"reglaId\": null}\n``` \n",
+      "latenciaMs": 95007
+    },
+    {
+      "casoId": "error-pospo-dativo",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"horren gainean\", \"translation\": \"sobre eso\", \"correction\": \"La forma correcta en euskera batua es 'horren gainean'. \", \"reglaId\": null}\n```",
+      "latenciaMs": 106996
+    },
+    {
+      "casoId": "error-pospo-zehar-non",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"urtearen zehar\", \"translation\": \"a lo largo del año\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 122621
+    },
+    {
+      "casoId": "error-pospo-gain-instrumental",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"horren gain\", \"translation\": \"sobre eso\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 85650
+    },
+    {
+      "casoId": "error-pronom-indefinidos-negacion",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ez dut ezer ikusi.\", \"translation\": \"No he visto nada.\", \"correction\": \"El verbo 'ikusi' requiere el objeto 'ezer' en la forma negativa.\", \"reglaId\": null}\n```",
+      "latenciaMs": 107711
+    },
+    {
+      "casoId": "error-sub-enik-negado",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Ez dut uste etorriko denik.\", \"translation\": \"No creo que venga.\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 95155
+    },
+    {
+      "casoId": "error-verbo-objeto-plural",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Nik liburuak erosi dut\", \"translation\": \"Yo he comprado libros\", \"correction\": \"El verbo 'erosi' se usa en el presente perfecto con el pronombre 'dut'. El estudiante ha utilizado la forma incorrecta 'dut' en lugar de 'nuen'.\", \"reglaId\": null}\n```",
+      "latenciaMs": 105450
+    },
+    {
+      "casoId": "error-verbo-gustatu",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Kafea gustatzen z<h1>me/zuri/hari</h1>\", \"translation\": \"Me gusta el café\", \"correction\": \"El verbo 'gustatu' requiere un complemento directo. En este caso, se necesita un pronombre de segunda persona singular (me, zu, hari) para completar la oración correctamente.\", \"reglaId\": null}\n```",
+      "latenciaMs": 113045
+    },
+    {
+      "casoId": "error-verbo-imperativo-sintetico",
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"eman diguzu\", \"translation\": \"nos das\", \"correction\": \"La forma correcta en euskera batua es 'eman diguzu'. \", \"reglaId\": null}\n``` \n",
+      "latenciaMs": 106120
+    },
+    {
+      "casoId": "error-verbo-ari-izan",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Nik irakurtzen ari dut.\", \"translation\": \"Yo estoy leyendo.\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 106463
+    },
+    {
+      "casoId": "correcta-izan-lugar",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Etxean naiz\", \"translation\": \"Estoy en casa\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 132015
+    },
+    {
+      "casoId": "correcta-atributo",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Irakaslea naiz\", \"translation\": \"Soy profesora\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 142956
+    },
+    {
+      "casoId": "correcta-numero-articulo",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"bi lagunak\", \"translation\": \"dos amigos\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 126657
+    },
+    {
+      "casoId": "duda-terminacion",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Hiztegietan begiratu behar da\", \"translation\": \"Se debe consultar en los diccionarios\", \"correction\": \"Es importante consultar los diccionarios para saber la terminación correcta de cada palabra\", \"reglaId\": null}\n```",
+      "latenciaMs": 122182
+    },
+    {
+      "casoId": "duda-z",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"La z en euskera se pronuncia como en castellano.\", \"translation\": \"La z en euskera se pronuncia como en castellano.\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 109519
+    },
+    {
+      "casoId": "duda-bere-haren",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Bere etxean bizi da; haren autoa gorria da.\", \"translation\": \"Vive en su casa; su coche es rojo.\", \"correction\": \"Bere se refiere a algo que pertenece a alguien, y haren a alguien o algo que pertenece a alguien.\", \"reglaId\": null}\n```",
+      "latenciaMs": 119790
+    }
+  ]
+}

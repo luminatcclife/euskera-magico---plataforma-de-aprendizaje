@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "dominio": "subordinacion",
+  "descripcion": "Reglas de las subordinadas: las marcas que se añaden al verbo y dónde va la oración.",
+  "estado": "Extraído de la base el 17-11-2026. Pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "sub-ela-que",
+      "titulo": "-(e)la: «que»",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["completivas", "que", "-la"],
+      "regla": "Para decir «que» tras verbos de decir, creer o saber, el verbo de la subordinada lleva -(e)la: dela, duela, naizela.",
+      "ejemplos": [
+        { "eu": "Mirenek esan du bihar etorriko dela.", "es": "Miren ha dicho que vendrá mañana." },
+        { "eu": "Uste dut etorriko dela.", "es": "Creo que vendrá." }
+      ],
+      "anclaVisual": { "esquema": "Esquema 9 · Una base, muchas subordinadas" },
+      "fuentes": [
+        { "documento": "kb-11-subordinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-11-subordinacion", "seccion": "Completivas: «que»" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sub-elako-porque",
+      "titulo": "-(e)lako: «porque»",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["causa", "porque", "-lako"],
+      "regla": "-(e)lako es «porque». Responde a Zergatik…?",
+      "ejemplos": [{ "eu": "Ez naiz etorri, gaixorik nagoelako.", "es": "No he venido porque estoy enfermo." }],
+      "anclaVisual": { "esquema": "Esquema 9 · Una base, muchas subordinadas" },
+      "fuentes": [
+        { "documento": "kb-11-subordinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-11-subordinacion", "seccion": "Causa" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sub-enean-cuando",
+      "titulo": "-(e)nean: «cuando»",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["tiempo", "cuando", "-nean"],
+      "regla": "-(e)nean es «cuando».",
+      "ejemplos": [{ "eu": "Etxera iristen naizenean, deituko dizut.", "es": "Cuando llegue a casa, te llamaré." }],
+      "anclaVisual": { "esquema": "Esquema 9 · Una base, muchas subordinadas" },
+      "fuentes": [{ "documento": "kb-11-subordinacion", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sub-tzeko-para",
+      "titulo": "-t(z)eko: «para»",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["finalidad", "para", "-tzeko"],
+      "regla": "-t(z)eko es «para»: erosi → erosteko. Con verbos de movimiento se usa también -t(z)era: Ogia erostera noa.",
+      "ejemplos": [
+        { "eu": "Ogia erosteko joan naiz.", "es": "He ido a comprar pan." },
+        { "eu": "Euskara ikasteko etorri naiz.", "es": "He venido a aprender euskera." }
+      ],
+      "fuentes": [
+        { "documento": "kb-11-subordinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-11-subordinacion", "seccion": "Finalidad" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sub-ba-si",
+      "titulo": "ba-: «si»",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["condicion", "si", "ba-"],
+      "regla": "La condición se marca con ba- delante del auxiliar o del verbo: badu, baduzu.",
+      "ejemplos": [
+        { "eu": "Euria egiten badu, etxean geratuko naiz.", "es": "Si llueve, me quedaré en casa." },
+        { "eu": "Nahi baduzu, etorri.", "es": "Si quieres, ven." }
+      ],
+      "fuentes": [
+        { "documento": "kb-11-subordinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-11-subordinacion", "seccion": "Condición" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sub-cambios-sufijo",
+      "titulo": "Cambios del verbo al añadir -la o -n",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["sub-ela-que"],
+      "etiquetas": ["subordinadas", "sufijos", "cambios"],
+      "regla": "Al añadir -la o -n al verbo, la -t final pasa a -da- (dut → dudala), la -a final pasa a -e- (da → dela) y tras consonante se añade -e- (naiz → naizela).",
+      "ejemplos": [
+        { "eu": "dudala", "es": "dut + -la" },
+        { "eu": "dela", "es": "da + -la" },
+        { "eu": "naizela", "es": "naiz + -la" }
+      ],
+      "fuentes": [{ "documento": "kb-11-subordinacion", "seccion": "Cambios al añadir el sufijo" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sub-enik-negado",
+      "titulo": "Tras un verbo negado, -(e)nik",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["sub-ela-que", "orac-negacion"],
+      "etiquetas": ["completivas", "negacion", "-nik"],
+      "regla": "Si el verbo principal está negado, la subordinada lleva -(e)nik en lugar de -(e)la.",
+      "ejemplos": [{ "eu": "Ez dut uste etorriko denik.", "es": "No creo que venga." }],
+      "errorTipico": {
+        "incorrecto": "Ez dut uste etorriko dela.",
+        "correcto": "Ez dut uste etorriko denik.",
+        "explicacion": "Con el verbo principal negado, es preferible -(e)nik."
+      },
+      "fuentes": [
+        { "documento": "kb-11-subordinacion", "seccion": "Completivas: «que»" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sub-relativa-en",
+      "titulo": "La relativa: -(e)n y delante del nombre",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["sub-cambios-sufijo"],
+      "etiquetas": ["relativas", "-n", "orden"],
+      "regla": "En la relativa, el verbo lleva -(e)n y toda la oración va delante del nombre.",
+      "porque": "Es al revés que en castellano: primero lo que se dice del nombre, después el nombre.",
+      "ejemplos": [
+        { "eu": "Etorri den gizona nire aita da.", "es": "El hombre que ha venido es mi padre." },
+        { "eu": "Bilbon bizi den laguna bihar etorriko da.", "es": "El amigo que vive en Bilbao vendrá mañana." }
+      ],
+      "fuentes": [{ "documento": "kb-11-subordinacion", "seccion": "Relativas" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

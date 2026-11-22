@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "dominio": "ortografia",
+  "descripcion": "Reglas de escritura para el tutor y para la corrección de deberes: h, mayúsculas, puntuación, cifras, signos, compuestos, préstamos, topónimos y cambios en los sufijos.",
+  "estado": "Extraído de la base el 17-11-2026 y ampliado el 21-11-2026. Las reglas «verificado» se contrastaron con las normas 25 y 203 de Euskaltzaindia; el resto queda pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "orto-porcentaje",
+      "titulo": "Porcentaje: el signo delante, con espacio",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["numeros", "porcentaje", "ortotipografia"],
+      "regla": "El signo % va delante del número y separado por un espacio: % 20. Mejor un espacio que no se parta al cambiar de línea.",
+      "porque": "Se escribe en el mismo orden en que se lee: ehuneko hogei. Con el signo, el número va siempre en cifras.",
+      "ejemplos": [{ "eu": "% 20", "es": "20 %" }],
+      "errorTipico": {
+        "incorrecto": "%25",
+        "correcto": "% 25",
+        "explicacion": "Entre el signo y la cifra va un espacio."
+      },
+      "fuentes": [
+        { "documento": "kb-02-ortografia", "seccion": "Números, horas y fechas" },
+        { "documento": "kb-07-numerales", "seccion": "Decimales, medidas y símbolos", "norma": "[Arauak] norma 203, §7.1" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "orto-a-organica-compuestos",
+      "titulo": "La -a final en los compuestos",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["orto-a-organica"],
+      "etiquetas": ["compuestos", "a organica", "formacion de palabras"],
+      "regla": "En los compuestos nuevos, la palabra conserva su -a: eskola liburua. Solo pueden perderla las palabras en -ia y estas seis: eliza, burdina, hizkuntza, kultura, natura, literatura.",
+      "porque": "Si la -a cae, el compuesto se escribe separado y sin guion: kultur etxea. Si se conserva, puede ir separado o con guion.",
+      "ejemplos": [
+        { "eu": "eskola liburua", "es": "el libro escolar" },
+        { "eu": "kultur etxea", "es": "la casa de cultura" },
+        { "eu": "biologi azterketa", "es": "el examen de biología" }
+      ],
+      "errorTipico": {
+        "incorrecto": "hezkuntz alorra",
+        "correcto": "hezkuntza alorra",
+        "explicacion": "hezkuntza no es una de las seis excepciones: conserva la -a."
+      },
+      "fuentes": [
+        { "documento": "kb-03-formacion-palabras", "seccion": "La -a final en los compuestos nuevos", "norma": "[Arauak] norma 25, §I.3" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "orto-t-k-tras-n-l",
+      "titulo": "Tras n y l: -tik pasa a -dik, -ko pasa a -go",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-nondik", "decl-nongo"],
+      "etiquetas": ["sufijos", "cambios de sonido", "NONDIK", "NONGO"],
+      "regla": "Después de n o l, la t y la k iniciales de varios sufijos pasan a d y g: Irundik, Irungo.",
+      "ejemplos": [
+        { "eu": "Irundik", "es": "desde Irún" },
+        { "eu": "Irungo", "es": "de Irún" },
+        { "eu": "Madrildik", "es": "desde Madrid" }
+      ],
+      "fuentes": [{ "documento": "kb-01-fonetica", "seccion": "Cambios tras n y l" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-a-organica",
+      "titulo": "La -a de la palabra no se quita",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["sint-articulo-final"],
+      "etiquetas": ["a organica", "articulo", "mugagabe"],
+      "regla": "En algunas palabras la -a final es parte de la palabra, no el artículo, y se conserva al declinar: neska bat, bi gauza, alaba / alabak / alabaren.",
+      "porque": "Para saberlo, quita el artículo (con bat, con un número o con zein): si la -a se queda (neska bat), es de la palabra; si se va (etxe bat), era el artículo.",
+      "comprobar": "⚠ comprobar: EGLU I (págs. 426-428) lo confirma para la declinación (alaba, neska, ama, anaia, arreba…). No he comprobado la formación de palabras, donde la -a final puede perderse al derivar o componer.",
+      "ejemplos": [
+        { "eu": "neska bat", "es": "una chica" },
+        { "eu": "bi gauza", "es": "dos cosas" },
+        { "eu": "zein hizkuntza?", "es": "¿qué lengua?" }
+      ],
+      "errorTipico": {
+        "incorrecto": "gauz bat",
+        "correcto": "gauza bat",
+        "explicacion": "La -a es de la palabra: no se quita."
+      },
+      "fuentes": [
+        { "documento": "kb-02-ortografia", "seccion": "La -a orgánica", "norma": "[EGLU] I, págs. 426-428 (modelo de declinación de alaba); Euskal Gramatika Laburra (1993), pág. 516" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-signos-final",
+      "titulo": "Sin tildes; ? y ! solo al final",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["signos", "interrogacion", "exclamacion", "tildes"],
+      "regla": "En euskera no hay tildes, y los signos de interrogación y exclamación solo se ponen al final.",
+      "porque": "No existe el signo de apertura: se escribe Zer moduz?, no ¿Zer moduz?.",
+      "ejemplos": [
+        { "eu": "Zer moduz?", "es": "¿Qué tal?" },
+        { "eu": "Kaixo!", "es": "¡Hola!" }
+      ],
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-minuscula-dias-lenguas",
+      "titulo": "Días, meses, lenguas y gentilicios, en minúscula",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["minusculas", "dias", "meses", "lenguas", "gentilicios"],
+      "regla": "Los días, los meses, las lenguas y los gentilicios van en minúscula: astelehena, urtarrila, euskara, bilbotarra.",
+      "porque": "Error frecuente: Gaur Astelehena da eta Urtarrilean gaude. Lo correcto es Gaur astelehena da eta urtarrilean gaude.",
+      "ejemplos": [
+        { "eu": "astelehena", "es": "lunes" },
+        { "eu": "urtarrila", "es": "enero" },
+        { "eu": "euskara", "es": "euskera" },
+        { "eu": "bilbotarra", "es": "bilbaíno" }
+      ],
+      "fuentes": [
+        { "documento": "kb-02-ortografia", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-02-ortografia", "seccion": "Mayúsculas" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-mayuscula-nombres-propios",
+      "titulo": "Mayúscula en nombres propios e instituciones; minúscula en cargos",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["orto-minuscula-dias-lenguas"],
+      "etiquetas": ["mayusculas", "instituciones", "cargos", "toponimos"],
+      "regla": "Llevan mayúscula los nombres de persona y de lugar, las instituciones, las fiestas y las épocas históricas. Van en minúscula los cargos y tratamientos (lehendakaria, jauna) y el nombre genérico de los topónimos (Gorbeia mendia).",
+      "porque": "Una institución va con mayúscula: Eusko Jaurlaritza, no eusko jaurlaritza. En los títulos de obras, solo la primera palabra y los nombres propios: Harri eta herri.",
+      "ejemplos": [
+        { "eu": "Eusko Jaurlaritza", "es": "Gobierno Vasco" },
+        { "eu": "Gabonak", "es": "Navidad" },
+        { "eu": "lehendakaria", "es": "el lehendakari" },
+        { "eu": "Gorbeia mendia", "es": "el monte Gorbea" }
+      ],
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "Mayúsculas" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-h-sin-regla",
+      "titulo": "La h se aprende con cada palabra",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["pron-h"],
+      "etiquetas": ["h", "ortografia", "diccionario"],
+      "regla": "No hay una regla general para deducir la h: se aprende con cada palabra y, ante la duda, se consulta el diccionario de Euskaltzaindia [EH]. Hay criterios: demostrativos (hau, hori), adverbios (hemen, han), numerales (hiru, hamar, hogei), formas de hi (haiz, hadi) y préstamos (higiene); y entre vocales (nahi, aho, bihotz). Tras consonante es excepcional: algunas palabras del norte (alha) y préstamos recientes (deshidratazio, inhibizio).",
+      "porque": "En el sur la h no suena, así que hay que fijarse en cómo se escribe. Llevan h, por ejemplo, hau, hori, hura, hemen, bihar y nahi; no la llevan etxe, ume, ur, ama ni ordu. En los compuestos, consonante + h pierde la h (oinarri, onartu), salvo si se escribe con guion (behaztopa-harri).",
+      "ejemplos": [
+        { "eu": "hau, hori, hura", "es": "este, ese, aquel" },
+        { "eu": "bihar", "es": "mañana" },
+        { "eu": "etxe", "es": "casa (sin h)" },
+        { "eu": "urte", "es": "año (sin h)" },
+        { "eu": "deshidratazio", "es": "deshidratación (h tras consonante, préstamo)" },
+        { "eu": "oinarri", "es": "base (en el compuesto pierde la h)" }
+      ],
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "La h", "norma": "[EBE] «h letra (hatxe)»; Euskera XXIV (1979), págs. 659-695; arau 184 y 87; 202. araua, §2.1.1.1.5" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-h-parejas",
+      "titulo": "La h distingue palabras: hura / ura",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["orto-h-sin-regla"],
+      "etiquetas": ["h", "pares", "hura", "ura"],
+      "regla": "Algunas palabras solo se distinguen por la h: hura (aquel) y ura (el agua), hari (hilo; a aquel) y ari, hala (así) y ala (o), ahal (poder) y al (partícula de pregunta).",
+      "porque": "Como en el sur la h no suena, al oírlas decide el contexto; al escribirlas, la h es la única diferencia.",
+      "ejemplos": [
+        { "eu": "hura", "es": "aquel" },
+        { "eu": "ura", "es": "el agua" },
+        { "eu": "hala", "es": "así" },
+        { "eu": "ala", "es": "o (en preguntas)" }
+      ],
+      "anclaVisual": { "mnemotecnia": "hura, «aquel», lleva h como hau, hori y han." },
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "La h" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-np-nb",
+      "titulo": "Ante p y b, n",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["n", "m", "np", "nb"],
+      "regla": "Delante de p y de b se escribe n, no m: kanpo, denbora, zenbat.",
+      "porque": "También en los préstamos: inportante, konpondu, enpresa.",
+      "ejemplos": [
+        { "eu": "kanpo", "es": "fuera" },
+        { "eu": "denbora", "es": "tiempo" },
+        { "eu": "zenbat", "es": "cuánto" },
+        { "eu": "inportante", "es": "importante" }
+      ],
+      "anclaVisual": { "mnemotecnia": "Ante p y b, siempre n." },
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "np, nb" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-b-v",
+      "titulo": "b en las palabras vascas y en los préstamos",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["b", "v", "prestamos"],
+      "regla": "Las palabras vascas y los préstamos adaptados se escriben con b: bizi, telebista, bisita. La v queda para los nombres propios de otras lenguas.",
+      "ejemplos": [
+        { "eu": "telebista", "es": "televisión" },
+        { "eu": "bisita", "es": "visita" },
+        { "eu": "berri", "es": "nuevo" }
+      ],
+      "fuentes": [
+        { "documento": "kb-02-ortografia", "seccion": "b y v" },
+        { "documento": "kb-02-ortografia", "seccion": "Capa 1 · Lo esencial" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-r-final",
+      "titulo": "Una sola r al final; con sufijo, la fuerte se duplica",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["sint-articulo-final"],
+      "etiquetas": ["r", "rr", "sufijos"],
+      "regla": "A final de palabra se escribe siempre una sola r. Al añadir un sufijo con vocal, la r fuerte se duplica (lur → lurra) y la suave no (ur → ura).",
+      "porque": "Casi todas son fuertes. Las suaves son pocas: ur, zur, paper, plater y algunas más.",
+      "ejemplos": [
+        { "eu": "lurra", "es": "la tierra" },
+        { "eu": "txakurra", "es": "el perro" },
+        { "eu": "ura", "es": "el agua" },
+        { "eu": "papera", "es": "el papel" }
+      ],
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "r y rr" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-coma",
+      "titulo": "La coma: vocativo, enumeraciones, conectores y baina",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["puntuacion", "coma", "vocativo", "baina"],
+      "regla": "La coma separa el vocativo, los elementos de una enumeración y los conectores (Hala ere, Beraz), y va delante de baina. No se pone entre el sujeto y el verbo.",
+      "porque": "El vocativo va separado por una coma: Kaixo, Miren!, no Kaixo Miren.",
+      "ejemplos": [
+        { "eu": "Kaixo, Miren!", "es": "¡Hola, Miren!" },
+        { "eu": "Nekatuta nago, baina joango naiz", "es": "Estoy cansado, pero iré" }
+      ],
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "Puntuación" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-guion-parejas",
+      "titulo": "Guion en las parejas y en las repeticiones",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["guion", "compuestos", "parejas", "repeticiones"],
+      "regla": "Llevan guion las repeticiones y reduplicaciones (gorri-gorria, apurka-apurka, poliki-poliki, bor-bor, handi-mandi) y las parejas de elementos coordinados (seme-alabak, zuri-gorri, han-hemen, joan-etorri). Excepción: las reduplicaciones ya lexicalizadas como nombre se escriben juntas (zirimiri, dardara, zurrumurru).",
+      "porque": "En los demás compuestos de nombre + nombre vale el guion o la separación: liburu-denda o liburu denda. Con adjetivo, junto o con guion: sudurluze / sudur-luze. Van juntos los que el diccionario da juntos: euskaltegi, udaletxe.",
+      "ejemplos": [
+        { "eu": "seme-alabak", "es": "hijos e hijas" },
+        { "eu": "joan-etorri", "es": "ida y vuelta" },
+        { "eu": "poliki-poliki", "es": "despacito" },
+        { "eu": "zirimiri", "es": "llovizna (reduplicación lexicalizada: junto)" }
+      ],
+      "fuentes": [
+        { "documento": "kb-02-ortografia", "seccion": "El guion", "norma": "Euskaltzaindia, 25. araua (1995), II.2; 202. araua, §2.1.2.2.1 y nota 50" },
+        { "documento": "kb-13-estilo", "seccion": "Hablar de personas" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-ordinal-punto",
+      "titulo": "Ordinal en cifras: un punto en lugar de -garren",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["num-ordinales"],
+      "etiquetas": ["ordinales", "cifras", "punto"],
+      "regla": "Si el ordinal se escribe en cifras, no se escribe -garren: se pone un punto detrás del número. 3. solairua se lee hirugarren solairua.",
+      "porque": "El punto hace de -garren, también con números romanos: XXI. mendea se lee hogeita batgarren mendea.",
+      "ejemplos": [
+        { "eu": "2. solairua", "es": "el 2.º piso" },
+        { "eu": "XXI. mendea", "es": "el siglo XXI" }
+      ],
+      "anclaVisual": { "mnemotecnia": "El punto se lee -garren." },
+      "fuentes": [
+        { "documento": "kb-02-ortografia", "seccion": "Números, horas y fechas" },
+        { "documento": "kb-07-numerales", "seccion": "Ordinales", "norma": "[Arauak] norma 203, §5" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "orto-cifra-caso",
+      "titulo": "Cifra + caso: pegado, sin guion, según se lee",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-non", "decl-e-epentetica"],
+      "etiquetas": ["cifras", "casos", "fecha", "hora"],
+      "regla": "Las cifras llevan la terminación del caso pegada, sin guion, y la eligen según cómo se leen: 1ean (batean), 2an (bian), 11n (hamaikan), 2026an.",
+      "porque": "Manda la palabra que se lee: bat acaba en consonante y toma -ean; hamaika acaba en -a y toma solo -n.",
+      "ejemplos": [
+        { "eu": "2026an", "es": "en 2026" },
+        { "eu": "1ean", "es": "el día 1 (se lee batean)" },
+        { "eu": "11n", "es": "el día 11 (se lee hamaikan)" },
+        { "eu": "10:30ean", "es": "a las 10:30" }
+      ],
+      "fuentes": [
+        { "documento": "kb-02-ortografia", "seccion": "Números, horas y fechas", "norma": "[Arauak] norma 203, §12.1" },
+        { "documento": "kb-07-numerales", "seccion": "La fecha" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "orto-siglas-sin-guion",
+      "titulo": "Siglas y nombres extranjeros: la terminación, directa",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["orto-cifra-caso"],
+      "etiquetas": ["siglas", "nombres extranjeros", "casos"],
+      "regla": "Las siglas y los nombres de otras lenguas reciben la terminación directamente, sin guion y sin cambiar el nombre: EHUn, NBEren, Shakespeareren.",
+      "porque": "Las siglas se escriben sin puntos: EHU, NBE.",
+      "ejemplos": [
+        { "eu": "EHUn", "es": "en la UPV/EHU" },
+        { "eu": "EHUko", "es": "de la UPV/EHU" },
+        { "eu": "NBEren", "es": "de la ONU" },
+        { "eu": "Shakespeareren", "es": "de Shakespeare" }
+      ],
+      "fuentes": [
+        { "documento": "kb-02-ortografia", "seccion": "Siglas y nombres extranjeros" },
+        { "documento": "kb-13-estilo", "seccion": "Ortotipografía" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-prestamos",
+      "titulo": "Préstamos: -zio, es-, -st-, -ia",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["orto-b-v"],
+      "etiquetas": ["prestamos", "adaptacion", "-zio"],
+      "regla": "Al adaptar préstamos, -ción y -sión pasan a -zio y -sio (nazio, pasio); ex- ante consonante, a es- (esperientzia); -xt-, a -st- (testu); -ía, a -ia, sin tilde (filosofia).",
+      "porque": "La x entre vocales se conserva: taxi, existitu.",
+      "ejemplos": [
+        { "eu": "nazio", "es": "nación" },
+        { "eu": "esperientzia", "es": "experiencia" },
+        { "eu": "testu", "es": "texto" },
+        { "eu": "filosofia", "es": "filosofía" }
+      ],
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "Préstamos: puntos difíciles" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orto-toponimos",
+      "titulo": "Topónimos: sin artículo, y la -a según el nombre",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["decl-non", "decl-nora", "orto-a-organica", "orto-t-k-tras-n-l"],
+      "etiquetas": ["toponimos", "casos", "a organica"],
+      "regla": "Los nombres de lugar no llevan artículo. Si acaban en consonante, toman -en en NON y -era en NORA: Gasteizen, Gasteizera. En Iruñea y Bizkaia la -a final es artículo y cae ante -ra, -tik y -ko (Bizkaira); en Donostia y Gipuzkoa es del nombre y se conserva (Gipuzkoako).",
+      "porque": "Hay que aprenderlo con cada topónimo; Euskaltzaindia publica la lista en su nomenclátor.",
+      "ejemplos": [
+        { "eu": "Gasteizen", "es": "en Vitoria-Gasteiz" },
+        { "eu": "Irundik", "es": "desde Irún" },
+        { "eu": "Bizkaira", "es": "a Bizkaia" },
+        { "eu": "Gipuzkoako", "es": "de Gipuzkoa" }
+      ],
+      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "Topónimos: cómo se declinan" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

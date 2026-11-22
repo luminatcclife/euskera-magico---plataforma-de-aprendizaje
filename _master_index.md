@@ -1,0 +1,245 @@
+# Índice maestro · Euskera mágico
+
+Actualizado: 22-11-2026
+
+## Estado actual
+
+> Base de conocimientos de euskera batua, de A1 a B2, en `base_conocimiento/`: 21 capítulos por capas, `indice.json`, 162 reglas en JSON (`reglas/`, 12 dominios; 23 contrastadas con la norma y 1 con «⚠ comprobar»), y un diccionario en red de 24 familias y 117 palabras con transcripción AFI y fuente (lo que la base no recoge, contrastado en [EH], Elhuyar, OEH y EBE); 5 piezas llevan «⚠ comprobar». Tienen test propio. El audio del diccionario está generado (117 archivos, voz Maider de Pocket TTS, CC BY 4.0), pero falta escucharlo.
+> La aplicación todavía no consulta las reglas. La interfaz está en espera de wireframes.
+> Tutor: terminada la prueba automática de los tres modelos abiertos. Con reglas: Gemma-Kimu-9B 87 %, Latxa-Qwen3.5-4B (Q4_K_M) 84 % y Latxa-Llama-8B 82 % (cada caso vale unos 4 puntos). Faltan la revisión manual y la elección.
+
+*(Estas líneas son las que se pegan en la plantilla al empezar una sesión).*
+
+## Siguiente paso propuesto
+
+**Elegir el modelo del tutor.** La prueba automática de los tres candidatos está terminada (21-11-2026). Tabla completa en [informe.md](evaluacion/tutor/informe.md).
+
+1. **Revisión manual** en `evaluacion/tutor/revision_humana.csv`: rellenar `correcta_s_n`, `inventa_s_n` y `tono_1a3`.
+   - Se puede volver a puntuar sin perder lo rellenado. Si una respuesta cambia, su revisión vieja pasa a `revision_humana_descartada.csv`.
+   - Con una hoja de cálculo, guardar como «CSV UTF-8» y sin tocar la fila de cabecera.
+2. **Elegir el modelo.** Lo que hay que sopesar:
+
+   | | Gemma-Kimu-9B | Latxa-Qwen3.5-4B (Q4) | Latxa-Llama-8B |
+   | :--- | :--- | :--- | :--- |
+   | Con reglas | **87 %** | 84 % | 82 % |
+   | Sin reglas | 53 % | 60 % | 57 % |
+   | Frases correctas aceptadas | 2 de 3 (*bi lagunak*: dice que hay error, pero no la cambia) | **3 de 3** | 0 de 3 |
+   | Errores que no corrige | 1 (*Bi liburuak*: lo explica bien, pero no cambia la frase) | 2 | 2 |
+   | Explicaciones inventadas (vistas sin revisión manual) | 2 (`hora-en-punto`; en `imperativo-sintetico` mezcla *gustatu*) | por revisar | 3 |
+   | Respuesta mediana en el Mac de 2012 | 175 s | **75 s** | 137 s |
+   | Tamaño | 5,76 GB | **2,71 GB** | 4,92 GB |
+   | Licencia | Gemma (con restricciones de uso) | **Apache-2.0** | Llama 3.1 Community |
+
+   - La diferencia entre 87 % y 84 % es menos de un caso: no decide por sí sola.
+   - 4 de los fallos de Gemma en «cita la regla» son la regla buena mal escrita (`nora` por `decl-nora`, `gustatu`, `imperativo-sintetico`, `2`). Es el mismo problema que los corchetes de Latxa-Qwen.
+3. **Mejorar las instrucciones y la puntuación:**
+   - quitar los corchetes del id de la regla y aceptar el id abreviado (`nora` por `decl-nora`);
+   - no exigir que cite una regla en las frases correctas;
+   - pedirle que compare la frase con el «error típico» de cada regla;
+   - añadir dos ejemplos resueltos y casos nuevos;
+   - meter *Euria ari du.* como frase correcta en la próxima ronda, y que el mensaje al modelo muestre también el campo `noCorregir` (hoy `renderRule` no lo enseña).
+
+   Después, repetir la prueba con el modelo elegido.
+4. **Conectar el tutor a las reglas:** texto, y voz con Pocket TTS y Whisper/XLS-R.
+
+**Cuando llegue el Mac nuevo:** recompilar llama.cpp para su procesador y volver a descargar el modelo elegido (pedir permiso; comprobar su SHA-256 con la API de Hugging Face).
+
+```bash
+git clone --depth 1 https://github.com/ggml-org/llama.cpp ~/llama.cpp
+```
+
+```bash
+cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --build build -j --target llama-server
+```
+
+- Gemma-Kimu: `https://huggingface.co/itzune/Gemma-Kimu-9b-it-Q4_K_M-GGUF/resolve/main/gemma-kimu-9b-it-q4_k_m.gguf`. Necesita la plantilla `evaluacion/tutor/plantillas/gemma-kimu-chat-template.jinja` (`--jinja --chat-template-file …`): sin ella no sabe cuándo parar.
+- Latxa-Qwen 4B Q4: `https://huggingface.co/itzune/Latxa-Qwen3.5-4B-GGUF/resolve/main/HiTZ-Latxa-Qwen3.5-4B-Instruct-Q4_K_M.gguf` (arrancar con `--reasoning off`).
+
+Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
+- subordinadas: tiempo, concesión, modo, estilo indirecto, consecutivas y correlativas;
+- oración: negación completa, respuestas, exclamaciones, *ere / behintzat / bakarrik*;
+- pronombres: declinación completa, intensivos, reflexivo y recíproco;
+- sintagma, formación de palabras, adverbios y conectores.
+
+## Cola de trabajo
+
+| # | Tarea | Estado | Dónde está el detalle |
+| :--- | :--- | :--- | :--- |
+| 1 | Reglas en JSON + capa pedagógica (nivel, prerrequisitos, color, ancla visual, mnemotecnia, error típico, par mínimo) | Cuatro lotes hechos: 162 reglas en 12 dominios (23 verificadas con norma, 1 con «⚠ comprobar»). Cubren los 17 errores frecuentes del cap. 13. El cuarto (21-11-2026) añade números, verbo y ortografía de capas 2–3 y el dominio `estilo` (registros y cortesía del cap. 13). Faltan las capas 2–3 de subordinadas, oración, pronombres, sintagma, formación y conectores | [base_conocimiento/README.md](base_conocimiento/README.md) · `reglas/` |
+| 2 | Prototipo del evaluador GOP: wav2vec2 + alineación CTC, calibrado con Common Voice | En cola | Especificaciones §1 · [cap. 19](base_conocimiento/19_pronunciacion_y_tecnologia_del_habla.md) |
+| 3 | Ampliar el diccionario en red con transcripción y audio | **Hecho en parte** (21-11-2026): de 12 a 24 familias y de 66 a 117 palabras. Cada palabra lleva su transcripción (AFI, guía de lectura y variantes válidas) y la sección de la base de donde sale. Test `networkDictionary.test.ts`: 8 en verde. Verificadas el mismo día 37 de las 40 palabras con «⚠ comprobar»; quedan 5 piezas por explicar (*-zia*, *-kari*, *-kizun*, *-zpa-* de *hiruzpalau* y el origen de *elkarrizketa*). **Audio generado** (22-11-2026): 117 WAV en `public/audio/diccionario/` (4,3 MB), con la voz Maider de Pocket TTS (itzune, CC BY 4.0). Falta escucharlos y marcar `revisado` (guía en `evaluacion/audio_diccionario/README.md`) | [cap. 19](base_conocimiento/19_pronunciacion_y_tecnologia_del_habla.md), «Diccionario con transcripción y audio» · [README de la base](base_conocimiento/README.md), «Diccionario en red» |
+| 4 | Arquitectura técnica: FastAPI, PostgreSQL + pgvector, Redis, WebSockets | En cola · por decidir | Especificaciones §3 |
+| 5 | Experiencia y funciones: aula con IA, móvil/escritorio, deberes, caja de herramientas | **En espera de wireframes** | Especificaciones §4 |
+| 6 | Revisión del contenido por un especialista (filólogo o docente de euskaltegi) | Pendiente · humano | — |
+| 7 | Contenidos B1–C2 y exámenes propios | Enlazados los de Ikasbil; propios pendientes | cap. 18, tabla de Ikasbil |
+| 8 | Añadir la base a `analisis_psicopedagogico.md` (§6) y al documento de alcance | **Hecho** (22-11-2026): el §6 del análisis tiene una tabla nueva que relaciona cada principio o función con lo que aporta la base y su estado. El documento de alcance pasa a la versión 1.2, con el apartado 3.5 y la base entre los entregables. Cifras comprobadas en los archivos | [Análisis, §6](analisis_psicopedagogico.md) · `.aistudio/artifacts/brain/d9d6b643-06d0-4d40-ba73-bd0cb1375703/documento_alcance.md`, §3.5 |
+| 9 | Control de versiones (la carpeta no tiene git) | Pendiente | — |
+| 10 | Instalar dependencias para poder ejecutar `npm test` (los tests de reglas y del diccionario sí se ejecutan ya con `node --test`; `knowledgeBase` y `euskeraPhonetics` necesitan `tsx`) | Pendiente | — |
+| 11 | El cap. 02 escribe los millares con punto (*12.500*); la norma 203 recomienda un espacio (*12 500*), aunque admite que el punto está muy extendido | Por decidir | [cap. 02](base_conocimiento/02_ortografia.md) · norma 203, §3.2.1.1 |
+| 12 | Contrastes sin par mínimo en la base: *tz / tx* y *s / x*. Hacen falta pares para que el evaluador los distinga | Pendiente | `reglas/pronunciacion.json` |
+| 13 | Sustituir por modelos abiertos el texto del tutor (Gemini) y su voz (la del navegador, que sin voz vasca lee con voz castellana). Texto: Latxa-Llama-3.1-8B-Instruct, Latxa-Qwen3.5-4B o salamandra-7b-instruct-2606. Voz: Pocket TTS de itzune; Whisper y XLS-R para escuchar | Por decidir. **Latxa 8B probado** (18-11-2026): 82 % con reglas, 57 % sin reglas. Pero da por erróneas las 3 frases correctas y a veces inventa formas. Detalle en `evaluacion/tutor/informe.md`. **Latxa-Qwen 4B (Q4_K_M), candidato principal** (19-11-2026): 84 % con reglas y 60 % sin ellas, la mitad de rápido. Acepta las 3 frases correctas, pero deja pasar 2 errores y escribe el id de la regla entre corchetes. La Q8_0 no mejora: 79 % y 41 %. **Gemma-Kimu-9B terminado** (21-11-2026): 87 % con reglas y 53 % sin ellas. Es la mejor nota con reglas, pero tarda más del doble que Latxa-Qwen 4B, ocupa el doble y tiene licencia Gemma. Rechaza 1 de las 3 frases correctas. Pendiente: revisión manual y elegir. Salamandra, descartada por ahora: no publica resultados en euskera. La conexión del tutor con las reglas espera a esta decisión | [Comparativa](especificaciones/2026-11-17_modelos_abiertos_para_el_tutor.md) · [Prueba](evaluacion/tutor/README.md) |
+| 14 | `puntuar.ts` reescribía `revision_humana.csv` entera: al volver a puntuar se perdía lo rellenado a mano | **Hecho** (21-11-2026): se conserva si la respuesta es la misma, y si cambió se aparta a `revision_humana_descartada.csv` | [README de la prueba](evaluacion/tutor/README.md) |
+| 15 | La regla `verbo-ari-izan` dice que *ari izan* va «siempre» con NOR, pero el cap. 08 da *Euria ari du*. La regla nueva `verbo-tiempo-atmosferico` lleva «⚠ comprobar» por eso. No se ha cambiado el texto de `verbo-ari-izan`, porque lo usa la prueba del tutor | **Hecho** (21-11-2026), por decisión de la usuaria. `verbo-ari-izan` dice ahora: con NOR; con fenómenos meteorológicos, lo habitual es *ari du* (también se admite *ari da*). Lleva *Euria ari du.* en el campo nuevo `noCorregir`. Excepción añadida al cap. 08 y contrastada con EGLU II (§8.2.2 y §15.1.1) y el EBE. Solo queda «⚠ comprobar» para *ari da*, que ninguna de las dos fuentes ilustra | `reglas/verbo.json` · [cap. 08](base_conocimiento/08_el_verbo.md), «*Ari izan*: la acción en curso» |
+
+## Decisiones tomadas
+
+- **La base es la fuente de verdad:** el tutor IA consulta la base y no explica reglas de memoria.
+- **Diseño visual:** nada hasta tener wireframes.
+- **Recursos externos:** se enlazan, no se copian.
+- **Norma:** euskera batua según Euskaltzaindia. Las dudas se marcan «⚠ comprobar» hasta verificarlas con la fuente.
+- **Perfil:** adultos con TDAH y altas capacidades. Baja carga cognitiva y «el porqué» a mano.
+- **Tutor:** dejará de usar Gemini (decidido el 17-11-2026). El modelo abierto que lo sustituya está por elegir. No se toca `geminiTutor.ts` hasta entonces.
+
+## Registro de sesiones
+
+- **16-11-2026:** se crea la base de conocimientos (21 capítulos, índice, diccionario en red, tests).
+- **17-11-2026:**
+  - Resueltos los 4 «⚠ comprobar» con las normas 25, 87 y 203 y el EBE.
+  - Corregidas las sibilantes del cap. 01.
+  - Revisados Ikasbil y Bilbo Zaharra.
+  - Verificados los recursos de voz.
+  - Puestas en cola las especificaciones de IA, evaluador y plataforma.
+  - Primer lote de 31 reglas en JSON, con test de trazabilidad (`src/utils/knowledgeRules.test.ts`, 8 tests en verde).
+  - Segundo lote: 37 reglas más (pronombres, numerales, verbo de capa 2, oración, subordinación, partitivo). Total: 68.
+  - Tercer lote: 31 reglas más (sintagma nominal, posposiciones, formación de palabras, declinación de capa 2, *-a* orgánica). Total: 99.
+  - Conexión del tutor en pausa: se sustituirá Gemini. Comparativa de modelos abiertos de euskera en Hugging Face.
+  - Common Voice 27.0 en euskera: CC0-1.0, 14,49 GB (el enlace de la 25.0 ya no funcionaba). Añadida la voz al plan del nuevo tutor.
+  - Prueba comparativa de modelos del tutor en `evaluacion/tutor/`: 27 casos, puntuación automática y revisión manual. Comprobada con modelos simulados (9 tests en verde).
+- **18-11-2026:**
+  - Montado el entorno local, fuera del proyecto:
+    - llama.cpp compilado para este Mac en `~/llama.cpp`: Intel Ivy Bridge con AVX y sin AVX2; la GPU no se usa.
+    - Latxa-Llama-3.1-8B-Instruct Q4_K_M (4,92 GB, de mradermacher) en `~/modelos/`, con la huella SHA-256 comprobada.
+  - `ejecutar.ts` admite `--timeout=` y guarda las respuestas caso a caso.
+  - Primer caso: correcto (5/5) en 205 s.
+    - Casi todo el tiempo se va en leer el mensaje: 4,3 tokens/s, frente a 2,7 tokens/s al escribir.
+    - El servidor tarda unos 4 minutos en cargar el modelo.
+  - Lanzadas las dos tandas de Latxa 8B y la puntuación.
+    - Desacopladas de la sesión.
+    - Registro en `~/modelos/evaluacion-latxa-8b.log`.
+  - Resultado de Latxa 8B: 82 % con reglas y 57 % sin ellas.
+    - Respuestas: de 70 a 189 s cada una.
+    - Formato: con reglas, siempre respeta el JSON; sin reglas, falla en 6 de 27 casos.
+    - Fallo grave: marca como erróneas las 3 frases correctas. A *Etxean naiz* le propone *Etxean nago*.
+    - Inventa:
+      - *Zer orduak dira?*;
+      - una regla «B1» que no existe;
+      - en `duda-z` responde sobre otra regla.
+    - Servidor parado al terminar.
+  - **Equipo provisional:** este Mac de 2012 es temporal; llegará uno de 2019 con i9 y 16 GB.
+    - En el nuevo hay que recompilar llama.cpp y copiar `~/modelos/`.
+    - Las puntuaciones valen en los dos equipos; las latencias, no.
+- **19-11-2026:**
+  - `ejecutar.ts --continuar` retoma una prueba cortada sin repetir los casos hechos.
+  - Latxa-Qwen 4B (`--reasoning off`):
+    - 84 % con reglas, 60 % sin ellas. Mediana de 75 s por respuesta, frente a 137 s del 8B.
+    - Acepta como buenas las 3 frases correctas.
+    - Deja pasar 2 errores (`error-decl-nork`, `error-num-hora-en-punto`).
+    - Escribe el id de la regla entre corchetes (`[decl-nora]`), y la puntuación lo cuenta como fallo.
+  - Servidor parado al terminar.
+  - Latxa-Qwen 4B en Q8_0 (menos comprimido):
+    - 79 % con reglas, 41 % sin ellas. Mediana de 93 s.
+    - Falla los mismos 2 errores que la Q4 y escribe más corchetes.
+    - Conclusión: los fallos no vienen de la compresión. Nos quedamos con la Q4.
+  - Gemma-Kimu-9B (Orai, licencia Gemma):
+    - El GGUF de itzune trae una plantilla de conversación que no es la de Gemma.
+    - Se usa la de Orai, adaptada: las instrucciones de sistema van al principio del primer mensaje del usuario. Guardada en `~/modelos/gemma-kimu-chat-template.jinja`.
+    - Prueba lanzada; quedó a medias.
+  - Candidatos nuevos en Hugging Face:
+    - Latxa 3 (122B-A10B): publicado el 18-11-2026. Ocupa unos 70 GB incluso cuantizado: solo serviría en un servidor alquilado.
+    - Latxa-Qwen3-VL-8B: descartado. No publica resultados del 8B, y el 4B de esa familia queda por debajo.
+  - Apagados del Mac de 2012: el sistema registra apagados forzados (código 3), sin avisos térmicos. Se cambia de ordenador.
+- **20-11-2026:**
+  - Relevo para el ordenador nuevo; los pasos están en «Siguiente paso propuesto».
+  - Antes de devolver el Mac viejo: copiar `~/modelos/` y borrar `~/modelos/` y `~/llama.cpp` (unos 23 GB).
+  - Servidor:
+    - Arrancar:
+
+      ```bash
+      ~/llama.cpp/build/bin/llama-server -m ~/modelos/Latxa-Llama-3.1-8B-Instruct.Q4_K_M.gguf --port 8080 -c 4096 -np 1 -t 4 --jinja
+      ```
+
+    - Parar:
+
+      ```bash
+      pkill -f llama-server
+      ```
+- **21-11-2026:**
+  - Sigue el Mac de 2012: el nuevo no ha llegado. `~/modelos/` estaba borrado; se vuelve a descargar Gemma-Kimu (5,76 GB), con la huella SHA-256 comprobada.
+  - Gemma-Kimu-9B terminado: 87 % con reglas y 53 % sin ellas. Mediana de 175 s con reglas en este Mac. Comparativa en «Siguiente paso propuesto».
+  - Dos fallos corregidos en `ejecutar.ts`:
+    - `fetch` de Node cortaba la respuesta a los 300 s aunque `--timeout` fuera mayor (3 casos cortados). Ahora usa `node:http`. Comprobado con un servidor falso que tarda 310 s y con `--timeout=5`.
+    - Con `--continuar` se perdían los casos hechos que iban detrás de la última respuesta nueva: se perdieron 5 y se repitieron. Comprobado con el modelo simulado. Las pruebas anteriores tienen sus 27 casos.
+  - `puntuar.ts` ya no borra la revisión manual al volver a puntuar. La conserva en las filas cuya respuesta no ha cambiado y aparta las demás en `revision_humana_descartada.csv`. Lee la hoja guardada con coma o con punto y coma (Excel). Si no reconoce la cabecera, se para sin escribir nada.
+  - Comprobado con una copia de la hoja real: guardada como Excel, con una respuesta cambiada y con la cabecera estropeada. En el proyecto, la hoja y el informe salen idénticos byte a byte.
+  - `lib.test.ts`: 11/11 (2 tests nuevos de la hoja de revisión).
+  - Guion de la prueba: `~/modelos/terminar-gemma-kimu.sh` (servidor, tandas, puntuación y parada). Registros en `~/modelos/evaluacion-gemma-kimu*.log`. Servidor parado.
+  - Antes de devolver el Mac viejo: borrar `~/modelos/` (5,8 GB) y `~/llama.cpp`.
+  - Diccionario en red ampliado (tarea 3 de la cola):
+    - De 12 a 24 familias y de 66 a 117 palabras. Familias nuevas: *egin, hartu, egon, lagun, elkar, mendi, ogi, buru, esku, aurre, bi, hiru*. Palabras nuevas en *etxe, hitz, euskara, ikusi* y *gizon*. Todas copiadas de la base, con su traducción.
+    - Transcripción guardada en cada entrada: `afi`, `lectura` y `variantes`. Sale de `euskeraPhonetics.ts` y distingue *z/s/x* y *tz/ts/tx* (norma 87).
+    - Cada palabra cita su sección de la base. 40 llevan «⚠ comprobar».
+    - Audio planificado con Pocket TTS de itzune: voces Maider o Antton, CC BY 4.0, unos 160 MB en ONNX. No se ha descargado nada. Antes de generar el resto, escuchar los pares *zu / su* y *hotz / hots*. La ficha no dice qué licencia tiene el audio generado. Descartados para el diccionario: Common Voice (frases, 14,49 GB), y Forvo, Elhuyar y Euskaltzaindia (no se vio audio reutilizable).
+    - Código nuevo: `src/utils/networkDictionary.ts` (transcripción, nombre del audio y formato del JSON), `transcribeNetworkDictionary.ts` (regenera la transcripción) y `networkDictionary.test.ts` (7 tests).
+    - Tests: `node --test` del diccionario y de las reglas, 15/15. Con `tsx`, `knowledgeBase` y `euskeraPhonetics`, 20/20.
+    - Actualizados el cap. 19 (transcripción y plan del audio), el cap. 18 (ficha de Pocket TTS y diccionarios sin audio), el cap. 14, `indice.json` y el README de la base.
+  - Verificadas las 40 palabras del diccionario con «⚠ comprobar»:
+    - Consultados en línea [EH] (forma), Elhuyar (traducción), OEH (origen de piezas) y EBE (diptongos y *-ero*). Nada descargado.
+    - Las 23 que no estaban en la base existen en [EH] y Elhuyar confirma su traducción. Ajustadas 4 traducciones al diccionario: *etxegabe* (sin techo), *eguneroko*, *jale* y *euskaltzale*.
+    - Las 9 sin traducción en la base: confirmadas con Elhuyar.
+    - Piezas confirmadas: *ola* en *ikastola* (OEH: taller, fábrica), *bizitza*, *ordu*, *zabal* y el *-zpa-* de *bizpahiru* (OEH: de *bi ezpada hiru*).
+    - *aurreikusi*: la EBE da *aurrei.kusi* como diptongo; la transcripción era correcta.
+    - Corregido en los cap. 03 y 05: *egunero* lleva *-ero* (tras consonante), no *-ro*, según la EBE.
+    - Nuevo campo `contrastado` (obra, entrada, qué se comprueba, fecha) y plantillas de enlace en `contraste.obras`. Nuevo test de formato: `networkDictionary.test.ts` tiene ahora 8.
+    - Quedan 5 «⚠ comprobar», todos de piezas: *-zia* (*langabezia*), *-kari* (*egunkari*) y *-kizun* (*ikuskizun*), que no explican ni la base ni los diccionarios; *-zpa-* en *hiruzpalau*; y el origen de *elkarrizketa*.
+    - Tests: `node --test` del diccionario y de las reglas, 16/16. Con `tsx`, `knowledgeBase` y `euskeraPhonetics`, 20/20.
+  - Cuarto lote de reglas (tarea 1 de la cola): 63 reglas más. Total: 162 en 12 dominios.
+    - Números (14): *eta* en los números grandes, ordinales, hora completa, *Zer ordutan?*, fecha, distributivos, cuantificadores y edad. De capa 3: *bat* declinado, *etxe bi*, *bat ere ez*, *bizpahiru*, *dena / denak*.
+    - Ortografía (15): signos, minúsculas y mayúsculas, *h*, *np / nb*, *b*, *r / rr*, coma, guion, ordinal con punto y cifra + caso. De capa 3: siglas, préstamos y topónimos.
+    - Verbo (22): NOR-NORI-NORK, *lagundu* y *deitu*, NOR-NORI plural, habitual, futuro, raíz, verbos de estado, pasado habitual, desplazamiento del pasado, condicional, potencial, sintéticos con *ba-*, impersonal y tiempo atmosférico. De capa 3: resultativas, perífrasis, partículas modales, *egin* de énfasis, subjuntivo, *Joan behar naiz*, futuro de conjetura y pasiva calcada.
+    - Dominio nuevo `estilo` (12, cap. 13): saludos, fórmulas, hermanos, peticiones corteses, carta formal, tratamientos, registros, *hika*, rasgos dialectales y tres recomendaciones de estilo. Añadido a `indice.json` y al test.
+    - 8 reglas contrastadas con el texto oficial de la norma 203 (§4, §5, §8, §12.1, §14.3.2.1–5 y §15), leído en línea; nada guardado en el proyecto. Verificadas en total: 23.
+    - Nuevo campo `comprobar` («⚠ comprobar: …»), con test. Solo lo lleva `verbo-tiempo-atmosferico` (ver tarea 15).
+    - La prueba del tutor compara sin mayúsculas ni signos. Por eso, en 4 reglas de ortografía el error va en `porque` y no en `errorTipico`. Anotado en el README de la base.
+    - No se ha tocado `evaluacion/tutor/` ni se ha ejecutado `preparar.ts`; `casos.json` no cambia. Si se vuelve a generar, sale un caso nuevo (`error-verbo-pasiva-calcada`) y cambia una vecina en `error-orto-porcentaje`, `error-orto-a-organica` y `correcta-numero-articulo`.
+    - Para el cap. 07 (sin tocar): la norma 203 admite también *hiru eta laurdenak* (§14.3.2.3) y *lehenbiziko / lehendabiziko* (§5).
+    - Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27. `knowledgeBase.test.ts` necesita `tsx` (tarea 10). Lo que comprueba de `indice.json` se revisó a mano.
+  - Tarea 15 cerrada. La usuaria decidió la redacción y levantó, solo para esta regla, la restricción de no tocar las 99 anteriores.
+    - `verbo-ari-izan` reformulada: *ari izan* + *-tzen* lleva izan (NOR): *ari naiz, ari zara, ari da*… Con fenómenos meteorológicos (*euria, elurra, haizea*…) lo habitual es *ari du*; *ari da* también se admite.
+    - Nuevo campo `noCorregir`, con test: frases correctas que el tutor nunca marca como error. Lleva *Euria ari du.* en `verbo-ari-izan` y en `verbo-tiempo-atmosferico`.
+    - Cap. 08, «*Ari izan*: la acción en curso»: quitado «siempre» y añadida la excepción, con sus fuentes.
+    - Contrastado en línea, sin guardar nada en el proyecto:
+      - EGLU II (reimpresión de 1997), §8.2.2: tabla de aspecto (*ari da, aritzen da, aritu da, ariko da*).
+      - EGLU II, §15.1.1: el sujeto de *ari izan* va siempre en absolutivo; además de *izan*, que es lo más usado, a veces se usa *edun* (*elurra urtzen ari du*).
+      - EBE, «ari izan ≠ egon»: con fenómenos meteorológicos lo correcto es *ari du*, no *egon*, aunque *ari izan* toma normalmente *da*. Remite a EGLU II, pp. 437-440.
+    - Queda «⚠ comprobar» solo para *ari da* con esos sujetos: ninguna de las dos fuentes da un ejemplo. `verbo-tiempo-atmosferico` ya no lleva aviso; la única regla con aviso es ahora `verbo-ari-izan`.
+    - `evaluacion/tutor/` sin tocar. Ojo: `ejecutar.ts` lee el texto de las reglas al ejecutarse, así que cualquier ronda nueva (también con `--continuar`) ya envía la regla reformulada.
+    - Tests con `node --test`: 27/27.
+- **22-11-2026:**
+  - Audio del diccionario en red (tarea 3 de la cola), con permiso de la usuaria para descargar el modelo:
+    - Descargado Pocket TTS de itzune en ONNX int8 (versión `96344d1`, 173 MB) en `~/modelos/pocket-tts-basque-onnx/`. Las 11 huellas SHA-256 coinciden con la API de Hugging Face.
+    - Entorno aparte en `~/modelos/venv-tts/` (207 MB): Python 3.8 del sistema, onnxruntime 1.19.2, NumPy, SentencePiece, safetensors y soundfile. El guion del modelo pide Python 3.9 solo por las anotaciones: se carga sin tocarlo, con anotaciones diferidas. `huggingface_hub` se sustituye por un módulo que no se conecta: el modelo no puede descargar nada.
+    - Guion nuevo: `scripts/generar_audio_diccionario.py`. Semilla fija por palabra; reintenta si la duración no cuadra con las sílabas.
+    - Pares *zu / su*, *hazi / hasi*, *hotz / hots* y *atzo / atso* con las dos voces de estudio. Con Maider, la *z / tz* queda entre 2,2 y 2,9 kHz por encima de la *s / ts* en los cuatro; con Antton, *zu / su* solo 0,3 kHz. Elegida Maider.
+    - 117 archivos en 313 s, sin reintentos ni avisos. Todos con `revisado: false`. Atribución en `public/audio/diccionario/ATRIBUCION.txt`.
+    - Test `networkDictionary.test.ts` (8): ahora comprueba también la cabecera de cada WAV (PCM, mono, 24 kHz, 16 bits) y la voz.
+    - Actualizados el cap. 19, el cap. 18 (Pocket TTS probado) y el bloque `audio` del diccionario.
+    - **Fallo de otra sesión, sin tocar:** `knowledgeRules.test.ts` falla en `orto-h-sin-regla` (cuarto lote de reglas). Su ejemplo *deshidratazio* no aparece en el cap. 02, que es la fuente que cita. El resto de tests pasa: diccionario 8/8; con `tsx`, `knowledgeBase` y `euskeraPhonetics`, 20/20.
+  - Movidos a la Papelera, por decisión de la usuaria, `~/modelos/pocket-tts-basque-onnx/` (173 MB) y `~/modelos/venv-tts/` (207 MB). El espacio no se libera hasta vaciarla. Para regenerar audio hay que volver a descargar el modelo (versión `96344d1`) y crear el entorno.
+  - La base, en el análisis y en el documento de alcance (tarea 8 de la cola):
+    - `analisis_psicopedagogico.md`, §6: párrafo y tabla «La base de conocimientos». Relaciona cada principio o función del análisis con lo que hay en la base y su estado. Lo planificado figura como planificado: escuchar el audio, conectar el tutor y el evaluador GOP.
+    - Documento de alcance (`.aistudio/artifacts/brain/d9d6b643-06d0-4d40-ba73-bd0cb1375703/documento_alcance.md`; era el único candidato): versión 1.2, apartado 3.5 y entregable 7. Aclara que la base llega a B2 como consulta, pero el curso sigue en A1. El resto del documento no se ha actualizado (sigue diciendo 60 pruebas, por ejemplo), y su `.metadata.json` está sin tocar.
+    - Cifras comprobadas en los archivos: 21 capítulos y 163 reglas en 12 dominios. De esas reglas, 23 están verificadas, 4 llevan «⚠ comprobar» y 3 llevan `noCorregir`. El diccionario tiene 24 familias y 117 palabras, con 5 «⚠ comprobar» y 117 audios sin revisar.
+    - **Discrepancia, sin tocar:** «Estado actual» y el README de la base dicen 162 reglas y 1 «⚠ comprobar». Hay cambios del 21-11-2026, de 19:47 a 19:50, que no están en el registro:
+      - en `verbo.json`, `ortografia.json`, `oracion.json` y `estilo.json`;
+      - la regla nueva `verbo-ari-vs-egon`;
+      - el aviso en `estilo-saludos` y en `orto-a-organica`;
+      - *Euria ari da.* en el `noCorregir` de `verbo-ari-izan`;
+      - el ejemplo *deshidratazio*, por el que falla el test.
+
+      Puede ser trabajo a medias. Hay que confirmarlo antes de cambiar esas cifras.
+
+      La sesión del cuarto lote confirma que esos cambios no son suyos. Por las fuentes que cita (EGLU I, III y VII y la Gramática Laburra), puede ser de una sesión «Reglas de conocimiento y evaluación de modelos». Según su revisión:
+      - Hay 14 formas en 4 reglas que no aparecen en sus fuentes: *deshidratazio* y *oinarri* (`orto-h-sin-regla`), *zirimiri* (`orto-guion-parejas`), tres ejemplos de `verbo-ari-izan` y todo `verbo-ari-vs-egon`. El test solo enseña la primera.
+      - Cambia también el texto de reglas anteriores: `orto-a-organica`, `orac-ere-detras` y `verbo-ari-izan`. La prueba del tutor envía ese texto en cada ronda nueva.
+      - Hay que decidir si se completan, citando las fuentes en los capítulos, o se quitan. Lo decide la usuaria o la sesión que hizo los cambios.
+    - Tests con `node --test` de reglas y diccionario: 15/16. Falla el de `orto-h-sin-regla` que ya está anotado arriba.

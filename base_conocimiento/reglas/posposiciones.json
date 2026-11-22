@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "dominio": "posposiciones",
+  "descripcion": "Reglas de las posposiciones: dónde van, qué caso piden y cómo cambian.",
+  "estado": "Extraído de la base el 17-11-2026. Pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "pospo-detras-del-nombre",
+      "titulo": "Las posposiciones van detrás",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-noren"],
+      "etiquetas": ["posposiciones", "lugar", "orden"],
+      "regla": "Las posposiciones equivalen a las preposiciones, pero van detrás. El nombre de cosa va sin terminación; el de persona, en genitivo.",
+      "porque": "Con cosas también vale el genitivo: mahaiaren gainean.",
+      "ejemplos": [
+        { "eu": "mahai gainean", "es": "encima de la mesa" },
+        { "eu": "Mirenen aurrean", "es": "delante de Miren" }
+      ],
+      "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Dónde está: posposiciones de lugar" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pospo-cambian-de-caso",
+      "titulo": "Las posposiciones de lugar cambian de caso",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": ["pospo-detras-del-nombre", "decl-nora", "decl-nondik"],
+      "etiquetas": ["posposiciones", "lugar", "movimiento"],
+      "regla": "Las posposiciones de lugar son nombres en NON: cambian de caso según el movimiento.",
+      "ejemplos": [
+        { "eu": "mahai gainera", "es": "a encima de la mesa" },
+        { "eu": "mahai gainetik", "es": "de encima de la mesa" },
+        { "eu": "mahai gaineko liburua", "es": "el libro de encima de la mesa" }
+      ],
+      "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Dónde está: posposiciones de lugar" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pospo-genitivo-o-sin-marca",
+      "titulo": "kontra, arabera, bila…: con genitivo o sin marca",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["pospo-detras-del-nombre"],
+      "etiquetas": ["posposiciones", "genitivo"],
+      "regla": "Muchas posposiciones (alde, kontra, bidez, arabera, ordez, bila, zain…) van con genitivo o con el nombre sin marca.",
+      "ejemplos": [
+        { "eu": "gerraren kontra", "es": "en contra de la guerra" },
+        { "eu": "legearen arabera", "es": "según la ley" },
+        { "eu": "lan bila", "es": "en busca de trabajo" }
+      ],
+      "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Posposiciones, según el caso que piden" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pospo-dativo",
+      "titulo": "buruz, esker, begira: con NORI",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["decl-nori"],
+      "etiquetas": ["posposiciones", "NORI", "buruz", "esker"],
+      "regla": "buruz (sobre), esker (gracias a), begira (mirando a) y dagokionez (en cuanto a) piden NORI.",
+      "ejemplos": [
+        { "eu": "euskarari buruz", "es": "sobre el euskera" },
+        { "eu": "zuri esker", "es": "gracias a ti" }
+      ],
+      "errorTipico": {
+        "incorrecto": "horren buruz",
+        "correcto": "horri buruz",
+        "explicacion": "buruz pide NORI, no el genitivo."
+      },
+      "anclaVisual": { "color": "NORI" },
+      "fuentes": [
+        { "documento": "kb-12-posposiciones", "seccion": "Posposiciones, según el caso que piden" },
+        { "documento": "kb-12-posposiciones", "seccion": "Buruz, esker, gain: el caso que piden" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pospo-zehar-non",
+      "titulo": "zehar pide NON",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["decl-non"],
+      "etiquetas": ["posposiciones", "NON", "zehar", "calco"],
+      "regla": "zehar (a lo largo de) pide el caso NON, no el genitivo.",
+      "ejemplos": [{ "eu": "urtean zehar", "es": "a lo largo del año" }],
+      "errorTipico": {
+        "incorrecto": "urtearen zehar",
+        "correcto": "urtean zehar",
+        "explicacion": "zehar pide NON. El genitivo es un calco."
+      },
+      "fuentes": [
+        { "documento": "kb-12-posposiciones", "seccion": "Zehar: un calco frecuente" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pospo-gain-instrumental",
+      "titulo": "gain: horretaz gain",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["decl-instrumental"],
+      "etiquetas": ["posposiciones", "instrumental", "gain"],
+      "regla": "gain (además de) va con la forma en -z: horretaz gain.",
+      "ejemplos": [{ "eu": "horretaz gain", "es": "además de eso" }],
+      "errorTipico": {
+        "incorrecto": "horren gain",
+        "correcto": "horretaz gain",
+        "explicacion": "gain no va con genitivo."
+      },
+      "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Buruz, esker, gain: el caso que piden" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pospo-ko-complemento",
+      "titulo": "Posposición + -ko: complemento del nombre",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["decl-nongo", "pospo-dativo"],
+      "etiquetas": ["posposiciones", "-ko", "complemento del nombre"],
+      "regla": "Con -ko, cualquier grupo con posposición complementa a un nombre, que va detrás.",
+      "ejemplos": [
+        { "eu": "euskarari buruzko liburua", "es": "el libro sobre el euskera" },
+        { "eu": "etxe aurreko zuhaitza", "es": "el árbol de delante de la casa" }
+      ],
+      "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Posposiciones como complemento del nombre" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

@@ -1,0 +1,721 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Aula interactiva (analisis_psicopedagogico.md, sección 4):
+ * - Barra superior con los objetivos, las seis fases (la actual destacada), pausa y «Salir y guardar».
+ * - Zona central con una sola actividad y, abajo, «No lo entiendo» con ayuda graduada.
+ * - Panel lateral de herramientas plegadas, una abierta a la vez.
+ * - La sesión se guarda sola: al volver, se retoma en el mismo punto.
+ */
+
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check, Clock, HelpCircle, Pause, Play, X } from 'lucide-react';
+import { DayLessonPlan } from '../utils/classSchedule';
+import { ChatMessage, MoodCheckInEntry, PersonalGlossaryEntry, StudentProfile } from '../types';
+import { askEuskeraTutor } from '../services/geminiTutor';
+import { speakBasque } from '../utils/speechSynthesis';
+import { inferGlossaryTags } from '../utils/personalGlossary';
+import { readStoredJson, readStoredText, writeStoredJson, writeStoredText } from '../utils/profileStorage';
+import { ObjectiveProgress, SelfAssessmentRating } from '../utils/courseObjectives';
+import { CLASS_MICRO_SPRINTS } from '../utils/neuroAdaptive';
+import {
+  CLASS_PHASES,
+  CLASS_SESSION_INFO,
+  CLASS_SESSION_STORAGE_KEY,
+  ChoiceItem,
+  ClassPhaseId,
+  ClassSessionState,
+  EXTENSION_CHOICE,
+  FORM_PRACTICE_CHOICES,
+  HELP_STEPS,
+  PRODUCTION_ITEMS,
+  PracticeChoiceItem,
+  ProductionItem,
+  RETRIEVAL_QUESTIONS,
+  TASK_INFO,
+  buildTaskTutorTurn,
+  collectCorrections,
+  createClassSession,
+  evaluateChoice,
+  evaluateProduction,
+  evaluateReformulation,
+  getAdjacentPhaseId,
+  getPhase,
+  hasSessionProgress,
+  normalizeClassSession,
+  summarizeSession,
+} from '../utils/classSession';
+import { MoodCheckInModal } from './MoodCheckInModal';
+import { ClassToolId, ClassroomTools, SaveWordInput } from './ClassroomTools';
+import { CierrePhase, FormaPhase, InicioPhase, InputPhase, RetroPhase, TareaPhase } from './ClassroomPhases';
+
+interface ClassroomViewProps {
+  currentPlan: DayLessonPlan;
+  profile: StudentProfile;
+  completedSprintIds: string[];
+  latestMood?: MoodCheckInEntry | null;
+  personalGlossary?: PersonalGlossaryEntry[];
+  /** Objetivos «Puedo…» que trabaja esta clase, con su estado. */
+  sessionObjectives?: ObjectiveProgress[];
+  /** Primera tarea pendiente, para recordarla al cerrar. */
+  nextHomework?: { titleEs: string; dueDate: string } | null;
+  onSaveToPersonalGlossary?: (input: {
+    wordEu: string;
+    translationEs: string;
+    pronunciation?: string;
+    exampleEu?: string;
+    tags?: string[];
+    lessonTopic?: string;
+  }) => void;
+  onCompleteSprint: (sprintId: string) => void;
+  onResetSprints: () => void;
+  /** Primer intento de un sprint de la clase (evidencia de los objetivos). */
+  onSprintAnswer?: (sprintId: string, isCorrect: boolean) => void;
+  /** Primer intento de una pregunta o ejercicio de escritura de la clase (evidencia). */
+  onClassItemAnswer?: (itemId: string, isCorrect: boolean) => void;
+  onSelfAssess?: (objectiveId: string, rating: SelfAssessmentRating) => void;
+  onBackToDashboard?: () => void;
+  onFinishClass: (moodEntry?: MoodCheckInEntry | null) => void;
+  onOpenPrintModal: (sheetId: string) => void;
+}
+
+const LESSON_TOPIC = `${CLASS_SESSION_INFO.unitLabel} · ${CLASS_SESSION_INFO.titleEs}`;
+const PERSIST_EVERY_SECONDS = 15;
+
+const formatClock = (totalSeconds: number) => {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+};
+
+const timestamp = () => new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+function loadInitialSession(): { session: ClassSessionState; resumed: boolean } {
+  const stored = normalizeClassSession(readStoredJson(CLASS_SESSION_STORAGE_KEY));
+  if (stored && hasSessionProgress(stored)) return { session: stored, resumed: true };
+  return { session: createClassSession(new Date()), resumed: false };
+}
+
+export const ClassroomView: React.FC<ClassroomViewProps> = ({
+  currentPlan,
+  profile,
+  completedSprintIds,
+  latestMood = null,
+  personalGlossary = [],
+  sessionObjectives = [],
+  nextHomework = null,
+  onSaveToPersonalGlossary,
+  onCompleteSprint,
+  onResetSprints,
+  onSprintAnswer,
+  onClassItemAnswer,
+  onSelfAssess,
+  onBackToDashboard,
+  onFinishClass,
+  onOpenPrintModal,
+}) => {
+  const [initial] = useState(loadInitialSession);
+  const [session, setSession] = useState<ClassSessionState>(initial.session);
+  const [showResumeNotice, setShowResumeNotice] = useState(initial.resumed);
+  const [sessionKey, setSessionKey] = useState(0);
+  const [elapsed, setElapsed] = useState(initial.session.elapsedSeconds);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMoodOpen, setIsMoodOpen] = useState(false);
+  const [openToolId, setOpenToolId] = useState<ClassToolId | null>(null);
+  const [helpLevel, setHelpLevel] = useState(0);
+  const [draft, setDraft] = useState('');
+  const [isTutorLoading, setIsTutorLoading] = useState(false);
+  const [askingDoubtId, setAskingDoubtId] = useState<string | null>(null);
+  const [localSavedWords, setLocalSavedWords] = useState<string[]>([]);
+  const activityRef = useRef<HTMLElement>(null);
+
+  /* ---------------- Guardado de la sesión ---------------- */
+
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  const elapsedRef = useRef(elapsed);
+  elapsedRef.current = elapsed;
+  const isFinishedRef = useRef(false);
+
+  const persist = () => {
+    if (isFinishedRef.current) return;
+    writeStoredJson(CLASS_SESSION_STORAGE_KEY, { ...sessionRef.current, elapsedSeconds: elapsedRef.current });
+  };
+
+  useEffect(persist, [session]);
+  useEffect(() => () => persist(), []);
+
+  useEffect(() => {
+    if (isPaused || isMoodOpen) return;
+    const id = setInterval(() => setElapsed((e) => e + 1), 1000);
+    return () => clearInterval(id);
+  }, [isPaused, isMoodOpen]);
+
+  useEffect(() => {
+    if (elapsed > 0 && elapsed % PERSIST_EVERY_SECONDS === 0) persist();
+  }, [elapsed]);
+
+  useEffect(() => {
+    if (!isPaused) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsPaused(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isPaused]);
+
+  /* ---------------- Apuntes y vocabulario (diario imprimible) ---------------- */
+
+  const notesKey = `euskera_notes_${currentPlan.dayIndex}`;
+  const vocabKey = `euskera_vocab_${currentPlan.dayIndex}`;
+  const [notes, setNotes] = useState<string>(() => readStoredText(notesKey) ?? '');
+
+  const handleChangeNotes = (value: string) => {
+    setNotes(value);
+    writeStoredText(notesKey, value);
+  };
+
+  const appendVocabNote = (wordEu: string, translationEs: string, pronunciation?: string) => {
+    const stored = readStoredJson(vocabKey);
+    const list = Array.isArray(stored) ? stored.filter((item): item is string => typeof item === 'string') : [];
+    const line = `${wordEu}${pronunciation ? ` [${pronunciation.replace(/[[\]]/g, '')}]` : ''} · ${translationEs}`;
+    if (!list.includes(line)) writeStoredJson(vocabKey, [...list, line]);
+  };
+
+  const isWordSaved = (wordEu: string) => {
+    const clean = wordEu.trim().toLowerCase();
+    return localSavedWords.includes(clean) || personalGlossary.some((entry) => entry.wordEu.toLowerCase() === clean);
+  };
+
+  const handleSaveWord = ({ wordEu, translationEs, exampleEu, pronunciation, category }: SaveWordInput) => {
+    const clean = wordEu.trim().toLowerCase();
+    setLocalSavedWords((prev) => (prev.includes(clean) ? prev : [...prev, clean]));
+    appendVocabNote(wordEu, translationEs, pronunciation);
+    onSaveToPersonalGlossary?.({
+      wordEu,
+      translationEs,
+      pronunciation,
+      exampleEu,
+      tags: inferGlossaryTags(wordEu, translationEs, category ?? LESSON_TOPIC),
+      lessonTopic: LESSON_TOPIC,
+    });
+  };
+
+  /* ---------------- Fases ---------------- */
+
+  const phase = getPhase(session.phaseId);
+  const phaseIndex = CLASS_PHASES.findIndex((p) => p.id === phase.id);
+  const prevPhaseId = getAdjacentPhaseId(phase.id, -1);
+  const nextPhaseId = getAdjacentPhaseId(phase.id, 1);
+
+  const goToPhase = (id: ClassPhaseId) => {
+    setSession((s) => ({
+      ...s,
+      phaseId: id,
+      visitedPhaseIds: s.visitedPhaseIds.includes(id) ? s.visitedPhaseIds : [...s.visitedPhaseIds, id],
+    }));
+    setHelpLevel(0);
+    setShowResumeNotice(false);
+    activityRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const openTool = (id: ClassToolId) => setOpenToolId(id);
+  const toggleTool = (id: ClassToolId) => setOpenToolId((current) => (current === id ? null : id));
+
+  /* ---------------- Respuestas ---------------- */
+
+  const updateItem = (id: string, next: ClassSessionState['items'][string]) =>
+    setSession((s) => ({ ...s, items: { ...s.items, [id]: next } }));
+
+  const handleChoice = (item: ChoiceItem, optionId: string) => {
+    const result = evaluateChoice(item, session.items[item.id], optionId);
+    if (!result) return;
+    updateItem(item.id, result.next);
+    const isCorrect = result.outcome === 'correcta';
+    const sprintId = (item as PracticeChoiceItem).sprintId;
+    if (result.isFirstAttempt) {
+      if (sprintId) onSprintAnswer?.(sprintId, isCorrect);
+      else if (RETRIEVAL_QUESTIONS.some((q) => q.id === item.id)) onClassItemAnswer?.(item.id, isCorrect);
+    }
+    if (sprintId && (result.next.solved || result.next.revealed)) onCompleteSprint(sprintId);
+  };
+
+  const handleProduction = (item: ProductionItem, answer: string) => {
+    const result = evaluateProduction(item, session.items[item.id], answer);
+    if (!result) return;
+    updateItem(item.id, result.next);
+    if (result.isFirstAttempt) onClassItemAnswer?.(item.id, result.outcome === 'correcta');
+  };
+
+  /* ---------------- Tarea ---------------- */
+
+  const openingMessage: ChatMessage = {
+    id: 'task-opening',
+    sender: 'tutor',
+    text: TASK_INFO.opening.eu,
+    translation: TASK_INFO.opening.es,
+    timestamp: '',
+  };
+  const taskMessages = session.taskMessages.length > 0 ? session.taskMessages : [openingMessage];
+
+  const handleSendTask = async () => {
+    const text = draft.trim();
+    if (!text || isTutorLoading) return;
+    const studentMessage: ChatMessage = {
+      id: `task-student-${Date.now()}`,
+      sender: 'student',
+      text,
+      timestamp: timestamp(),
+    };
+    const history = [...taskMessages, studentMessage];
+    const studentTurns = history.filter((m) => m.sender === 'student').length;
+    const turn = buildTaskTutorTurn(text, session.taskGoalIds, studentTurns - 1);
+    const correctionPrefix = `corr-${Date.now()}`;
+    setSession((s) => ({
+      ...s,
+      taskMessages: history,
+      taskGoalIds: turn.coveredGoalIds,
+      corrections: collectCorrections(s.corrections, text, (i) => `${correctionPrefix}-${i}`),
+    }));
+    setDraft('');
+    setIsTutorLoading(true);
+    try {
+      const reply = await askEuskeraTutor(
+        text,
+        LESSON_TOPIC,
+        history.map((m) => ({ sender: m.sender, text: m.text })),
+        profile.learningProfile,
+        latestMood,
+        { mode: 'tarea', scriptedReply: { eu: turn.eu, es: turn.es } }
+      );
+      const tutorMessage: ChatMessage = {
+        id: `task-tutor-${Date.now()}`,
+        sender: 'tutor',
+        text: reply.euskeraText || turn.eu,
+        translation: reply.translation || turn.es,
+        timestamp: timestamp(),
+      };
+      setSession((s) => ({ ...s, taskMessages: [...s.taskMessages, tutorMessage] }));
+      if (turn.speakSlowly) speakBasque(tutorMessage.text, undefined, { slow: true });
+    } finally {
+      setIsTutorLoading(false);
+    }
+  };
+
+  const handleInsertPhrase = (text: string) => {
+    setDraft((prev) => (prev.trim() ? `${prev.trimEnd()} ${text}` : text));
+  };
+
+  /* ---------------- Correcciones y dudas ---------------- */
+
+  const handleReformulate = (id: string, attempt: string) => {
+    setSession((s) => ({
+      ...s,
+      corrections: s.corrections.map((c) => (c.id === id ? evaluateReformulation(c, attempt).next : c)),
+    }));
+  };
+
+  const handleAddDoubt = (text: string) => {
+    setSession((s) => ({ ...s, doubts: [...s.doubts, { id: `duda-${Date.now()}`, text }] }));
+    handleChangeNotes(`${notes.trimEnd()}${notes.trim() ? '\n' : ''}Duda: ${text}`);
+  };
+
+  const handleAskDoubt = async (id: string) => {
+    const doubt = session.doubts.find((d) => d.id === id);
+    if (!doubt || askingDoubtId) return;
+    setAskingDoubtId(id);
+    try {
+      const reply = await askEuskeraTutor(doubt.text, LESSON_TOPIC, [], profile.learningProfile, latestMood, {
+        mode: 'consulta',
+      });
+      setSession((s) => ({
+        ...s,
+        doubts: s.doubts.map((d) =>
+          d.id === id ? { ...d, answerEu: reply.euskeraText || undefined, answerEs: reply.translation } : d
+        ),
+      }));
+    } finally {
+      setAskingDoubtId(null);
+    }
+  };
+
+  /* ---------------- Salir, empezar de cero y terminar ---------------- */
+
+  const handleExit = () => {
+    persist();
+    onBackToDashboard?.();
+  };
+
+  const handleRestart = () => {
+    const fresh = createClassSession(new Date());
+    setSession(fresh);
+    setElapsed(0);
+    setDraft('');
+    setHelpLevel(0);
+    setShowResumeNotice(false);
+    setSessionKey((k) => k + 1);
+    onResetSprints();
+  };
+
+  const handleConfirmFinish = (moodEntry: MoodCheckInEntry | null) => {
+    isFinishedRef.current = true;
+    writeStoredJson(CLASS_SESSION_STORAGE_KEY, null);
+    setIsMoodOpen(false);
+    onFinishClass(moodEntry);
+  };
+
+  /* ---------------- Datos derivados ---------------- */
+
+  const practiceReview = [...FORM_PRACTICE_CHOICES, EXTENSION_CHOICE]
+    .filter((item) => session.items[item.id]?.firstCorrect === false)
+    .map((item) => ({
+      id: item.id,
+      promptEs: item.promptEs,
+      solution: item.options.find((o) => o.isCorrect)?.label ?? '',
+    }))
+    .concat(
+      PRODUCTION_ITEMS.filter((item) => session.items[item.id]?.firstCorrect === false).map((item) => ({
+        id: item.id,
+        promptEs: item.promptEs,
+        solution: item.accepted[0],
+      }))
+    );
+
+  const renderPhase = () => {
+    switch (phase.id) {
+      case 'inicio':
+        return (
+          <InicioPhase
+            studentName={profile.name}
+            isFirstClass={profile.completedLessons === 0}
+            sessionObjectives={sessionObjectives}
+            latestMood={latestMood}
+            items={session.items}
+            onAnswer={handleChoice}
+          />
+        );
+      case 'input':
+        return (
+          <InputPhase items={session.items} onAnswer={handleChoice} isWordSaved={isWordSaved} onSaveWord={handleSaveWord} />
+        );
+      case 'forma':
+        return (
+          <FormaPhase
+            items={session.items}
+            onAnswer={handleChoice}
+            onProduce={handleProduction}
+            learningProfile={profile.learningProfile}
+            onOpenRule={() => openTool('regla')}
+          />
+        );
+      case 'tarea':
+        return (
+          <TareaPhase
+            messages={taskMessages}
+            coveredGoalIds={session.taskGoalIds}
+            draft={draft}
+            onDraftChange={setDraft}
+            onSend={handleSendTask}
+            isLoading={isTutorLoading}
+            onOpenPhrases={() => openTool('frases')}
+            isWordSaved={isWordSaved}
+            onSavePhrase={(eu, es) => handleSaveWord({ wordEu: eu, translationEs: es, exampleEu: eu })}
+            onGoToRetro={() => goToPhase('retro')}
+          />
+        );
+      case 'retro':
+        return (
+          <RetroPhase
+            corrections={session.corrections}
+            onReformulate={handleReformulate}
+            doubts={session.doubts}
+            onAskDoubt={handleAskDoubt}
+            askingDoubtId={askingDoubtId}
+            hasTaskMessages={session.taskMessages.some((m) => m.sender === 'student')}
+            onGoToTask={() => goToPhase('tarea')}
+          />
+        );
+      case 'cierre':
+        return (
+          <CierrePhase
+            sessionObjectives={sessionObjectives}
+            onSelfAssess={onSelfAssess}
+            summary={summarizeSession(session)}
+            isWordSaved={isWordSaved}
+            onSaveWord={handleSaveWord}
+            nextHomework={nextHomework}
+            unansweredDoubts={session.doubts.filter((d) => !d.answerEs).length}
+            onFinish={() => setIsMoodOpen(true)}
+          />
+        );
+    }
+  };
+
+  return (
+    <div className="relative space-y-4 pb-16">
+      {/* BARRA SUPERIOR: título, objetivos, fases, reloj opcional, pausa y salida */}
+      <header className="bg-white border border-[#E4DFD5] rounded-2xl p-4 sm:p-5 space-y-4 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={handleExit}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#1C1B1A] bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl hover:border-[#C4BCAD] shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              Salir y guardar
+            </button>
+            <div className="min-w-0">
+              <p className="text-sm text-[#66625C]">{CLASS_SESSION_INFO.unitLabel} · Clase</p>
+              <h2 className="font-display text-xl font-bold text-[#1C1B1A] leading-tight">
+                <span lang="eu">{CLASS_SESSION_INFO.titleEu}</span>{' '}
+                <span className="font-sans text-base font-normal text-[#66625C]">· {CLASS_SESSION_INFO.titleEs}</span>
+              </h2>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            {session.showClock && (
+              <span className="inline-flex items-center gap-1 font-mono text-sm tabular-nums text-[#1C1B1A]" aria-label={`Tiempo de clase: ${formatClock(elapsed)}`}>
+                <Clock className="w-4 h-4 text-[#66625C]" aria-hidden="true" />
+                {formatClock(elapsed)}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setSession((s) => ({ ...s, showClock: !s.showClock }))}
+              className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A] rounded-xl"
+              aria-pressed={session.showClock}
+            >
+              {session.showClock ? 'Ocultar reloj' : 'Mostrar reloj'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsPaused(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#2B6CB0] bg-[#EBF4FF] border border-[#93C5FD] rounded-xl hover:bg-[#DBEAFE]"
+            >
+              <Pause className="w-4 h-4" aria-hidden="true" />
+              Pausa
+            </button>
+          </div>
+        </div>
+
+        {sessionObjectives.length > 0 && (
+          <p className="text-sm text-[#1C1B1A]">
+            <span className="font-semibold">Objetivos de hoy:</span>{' '}
+            {sessionObjectives.map((p) => p.objective.canDoEs).join(' · ')}
+          </p>
+        )}
+
+        <nav aria-label="Fases de la clase">
+          <ol className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+            {CLASS_PHASES.map((p, index) => {
+              const isCurrent = p.id === phase.id;
+              const visited = session.visitedPhaseIds.includes(p.id);
+              return (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    onClick={() => goToPhase(p.id)}
+                    aria-current={isCurrent ? 'step' : undefined}
+                    className={`w-full h-full px-2 py-2 rounded-xl border text-left transition-colors ${
+                      isCurrent
+                        ? 'bg-[#1C1B1A] border-[#1C1B1A] text-white'
+                        : visited
+                          ? 'bg-[#FBF9F4] border-[#E4DFD5] text-[#1C1B1A] hover:border-[#C4BCAD]'
+                          : 'bg-white border-[#E4DFD5] text-[#66625C] hover:border-[#C4BCAD]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-1 text-xs tabular-nums opacity-80">
+                      {index + 1}
+                      {visited && !isCurrent && <Check className="w-3 h-3" aria-label="visitada" />}
+                    </span>
+                    <span className="block text-sm font-semibold leading-tight">{p.nameEs}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      </header>
+
+      {showResumeNotice && (
+        <div
+          role="status"
+          className="p-3 bg-[#EBF4FF] border border-[#93C5FD] rounded-2xl flex flex-wrap items-center justify-between gap-3"
+        >
+          <p className="text-sm text-[#1C1B1A]">
+            Retomas la clase donde la dejaste: fase {phaseIndex + 1}, {phase.nameEs.toLowerCase()}.
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleRestart}
+              className="px-3 py-1.5 text-sm font-semibold border border-[#93C5FD] rounded-lg bg-white hover:bg-[#F8FBFF]"
+            >
+              Empezar de cero
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowResumeNotice(false)}
+              className="p-1.5 text-[#66625C] hover:text-[#1C1B1A]"
+              aria-label="Cerrar aviso"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        {/* ZONA CENTRAL: la actividad en curso */}
+        <section
+          ref={activityRef}
+          aria-label={`Fase ${phaseIndex + 1} de ${CLASS_PHASES.length}: ${phase.nameEs}`}
+          className="lg:col-span-8 bg-white border border-[#E4DFD5] rounded-2xl shadow-xs scroll-mt-4"
+        >
+          <div className="px-4 sm:px-6 pt-4 text-sm text-[#66625C] flex flex-wrap gap-x-3 gap-y-1">
+            <span className="tabular-nums">
+              Fase {phaseIndex + 1} de {CLASS_PHASES.length}
+            </span>
+            <span>Unos {phase.minutesLabel}</span>
+          </div>
+          <div key={`${sessionKey}-${phase.id}`} className="p-4 sm:p-6">
+            {renderPhase()}
+          </div>
+
+          {/* ZONA INFERIOR: «No lo entiendo» y navegación entre fases */}
+          <footer className="border-t border-[#E4DFD5] bg-[#FBF9F4] rounded-b-2xl p-4 space-y-3">
+            {helpLevel > 0 && (
+              <div role="status" className="p-3 bg-white border border-[#93C5FD] rounded-xl space-y-2">
+                <p className="text-sm font-semibold text-[#2B6CB0]">
+                  Ayuda {helpLevel} de {HELP_STEPS[phase.id].length}
+                </p>
+                <p className="text-base text-[#1C1B1A] leading-relaxed">{HELP_STEPS[phase.id][helpLevel - 1]}</p>
+                <div className="flex flex-wrap gap-2">
+                  {helpLevel < HELP_STEPS[phase.id].length && (
+                    <button
+                      type="button"
+                      onClick={() => setHelpLevel((l) => l + 1)}
+                      className="px-3 py-1.5 text-sm font-semibold border border-[#93C5FD] rounded-lg hover:bg-[#EBF4FF]"
+                    >
+                      Sigo sin entenderlo
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setHelpLevel(0)}
+                    className="px-3 py-1.5 text-sm text-[#66625C] hover:text-[#1C1B1A]"
+                  >
+                    Cerrar
+                  </button>
+                </div>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setHelpLevel((l) => (l === 0 ? 1 : l))}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#2B6CB0] bg-white border border-[#93C5FD] rounded-xl hover:bg-[#EBF4FF]"
+              >
+                <HelpCircle className="w-4 h-4" aria-hidden="true" />
+                No lo entiendo
+              </button>
+              <div className="flex items-center gap-2">
+                {prevPhaseId && (
+                  <button
+                    type="button"
+                    onClick={() => goToPhase(prevPhaseId)}
+                    className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A]"
+                  >
+                    Anterior
+                  </button>
+                )}
+                {nextPhaseId && (
+                  <button
+                    type="button"
+                    onClick={() => goToPhase(nextPhaseId)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#1C1B1A] hover:bg-[#33312E] text-white rounded-xl"
+                  >
+                    Siguiente: {getPhase(nextPhaseId).nameEs}
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </footer>
+        </section>
+
+        {/* PANEL LATERAL: herramientas plegadas */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto rounded-2xl">
+          <ClassroomTools
+            openToolId={openToolId}
+            onToggleTool={toggleTool}
+            phaseId={phase.id}
+            isWordSaved={isWordSaved}
+            onSaveWord={handleSaveWord}
+            notes={notes}
+            onChangeNotes={handleChangeNotes}
+            onPrintDiary={() => onOpenPrintModal('sheet-diario-clase')}
+            onInsertPhrase={handleInsertPhrase}
+            draft={draft}
+            doubts={session.doubts}
+            onAddDoubt={handleAddDoubt}
+            corrections={session.corrections}
+            practiceReview={practiceReview}
+          />
+        </aside>
+      </div>
+
+      {/* PAUSA: congela el reloj y conserva el punto exacto */}
+      {isPaused && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pause-title"
+          className="fixed inset-0 z-40 bg-[#1C1B1A]/80 flex items-center justify-center p-4"
+        >
+          <div className="w-full max-w-md bg-[#FBF9F4] border border-[#1C1B1A] rounded-2xl p-6 space-y-4 shadow-xl">
+            <h3 id="pause-title" className="font-display text-2xl font-bold text-[#1C1B1A]">
+              Pausa
+            </h3>
+            <p className="text-base text-[#1C1B1A] leading-relaxed">
+              Estás en la fase {phaseIndex + 1}, {phase.nameEs.toLowerCase()}. Al volver, sigues en el mismo punto.
+            </p>
+            <p className="text-sm text-[#66625C]">
+              Si te ayuda, aparta la vista de la pantalla unos segundos o levántate un momento.
+            </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button
+                type="button"
+                onClick={handleExit}
+                className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A]"
+              >
+                Salir y guardar
+              </button>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setIsPaused(false)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2D5D46] hover:bg-[#23503B] text-white text-sm font-semibold rounded-xl"
+              >
+                <Play className="w-4 h-4" aria-hidden="true" />
+                Continuar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* REGISTRO DE ÁNIMO AL TERMINAR LA CLASE */}
+      <MoodCheckInModal
+        isOpen={isMoodOpen}
+        lessonTopic={CLASS_SESSION_INFO.titleEs}
+        completedSprintsCount={completedSprintIds.length}
+        totalSprintsCount={CLASS_MICRO_SPRINTS.length}
+        onCancel={() => setIsMoodOpen(false)}
+        onConfirmFinish={handleConfirmFinish}
+      />
+    </div>
+  );
+};

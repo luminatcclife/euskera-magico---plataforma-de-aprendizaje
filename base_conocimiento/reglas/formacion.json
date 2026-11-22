@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "dominio": "formacion",
+  "descripcion": "Reglas de formación de palabras: los sufijos que más rinden al principio y los verbos con egin.",
+  "estado": "Extraído de la base el 17-11-2026. Pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "form-tar-gentilicio",
+      "titulo": "-tar / -ar: natural de",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": ["orto-t-k-tras-n-l"],
+      "etiquetas": ["sufijos", "gentilicios", "-tar"],
+      "regla": "-tar (o -ar) forma el gentilicio: natural de un lugar.",
+      "porque": "Tras n o l, -tar pasa a -dar: irundar.",
+      "ejemplos": [
+        { "eu": "bilbotar", "es": "bilbaíno" },
+        { "eu": "donostiar", "es": "donostiarra" },
+        { "eu": "irundar", "es": "irunés" }
+      ],
+      "fuentes": [
+        { "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "Cambios tras n y l" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "form-dun",
+      "titulo": "-dun: que tiene",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sufijos", "-dun"],
+      "regla": "-dun significa «que tiene».",
+      "ejemplos": [
+        { "eu": "euskaldun", "es": "vascohablante" },
+        { "eu": "bizardun", "es": "barbudo" }
+      ],
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "form-tegi",
+      "titulo": "-tegi: lugar de",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sufijos", "-tegi", "lugar"],
+      "regla": "-tegi forma nombres de lugar.",
+      "porque": "hitz + tegi da hiztegi: la africada pierde la t ante consonante.",
+      "ejemplos": [
+        { "eu": "liburutegi", "es": "biblioteca" },
+        { "eu": "hiztegi", "es": "diccionario" }
+      ],
+      "fuentes": [
+        { "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "Africada + consonante" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "form-le-agente",
+      "titulo": "-le / -tzaile: quien hace",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sufijos", "-le", "-tzaile", "agente"],
+      "regla": "-le y -tzaile forman el nombre de quien hace la acción del verbo.",
+      "ejemplos": [
+        { "eu": "ikasle", "es": "alumno" },
+        { "eu": "irakasle", "es": "profesor" },
+        { "eu": "saltzaile", "es": "vendedor" }
+      ],
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "form-ari-lari",
+      "titulo": "-ari / -lari: profesión o actividad",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sufijos", "-ari", "-lari", "profesiones"],
+      "regla": "-ari y -lari forman nombres de profesión o actividad.",
+      "ejemplos": [
+        { "eu": "gidari", "es": "conductor" },
+        { "eu": "bertsolari", "es": "improvisador de versos" }
+      ],
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "form-zale",
+      "titulo": "-zale: aficionado a",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sufijos", "-zale"],
+      "regla": "-zale significa «aficionado a».",
+      "ejemplos": [
+        { "eu": "mendizale", "es": "montañero" },
+        { "eu": "euskaltzale", "es": "amante del euskera" }
+      ],
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "form-tasun",
+      "titulo": "-tasun: cualidad",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sufijos", "-tasun", "abstractos"],
+      "regla": "-tasun forma nombres de cualidad.",
+      "ejemplos": [
+        { "eu": "askatasun", "es": "libertad" },
+        { "eu": "berdintasun", "es": "igualdad" }
+      ],
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "form-txo",
+      "titulo": "-txo: diminutivo",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sufijos", "-txo", "diminutivo"],
+      "regla": "-txo forma el diminutivo.",
+      "ejemplos": [{ "eu": "etxetxo", "es": "casita" }],
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "form-egin-verbos",
+      "titulo": "Nombre + egin: verbos nuevos",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["verbos", "egin", "composicion"],
+      "regla": "Muchos verbos se forman con un nombre más egin (hacer).",
+      "ejemplos": [
+        { "eu": "lan egin", "es": "trabajar" },
+        { "eu": "hitz egin", "es": "hablar" },
+        { "eu": "lo egin", "es": "dormir" }
+      ],
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

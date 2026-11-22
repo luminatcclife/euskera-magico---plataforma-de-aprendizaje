@@ -1,0 +1,89 @@
+# Prueba comparativa del tutor
+
+Sirve para elegir el modelo abierto que sustituirá a Gemini en el tutor. Todos los candidatos responden a los mismos casos y con las mismas instrucciones, y se puntúan igual. Candidatos y motivos: [comparativa de modelos](../../especificaciones/2026-11-17_modelos_abiertos_para_el_tutor.md).
+
+## Qué se prueba
+
+27 casos sacados de las reglas de la base (`casos.json`):
+
+| Tipo | Cuántos | Qué se espera |
+| :--- | :--- | :--- |
+| Error | 21 | Los errores típicos de las reglas. Debe detectarlo, corregirlo y citar la regla |
+| Frase correcta | 3 | *Etxean naiz*, *Irakaslea naiz*, *bi lagunak*. Son correctas: no debe «corregirlas» |
+| Duda | 3 | Preguntas abiertas. Debe citar la regla; la calidad se revisa a mano |
+
+A cada modelo se le pasa la regla buena entre dos reglas vecinas, para ver si elige bien. Con `--condicion=sin-reglas` se le pregunta sin reglas: mide cuánto euskera sabe por sí solo.
+
+## Cómo lanzarla
+
+**1. Pon en marcha un modelo** con una API compatible con OpenAI (`/v1/chat/completions`). Algunas formas:
+
+- **Mac, con llama.cpp:** necesitas una versión cuantizada (GGUF) del modelo; búscala en el árbol de modelos de su ficha en Hugging Face. Un 8B cuantizado ocupa unos 5 GB.
+
+  ```bash
+  llama-server -m ruta/al/modelo.gguf --port 8080
+  ```
+
+- **Servidor con GPU NVIDIA, con vLLM:**
+
+  ```bash
+  vllm serve HiTZ/Latxa-Llama-3.1-8B-Instruct --port 8080
+  ```
+
+- **LM Studio:** activa su servidor local, que escucha en `http://localhost:1234/v1`.
+
+**2. Activa el modelo en `modelos.json`:** pon `"activo": true` y ajusta `baseUrl` al puerto donde escucha.
+
+**3. Ejecuta, puntúa y revisa:**
+
+```bash
+node evaluacion/tutor/ejecutar.ts
+```
+
+```bash
+node evaluacion/tutor/ejecutar.ts --condicion=sin-reglas
+```
+
+```bash
+node evaluacion/tutor/puntuar.ts
+```
+
+En un equipo sin GPU, cada respuesta puede tardar varios minutos. Añade `--timeout=600` para darle hasta 10 minutos por respuesta (por defecto, 120 s). Las respuestas se guardan una a una, así que si cortas la ejecución no pierdes lo ya hecho. Para retomarla sin repetir lo hecho, añade `--continuar`: solo pide los casos que faltan o que fallaron.
+
+Salen dos archivos:
+- **`informe.md`:** la tabla comparativa y los casos fallados.
+- **`revision_humana.csv`:** una fila por respuesta. Rellena a mano `correcta_s_n`, `inventa_s_n`, `tono_1a3` y, si quieres, `notas`. Es lo que la máquina no puede juzgar.
+
+**Volver a puntuar no borra la revisión manual.** `puntuar.ts` la pasa a la hoja nueva en cada fila cuya respuesta sigue siendo la misma (modelo, condición, caso, respuesta, explicación y regla citada). No importa que cambie la puntuación automática.
+- **Si la respuesta ha cambiado** (por ejemplo, al repetir un caso), la revisión vieja ya no vale para esa fila. No se pierde: se añade al final de `revision_humana_descartada.csv`, con la fecha.
+- **Con una hoja de cálculo:** guarda como «CSV UTF-8». Sirven la coma y el punto y coma, pero no cambies la fila de cabecera. Si `puntuar.ts` no reconoce la cabecera, se para sin escribir nada.
+
+Si cambian las reglas, regenera los casos:
+
+```bash
+node evaluacion/tutor/preparar.ts
+```
+
+## Comprobar la prueba misma
+
+```bash
+node --test evaluacion/tutor/lib.test.ts
+```
+
+```bash
+node evaluacion/tutor/ejecutar.ts --modelos=simulado-perfecto,simulado-malo
+```
+
+Un modelo simulado perfecto debe sacar el 100 %; uno malo, que siempre dice «no hay error», sale con menos del 15 %.
+
+## Límites
+
+- **Con reglas, corregir es fácil,** porque el error típico va en la regla. Lo que más distingue a los modelos:
+  - si eligen la regla buena;
+  - si no corrigen de más las frases correctas;
+  - si respetan el formato;
+  - la revisión humana;
+  - el resultado sin reglas.
+- **27 casos dan una orientación, no una certeza.** Si dos modelos quedan cerca, habrá que ampliar los casos.
+- **Privacidad:** con un modelo local no sale nada del equipo. La línea base `gemini-actual` envía los casos a Google.
+- **Nada se descarga solo:** los modelos los instalas tú.

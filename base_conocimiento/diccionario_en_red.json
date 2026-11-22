@@ -1,0 +1,370 @@
+{
+  "version": 2,
+  "descripcion": "Diccionario en red: familias de palabras. Cada palabra enlaza con su raíz, con la pieza que la forma (ver 03_formacion_de_palabras.md) y con su campo. Pensado para que la aplicación muestre el vocabulario por asociaciones y no como lista alfabética.",
+  "estado": "Redactado con asistencia de IA; pendiente de revisión por un especialista. Cada palabra cita la sección de la base de donde sale; lo que la base no recoge se comprobó el 21-11-2026 en [EH], [Elhuyar], [OEH] o [EBE] (campo «contrastado»). Lo que no se pudo comprobar lleva «⚠ comprobar».",
+  "transcripcion": {
+    "generador": "src/utils/euskeraPhonetics.ts",
+    "formato": "AFI amplio, por sílabas y entre barras, en la pronunciación cuidada general (norma 87, EBAZ). Sin acento. Distingue las sibilantes: z = s̻, s = s̺, x = ʃ; tz = t͡s̻, ts = t͡s̺, tx = t͡ʃ. «lectura» es la guía para hispanohablantes; «variantes», las pronunciaciones que la base da por correctas (palatalización, j como jota, h aspirada).",
+    "fuentes": [
+      {
+        "documento": "kb-01-fonetica",
+        "seccion": "La pronunciación cuidada: EBAZ"
+      },
+      {
+        "documento": "kb-19-pronunciacion",
+        "seccion": "Reglas aplicadas"
+      }
+    ]
+  },
+  "contraste": {
+    "descripcion": "Obras externas con que se ha comprobado lo que la base no recoge. Se enlazan, no se copian: cada palabra guarda la entrada consultada, qué se comprobó y cuándo.",
+    "obras": {
+      "[EH]": "https://www.euskaltzaindia.eus/index.php?option=com_hiztegianbilatu&task=bilaketa&Itemid=1693&lang=eu&nondik=0&zenbat=50&non=sarreraBuruaStrict&query={entrada}",
+      "[Elhuyar]": "https://hiztegiak.elhuyar.eus/eu_es/{entrada}",
+      "[OEH]": "https://www.euskaltzaindia.eus/index.php?option=com_oehberria&task=bilaketa&Itemid=1694&lang=eu&query={entrada}"
+    }
+  },
+  "audio": {
+    "estado": "Generado el 22-11-2026 con la voz Maider: 117 archivos. Sin escuchar todavía: todos llevan «revisado»: false.",
+    "carpeta": "public/audio/diccionario/",
+    "formato": "WAV mono de 24 kHz y 16 bits, recortado y normalizado a −1 dBFS. Un archivo por entrada, con el nombre que da audioFileName() en src/utils/networkDictionary.ts.",
+    "fuente": {
+      "nombre": "Pocket TTS en euskera, de itzune (versión ONNX, int8)",
+      "url": "https://huggingface.co/itzune/pocket-tts-basque-onnx",
+      "version": "96344d1108004e22864036a6adb6e6f5b90d484c",
+      "licencia": "CC BY 4.0",
+      "voces": "Maider o Antton (corpus de estudio de HiTZ-Aholab, CC BY 4.0)",
+      "atribucion": "Pocket TTS, de Kyutai; adaptación al euskera de itzune; voces del corpus de estudio de HiTZ-Aholab; corpus BSSD (CC BY-SA 4.0)."
+    },
+    "generacion": {
+      "guion": "scripts/generar_audio_diccionario.py",
+      "entorno": "Fuera del proyecto. El modelo (173 MB, huellas SHA-256 comprobadas) y el entorno de Python (onnxruntime 1.19.2) se movieron a la Papelera el 22-11-2026. Para regenerar: volver a descargar los archivos int8 de la versión indicada, comprobar su SHA-256 y crear el entorno (ver el guion).",
+      "ajustes": "precision int8, temperature 0.3; semilla fija por palabra; hasta 3 intentos si la duración no cuadra con las sílabas.",
+      "informe": "evaluacion/audio_diccionario/"
+    },
+    "sibilantes": "Pares zu / su, hazi / hasi, hotz / hots y atzo / atso, medidos el 22-11-2026: con Maider, la z o tz tiene el centro espectral de la fricción entre 2,2 y 2,9 kHz por encima de la s o ts en los cuatro pares; con Antton, zu / su solo se separa 0,3 kHz. Por eso se eligió Maider. Es una medida orientativa: no sustituye a escucharlos.",
+    "comprobar": [
+      "⚠ comprobar: escuchar cada audio y poner «revisado»: true solo a los buenos. La ficha avisa de que falla en un 1–2 % de las frases.",
+      "⚠ comprobar: escuchar los pares de evaluacion/audio_diccionario/pares/ para confirmar de oído que z / s y tz / ts se distinguen.",
+      "⚠ comprobar: la ficha no dice qué licencia tiene el audio generado."
+    ],
+    "plan": [
+      "Hecho: descargar el modelo y comprobar su SHA-256 con la API de Hugging Face (22-11-2026).",
+      "Hecho: generar los pares mínimos y medir las sibilantes con las dos voces.",
+      "Hecho: generar una entrada por archivo y añadir a cada palabra «audio»: { archivo, voz, revisado: false }.",
+      "Pendiente: escuchar cada audio; poner «revisado»: true solo a los buenos.",
+      "Citar la atribución donde se ofrezca el audio (también en public/audio/diccionario/ATRIBUCION.txt)."
+    ]
+  },
+  "familias": [
+    {
+      "raiz": "ikasi",
+      "significado": "aprender, estudiar",
+      "campo": "educación",
+      "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }],
+      "palabras": [
+        { "eu": "ikasle", "es": "alumno, estudiante", "pieza": "-le", "valor": "quien hace la acción", "transcripcion": { "afi": "/i.kas̺.le/", "lectura": "i-kas-le" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "ikasle.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikasgai", "es": "lección, materia", "pieza": "-gai", "valor": "materia", "transcripcion": { "afi": "/i.kas̺.gai̯/", "lectura": "i-kas-gai" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "ikasgai.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikasgela", "es": "aula", "pieza": "gela", "valor": "sala", "transcripcion": { "afi": "/i.kas̺.ge.la/", "lectura": "i-kas-gue-la" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "ikasgela.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikaskide", "es": "compañero de estudios", "pieza": "-kide", "valor": "compañero", "transcripcion": { "afi": "/i.kas̺.ki.de/", "lectura": "i-kas-ki-de" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "03 · Formación de palabras" }], "audio": { "archivo": "ikaskide.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikastaro", "es": "curso", "pieza": "-taro", "valor": "periodo", "transcripcion": { "afi": "/i.kas̺.ta.ɾo/", "lectura": "i-kas-ta-ro" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "ikastaro.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikastola", "es": "escuela (en euskera)", "pieza": "ola", "valor": "taller, fábrica", "transcripcion": { "afi": "/i.kas̺.to.la/", "lectura": "i-kas-to-la" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "contrastado": [{ "obra": "[OEH]", "entrada": "ikastola", "comprueba": ["pieza"], "fecha": "21-11-2026", "nota": "Documenta ikasola e ikhas-ola: ikas + ola." }, { "obra": "[OEH]", "entrada": "ola", "comprueba": ["pieza"], "fecha": "21-11-2026", "nota": "Ferrería; fábrica, taller (en general); cabaña." }], "audio": { "archivo": "ikastola.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikasketa", "es": "estudio", "pieza": "-keta", "valor": "acción", "transcripcion": { "afi": "/i.kas̺.ke.ta/", "lectura": "i-kas-ke-ta" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "ikasketa.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "irakatsi",
+      "significado": "enseñar",
+      "campo": "educación",
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }],
+      "palabras": [
+        { "eu": "irakasle", "es": "profesor", "pieza": "-le", "valor": "quien hace la acción", "transcripcion": { "afi": "/i.ɾa.kas̺.le/", "lectura": "i-ra-kas-le" }, "fuentes": [{ "documento": "kb-01-fonetica", "seccion": "Africada + consonante" }], "audio": { "archivo": "irakasle.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "irakaskuntza", "es": "enseñanza", "pieza": "-kuntza", "valor": "actividad", "transcripcion": { "afi": "/i.ɾa.kas̺.kun.t͡s̻a/", "lectura": "i-ra-kas-kun-tza" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "irakaskuntza.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "irakasgai", "es": "asignatura", "pieza": "-gai", "valor": "materia", "transcripcion": { "afi": "/i.ɾa.kas̺.gai̯/", "lectura": "i-ra-kas-gai" }, "contrastado": [{ "obra": "[EH]", "entrada": "irakasgai", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "irakasgai", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "irakasgai.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "lan",
+      "significado": "trabajo",
+      "campo": "trabajo",
+      "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }],
+      "palabras": [
+        { "eu": "lan egin", "es": "trabajar", "pieza": "egin", "valor": "hacer", "transcripcion": { "afi": "/lan e.gin/", "lectura": "lan e-guin" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "lan-egin.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "langile", "es": "trabajador", "pieza": "-gile", "valor": "quien hace", "transcripcion": { "afi": "/laŋ.gi.le/", "lectura": "lan-gui-le", "variantes": [{ "afi": "/laŋ.gi.ʎe/", "nota": "l y n tras i, como ll y ñ" }] }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "langile.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "lantegi", "es": "taller, fábrica", "pieza": "-tegi", "valor": "lugar", "transcripcion": { "afi": "/lan.te.gi/", "lectura": "lan-te-gui" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "lantegi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "lankide", "es": "compañero de trabajo", "pieza": "-kide", "valor": "compañero", "transcripcion": { "afi": "/laŋ.ki.de/", "lectura": "lan-ki-de" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "lankide.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "lanaldi", "es": "jornada (de trabajo)", "pieza": "-aldi", "valor": "periodo", "transcripcion": { "afi": "/la.nal.di/", "lectura": "la-nal-di" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "lanaldi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "lanbide", "es": "profesión", "pieza": "bide", "valor": "camino", "transcripcion": { "afi": "/lam.bi.de/", "lectura": "lam-bi-de" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "lanbide.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "langabe", "es": "parado", "pieza": "-gabe", "valor": "sin", "transcripcion": { "afi": "/laŋ.ga.be/", "lectura": "lan-ga-be" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "langabe.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "langabezia", "es": "paro, desempleo", "pieza": "-gabe + -zia", "valor": "sin; estado", "transcripcion": { "afi": "/laŋ.ga.be.s̻i.a/", "lectura": "lan-ga-be-zi-a" }, "contrastado": [{ "obra": "[EH]", "entrada": "langabezia", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "langabezia", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "comprobar": "⚠ comprobar: la pieza -zia. La palabra y su traducción están contrastadas, pero ni la base, ni [EH], ni [Elhuyar] explican el sufijo.", "audio": { "archivo": "langabezia.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "etxe",
+      "significado": "casa",
+      "campo": "casa",
+      "fuentes": [{ "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" }],
+      "palabras": [
+        { "eu": "etxeko", "es": "de casa; familiar", "pieza": "-ko", "valor": "de lugar", "transcripcion": { "afi": "/e.t͡ʃe.ko/", "lectura": "e-che-ko" }, "fuentes": [{ "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "etxeko", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "etxeko.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "etxebizitza", "es": "vivienda", "pieza": "bizitza", "valor": "vida", "transcripcion": { "afi": "/e.t͡ʃe.bi.s̻i.t͡s̻a/", "lectura": "e-che-bi-zi-tza" }, "contrastado": [{ "obra": "[EH]", "entrada": "etxebizitza", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "etxebizitza", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "etxebizitza.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "etxekoandre", "es": "ama de casa", "pieza": "-ko + andre", "valor": "de; señora", "transcripcion": { "afi": "/e.t͡ʃe.ko.an.dɾe/", "lectura": "e-che-ko-an-dre" }, "contrastado": [{ "obra": "[EH]", "entrada": "etxekoandre", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "etxekoandre", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "etxekoandre.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "etxeratu", "es": "ir o llevar a casa", "pieza": "-ra + -tu", "valor": "a; verbo", "transcripcion": { "afi": "/e.t͡ʃe.ɾa.tu/", "lectura": "e-che-ra-tu" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }], "audio": { "archivo": "etxeratu.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "etxegabe", "es": "sin techo, sin hogar", "pieza": "-gabe", "valor": "sin", "transcripcion": { "afi": "/e.t͡ʃe.ga.be/", "lectura": "e-che-ga-be" }, "contrastado": [{ "obra": "[EH]", "entrada": "etxegabe", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "etxegabe", "comprueba": ["traduccion"], "fecha": "21-11-2026", "nota": "Elhuyar: «sin techo»; [EH] y Elhuyar la dan como nombre." }], "audio": { "archivo": "etxegabe.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "etxalde", "es": "hacienda, caserío con sus tierras", "pieza": "alde", "valor": "zona", "transcripcion": { "afi": "/e.t͡ʃal.de/", "lectura": "e-chal-de" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cambios de forma del primer elemento" }], "audio": { "archivo": "etxalde.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "etxetzar", "es": "casona", "pieza": "-tzar", "valor": "aumentativo", "transcripcion": { "afi": "/e.t͡ʃe.t͡s̻ar/", "lectura": "e-che-tzar" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos de grado y afecto" }], "audio": { "archivo": "etxetzar.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "etxekoi", "es": "casero", "pieza": "-koi", "valor": "aficionado, inclinado", "transcripcion": { "afi": "/e.t͡ʃe.koi̯/", "lectura": "e-che-koi" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman adjetivos" }], "audio": { "archivo": "etxekoi.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "hitz",
+      "significado": "palabra",
+      "campo": "lengua",
+      "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }],
+      "palabras": [
+        { "eu": "hitz egin", "es": "hablar", "pieza": "egin", "valor": "hacer", "transcripcion": { "afi": "/it͡s̻ e.gin/", "lectura": "itz e-guin", "variantes": [{ "afi": "/hit͡s̻ e.gin/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "hitz-egin.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hiztegi", "es": "diccionario", "pieza": "-tegi", "valor": "lugar", "transcripcion": { "afi": "/is̻.te.gi/", "lectura": "iz-te-gui", "variantes": [{ "afi": "/his̻.te.gi/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "hiztegi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hizkuntza", "es": "lengua, idioma", "pieza": "-kuntza", "valor": "actividad", "transcripcion": { "afi": "/is̻.kun.t͡s̻a/", "lectura": "iz-kun-tza", "variantes": [{ "afi": "/his̻.kun.t͡s̻a/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "hizkuntza.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hizlari", "es": "orador, hablante", "pieza": "-lari", "valor": "quien se dedica", "transcripcion": { "afi": "/is̻.la.ɾi/", "lectura": "iz-la-ri", "variantes": [{ "afi": "/his̻.la.ɾi/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "hizlari.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hitzaldi", "es": "conferencia, charla", "pieza": "-aldi", "valor": "periodo, vez", "transcripcion": { "afi": "/i.t͡s̻al.di/", "lectura": "i-tzal-di", "variantes": [{ "afi": "/hi.t͡s̻al.di/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "hitzaldi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hizkera", "es": "habla, manera de hablar", "pieza": "-kera", "valor": "manera", "transcripcion": { "afi": "/is̻.ke.ɾa/", "lectura": "iz-ke-ra", "variantes": [{ "afi": "/his̻.ke.ɾa/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Familias de palabras: el diccionario en red" }], "audio": { "archivo": "hizkera.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hitzarmen", "es": "acuerdo, convenio", "pieza": "hartu + -men", "valor": "tomar; acción y resultado", "transcripcion": { "afi": "/i.t͡s̻ar.men/", "lectura": "i-tzar-men", "variantes": [{ "afi": "/hi.t͡s̻ar.men/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "contrastado": [{ "obra": "[EH]", "entrada": "hitzarmen", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "hitzarmen", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "hitzarmen.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hitz eman", "es": "prometer", "pieza": "eman", "valor": "dar", "transcripcion": { "afi": "/it͡s̻ e.man/", "lectura": "itz e-man", "variantes": [{ "afi": "/hit͡s̻ e.man/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }], "audio": { "archivo": "hitz-eman.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "euskara",
+      "significado": "euskera, lengua vasca",
+      "campo": "lengua",
+      "fuentes": [{ "documento": "kb-16-glosario", "seccion": "Términos generales" }],
+      "palabras": [
+        { "eu": "euskaldun", "es": "vascohablante", "pieza": "-dun", "valor": "que tiene", "transcripcion": { "afi": "/eu̯s̺.kal.dun/", "lectura": "eus-kal-dun" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }], "audio": { "archivo": "euskaldun.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "euskaltegi", "es": "escuela de euskera para adultos", "pieza": "-tegi", "valor": "lugar", "transcripcion": { "afi": "/eu̯s̺.kal.te.gi/", "lectura": "eus-kal-te-gui" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "euskaltegi", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "euskaltegi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "euskalki", "es": "dialecto (del euskera)", "pieza": "-ki", "valor": "parte, variedad", "transcripcion": { "afi": "/eu̯s̺.kal.ki/", "lectura": "eus-kal-ki" }, "fuentes": [{ "documento": "kb-16-glosario", "seccion": "Términos generales" }], "audio": { "archivo": "euskalki.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "euskaltzale", "es": "amante del euskera, vascófilo", "pieza": "-zale", "valor": "aficionado", "transcripcion": { "afi": "/eu̯s̺.kal.t͡s̻a.le/", "lectura": "eus-kal-tza-le" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "euskaltzale", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "euskaltzale.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "euskaldundu", "es": "aprender euskera; euskaldunizar", "pieza": "-dun + -tu", "valor": "que tiene; verbo", "transcripcion": { "afi": "/eu̯s̺.kal.dun.du/", "lectura": "eus-kal-dun-du" }, "contrastado": [{ "obra": "[EH]", "entrada": "euskaldundu", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "euskaldundu", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "euskaldundu.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "Euskal Herria", "es": "País Vasco, el país del euskera", "pieza": "herri", "valor": "pueblo, país", "transcripcion": { "afi": "/eu̯s̺.kal e.ri.a/", "lectura": "eus-kal e-rri-a", "variantes": [{ "afi": "/eu̯s̺.kal he.ri.a/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "Mayúsculas" }], "audio": { "archivo": "euskal-herria.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "euskal herritar", "es": "ciudadano vasco", "pieza": "herri + -tar", "valor": "pueblo, país; natural de", "transcripcion": { "afi": "/eu̯s̺.kal e.ri.tar/", "lectura": "eus-kal e-rri-tar", "variantes": [{ "afi": "/eu̯s̺.kal he.ri.tar/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman adjetivos" }], "audio": { "archivo": "euskal-herritar.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "egun",
+      "significado": "día",
+      "campo": "tiempo",
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Orden de los elementos" }],
+      "palabras": [
+        { "eu": "egunero", "es": "todos los días", "pieza": "-ero", "valor": "cada", "transcripcion": { "afi": "/e.gu.ne.ɾo/", "lectura": "e-gu-ne-ro" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman adverbios" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "egunero", "comprueba": ["traduccion"], "fecha": "21-11-2026" }, { "obra": "[EBE]", "entrada": "-ero/-oro/-ro", "comprueba": ["pieza"], "fecha": "21-11-2026", "url": "https://www.euskaltzaindia.eus/index.php?option=com_ebe&view=bilaketa&Itemid=1715&task=bilaketa&lang=eu&id=523", "nota": "-ro tras -a, -e, -i (astero, urtero); -ero tras consonante (egunero)." }], "audio": { "archivo": "egunero.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "egunkari", "es": "periódico", "pieza": "-kari", "valor": "publicación", "transcripcion": { "afi": "/e.guŋ.ka.ɾi/", "lectura": "e-gun-ka-ri" }, "contrastado": [{ "obra": "[EH]", "entrada": "egunkari", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "egunkari", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "comprobar": "⚠ comprobar: la pieza -kari. La palabra y su traducción están contrastadas, pero ni la base, ni [EH], ni [Elhuyar] explican el sufijo.", "audio": { "archivo": "egunkari.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "eguneroko", "es": "diario, de todos los días", "pieza": "-ero + -ko", "valor": "cada; de", "transcripcion": { "afi": "/e.gu.ne.ɾo.ko/", "lectura": "e-gu-ne-ro-ko" }, "contrastado": [{ "obra": "[EH]", "entrada": "eguneroko", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "eguneroko", "comprueba": ["traduccion"], "fecha": "21-11-2026" }, { "obra": "[EBE]", "entrada": "-ero/-oro/-ro", "comprueba": ["pieza"], "fecha": "21-11-2026", "url": "https://www.euskaltzaindia.eus/index.php?option=com_ebe&view=bilaketa&Itemid=1715&task=bilaketa&lang=eu&id=523" }], "audio": { "archivo": "eguneroko.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "eguerdi", "es": "mediodía", "pieza": "erdi", "valor": "mitad", "transcripcion": { "afi": "/e.gu.er.di/", "lectura": "e-gu-er-di" }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "La hora completa" }], "audio": { "archivo": "eguerdi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "egutegi", "es": "calendario", "pieza": "-tegi", "valor": "lugar", "transcripcion": { "afi": "/e.gu.te.gi/", "lectura": "e-gu-te-gui" }, "contrastado": [{ "obra": "[EH]", "entrada": "egutegi", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "egutegi", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "egutegi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "gaur egun", "es": "hoy en día", "pieza": "gaur", "valor": "hoy", "transcripcion": { "afi": "/gau̯r e.gun/", "lectura": "gaur e-gun" }, "contrastado": [{ "obra": "[EH]", "entrada": "gaur egun", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "gaur egun", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "gaur-egun.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "jan",
+      "significado": "comer",
+      "campo": "comida",
+      "fuentes": [{ "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" }],
+      "palabras": [
+        { "eu": "janari", "es": "comida, alimento", "pieza": "-ari", "valor": "cosa para", "transcripcion": { "afi": "/ja.na.ɾi/", "lectura": "ya-na-ri", "variantes": [{ "afi": "/xa.na.ɾi/", "nota": "j como la jota castellana" }] }, "contrastado": [{ "obra": "[EH]", "entrada": "janari", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "janari", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "janari.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "jatetxe", "es": "restaurante", "pieza": "etxe", "valor": "casa", "transcripcion": { "afi": "/ja.te.t͡ʃe/", "lectura": "ya-te-che", "variantes": [{ "afi": "/xa.te.t͡ʃe/", "nota": "j como la jota castellana" }] }, "contrastado": [{ "obra": "[EH]", "entrada": "jatetxe", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "jatetxe", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "jatetxe.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "jangela", "es": "comedor", "pieza": "gela", "valor": "sala", "transcripcion": { "afi": "/jaŋ.ge.la/", "lectura": "yan-gue-la", "variantes": [{ "afi": "/xaŋ.ge.la/", "nota": "j como la jota castellana" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Composición" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "jangela", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "jangela.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "jantoki", "es": "comedor (de un centro)", "pieza": "-toki", "valor": "lugar", "transcripcion": { "afi": "/jan.to.ki/", "lectura": "yan-to-ki", "variantes": [{ "afi": "/xan.to.ki/", "nota": "j como la jota castellana" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "jantoki.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "jale", "es": "comedor, comilón", "pieza": "-le", "valor": "quien hace la acción", "transcripcion": { "afi": "/ja.le/", "lectura": "ya-le", "variantes": [{ "afi": "/xa.le/", "nota": "j como la jota castellana" }] }, "contrastado": [{ "obra": "[EH]", "entrada": "jale", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "jale", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "jale.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "liburu",
+      "significado": "libro",
+      "campo": "cultura",
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Orden de los elementos" }],
+      "palabras": [
+        { "eu": "liburutegi", "es": "biblioteca", "pieza": "-tegi", "valor": "lugar", "transcripcion": { "afi": "/li.bu.ɾu.te.gi/", "lectura": "li-bu-ru-te-gui" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }], "audio": { "archivo": "liburutegi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "liburu-denda", "es": "librería", "pieza": "denda", "valor": "tienda", "transcripcion": { "afi": "/li.bu.ɾu.den.da/", "lectura": "li-bu-ru-den-da" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Composición" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "liburu-denda", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "liburu-denda.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "liburuzain", "es": "bibliotecario", "pieza": "-zain", "valor": "cuidador", "transcripcion": { "afi": "/li.bu.ɾu.s̻ai̯n/", "lectura": "li-bu-ru-zain" }, "contrastado": [{ "obra": "[EH]", "entrada": "liburuzain", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "liburuzain", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "liburuzain.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "liburuxka", "es": "folleto, librito", "pieza": "-xka", "valor": "diminutivo", "transcripcion": { "afi": "/li.bu.ɾuʃ.ka/", "lectura": "li-bu-rush-ka" }, "contrastado": [{ "obra": "[EH]", "entrada": "liburuxka", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "liburuxka", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "liburuxka.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "ikusi",
+      "significado": "ver",
+      "campo": "sentidos",
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }],
+      "palabras": [
+        { "eu": "ikusle", "es": "espectador", "pieza": "-le", "valor": "quien hace la acción", "transcripcion": { "afi": "/i.kus̺.le/", "lectura": "i-kus-le" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "ikusle.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikuskizun", "es": "espectáculo", "pieza": "-kizun", "valor": "cosa por hacer", "transcripcion": { "afi": "/i.kus̺.ki.s̻un/", "lectura": "i-kus-ki-zun" }, "contrastado": [{ "obra": "[EH]", "entrada": "ikuskizun", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "ikuskizun", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "comprobar": "⚠ comprobar: la pieza -kizun. La palabra y su traducción están contrastadas, pero ni la base, ni [EH], ni [Elhuyar] explican el sufijo.", "audio": { "archivo": "ikuskizun.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikuspegi", "es": "punto de vista", "pieza": "begi", "valor": "ojo", "transcripcion": { "afi": "/i.kus̺.pe.gi/", "lectura": "i-kus-pe-gui" }, "contrastado": [{ "obra": "[EH]", "entrada": "ikuspegi", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "ikuspegi", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "ikuspegi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikusgarri", "es": "digno de verse, espectacular", "pieza": "-garri", "valor": "que merece", "transcripcion": { "afi": "/i.kus̺.ga.ri/", "lectura": "i-kus-ga-rri" }, "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Ejercicios" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "ikusgarri", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "ikusgarri.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ikusezin", "es": "invisible", "pieza": "-ezin", "valor": "imposible de", "transcripcion": { "afi": "/i.ku.s̺e.s̻in/", "lectura": "i-ku-se-zin" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman adjetivos" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "ikusezin", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "ikusezin.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "erakutsi", "es": "mostrar", "pieza": "causativo", "valor": "hacer ver", "transcripcion": { "afi": "/e.ɾa.ku.t͡s̺i/", "lectura": "e-ra-ku-tsi" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }], "audio": { "archivo": "erakutsi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "erakusketa", "es": "exposición", "pieza": "-keta", "valor": "acción", "transcripcion": { "afi": "/e.ɾa.kus̺.ke.ta/", "lectura": "e-ra-kus-ke-ta" }, "contrastado": [{ "obra": "[EH]", "entrada": "erakusketa", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "erakusketa", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "erakusketa.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "aurreikusi", "es": "prever", "pieza": "aurre-", "valor": "antes", "transcripcion": { "afi": "/au̯.rei̯.ku.s̺i/", "lectura": "au-rrei-ku-si" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "contrastado": [{ "obra": "[EBE]", "entrada": "diptongoa", "comprueba": ["transcripcion"], "fecha": "21-11-2026", "url": "https://www.euskaltzaindia.eus/index.php?option=com_ebe&view=bilaketa&Itemid=1715&task=bilaketa&lang=eu&id=419", "nota": "Da aurrei.kusi como ejemplo de diptongo en una sílaba. Es el criterio del libro de estilo EIMA; Euskaltzaindia no lo ha regulado." }], "audio": { "archivo": "aurreikusi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ezinikusi", "es": "antipatía", "pieza": "ezin-", "valor": "imposibilidad", "transcripcion": { "afi": "/e.s̻i.ni.ku.s̺i/", "lectura": "e-zi-ni-ku-si", "variantes": [{ "afi": "/e.s̻i.ɲi.ku.s̺i/", "nota": "l y n tras i, como ll y ñ" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "audio": { "archivo": "ezinikusi.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "ezagutu",
+      "significado": "conocer",
+      "campo": "conocimiento",
+      "fuentes": [{ "documento": "kb-09-tablas", "seccion": "6. Formas no personales de los verbos más frecuentes" }],
+      "palabras": [
+        { "eu": "ezagun", "es": "conocido", "pieza": "raíz", "valor": "adjetivo", "transcripcion": { "afi": "/e.s̻a.gun/", "lectura": "e-za-gun" }, "contrastado": [{ "obra": "[EH]", "entrada": "ezagun", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "ezagun", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "ezagun.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ezezagun", "es": "desconocido", "pieza": "ez-", "valor": "negación", "transcripcion": { "afi": "/e.s̻e.s̻a.gun/", "lectura": "e-ze-za-gun" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "audio": { "archivo": "ezezagun.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ezagutza", "es": "conocimiento", "pieza": "-tza", "valor": "resultado", "transcripcion": { "afi": "/e.s̻a.gu.t͡s̻a/", "lectura": "e-za-gu-tza" }, "contrastado": [{ "obra": "[EH]", "entrada": "ezagutza", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "ezagutza", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "ezagutza.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "gizon",
+      "significado": "hombre",
+      "campo": "personas",
+      "fuentes": [{ "documento": "kb-06-pronombres", "seccion": "Declinación de los demostrativos" }],
+      "palabras": [
+        { "eu": "gizarte", "es": "sociedad", "pieza": "giza- + arte", "valor": "entre", "transcripcion": { "afi": "/gi.s̻ar.te/", "lectura": "gui-zar-te" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cambios de forma del primer elemento" }], "audio": { "archivo": "gizarte.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "gizaki", "es": "ser humano", "pieza": "giza- + -ki", "valor": "individuo", "transcripcion": { "afi": "/gi.s̻a.ki/", "lectura": "gui-za-ki" }, "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Hablar de personas" }], "audio": { "archivo": "gizaki.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "gizatasun", "es": "humanidad (cualidad)", "pieza": "giza- + -tasun", "valor": "cualidad", "transcripcion": { "afi": "/gi.s̻a.ta.s̺un/", "lectura": "gui-za-ta-sun" }, "contrastado": [{ "obra": "[EH]", "entrada": "gizatasun", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "gizatasun", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "gizatasun.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "gizonezko", "es": "varón", "pieza": "-zko", "valor": "de la clase de", "transcripcion": { "afi": "/gi.s̻o.nes̻.ko/", "lectura": "gui-zo-nez-ko" }, "contrastado": [{ "obra": "[EH]", "entrada": "gizonezko", "comprueba": ["forma"], "fecha": "21-11-2026" }, { "obra": "[Elhuyar]", "entrada": "gizonezko", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "gizonezko.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "gizontzar", "es": "hombretón", "pieza": "-tzar", "valor": "aumentativo", "transcripcion": { "afi": "/gi.s̻on.t͡s̻ar/", "lectura": "gui-zon-tzar" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos de grado y afecto" }], "audio": { "archivo": "gizontzar.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "itsasgizon", "es": "marino", "pieza": "itsas-", "valor": "itsaso en composición", "transcripcion": { "afi": "/i.t͡s̺as̺.gi.s̻on/", "lectura": "i-tsas-gui-zon" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cambios de forma del primer elemento" }], "audio": { "archivo": "itsasgizon.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "elizgizon", "es": "eclesiástico", "pieza": "eliz-", "valor": "eliza en composición", "transcripcion": { "afi": "/e.lis̻.gi.s̻on/", "lectura": "e-liz-gui-zon" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cambios de forma del primer elemento" }], "audio": { "archivo": "elizgizon.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "egin",
+      "significado": "hacer",
+      "campo": "acción",
+      "fuentes": [{ "documento": "kb-09-tablas", "seccion": "6. Formas no personales de los verbos más frecuentes" }],
+      "palabras": [
+        { "eu": "egile", "es": "autor", "pieza": "-le", "valor": "quien hace la acción", "transcripcion": { "afi": "/e.gi.le/", "lectura": "e-gui-le", "variantes": [{ "afi": "/e.gi.ʎe/", "nota": "l y n tras i, como ll y ñ" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "egile.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "berregin", "es": "rehacer", "pieza": "ber-", "valor": "de nuevo", "transcripcion": { "afi": "/be.re.gin/", "lectura": "be-rre-guin" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "audio": { "archivo": "berregin.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "desegin", "es": "deshacer", "pieza": "des-", "valor": "contrario", "transcripcion": { "afi": "/de.s̺e.gin/", "lectura": "de-se-guin" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "audio": { "archivo": "desegin.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "hartu",
+      "significado": "tomar, coger",
+      "campo": "acción",
+      "fuentes": [{ "documento": "kb-09-tablas", "seccion": "6. Formas no personales de los verbos más frecuentes" }],
+      "palabras": [
+        { "eu": "hartzaile", "es": "receptor", "pieza": "-tzaile", "valor": "quien hace la acción", "transcripcion": { "afi": "/ar.t͡s̻ai̯.le/", "lectura": "ar-tzai-le", "variantes": [{ "afi": "/ar.t͡s̻ai̯.ʎe/", "nota": "l y n tras i, como ll y ñ" }, { "afi": "/har.t͡s̻ai̯.le/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "hartzaile.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "parte hartu", "es": "participar", "pieza": "parte", "valor": "parte", "transcripcion": { "afi": "/par.te ar.tu/", "lectura": "par-te ar-tu", "variantes": [{ "afi": "/par.te har.tu/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }], "audio": { "archivo": "parte-hartu.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "kontuan hartu", "es": "tener en cuenta", "pieza": "kontuan", "valor": "en cuenta", "transcripcion": { "afi": "/kon.tu.an ar.tu/", "lectura": "kon-tu-an ar-tu", "variantes": [{ "afi": "/kon.tu.an har.tu/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }], "audio": { "archivo": "kontuan-hartu.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "min hartu", "es": "hacerse daño", "pieza": "min", "valor": "daño", "transcripcion": { "afi": "/min ar.tu/", "lectura": "min ar-tu", "variantes": [{ "afi": "/min har.tu/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }], "audio": { "archivo": "min-hartu.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "egon",
+      "significado": "estar",
+      "campo": "estados",
+      "fuentes": [{ "documento": "kb-09-tablas", "seccion": "6. Formas no personales de los verbos más frecuentes" }],
+      "palabras": [
+        { "eu": "egoera", "es": "situación", "pieza": "-era", "valor": "manera", "transcripcion": { "afi": "/e.go.e.ɾa/", "lectura": "e-go-e-ra" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "egoera.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "egonaldi", "es": "estancia", "pieza": "-aldi", "valor": "periodo, vez", "transcripcion": { "afi": "/e.go.nal.di/", "lectura": "e-go-nal-di" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "egonaldi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "ezinegon", "es": "desasosiego", "pieza": "ezin-", "valor": "imposibilidad", "transcripcion": { "afi": "/e.s̻i.ne.gon/", "lectura": "e-zi-ne-gon", "variantes": [{ "afi": "/e.s̻i.ɲe.gon/", "nota": "l y n tras i, como ll y ñ" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "audio": { "archivo": "ezinegon.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "lagun",
+      "significado": "amigo",
+      "campo": "personas",
+      "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Trucos para el vocabulario: la palabra clave" }],
+      "palabras": [
+        { "eu": "lagundu", "es": "ayudar", "pieza": "-du", "valor": "verbo", "transcripcion": { "afi": "/la.gun.du/", "lectura": "la-gun-du" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cómo se forman verbos" }], "audio": { "archivo": "lagundu.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "lagungarri", "es": "útil", "pieza": "-garri", "valor": "que provoca o merece", "transcripcion": { "afi": "/la.guŋ.ga.ri/", "lectura": "la-gun-ga-rri" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman adjetivos" }], "audio": { "archivo": "lagungarri.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "lagunkoi", "es": "sociable", "pieza": "-koi", "valor": "aficionado, inclinado", "transcripcion": { "afi": "/la.guŋ.koi̯/", "lectura": "la-gun-koi" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman adjetivos" }], "audio": { "archivo": "lagunkoi.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "elkar",
+      "significado": "mutuamente",
+      "campo": "relaciones",
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }, { "documento": "kb-06-pronombres", "seccion": "Reflexivo y recíproco" }],
+      "palabras": [
+        { "eu": "elkarlan", "es": "colaboración", "pieza": "lan", "valor": "trabajo", "transcripcion": { "afi": "/el.kar.lan/", "lectura": "el-kar-lan" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "audio": { "archivo": "elkarlan.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "elkarbizitza", "es": "convivencia", "pieza": "bizitza", "valor": "vida", "transcripcion": { "afi": "/el.kar.bi.s̻i.t͡s̻a/", "lectura": "el-kar-bi-zi-tza" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "bizitza", "comprueba": ["pieza"], "fecha": "21-11-2026" }], "audio": { "archivo": "elkarbizitza.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "elkarrizketa", "es": "conversación", "pieza": "hitz + -keta", "valor": "palabra; acción", "transcripcion": { "afi": "/el.ka.ris̻.ke.ta/", "lectura": "el-ka-rriz-ke-ta" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "comprobar": "⚠ comprobar: la pieza. Ni [EH] ni [Elhuyar] dan su origen; el [OEH] recoge la variante alkar-izketa, que apunta a hitz + -keta, pero no lo dice.", "audio": { "archivo": "elkarrizketa.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "elkarrekin", "es": "juntos", "pieza": "-rekin", "valor": "con (NOREKIN)", "transcripcion": { "afi": "/el.ka.re.kin/", "lectura": "el-ka-rre-kin" }, "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Adverbios" }], "audio": { "archivo": "elkarrekin.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "mendi",
+      "significado": "monte",
+      "campo": "naturaleza",
+      "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Trucos para el vocabulario: la palabra clave" }],
+      "palabras": [
+        { "eu": "mendizale", "es": "aficionado al monte, montañero", "pieza": "-zale", "valor": "aficionado a", "transcripcion": { "afi": "/men.di.s̻a.le/", "lectura": "men-di-za-le" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Capa 1 · Lo esencial" }, { "documento": "kb-03-formacion-palabras", "seccion": "Soluciones" }], "audio": { "archivo": "mendizale.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "menditar", "es": "montañés", "pieza": "-tar", "valor": "natural de; propio de", "transcripcion": { "afi": "/men.di.tar/", "lectura": "men-di-tar" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman adjetivos" }], "audio": { "archivo": "menditar.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "mendixka", "es": "colina", "pieza": "-xka", "valor": "diminutivo", "transcripcion": { "afi": "/men.diʃ.ka/", "lectura": "men-dish-ka" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos de grado y afecto" }], "audio": { "archivo": "mendixka.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "ogi",
+      "significado": "pan",
+      "campo": "comida",
+      "fuentes": [{ "documento": "kb-14-metodo", "seccion": "Trucos para el vocabulario: la palabra clave" }],
+      "palabras": [
+        { "eu": "otordu", "es": "comida, hora de comer", "pieza": "ot- + ordu", "valor": "ogi en composición; hora", "transcripcion": { "afi": "/o.tor.du/", "lectura": "o-tor-du" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Cambios de forma del primer elemento" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "ordu", "comprueba": ["pieza"], "fecha": "21-11-2026" }], "audio": { "archivo": "otordu.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "okin", "es": "panadero", "pieza": "ok- + -gin", "valor": "ogi en composición; hacedor", "transcripcion": { "afi": "/o.kin/", "lectura": "o-kin" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }, { "documento": "kb-03-formacion-palabras", "seccion": "Cambios de forma del primer elemento" }], "audio": { "archivo": "okin.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "okindegi", "es": "panadería", "pieza": "-tegi", "valor": "lugar", "transcripcion": { "afi": "/o.kin.de.gi/", "lectura": "o-kin-de-gui" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "okindegi.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "buru",
+      "significado": "cabeza",
+      "campo": "cuerpo",
+      "fuentes": [{ "documento": "kb-06-pronombres", "seccion": "Reflexivo y recíproco" }],
+      "palabras": [
+        { "eu": "buruhandi", "es": "cabezón", "pieza": "handi", "valor": "grande", "transcripcion": { "afi": "/bu.ɾu.an.di/", "lectura": "bu-ru-an-di", "variantes": [{ "afi": "/bu.ɾu.han.di/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Composición" }], "audio": { "archivo": "buruhandi.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "buruz", "es": "sobre, acerca de", "pieza": "-z", "valor": "instrumental (ZERTAZ)", "transcripcion": { "afi": "/bu.ɾus̻/", "lectura": "bu-ruz" }, "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Posposiciones, según el caso que piden" }], "audio": { "archivo": "buruz.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "bururatu", "es": "ocurrirse", "pieza": "-ra + -tu", "valor": "a; verbo", "transcripcion": { "afi": "/bu.ɾu.ɾa.tu/", "lectura": "bu-ru-ra-tu" }, "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Los cuatro auxiliares" }], "audio": { "archivo": "bururatu.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "esku",
+      "significado": "mano",
+      "campo": "cuerpo",
+      "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Posposiciones, según el caso que piden" }, { "documento": "kb-04-sintagma-nominal", "seccion": "Mugagabe: cuándo no se pone artículo" }],
+      "palabras": [
+        { "eu": "eskukada", "es": "puñado", "pieza": "-kada", "valor": "golpe; contenido", "transcripcion": { "afi": "/es̺.ku.ka.da/", "lectura": "es-ku-ka-da" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman nombres" }], "audio": { "archivo": "eskukada.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "eskuzabal", "es": "generoso", "pieza": "zabal", "valor": "ancho", "transcripcion": { "afi": "/es̺.ku.s̻a.bal/", "lectura": "es-ku-za-bal" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Composición" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "zabal", "comprueba": ["pieza"], "fecha": "21-11-2026" }], "audio": { "archivo": "eskuzabal.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "eskuz", "es": "a mano", "pieza": "-z", "valor": "instrumental (ZERTAZ, ZEREZ)", "transcripcion": { "afi": "/es̺.kus̻/", "lectura": "es-kuz" }, "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Mugagabe: cuándo no se pone artículo" }], "audio": { "archivo": "eskuz.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "aurre",
+      "significado": "antes",
+      "campo": "lugar y tiempo",
+      "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }],
+      "palabras": [
+        { "eu": "aurrean", "es": "delante de", "pieza": "-an", "valor": "NON (inesivo)", "transcripcion": { "afi": "/au̯.re.an/", "lectura": "au-rre-an" }, "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Dónde está: posposiciones de lugar" }], "audio": { "archivo": "aurrean.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "aurrera", "es": "adelante", "pieza": "-ra", "valor": "NORA (adlativo)", "transcripcion": { "afi": "/au̯.re.ɾa/", "lectura": "au-rre-ra" }, "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Adverbios" }], "audio": { "archivo": "aurrera.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "aurretik", "es": "antes de", "pieza": "-tik", "valor": "NONDIK (ablativo)", "transcripcion": { "afi": "/au̯.re.tik/", "lectura": "au-rre-tik" }, "fuentes": [{ "documento": "kb-12-posposiciones", "seccion": "Posposiciones, según el caso que piden" }], "audio": { "archivo": "aurretik.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "aurrekontu", "es": "presupuesto", "pieza": "kontu", "valor": "cuenta", "transcripcion": { "afi": "/au̯.re.kon.tu/", "lectura": "au-rre-kon-tu" }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Prefijos" }], "audio": { "archivo": "aurrekontu.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "bi",
+      "significado": "dos",
+      "campo": "números",
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "El número con artículo" }],
+      "palabras": [
+        { "eu": "bigarren", "es": "segundo", "pieza": "-garren", "valor": "ordinal", "transcripcion": { "afi": "/bi.ga.ren/", "lectura": "bi-ga-rren" }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Ordinales" }], "audio": { "archivo": "bigarren.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "bikoitz", "es": "doble", "pieza": "-koitz", "valor": "multiplicativo", "transcripcion": { "afi": "/bi.koi̯t͡s̻/", "lectura": "bi-koitz" }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Otros numerales" }], "audio": { "archivo": "bikoitz.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "binaka", "es": "de dos en dos", "pieza": "-naka", "valor": "de tantos en tantos", "transcripcion": { "afi": "/bi.na.ka/", "lectura": "bi-na-ka", "variantes": [{ "afi": "/bi.ɲa.ka/", "nota": "l y n tras i, como ll y ñ" }] }, "fuentes": [{ "documento": "kb-03-formacion-palabras", "seccion": "Sufijos que forman adverbios" }, { "documento": "kb-07-numerales", "seccion": "Otros numerales" }], "audio": { "archivo": "binaka.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "biok", "es": "nosotros dos", "pieza": "-ok", "valor": "con artículo, incluye a quien habla", "transcripcion": { "afi": "/bi.ok/", "lectura": "bi-ok" }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "El número con artículo" }], "audio": { "archivo": "biok.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "bizpahiru", "es": "dos o tres", "pieza": "-zpa- + hiru", "valor": "ezpada («o»); tres", "transcripcion": { "afi": "/bis̻.pa.i.ɾu/", "lectura": "biz-pa-i-ru", "variantes": [{ "afi": "/bis̻.pa.hi.ɾu/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Expresiones con números" }], "contrastado": [{ "obra": "[OEH]", "entrada": "bizpahiru", "comprueba": ["pieza"], "fecha": "21-11-2026", "nota": "Etimología: de bi ezpada hiru(r). Para ez bada → [ezpada], ver el cap. 01." }], "audio": { "archivo": "bizpahiru.wav", "voz": "Maider", "revisado": false } }
+      ]
+    },
+    {
+      "raiz": "hiru",
+      "significado": "tres",
+      "campo": "números",
+      "fuentes": [{ "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" }],
+      "palabras": [
+        { "eu": "hirugarren", "es": "tercero", "pieza": "-garren", "valor": "ordinal", "transcripcion": { "afi": "/i.ɾu.ga.ren/", "lectura": "i-ru-ga-rren", "variantes": [{ "afi": "/hi.ɾu.ga.ren/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Ordinales" }], "contrastado": [{ "obra": "[Elhuyar]", "entrada": "hirugarren", "comprueba": ["traduccion"], "fecha": "21-11-2026" }], "audio": { "archivo": "hirugarren.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hirukoitz", "es": "triple", "pieza": "-koitz", "valor": "multiplicativo", "transcripcion": { "afi": "/i.ɾu.koi̯t͡s̻/", "lectura": "i-ru-koitz", "variantes": [{ "afi": "/hi.ɾu.koi̯t͡s̻/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Otros numerales" }], "audio": { "archivo": "hirukoitz.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hirurok", "es": "los tres (con quien habla)", "pieza": "-ok", "valor": "con artículo, incluye a quien habla", "transcripcion": { "afi": "/i.ɾu.ɾok/", "lectura": "i-ru-rok", "variantes": [{ "afi": "/hi.ɾu.ɾok/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "El número con artículo" }], "audio": { "archivo": "hirurok.wav", "voz": "Maider", "revisado": false } },
+        { "eu": "hiruzpalau", "es": "tres o cuatro", "pieza": "-zpa- + lau", "valor": "ezpada («o»); cuatro", "transcripcion": { "afi": "/i.ɾus̻.pa.lau̯/", "lectura": "i-ruz-pa-lau", "variantes": [{ "afi": "/hi.ɾus̻.pa.lau̯/", "nota": "h aspirada, como al norte de los Pirineos" }] }, "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Expresiones con números" }], "comprobar": "⚠ comprobar: la pieza -zpa-. El [OEH] da su origen en bizpahiru (de bi ezpada hiru) y recoge la variante hirur-ezpalaur, pero no lo dice de hiruzpalau.", "audio": { "archivo": "hiruzpalau.wav", "voz": "Maider", "revisado": false } }
+      ]
+    }
+  ]
+}

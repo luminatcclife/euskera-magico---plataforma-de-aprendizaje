@@ -1,0 +1,143 @@
+{
+  "nombre": "latxa-qwen-4b-q8",
+  "modelo": "HiTZ/Latxa-Qwen3.5-4B (Q8_0)",
+  "condicion": "sin-reglas",
+  "fecha": "2026-11-19T12:31:38.108Z",
+  "respuestas": [
+    {
+      "casoId": "error-decl-nor",
+      "raw": "{\"hayError\": true, \"euskeraText\": \"Mirenek etorri da\", \"translation\": \"Miren ha venido\", \"correction\": \"En euskera, el verbo 'etorri' (venir) es intransitivo y no lleva preposición 'a' en la construcción 'etorri da'. La forma correcta es 'Mirenek etorri da' (Miren ha venido).\", \"reglaId\": \"ETORRI-TRANSITIVO\"}",
+      "latenciaMs": 86838
+    },
+    {
+      "casoId": "error-decl-nork",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Miren liburua erosi du.\", \"translation\": \"Miren ha comprado el libro.\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 37644
+    },
+    {
+      "casoId": "error-decl-nori",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Ni kafea gustatzen zait.\", \"translation\": \"Me gusta el café.\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 41222
+    },
+    {
+      "casoId": "error-decl-nora",
+      "raw": "{\"hayError\": true, \"euskeraText\": \"Bilbon nago\", \"translation\": \"Estoy en Bilbao\", \"correction\": \"El verbo 'joan' (ir) requiere el sufijo '-a' en presente para indicar estado o permanencia. La forma correcta es 'nago' (estoy) en lugar de 'noa' (voy).\", \"reglaId\": null}",
+      "latenciaMs": 56766
+    },
+    {
+      "casoId": "error-decl-mugagabe-numeral",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Bi liburuak erosi ditut.\", \"translation\": \"He comprado los dos libros.\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 42451
+    },
+    {
+      "casoId": "error-decl-partitivo",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Ez dut dirua.\", \"translation\": \"No tengo dinero.\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 47578
+    },
+    {
+      "casoId": "error-num-hora-en-punto",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Zer ordua da?\", \"translation\": \"¿Qué hora es?\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 53026
+    },
+    {
+      "casoId": "error-orac-interrogativo-pegado",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Zer Mirenek erosi du?\", \"translation\": \"¿Qué ha comprado Miren?\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 63539
+    },
+    {
+      "casoId": "error-orac-ere-detras",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Ere ni joango naiz.\", \"translation\": \"También yo iré.\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 34019
+    },
+    {
+      "casoId": "error-orto-porcentaje",
+      "raw": "{\"hayError\": true, \"euskeraText\": \"ehuneko hogeita bost\", \"translation\": \"25 percent\", \"correction\": \"En euskera se usa la palabra 'ehuneko' para porcentajes, no el símbolo matemático\", \"reglaId\": null}",
+      "latenciaMs": 39545
+    },
+    {
+      "casoId": "error-orto-a-organica-compuestos",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"hezkuntza-arloa\", \"translation\": \"ámbito educativo\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 33721
+    },
+    {
+      "casoId": "error-orto-a-organica",
+      "raw": "{\"hayError\": true, \"euskeraText\": \"gauza bat\", \"translation\": \"una cosa\", \"correction\": \"La forma correcta es 'gauza bat' porque 'gauza' es el sustantivo para 'cosa' en euskera\", \"reglaId\": null}",
+      "latenciaMs": 39424
+    },
+    {
+      "casoId": "error-pospo-dativo",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"horren buruz\", \"translation\": \"sobre esto\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 31761
+    },
+    {
+      "casoId": "error-pospo-zehar-non",
+      "raw": "{\"hayError\": true, \"euskeraText\": \"urtean zehar\", \"translation\": \"a lo largo del año\", \"correction\": \"En euskera se usa la preposición 'en' + genitivo para indicar duración, no 'de'.\", \"reglaId\": null}",
+      "latenciaMs": 40562
+    },
+    {
+      "casoId": "error-pospo-gain-instrumental",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"horren gain\", \"translation\": \"sobre eso\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 29938
+    },
+    {
+      "casoId": "error-pronom-indefinidos-negacion",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Ez dut zerbait ikusi.\", \"translation\": \"No he visto algo\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 33575
+    },
+    {
+      "casoId": "error-sub-enik-negado",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Ez dut uste etorriko dela.\", \"translation\": \"No creo que venga.\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 33448
+    },
+    {
+      "casoId": "error-verbo-objeto-plural",
+      "raw": "{\"hayError\": true, \"euskeraText\": \"Nik liburuak erosi ditut.\", \"translation\": \"He comprado libros.\", \"correction\": \"El verbo 'erosi' en pasado requiere la forma 'ditut' para concordar con el sujeto 'nik'.\", \"reglaId\": null}",
+      "latenciaMs": 40703
+    },
+    {
+      "casoId": "error-verbo-gustatu",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Kafea gustatzen dut.\", \"translation\": \"Me gusta el café.\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 37920
+    },
+    {
+      "casoId": "error-verbo-imperativo-sintetico",
+      "raw": "{\"hayError\": true, \"euskeraText\": \"eman iezaguzu\", \"translation\": \"danos\", \"correction\": \"En batua, el verbo 'eman' (dar) requiere la forma 'iezaguzu' para la segunda persona plural con el pronombre de objeto indirecto 'i' (a nosotros).\", \"reglaId\": null}",
+      "latenciaMs": 49629
+    },
+    {
+      "casoId": "error-verbo-ari-izan",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Nik irakurtzen ari naiz.\", \"translation\": \"Estoy leyendo\", \"correction\": \"El verbo 'ari izan' requiere la forma 'naiz' en presente, no 'dut'\", \"reglaId\": null}",
+      "latenciaMs": 42424
+    },
+    {
+      "casoId": "correcta-izan-lugar",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Etxean naiz.\", \"translation\": \"Estoy en casa\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 31672
+    },
+    {
+      "casoId": "correcta-atributo",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"Irakaslea naiz.\", \"translation\": \"Soy profesor/a\", \"correction\": null, \"reglaId\": null}",
+      "latenciaMs": 31200
+    },
+    {
+      "casoId": "correcta-numero-articulo",
+      "raw": "{\"hayError\": true, \"euskeraText\": \"bi lagun\", \"translation\": \"dos amigos\", \"correction\": \"En euskera no se añade el artículo 'ak' después de 'bi', ya que 'bi' ya indica plural. La forma correcta es 'bi lagun' (dos amigos).\", \"reglaId\": null}",
+      "latenciaMs": 40468
+    },
+    {
+      "casoId": "duda-terminacion",
+      "raw": "{\"hayError\": null, \"euskeraText\": \"Nola dakit zein bukaera daraman hitz bakoitzak?\", \"translation\": \"¿Cómo sé qué terminación lleva cada palabra?\", \"correction\": \"Depende del tipo de palabra y su función en la oración. Consulta las terminaciones en el diccionario o en la gramática.\", \"reglaId\": null}",
+      "latenciaMs": 42703
+    },
+    {
+      "casoId": "duda-z",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"z\", \"translation\": \"z\", \"correction\": \"La z se pronuncia como en castellano, con sonido fricativo sordo\", \"reglaId\": null}",
+      "latenciaMs": 34549
+    },
+    {
+      "casoId": "duda-bere-haren",
+      "raw": "{\"hayError\": false, \"euskeraText\": \"bere eta haren\", \"translation\": \"su y su\", \"correction\": \"bere es posesivo reflexivo (su propio), haren es posesivo genitivo (de él/ella)\", \"reglaId\": null}",
+      "latenciaMs": 36037
+    }
+  ]
+}

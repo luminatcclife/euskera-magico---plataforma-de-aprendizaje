@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "dominio": "numerales",
+  "descripcion": "Reglas de los números: veintenas, posición, artículo, ordinales, hora, fecha, distributivos y cuantificadores.",
+  "estado": "Extraído de la base el 17-11-2026 y ampliado el 21-11-2026. Las reglas «verificado» se contrastaron con la norma 203 de Euskaltzaindia; el resto queda pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "num-veintenas",
+      "titulo": "Del 20 al 99 se cuenta por veintenas",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["numeros", "veintenas"],
+      "regla": "Del 20 al 99 se toma la veintena y se le suma lo que falta, de 1 a 19, con -ta: 57 = berrogeita hamazazpi (2 × 20 + 17).",
+      "porque": "Basta con saber del 1 al 19 y cuatro veintenas: hogei (20), berrogei (40), hirurogei (60) y laurogei (80).",
+      "ejemplos": [
+        { "eu": "hogeita bat", "es": "veintiuno" },
+        { "eu": "berrogeita hamazazpi", "es": "cincuenta y siete" },
+        { "eu": "hirurogeita hamar", "es": "setenta" }
+      ],
+      "anclaVisual": {
+        "esquema": "Esquema 10 · Los números, de veinte en veinte",
+        "mnemotecnia": "Cuenta por veintenas: ¿cuántos veintes caben? ¿Cuánto sobra?"
+      },
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "Del 20 al 100: de veinte en veinte", "norma": "[Arauak] norma 203, §4" },
+        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 10 · Los números, de veinte en veinte" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-bat-detras",
+      "titulo": "bat va detrás; los demás números, delante",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["numeros", "orden", "mugagabe"],
+      "regla": "bat va detrás del nombre. Los demás números van delante, y el nombre no lleva artículo ni plural.",
+      "ejemplos": [
+        { "eu": "etxe bat", "es": "una casa" },
+        { "eu": "bi etxe", "es": "dos casas" },
+        { "eu": "hamar urte", "es": "diez años" }
+      ],
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Dónde va el número" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-hora-en-punto",
+      "titulo": "La hora en punto",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["hora", "numeros"],
+      "regla": "La una es ordu bata y las dos, ordu biak. De las tres en adelante, el número con -ak: hirurak, laurak…",
+      "ejemplos": [
+        { "eu": "Ordu bata da.", "es": "Es la una." },
+        { "eu": "Ordu biak dira.", "es": "Son las dos." },
+        { "eu": "Hirurak dira.", "es": "Son las tres." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Zer ordua da?",
+        "correcto": "Zer ordu da?",
+        "explicacion": "Tras zer, sin artículo."
+      },
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "La hora en punto", "norma": "[Arauak] norma 203, §14.3.2.1" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-hiru-lau-r",
+      "titulo": "hiru y lau recuperan la -r en plural",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["numeros", "hiru", "lau", "plural"],
+      "regla": "Con artículo o caso en plural, hiru y lau toman una -r: hirurak, laurak, hiruretan. Solo ellos dos: los demás no la llevan (seiak, zortziak).",
+      "porque": "Antiguamente eran hirur y laur, y el plural conserva esa -r.",
+      "ejemplos": [
+        { "eu": "Laurak", "es": "las cuatro" },
+        { "eu": "hirurok", "es": "nosotros tres" }
+      ],
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "La hora en punto", "norma": "[Arauak] norma 203, §12.2" },
+        { "documento": "kb-07-numerales", "seccion": "El número con artículo" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-numero-con-articulo",
+      "titulo": "Número sin artículo: cantidad. Con artículo: grupo conocido",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-mugagabe-numeral"],
+      "etiquetas": ["numeros", "articulo", "mugagabe"],
+      "regla": "Sin artículo, el número indica una cantidad: bi lagun (dos amigos). Con artículo, un grupo ya conocido: bi lagunak (los dos amigos).",
+      "porque": "«Con número, sin artículo» vale para contar, no para un grupo ya mencionado. Biak es «los dos, ambos»; biok, «nosotros dos».",
+      "ejemplos": [
+        { "eu": "bi lagun", "es": "dos amigos" },
+        { "eu": "bi lagunak", "es": "los dos amigos" },
+        { "eu": "biok", "es": "nosotros dos" }
+      ],
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "El número con artículo" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-eta-una-vez",
+      "titulo": "eta, una sola vez: delante del último elemento",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["num-veintenas"],
+      "etiquetas": ["numeros", "centenas", "millares", "eta"],
+      "regla": "En los números grandes, eta aparece una sola vez, delante del último elemento: ehun eta bost (ciento cinco), mila berrehun eta bat (mil doscientos uno).",
+      "porque": "La veintena lleva -ta pegado y va separada del resto: hogeita bat. Las centenas se escriben en una palabra (berrehun) y mila, aparte (bi mila).",
+      "ejemplos": [
+        { "eu": "ehun eta bost", "es": "ciento cinco" },
+        { "eu": "mila eta berrehun", "es": "mil doscientos" },
+        { "eu": "mila berrehun eta bat", "es": "mil doscientos uno" }
+      ],
+      "anclaVisual": { "mnemotecnia": "Un solo eta, justo antes del último trozo." },
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "Centenas, millares y números grandes", "norma": "[Arauak] norma 203, §4" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-ordinales",
+      "titulo": "Ordinales: -garren, delante del nombre",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["num-bat-detras"],
+      "etiquetas": ["numeros", "ordinales", "-garren"],
+      "regla": "Los ordinales se forman con -garren: bigarren, hirugarren, hamargarren. «Primero» es lehen o lehenengo. Van delante del nombre.",
+      "porque": "A diferencia de bat, que va detrás, el ordinal va delante: bigarren solairua. Desde el 21, -garren se pega al último número: hogeita batgarren.",
+      "ejemplos": [
+        { "eu": "bigarren solairua", "es": "el segundo piso" },
+        { "eu": "lehen aldia", "es": "la primera vez" },
+        { "eu": "hogeita batgarren mendea", "es": "el siglo veintiuno" }
+      ],
+      "anclaVisual": { "mnemotecnia": "Número + -garren: bi → bigarren, hiru → hirugarren." },
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "Ordinales", "norma": "[Arauak] norma 203, §5" },
+        { "documento": "kb-02-ortografia", "seccion": "Números, horas y fechas" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-hora-completa",
+      "titulo": "La hora completa: eta suma, gutxi resta",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["num-hora-en-punto"],
+      "etiquetas": ["hora", "numeros", "laurden", "erdi"],
+      "regla": "Se parte de la hora en punto y se suma con eta: hirurak eta laurden, hirurak eta hamar. Para restar, gutxi detrás de la hora siguiente: laurak laurden gutxi. En la media, la marca de plural pasa a erdi: hiru eta erdiak, ordu bat eta erdiak.",
+      "porque": "laurden es «cuarto», erdi es «medio» y gutxi, «poco»: laurak laurden gutxi es «las cuatro, un cuarto menos».",
+      "ejemplos": [
+        { "eu": "hirurak eta laurden", "es": "las tres y cuarto" },
+        { "eu": "hiru eta erdiak", "es": "las tres y media" },
+        { "eu": "laurak laurden gutxi", "es": "las cuatro menos cuarto" },
+        { "eu": "laurak hamar gutxi", "es": "las cuatro menos diez" }
+      ],
+      "anclaVisual": { "mnemotecnia": "eta suma, gutxi resta." },
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "La hora completa", "norma": "[Arauak] norma 203, §14.3.2.2–§14.3.2.5" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-zer-ordutan",
+      "titulo": "¿A qué hora? Zer ordutan?, con NON",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["num-hora-en-punto", "num-hiru-lau-r", "decl-non"],
+      "etiquetas": ["hora", "NON", "cuando"],
+      "regla": "«¿A qué hora?» es Zer ordutan? y se responde con el caso NON: ordu batean, ordu bietan, hiruretan. Con minutos, igual: hiru eta erdietan.",
+      "porque": "La hora va en plural (hirurak), así que toma el NON plural, -etan. La una es singular (ordu bata) y toma -ean: ordu batean.",
+      "ejemplos": [
+        { "eu": "ordu batean", "es": "a la una" },
+        { "eu": "hiruretan", "es": "a las tres" },
+        { "eu": "hiru eta erdietan", "es": "a las tres y media" },
+        { "eu": "Goizeko zortzietan", "es": "a las ocho de la mañana" }
+      ],
+      "anclaVisual": { "esquema": "Esquema 8 · La declinación: número + caso" },
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "La hora completa", "norma": "[Arauak] norma 203, §14.3.2.1 y §14.3.2.4" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-fecha",
+      "titulo": "La fecha: año, mes y día, de lo grande a lo pequeño",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-noren", "decl-nongo"],
+      "etiquetas": ["fecha", "numeros", "orden"],
+      "regla": "La fecha va de lo grande a lo pequeño: el año con -ko, el mes con -ren y el día con artículo: 2026ko azaroaren 16a. Para decir «el día…», el día toma -an: azaroaren 16an.",
+      "porque": "Es el orden contrario al castellano, y se mantiene en cifras: 2026-11-16. El mes va en minúscula.",
+      "ejemplos": [
+        { "eu": "Gaur 2026ko azaroaren 16a da.", "es": "Hoy es 16 de noviembre de 2026." },
+        { "eu": "Azaroaren 16an etorriko naiz.", "es": "Vendré el 16 de noviembre." },
+        { "eu": "Bilbon, 2026ko azaroaren 16an", "es": "En Bilbao, a 16 de noviembre de 2026 (encabezamiento de carta)" }
+      ],
+      "anclaVisual": { "mnemotecnia": "Año, mes, día: de lo grande a lo pequeño." },
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "La fecha", "norma": "[Arauak] norma 203, §15 y §15.1" },
+        { "documento": "kb-02-ortografia", "seccion": "Números, horas y fechas", "norma": "[Arauak] norma 203, §15.2" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-distributivos-na",
+      "titulo": "-na: tantos a cada uno",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["decl-mugagabe-numeral"],
+      "etiquetas": ["numeros", "distributivos", "-na"],
+      "regla": "Para decir «tantos a cada uno» se añade -na al número: bana (uno a cada uno), bina (dos a cada uno), hiruna.",
+      "porque": "El nombre va sin artículo, como con cualquier número: bina liburu.",
+      "ejemplos": [
+        { "eu": "Bina liburu eman dizkiet.", "es": "Les he dado dos libros a cada uno." },
+        { "eu": "bana", "es": "uno a cada uno" }
+      ],
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "Otros numerales", "norma": "[Arauak] norma 203, §8" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "num-cuantificadores-posicion",
+      "titulo": "Cuantificadores: casi todos detrás",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["sint-mugagabe-contextos"],
+      "etiquetas": ["cuantificadores", "orden", "mugagabe"],
+      "regla": "Casi todos los cuantificadores van detrás del nombre: liburu asko, diru gutxi. Van delante zenbait, hainbat, zenbat y beste; nahiko(a), delante o detrás.",
+      "porque": "El nombre va sin artículo, salvo con guzti y den: lagun guztiak.",
+      "ejemplos": [
+        { "eu": "liburu asko", "es": "muchos libros" },
+        { "eu": "zenbait liburu", "es": "algunos libros" },
+        { "eu": "beste liburu bat", "es": "otro libro" },
+        { "eu": "lagun guztiak", "es": "todos los amigos" }
+      ],
+      "anclaVisual": { "mnemotecnia": "Delante solo cuatro: zenbait, hainbat, zenbat y beste." },
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Cuantificadores" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-concordancia-asko",
+      "titulo": "Con asko, el verbo en singular o en plural",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-objeto-plural", "sint-mugagabe-contextos"],
+      "etiquetas": ["cuantificadores", "concordancia", "asko", "jende"],
+      "regla": "Con asko, gutxi, zenbat y similares, el verbo puede ir en singular o en plural: las dos formas son correctas. jende (gente) va en singular.",
+      "porque": "El tutor no debe corregir ninguna de las dos formas: erosi dut y erosi ditut valen con liburu asko.",
+      "ejemplos": [
+        { "eu": "Liburu asko erosi dut / erosi ditut", "es": "He comprado muchos libros (las dos formas son correctas)" },
+        { "eu": "Jende asko etorri da", "es": "Ha venido mucha gente" }
+      ],
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Cuantificadores" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-edad",
+      "titulo": "La edad se dice con ukan",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-mugagabe-numeral", "verbo-objeto-plural"],
+      "etiquetas": ["edad", "ukan", "numeros"],
+      "regla": "La edad se dice con ukan («tener») y urte: Hogeita hamar urte ditut.",
+      "porque": "Con número, urte va sin artículo; y como son varios años, el auxiliar va en plural: ditut, dituzu.",
+      "ejemplos": [
+        { "eu": "Zenbat urte dituzu?", "es": "¿Cuántos años tienes?" },
+        { "eu": "Hogeita hamar urte ditut.", "es": "Tengo treinta años." }
+      ],
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Edad, precio y cantidades" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-bat-declinado",
+      "titulo": "bat lleva el caso de todo el grupo",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["num-bat-detras", "decl-caso-al-final"],
+      "etiquetas": ["bat", "casos", "numeros"],
+      "regla": "bat va detrás del nombre y lleva el caso de todo el grupo: etxe batean, lagun batekin. Solo, como pronombre, también se declina: batek, bati.",
+      "porque": "Es la regla de siempre: el caso va una vez, al final del grupo. bata… bestea es «el uno… el otro».",
+      "ejemplos": [
+        { "eu": "etxe batean", "es": "en una casa" },
+        { "eu": "lagun batekin", "es": "con un amigo" },
+        { "eu": "Bata Bilbon bizi da, bestea Donostian.", "es": "Uno vive en Bilbao; el otro, en San Sebastián." }
+      ],
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Bat, bi y sus particularidades" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-bi-detras",
+      "titulo": "etxe bi también es correcto",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["num-bat-detras"],
+      "etiquetas": ["bi", "orden", "variacion"],
+      "regla": "bi puede ir también detrás del nombre: etxe bi. En batua son correctas las dos posiciones.",
+      "porque": "Detrás es propio del occidente. El tutor no debe corregir etxe bi.",
+      "ejemplos": [
+        { "eu": "bi etxe", "es": "dos casas" },
+        { "eu": "etxe bi", "es": "dos casas (uso occidental)" }
+      ],
+      "fuentes": [
+        { "documento": "kb-07-numerales", "seccion": "Bat, bi y sus particularidades" },
+        { "documento": "kb-07-numerales", "seccion": "Dónde va el número" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-bat-ere-ez",
+      "titulo": "bat ere ez: ni uno",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["num-bat-detras", "pronom-indefinidos-negacion"],
+      "etiquetas": ["bat", "negacion", "batere"],
+      "regla": "bat ere ez es «ni uno, ninguno». Junto, batere es «nada en absoluto».",
+      "ejemplos": [
+        { "eu": "Ez dut bat ere ikusi.", "es": "No he visto ninguno." },
+        { "eu": "Ez zait batere gustatzen.", "es": "No me gusta nada en absoluto." }
+      ],
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Bat, bi y sus particularidades" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-aproximaciones",
+      "titulo": "bizpahiru: dos o tres",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": [],
+      "etiquetas": ["numeros", "expresiones", "aproximacion"],
+      "regla": "Hay formas fijas para «dos o tres», «tres o cuatro»…: bizpahiru, hiruzpalau, lauzpabost. hamaika significa también «un montón».",
+      "ejemplos": [
+        { "eu": "bizpahiru", "es": "dos o tres" },
+        { "eu": "hiruzpalau", "es": "tres o cuatro" },
+        { "eu": "Hamaika aldiz esan dizut!", "es": "¡Te lo he dicho mil veces!" }
+      ],
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Expresiones con números" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "num-dena-denak",
+      "titulo": "dena (todo), denak (todos), gehienak (la mayoría)",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["num-cuantificadores-posicion"],
+      "etiquetas": ["cuantificadores", "dena", "guztiak", "gehienak"],
+      "regla": "dena es «todo», en bloque; denak y guztiak, «todos». gehienak es «la mayoría».",
+      "porque": "Con dena el verbo va en singular; con denak, en plural.",
+      "ejemplos": [
+        { "eu": "Dena jan du.", "es": "Se lo ha comido todo." },
+        { "eu": "Denak etorri dira.", "es": "Han venido todos." },
+        { "eu": "Ikasle gehienak etorri dira.", "es": "Ha venido la mayoría de los alumnos." }
+      ],
+      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Cuantificadores: matices" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

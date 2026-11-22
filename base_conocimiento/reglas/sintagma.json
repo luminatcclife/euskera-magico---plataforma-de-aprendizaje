@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "dominio": "sintagma",
+  "descripcion": "Reglas del sintagma nominal: artículo, orden, atributo, izan y egon, comparación y mugagabe.",
+  "estado": "Extraído de la base el 17-11-2026. Pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "sint-articulo-final",
+      "titulo": "El artículo va pegado al final",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["articulo", "plural", "genero"],
+      "regla": "El artículo va pegado al final de la palabra: -a en singular, -ak en plural. No hay género.",
+      "ejemplos": [
+        { "eu": "etxea", "es": "la casa" },
+        { "eu": "etxeak", "es": "las casas" }
+      ],
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sint-adjetivo-detras",
+      "titulo": "El adjetivo va detrás y se lleva el artículo",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["sint-articulo-final"],
+      "etiquetas": ["adjetivo", "orden", "articulo"],
+      "regla": "El adjetivo va detrás del nombre, y el artículo pasa al adjetivo.",
+      "ejemplos": [
+        { "eu": "etxe handia", "es": "la casa grande" },
+        { "eu": "etxe handi bat", "es": "una casa grande" },
+        { "eu": "etxe handiak", "es": "las casas grandes" }
+      ],
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sint-orden-grupo",
+      "titulo": "El orden completo del grupo nominal",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["sint-adjetivo-detras", "pronom-demostrativos", "decl-noren"],
+      "etiquetas": ["orden", "sintagma"],
+      "regla": "Delante del nombre van los complementos (nire, -ko, -ren, relativa) y los números; detrás, el adjetivo, el determinante (-a, bat, hau…) y, al final, el caso.",
+      "ejemplos": [{ "eu": "Bilboko etxe zahar horietan", "es": "en esas casas viejas de Bilbao" }],
+      "fuentes": [
+        { "documento": "kb-04-sintagma-nominal", "seccion": "Orden de los elementos" },
+        { "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sint-atributo-articulo",
+      "titulo": "Con izan, el atributo lleva artículo",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["sint-articulo-final"],
+      "etiquetas": ["atributo", "articulo", "izan", "profesiones"],
+      "regla": "Con el verbo izan (ser), el atributo lleva artículo y concuerda en número.",
+      "porque": "Por eso las profesiones llevan artículo, al revés que en castellano: Irakaslea naiz (soy profesor).",
+      "ejemplos": [
+        { "eu": "Miren irakaslea da.", "es": "Miren es profesora." },
+        { "eu": "Etxeak handiak dira.", "es": "Las casas son grandes." }
+      ],
+      "fuentes": [
+        { "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-04-sintagma-nominal", "seccion": "Usos del artículo distintos del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sint-izan-egon",
+      "titulo": "izan para cualidades; egon para lugar y estados",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["izan", "egon", "ser", "estar"],
+      "regla": "izan expresa cualidades e identidad; egon, el lugar y los estados.",
+      "porque": "En los dialectos orientales izan cubre también el lugar (etxean naiz). En batua los dos usos son correctos: el tutor no debe corregirlo.",
+      "ejemplos": [
+        { "eu": "Altua naiz.", "es": "Soy alto." },
+        { "eu": "Etxean nago.", "es": "Estoy en casa." },
+        { "eu": "Nekatuta nago.", "es": "Estoy cansado." }
+      ],
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Izan y egon" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sint-comparativo-ago",
+      "titulo": "Más… que: B baino + -ago",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["comparacion", "adjetivo", "-ago"],
+      "regla": "Para «más… que», el segundo término va con baino y el adjetivo con -ago.",
+      "porque": "Con los otros grados: superlativo -en (altuena, el más alto) y exceso -egi (handiegia, demasiado grande).",
+      "ejemplos": [{ "eu": "Ane Miren baino altuagoa da.", "es": "Ane es más alta que Miren." }],
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Grados del adjetivo y comparación" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sint-comparacion-mismo-caso",
+      "titulo": "En la comparación, los dos términos en el mismo caso",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["sint-comparativo-ago"],
+      "etiquetas": ["comparacion", "casos"],
+      "regla": "Los dos términos que se comparan van en el mismo caso: Anek… Mirenek baino.",
+      "ejemplos": [{ "eu": "Anek Mirenek baino liburu gehiago ditu.", "es": "Ane tiene más libros que Miren." }],
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Grados del adjetivo y comparación" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sint-mugagabe-contextos",
+      "titulo": "Sin artículo con cuantificadores e interrogativos",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-mugagabe-numeral"],
+      "etiquetas": ["mugagabe", "articulo", "cuantificadores", "interrogativos"],
+      "regla": "Además de con números, el nombre va sin artículo con cuantificadores (asko, gutxi, zenbait) e interrogativos (zein, zenbat).",
+      "ejemplos": [
+        { "eu": "etxe asko", "es": "muchas casas" },
+        { "eu": "zein etxe?", "es": "¿qué casa?" },
+        { "eu": "zenbat lagun?", "es": "¿cuántos amigos?" }
+      ],
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Mugagabe: cuándo no se pone artículo" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "sint-plural-cercania-ok",
+      "titulo": "-ok: plural que incluye a quien habla",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["sint-articulo-final"],
+      "etiquetas": ["articulo", "plural", "-ok"],
+      "regla": "El plural -ok incluye a quien habla o a quien escucha.",
+      "ejemplos": [
+        { "eu": "gazteok", "es": "nosotros, los jóvenes" },
+        { "eu": "denok", "es": "todos nosotros" }
+      ],
+      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Usos del artículo distintos del castellano" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

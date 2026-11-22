@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "dominio": "verbo",
+  "descripcion": "Reglas del verbo para el tutor: elección del auxiliar, concordancia con el objeto, formación de los tiempos, pasado, condicional, potencial, perífrasis, partículas y formas sintéticas frecuentes.",
+  "estado": "Extraído de la base el 17-11-2026 y ampliado el 21-11-2026. La regla «verificado» se contrastó con el EBE; el resto queda pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "verbo-da-du",
+      "titulo": "¿Hay objeto? du. ¿No hay? da.",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["decl-nork"],
+      "etiquetas": ["auxiliar", "izan", "ukan", "NOR", "NOR-NORK"],
+      "regla": "Si el verbo actúa sobre algo, el auxiliar es du; si no hay objeto, es da.",
+      "porque": "El auxiliar repite quién participa: con objeto, el sujeto va en NORK y el auxiliar es de la serie de du.",
+      "ejemplos": [
+        { "eu": "Miren etorri da.", "es": "Miren ha venido." },
+        { "eu": "Mirenek liburua erosi du.", "es": "Miren ha comprado el libro." }
+      ],
+      "anclaVisual": {
+        "color": "verbo",
+        "esquema": "Esquema 4 · ¿Hay objeto?",
+        "mnemotecnia": "¿Hay objeto? Entonces du. ¿No hay? Entonces da."
+      },
+      "fuentes": [
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" },
+        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
+        { "documento": "kb-08-verbo", "seccion": "El auxiliar depende de si hay objeto" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-objeto-plural",
+      "titulo": "Objeto plural: el auxiliar lo marca",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["verbo-da-du"],
+      "etiquetas": ["auxiliar", "concordancia", "plural"],
+      "regla": "Si el objeto es plural, el auxiliar también: du → ditu, dut → ditut.",
+      "porque": "Con NORI la marca es -zki-: diot → dizkiot.",
+      "ejemplos": [{ "eu": "Mirenek liburuak erosi ditu.", "es": "Miren ha comprado los libros." }],
+      "errorTipico": {
+        "incorrecto": "Nik liburuak erosi dut.",
+        "correcto": "Nik liburuak erosi ditut.",
+        "explicacion": "El auxiliar concuerda con el objeto plural."
+      },
+      "anclaVisual": {
+        "color": "verbo",
+        "esquema": "Esquema 4 · ¿Hay objeto?",
+        "mnemotecnia": "Si el objeto es plural, el auxiliar lleva -it- o -zki-."
+      },
+      "fuentes": [
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" },
+        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-gustatu",
+      "titulo": "gustatu se conjuga con NOR-NORI",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-nori"],
+      "etiquetas": ["auxiliar", "NOR-NORI", "gustatu"],
+      "regla": "Con gustatu, lo que gusta va en NOR y la persona en NORI, y el auxiliar es de la serie de zait.",
+      "ejemplos": [{ "eu": "Kafea gustatzen zait.", "es": "Me gusta el café." }],
+      "errorTipico": {
+        "incorrecto": "Kafea gustatzen dut.",
+        "correcto": "Kafea gustatzen zait.",
+        "explicacion": "gustatu se conjuga con NOR-NORI, no con du."
+      },
+      "anclaVisual": { "color": "NORI" },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "Los cuatro auxiliares" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-imperativo-sintetico",
+      "titulo": "Imperativos cortos: emadazu, esadazu, emaguzu",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-imperativo-participio"],
+      "etiquetas": ["imperativo", "sinteticos", "eman", "esan"],
+      "regla": "Las formas batua de «dámelo», «dímelo» y «dánoslo» son emadazu, esadazu y emaguzu.",
+      "porque": "Las formas con -i- para «me» y «nos» (emaidazu, emaiguzu, esaidazu) se oyen, pero no son las del batua. En negativa no hay norma para las formas cortas: lo seguro es la forma completa, Ez iezadazu esan.",
+      "ejemplos": [
+        { "eu": "emadazu", "es": "dámelo" },
+        { "eu": "esadazu", "es": "dímelo" },
+        { "eu": "emaguzu", "es": "dánoslo" }
+      ],
+      "errorTipico": {
+        "incorrecto": "emaiguzu",
+        "correcto": "emaguzu",
+        "explicacion": "Para «nos», la forma batua no lleva -i-."
+      },
+      "fuentes": [
+        {
+          "documento": "kb-09-tablas",
+          "seccion": "Con objeto (NOR-NORK)",
+          "norma": "[EBE] «aditz trinkoak»; Euskal Aditz Batua (1979), según Jagonet"
+        }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "verbo-tres-formas",
+      "titulo": "Tres formas del verbo principal",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["aspecto", "participio", "tiempos"],
+      "regla": "El verbo principal tiene tres formas: hecho (etorri), habitual (etortzen) y futuro (etorriko). Con el auxiliar en presente o en pasado salen seis tiempos.",
+      "ejemplos": [
+        { "eu": "etorri da", "es": "ha venido" },
+        { "eu": "etortzen da", "es": "viene" },
+        { "eu": "etorriko da", "es": "vendrá" }
+      ],
+      "anclaVisual": {
+        "color": "verbo",
+        "esquema": "Esquema 3 · Tres formas por dos tiempos",
+        "mnemotecnia": "Seis tiempos con cinco piezas."
+      },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "Tres formas del verbo principal" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 3 · Tres formas por dos tiempos" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-pasado-hoy",
+      "titulo": "etorri da (hoy) y etorri zen (antes)",
+      "nivel": "A2",
+      "capa": "esencial",
+      "prerrequisitos": ["verbo-tres-formas"],
+      "etiquetas": ["pasado", "tiempos"],
+      "regla": "etorri da se usa para lo ocurrido hoy; etorri zen, para lo anterior.",
+      "ejemplos": [
+        { "eu": "Gaur goizean etorri da.", "es": "Ha venido esta mañana." },
+        { "eu": "Atzo etorri zen.", "es": "Vino ayer." }
+      ],
+      "anclaVisual": { "color": "verbo", "esquema": "Esquema 3 · Tres formas por dos tiempos" },
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Pasado" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-ari-izan",
+      "titulo": "ari izan: con NOR; con el tiempo atmosférico, ari du",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-da-du"],
+      "etiquetas": ["ari", "accion en curso", "NOR", "tiempo atmosferico"],
+      "regla": "ari izan + verbo en -tzen expresa la acción en curso. El auxiliar normal es izan (NOR), aunque haya objeto, y el sujeto va sin -k: ari naiz, ari zara, ari da… Excepción: con fenómenos meteorológicos (euria, elurra, haizea…) se dice ari du (también dihardu).",
+      "porque": "Con fenómenos meteorológicos ari izan toma el régimen de du: EGLU II (elurra urtzen ari du, eguna luzatzen ari du) y la Gramática Laburra (muy habitual en el oeste con los verbos del tiempo). Aunque normalmente le corresponde da, Euria ari du no es un error.",
+      "comprobar": "⚠ comprobar: si con fenómenos meteorológicos se admite también ari da. EGLU II (págs. 437-438) y la Gramática Laburra (págs. 272-273 y 412) confirman ari du con el tiempo, pero ninguna fuente consultada da ari da con euria, elurra o haizea. Por eso la regla solo da ari du; Euria ari da no se marca como error porque sigue la regla general (ari izan + NOR).",
+      "ejemplos": [
+        { "eu": "Ni liburua irakurtzen ari naiz.", "es": "Estoy leyendo el libro." },
+        { "eu": "Miren lanean ari da.", "es": "Miren está trabajando." },
+        { "eu": "Euria ari du.", "es": "Está lloviendo." },
+        { "eu": "Elurra urtzen ari du.", "es": "La nieve se está derritiendo." },
+        { "eu": "Eguna luzatzen ari du.", "es": "El día se está alargando." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Nik irakurtzen ari dut.",
+        "correcto": "Ni irakurtzen ari naiz.",
+        "explicacion": "La forma estándar es ari naiz (NOR, sujeto sin -k). Ari dut se oye en hablas orientales (ikusten ari du), pero no es la forma recomendada."
+      },
+      "noCorregir": [
+        { "eu": "Euria ari du.", "es": "Está lloviendo." },
+        { "eu": "Euria ari da.", "es": "Está lloviendo." }
+      ],
+      "anclaVisual": { "color": "NOR" },
+      "fuentes": [
+        {
+          "documento": "kb-08-verbo",
+          "seccion": "Ari izan: la acción en curso",
+          "norma": "[EGLU] II, §8.2.2 y §15.1.1 (págs. 437-440); Euskal Gramatika Laburra (1993), págs. 272-273 y 412; [EGLU] VII, §7.3.1.1.d (págs. 477-478); [EBE] «ari izan ≠ egon»"
+        },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-ari-vs-egon",
+      "titulo": "ari izan frente a egon: acción en curso o estado",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-ari-izan"],
+      "etiquetas": ["ari", "egon", "accion en curso", "contraste"],
+      "regla": "En la norma general, una acción en curso se dice con ari izan / ibili / jardun (Korrika doa / dabil / ari da; Txarto jokatzen dihardu); egon es estático (Etxean dago). Con el tiempo atmosférico: Euria ari du, no *Euria dago. Pero egon + -tzen existe, sobre todo en el oeste (Neska hori ikasten dago): el límite entre egon y ari izan no es absoluto.",
+      "porque": "Según el EBE, la tendencia principal separa egon (estático) de ari izan / ibili / jardun (dinámico); una acción con movimiento choca con egon (lanean dago suena dudoso; se prefiere lanean da, lantokian dago, lanean ari da, lanean dabil, lanean dihardu). EGLU VII (§7.3.1.1.h) y la Gramática Laburra añaden que egon + -tzen es una perífrasis real, sobre todo en vizcaíno, y que egon y ari izan se solapan (Ardiak zaintzen dago / Ardiak zaintzen ari da).",
+      "comprobar": "⚠ comprobar: el EBE dice que Euskaltzaindia no ha dado norma específica sobre ari izan / egon. EGLU VII (págs. 483-484) y la Gramática Laburra (págs. 412-413) confirman egon + -tzen y el solapamiento, así que solo se corrige Euria dago (tiempo atmosférico) y los casos que cita el EBE (*Korrika dago…), nunca egon + gerundio en general. Falta confirmar con un especialista dónde está el límite.",
+      "ejemplos": [
+        { "eu": "Korrika doa.", "es": "Va corriendo." },
+        { "eu": "Beti ari da gauza bera esaten.", "es": "Siempre está diciendo lo mismo." },
+        { "eu": "Txarto jokatzen dihardu.", "es": "Se está portando mal." },
+        { "eu": "Euria ari du.", "es": "Está lloviendo." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Euria dago.",
+        "correcto": "Euria ari du.",
+        "explicacion": "Con fenómenos del tiempo no se usa egon: se dice ari du (o dihardu)."
+      },
+      "noCorregir": [
+        { "eu": "Bazkaltzen dago.", "es": "Está comiendo." },
+        { "eu": "Tenpluan otoitz egiten nengoen.", "es": "Estaba rezando en el templo." },
+        { "eu": "Ardiak zaintzen dago.", "es": "Está cuidando las ovejas." },
+        { "eu": "Neska hori ikasten dago.", "es": "Esa chica está estudiando." }
+      ],
+      "fuentes": [
+        {
+          "documento": "kb-08-verbo",
+          "seccion": "Ari izan: la acción en curso",
+          "norma": "[EBE] «ari izan ≠ egon»; [EGLU] VII, §7.3.1.1.h (págs. 483-484); Euskal Gramatika Laburra (1993), págs. 412-413; [EGLU] II, págs. 437-440"
+        }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-nahi-behar",
+      "titulo": "nahi y behar: con NOR-NORK",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-da-du"],
+      "etiquetas": ["nahi", "behar", "modales"],
+      "regla": "nahi izan (querer) y behar izan (tener que) se conjugan con NOR-NORK, y el verbo principal va en participio.",
+      "porque": "Por eso se dice etorri nahi dut, aunque etorri solo lleve da.",
+      "ejemplos": [
+        { "eu": "Etorri nahi dut.", "es": "Quiero venir." },
+        { "eu": "Joan behar dut.", "es": "Tengo que irme." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Querer, deber, poder" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-ahal-ezin",
+      "titulo": "ahal y ezin: el auxiliar del verbo principal",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-da-du"],
+      "etiquetas": ["ahal", "ezin", "modales"],
+      "regla": "ahal izan (poder) y ezin izan (no poder) usan el auxiliar que pide el verbo principal: con etorri, naiz; con egin, dut.",
+      "ejemplos": [
+        { "eu": "Etorri ahal naiz.", "es": "Puedo venir." },
+        { "eu": "Ezin dut egin.", "es": "No puedo hacerlo." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Querer, deber, poder" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-nork-sin-objeto",
+      "titulo": "Verbos con sujeto en NORK sin objeto visible",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["decl-nork", "form-egin-verbos"],
+      "etiquetas": ["NORK", "egin", "comidas"],
+      "regla": "Algunos verbos piden sujeto con -k aunque no se vea objeto: los formados con egin y los de las comidas.",
+      "ejemplos": [
+        { "eu": "Nik lan egin dut.", "es": "He trabajado." },
+        { "eu": "Bazkaldu dut.", "es": "He comido." }
+      ],
+      "anclaVisual": { "color": "NORK" },
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-dos-usos",
+      "titulo": "Verbos con dos usos: da sin objeto, du con objeto",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-da-du"],
+      "etiquetas": ["auxiliar", "transitividad"],
+      "regla": "Muchos verbos (ireki, itxi, hasi, bukatu…) funcionan sin objeto, con da, y con objeto, con du.",
+      "ejemplos": [
+        { "eu": "Atea ireki da.", "es": "La puerta se ha abierto." },
+        { "eu": "Mirenek atea ireki du.", "es": "Miren ha abierto la puerta." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Verbos con dos usos" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-imperativo-participio",
+      "titulo": "Imperativo: el participio solo",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["imperativo"],
+      "regla": "La forma más usada del imperativo es el participio solo. En negativa, ez delante.",
+      "ejemplos": [
+        { "eu": "Etorri!", "es": "¡Ven!" },
+        { "eu": "Itxi atea, mesedez.", "es": "Cierra la puerta, por favor." },
+        { "eu": "Ez etorri!", "es": "¡No vengas!" }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Imperativo" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-nor-nori-nork",
+      "titulo": "Dar y decir: NOR-NORI-NORK (dio, dizkio)",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["decl-nori", "verbo-objeto-plural"],
+      "etiquetas": ["auxiliar", "NOR-NORI-NORK", "eman", "esan"],
+      "regla": "Con eman, esan, ekarri, erakutsi y similares hay tres participantes: qué (NOR), a quién (NORI) y quién (NORK). El auxiliar es de la serie de dio, y con objeto plural di- pasa a dizki-: diot → dizkiot.",
+      "porque": "Se monta con piezas: d + i + (zki) + a quién + quien actúa. diot es d-i-o-t: a él (-o-), yo (-t).",
+      "ejemplos": [
+        { "eu": "Mireni liburua eman diot.", "es": "Le he dado el libro a Miren." },
+        { "eu": "Mireni liburuak eman dizkiot.", "es": "Le he dado los libros a Miren." },
+        { "eu": "Egia esan didazu.", "es": "Me has dicho la verdad." }
+      ],
+      "anclaVisual": {
+        "color": "NORI",
+        "esquema": "Esquema 5 · Las piezas de persona",
+        "mnemotecnia": "d + i + (zki) + a quién + quien actúa."
+      },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "Los cuatro auxiliares" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 5 · Las piezas de persona" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-lagundu-deitu-nori",
+      "titulo": "lagundu y deitu: la persona en NORI",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-nor-nori-nork"],
+      "etiquetas": ["NORI", "lagundu", "deitu", "regimen"],
+      "regla": "Con lagundu (ayudar) y deitu (llamar), la persona va en NORI y el auxiliar es de la serie de dio: Mireni lagundu diot.",
+      "porque": "En castellano se dice «ayudar a alguien»; en euskera esa persona es «a quién» (NORI) y lleva -i.",
+      "ejemplos": [
+        { "eu": "Mireni lagundu diot", "es": "He ayudado a Miren" },
+        { "eu": "Amari deitu diot", "es": "He llamado a mamá" }
+      ],
+      "anclaVisual": { "color": "NORI" },
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Los cuatro auxiliares" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-nor-nori-plural",
+      "titulo": "NOR-NORI con sujeto plural: zaizkit",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-gustatu"],
+      "etiquetas": ["auxiliar", "NOR-NORI", "plural", "gustatu"],
+      "regla": "En NOR-NORI, si el sujeto es plural, el auxiliar lleva -zki-: zait → zaizkit, zaio → zaizkio.",
+      "porque": "Lo que gusta es el sujeto (NOR); la persona va en NORI. Así funcionan también iruditu, gertatu y ahaztu.",
+      "ejemplos": [
+        { "eu": "Kafea gustatzen zait.", "es": "Me gusta el café." },
+        { "eu": "Liburuak gustatzen zaizkit.", "es": "Me gustan los libros." },
+        { "eu": "Giltzak ahaztu zaizkit", "es": "Se me han olvidado las llaves" }
+      ],
+      "anclaVisual": { "color": "NOR", "esquema": "Esquema 5 · Las piezas de persona" },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "Los cuatro auxiliares" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 5 · Las piezas de persona" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-habitual-tzen-ten",
+      "titulo": "El habitual: -tzen o -ten",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-tres-formas"],
+      "etiquetas": ["habitual", "aspecto", "-tzen", "-ten"],
+      "regla": "El habitual lleva -tzen si el participio acaba en -tu, -du, -i (que cae), vocal o -l: hartzen, etortzen, hiltzen. Lleva -ten si acaba en -n (egiten, jaten) o en -si, -zi, -tsi, -tzi, -txi (ikasten, idazten).",
+      "porque": "Ante -ten, la africada pierde la t: idatzi → idazten, utzi → uzten.",
+      "ejemplos": [
+        { "eu": "hartu → hartzen", "es": "coger → coge (habitual)" },
+        { "eu": "etorri → etortzen", "es": "venir → viene (habitual)" },
+        { "eu": "egin → egiten", "es": "hacer → hace (habitual)" },
+        { "eu": "idatzi → idazten", "es": "escribir → escribe (habitual)" }
+      ],
+      "anclaVisual": { "color": "verbo", "esquema": "Esquema 3 · Tres formas por dos tiempos" },
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Cómo se forman las tres formas" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-futuro-ko-go",
+      "titulo": "El futuro: -ko, y -go tras -n",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-tres-formas"],
+      "etiquetas": ["futuro", "aspecto", "-ko", "-go"],
+      "regla": "El futuro se forma añadiendo -ko al participio: etorriko, hartuko, ikusiko. Si el participio acaba en -n, -go: egingo, jango, joango.",
+      "porque": "Tras -l sigue siendo -ko: hil → hilko.",
+      "ejemplos": [
+        { "eu": "etorriko da", "es": "vendrá" },
+        { "eu": "egingo", "es": "hará (futuro de egin)" },
+        { "eu": "jango", "es": "comerá (futuro de jan)" }
+      ],
+      "anclaVisual": { "color": "verbo", "esquema": "Esquema 3 · Tres formas por dos tiempos" },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "Cómo se forman las tres formas" },
+        { "documento": "kb-08-verbo", "seccion": "Tres formas del verbo principal" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-raiz",
+      "titulo": "La raíz: el participio sin -tu, -du o -i",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-tres-formas"],
+      "etiquetas": ["raiz", "imperativo", "potencial", "subjuntivo"],
+      "regla": "La raíz se obtiene quitando -tu, -du o -i al participio: hartu → har, etorri → etor, ikusi → ikus. Los verbos en -n y los acabados en otra vocal no cambian: egin, jan, bete.",
+      "porque": "La raíz se usa en el imperativo, el potencial y el subjuntivo: Har ezazu, Etor daiteke.",
+      "ejemplos": [
+        { "eu": "hartu → har", "es": "coger: raíz har" },
+        { "eu": "etorri → etor", "es": "venir: raíz etor" },
+        { "eu": "ikusi → ikus", "es": "ver: raíz ikus" }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Cómo se forman las tres formas" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-estado-izan",
+      "titulo": "bizi, maite, behar, nahi: el hecho con izan",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-tres-formas"],
+      "etiquetas": ["izan", "estado", "bizi", "maite"],
+      "regla": "Con bizi, maite, behar y nahi, el hecho lleva izan delante del auxiliar (bizi izan naiz) y el futuro, -ko (biziko naiz).",
+      "ejemplos": [
+        { "eu": "bizi naiz", "es": "vivo" },
+        { "eu": "bizi izan naiz", "es": "he vivido" },
+        { "eu": "biziko naiz", "es": "viviré" },
+        { "eu": "maite izan dut", "es": "he querido" }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Cuadro de tiempos" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-pasado-habitual",
+      "titulo": "venía, iba a venir: habitual y futuro en pasado",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-pasado-hoy"],
+      "etiquetas": ["pasado", "habitual", "tiempos"],
+      "regla": "Con el auxiliar en pasado, el habitual da «venía, compraba» (etortzen zen, erosten zuen) y el futuro, «iba a venir» (etorriko zen).",
+      "ejemplos": [
+        { "eu": "etortzen zen", "es": "venía" },
+        { "eu": "erosten zuen", "es": "compraba" },
+        { "eu": "etorriko zen", "es": "iba a venir" }
+      ],
+      "anclaVisual": {
+        "color": "verbo",
+        "esquema": "Esquema 3 · Tres formas por dos tiempos",
+        "mnemotecnia": "Las mismas tres formas, ahora con zen o zuen."
+      },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "Cuadro de tiempos" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 3 · Tres formas por dos tiempos" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-pasado-desplazamiento",
+      "titulo": "En pasado, quien actúa pasa delante: dut → nuen",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-pasado-hoy"],
+      "etiquetas": ["pasado", "auxiliar", "NORK"],
+      "regla": "Con objeto de tercera persona, el pasado se forma llevando al principio la pieza de quien actúa y añadiendo -n: dut → nuen, duzu → zenuen, du → zuen. La pieza de «a quién» no se mueve: diot → nion.",
+      "porque": "En pasado, el primer puesto del auxiliar lo ocupa una pieza de persona. Si el objeto es de primera o segunda persona, lo ocupa él y no hay desplazamiento: ninduen (él a mí).",
+      "ejemplos": [
+        { "eu": "dut → nuen", "es": "yo, con un objeto: presente → pasado" },
+        { "eu": "duzu → zenuen", "es": "tú, con un objeto: presente → pasado" },
+        { "eu": "diot → nion", "es": "yo a él: presente → pasado" }
+      ],
+      "anclaVisual": {
+        "color": "NORK",
+        "esquema": "Esquema 6 · En pasado, quien actúa pasa delante",
+        "mnemotecnia": "En pasado, quien actúa pasa delante."
+      },
+      "fuentes": [
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 6 · En pasado, quien actúa pasa delante" },
+        { "documento": "kb-15-esquemas", "seccion": "Por qué funciona el desplazamiento del pasado" },
+        { "documento": "kb-08-verbo", "seccion": "Pasado" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-condicional-hipotetico",
+      "titulo": "Si tuviera…: banu, y la consecuencia con -ke",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["sub-ba-si", "verbo-pasado-desplazamiento"],
+      "etiquetas": ["condicional", "hipotetico", "ba-", "-ke"],
+      "regla": "Para una condición hipotética, ba- + forma hipotética (banu, balitz), y la consecuencia en futuro + condicional (erosiko nuke, egongo nintzateke).",
+      "porque": "Una misma base da el pasado, la condición y la consecuencia: nuen, banu, nuke. En tercera persona, la z- del pasado pasa a l-: zuen → balu, luke.",
+      "ejemplos": [
+        { "eu": "Dirua banu, etxe bat erosiko nuke.", "es": "Si tuviera dinero, compraría una casa." },
+        { "eu": "Miren etorriko balitz, pozik egongo nintzateke.", "es": "Si viniera Miren, estaría contento." }
+      ],
+      "anclaVisual": {
+        "color": "verbo",
+        "esquema": "Esquema 7 · Una base, tres modos",
+        "mnemotecnia": "nu-: nuen, banu, nuke."
+      },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "Condicional" },
+        { "documento": "kb-15-esquemas", "seccion": "Esquema 7 · Una base, tres modos" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-potencial",
+      "titulo": "Poder: daiteke y dezaket, o ahal",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-raiz", "verbo-ahal-ezin"],
+      "etiquetas": ["potencial", "poder", "ahal"],
+      "regla": "El potencial se forma con la raíz y el auxiliar potencial: Etor daiteke (puede venir), Egin dezaket (puedo hacerlo). En el habla es más frecuente ahal o ezin con el auxiliar normal: Etorri ahal da.",
+      "porque": "Las dos formas son correctas: Egin dezaket y Egin ahal dut.",
+      "ejemplos": [
+        { "eu": "Etor daiteke.", "es": "Puede venir." },
+        { "eu": "Egin dezaket.", "es": "Puedo hacerlo." },
+        { "eu": "Etorri ahal da.", "es": "Puede venir." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Potencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-sinteticos-ba",
+      "titulo": "Sintético afirmativo sin nada delante: ba-",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["orac-foco"],
+      "etiquetas": ["sinteticos", "ba-", "afirmacion", "foco"],
+      "regla": "Un verbo sintético en afirmativa no abre la frase solo: si no lleva delante el elemento destacado, toma ba-. Badator (ya viene), Badakit (lo sé).",
+      "porque": "Con algo destacado delante no hace falta: Miren dator. En negativa tampoco: Ez dakit. No es el ba- de «si» de las condiciones.",
+      "ejemplos": [
+        { "eu": "Badator.", "es": "Ya viene." },
+        { "eu": "Badakit.", "es": "Lo sé." },
+        { "eu": "Miren dator.", "es": "Viene Miren." },
+        { "eu": "Badago ogia.", "es": "Sí hay pan." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Los sintéticos y ba-" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-impersonal",
+      "titulo": "«Se habla», «me han dicho»: impersonal",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-dos-usos"],
+      "etiquetas": ["impersonal", "NOR", "se"],
+      "regla": "La frase impersonal («se habla», «se venden») se forma con el auxiliar NOR: Hemen euskaraz hitz egiten da. Para un sujeto que no se nombra, tercera persona del plural: Esan didate.",
+      "porque": "En la impersonal no aparece quien actúa: por eso el auxiliar es da o dira, aunque hitz egin y saldu lleven du en una frase normal.",
+      "ejemplos": [
+        { "eu": "Hemen euskaraz hitz egiten da.", "es": "Aquí se habla euskera." },
+        { "eu": "Liburu asko saltzen dira.", "es": "Se venden muchos libros." },
+        { "eu": "Esan didate.", "es": "Me han dicho." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "El tiempo atmosférico y las frases impersonales" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-tiempo-atmosferico",
+      "titulo": "El tiempo: Euria ari du, Bero dago",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["verbo-ari-izan"],
+      "etiquetas": ["tiempo atmosferico", "ari", "egon"],
+      "regla": "El tiempo atmosférico se dice con expresiones fijas: Euria ari du (está lloviendo), Elurra egin du (ha nevado), Bero egiten du o Bero dago (hace calor).",
+      "porque": "Con euria, elurra o haizea, ari lleva du: es la excepción de verbo-ari-izan. No se dice *Euria dago (ver verbo-ari-vs-egon).",
+      "ejemplos": [
+        { "eu": "Euria ari du.", "es": "Está lloviendo." },
+        { "eu": "Elurra egin du.", "es": "Ha nevado." },
+        { "eu": "Bero egiten du.", "es": "Hace calor." },
+        { "eu": "Bero dago.", "es": "Hace calor." }
+      ],
+      "noCorregir": [{ "eu": "Euria ari du.", "es": "Está lloviendo." }],
+      "fuentes": [
+        {
+          "documento": "kb-08-verbo",
+          "seccion": "El tiempo atmosférico y las frases impersonales",
+          "norma": "[EBE] «ari izan ≠ egon» y «elurra (ari) izan»"
+        },
+        { "documento": "kb-08-verbo", "seccion": "Ari izan: la acción en curso" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-resultado-ta-egon",
+      "titulo": "Estado resultante: participio + -ta + egon",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["sint-izan-egon"],
+      "etiquetas": ["resultado", "egon", "-ta", "participio"],
+      "regla": "Para el estado que resulta de una acción se usa el participio con -ta (o -rik) y egon: Atea itxita dago, Nekatuta nago.",
+      "porque": "Para la experiencia repetida, participio + izan + auxiliar: Parisen egon izan naiz (he estado alguna vez en París).",
+      "ejemplos": [
+        { "eu": "Atea itxita dago.", "es": "La puerta está cerrada." },
+        { "eu": "Nekatuta nago.", "es": "Estoy cansado." },
+        { "eu": "Lana eginda dago.", "es": "El trabajo está hecho." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Resultado y experiencia" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-perifrasis",
+      "titulo": "Empezar a, dejar de, acabar de",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["verbo-habitual-tzen-ten"],
+      "etiquetas": ["perifrasis", "hasi", "utzi", "berri"],
+      "regla": "-t(z)en hasi es «empezar a»; -t(z)eari utzi, «dejar de»; y participio + berri, «acabar de».",
+      "porque": "utzi lleva NORI (erretzeari), y por eso el auxiliar es diot. Otras: -t(z)ear egon (estar a punto de) y participio + ohi (soler).",
+      "ejemplos": [
+        { "eu": "Euskara ikasten hasi naiz.", "es": "He empezado a aprender euskera." },
+        { "eu": "Erretzeari utzi diot.", "es": "He dejado de fumar." },
+        { "eu": "Iritsi berria naiz.", "es": "Acabo de llegar." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Perífrasis" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-particulas-modales",
+      "titulo": "al, ote, omen: justo delante del verbo conjugado",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["orac-negacion"],
+      "etiquetas": ["particulas", "al", "ote", "omen", "bide"],
+      "regla": "Las partículas modales van inmediatamente delante del verbo conjugado: al (pregunta de sí o no), ote (duda), omen («dicen que»), bide («al parecer»).",
+      "porque": "En negativa van detrás de ez: Ez al da etorri?",
+      "ejemplos": [
+        { "eu": "Etorri al da?", "es": "¿Ha venido?" },
+        { "eu": "Etorriko ote da?", "es": "¿Vendrá? (¿será que viene?)" },
+        { "eu": "Etorri omen da.", "es": "Dicen que ha venido." },
+        { "eu": "Ez al da etorri?", "es": "¿No ha venido?" }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Partículas modales" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-egin-destacar",
+      "titulo": "egin para destacar la acción",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["orac-foco"],
+      "etiquetas": ["foco", "egin", "enfasis"],
+      "regla": "Cuando lo que se destaca es la acción misma, se añade egin detrás del participio: Etorri egin da.",
+      "porque": "Es como el foco: lo destacado va delante del verbo conjugado, y aquí lo destacado es el propio participio.",
+      "ejemplos": [
+        { "eu": "Etorri egin da.", "es": "Venir, ha venido." },
+        { "eu": "Liburua erosi egin dut, ez mailegatu.", "es": "El libro lo he comprado, no lo he tomado prestado." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Egin para destacar el verbo" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-subjuntivo",
+      "titulo": "Subjuntivo: dadin, dezan… o mejor -t(z)ea",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["verbo-raiz", "sub-tzeko-para"],
+      "etiquetas": ["subjuntivo", "finalidad", "nominalizacion"],
+      "regla": "El subjuntivo se forma con la raíz y un auxiliar propio (dadin, dezan). Con -n expresa finalidad (ikus dezazun, para que lo veas); con -la, deseo u orden indirecta (Etor dadila!).",
+      "porque": "En la lengua corriente se prefiere la nominalización: Zu etortzea nahi dut, mejor que Nahi dut etor zaitezen.",
+      "ejemplos": [
+        { "eu": "Hau ekarri dut, ikus dezazun.", "es": "He traído esto para que lo veas." },
+        { "eu": "Etor dadila!", "es": "¡Que venga!" },
+        { "eu": "Zu etortzea nahi dut.", "es": "Quiero que vengas." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Subjuntivo" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-behar-naiz-oriente",
+      "titulo": "Joan behar naiz también es correcto",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["verbo-nahi-behar"],
+      "etiquetas": ["nahi", "behar", "variacion", "NOR"],
+      "regla": "En el uso general, nahi y behar llevan NOR-NORK aunque el verbo principal sea de NOR: Joan behar dut. En el oriente se usa también NOR: Joan behar naiz. Las dos opciones son correctas.",
+      "porque": "El tutor no debe corregir Joan behar naiz. Lo que se evita es mezclar las dos en un mismo texto.",
+      "ejemplos": [
+        { "eu": "Joan behar dut.", "es": "Tengo que irme." },
+        { "eu": "Joan behar naiz", "es": "Tengo que irme (uso oriental)" }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Nahi y behar con verbos sin objeto" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-futuro-conjetura",
+      "titulo": "El futuro también supone: izango da",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["verbo-futuro-ko-go"],
+      "etiquetas": ["futuro", "conjetura", "suposicion"],
+      "regla": "El futuro sirve también para suponer: Etxean izango da (estará en casa).",
+      "ejemplos": [
+        { "eu": "Etxean izango da.", "es": "Estará en casa." },
+        { "eu": "Hamar urte izango ditu.", "es": "Tendrá unos diez años." }
+      ],
+      "fuentes": [{ "documento": "kb-08-verbo", "seccion": "Futuro de conjetura" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "verbo-pasiva-calcada",
+      "titulo": "Sin pasiva calcada del castellano",
+      "nivel": "B2",
+      "capa": "profundizacion",
+      "prerrequisitos": ["verbo-da-du"],
+      "etiquetas": ["pasiva", "calcos", "estilo"],
+      "regla": "El euskera no necesita la pasiva castellana con izan y agente. Lo natural es la frase activa; si importa el resultado, participio con artículo e izan: Liburua Mirenek idatzia da.",
+      "ejemplos": [
+        { "eu": "Liburua Mirenek idatzi du", "es": "Miren ha escrito el libro" },
+        { "eu": "Parlamentuak legea onartu du.", "es": "El Parlamento ha aprobado la ley." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Liburua Mirenek idatzia izan da",
+        "correcto": "Liburua Mirenek idatzi du",
+        "explicacion": "Es un calco de la pasiva castellana: mejor la frase activa."
+      },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "Construcciones pasivas calcadas" },
+        { "documento": "kb-13-estilo", "seccion": "Calcos del castellano que se recomienda evitar" }
+      ],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

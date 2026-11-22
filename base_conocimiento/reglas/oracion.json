@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "dominio": "oracion",
+  "descripcion": "Reglas de la oración simple: orden, foco, negación, preguntas, coordinación y existencia.",
+  "estado": "Extraído de la base el 17-11-2026. Pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "orac-verbo-al-final",
+      "titulo": "Orden neutro: el verbo al final",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["orden", "verbo"],
+      "regla": "El orden neutro es sujeto – complementos – verbo. Las palabras se pueden mover, pero el movimiento cambia lo que se destaca.",
+      "ejemplos": [
+        { "eu": "Mirenek liburua erosi du.", "es": "Miren ha comprado el libro." },
+        { "eu": "Ni Bilbon bizi naiz.", "es": "Yo vivo en Bilbao." }
+      ],
+      "anclaVisual": { "color": "verbo" },
+      "fuentes": [{ "documento": "kb-10-oracion-simple", "seccion": "Orden básico: el verbo al final" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orac-interrogativo-pegado",
+      "titulo": "El interrogativo va justo delante del verbo",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["orac-verbo-al-final"],
+      "etiquetas": ["preguntas", "interrogativos", "orden"],
+      "regla": "En las preguntas con interrogativo, el interrogativo va justo delante del verbo.",
+      "ejemplos": [
+        { "eu": "Non bizi zara?", "es": "¿Dónde vives?" },
+        { "eu": "Zer erosi duzu?", "es": "¿Qué has comprado?" }
+      ],
+      "errorTipico": {
+        "incorrecto": "Zer Mirenek erosi du?",
+        "correcto": "Zer erosi du Mirenek?",
+        "explicacion": "El interrogativo va pegado al verbo."
+      },
+      "anclaVisual": { "mnemotecnia": "Lo que preguntas va pegado al verbo." },
+      "fuentes": [
+        { "documento": "kb-10-oracion-simple", "seccion": "Preguntas" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
+        { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orac-foco",
+      "titulo": "Lo destacado va justo delante del verbo",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["orac-interrogativo-pegado"],
+      "etiquetas": ["foco", "orden", "galdegaia"],
+      "regla": "La posición justo delante del verbo es la del foco: la información nueva, la que responde a la pregunta.",
+      "porque": "Por eso el interrogativo, que es lo que se quiere saber, va pegado al verbo. Lo que va al principio es el tema; lo que queda detrás del verbo, información ya conocida.",
+      "ejemplos": [
+        { "eu": "Mirenek erosi du liburua.", "es": "Ha sido Miren quien ha comprado el libro." },
+        { "eu": "Mirenek liburua Bilbon erosi du.", "es": "Miren ha comprado el libro en Bilbao (lo nuevo es el lugar)." }
+      ],
+      "anclaVisual": { "mnemotecnia": "Lo que preguntas va pegado al verbo." },
+      "fuentes": [{ "documento": "kb-10-oracion-simple", "seccion": "El elemento destacado va delante del verbo" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orac-negacion",
+      "titulo": "Ez delante del verbo conjugado; el principal, al final",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["orac-verbo-al-final"],
+      "etiquetas": ["negacion", "orden", "ez"],
+      "regla": "Ez va justo delante del verbo conjugado. Si hay auxiliar, el verbo principal pasa al final.",
+      "ejemplos": [
+        { "eu": "Ez naiz etorri.", "es": "No he venido." },
+        { "eu": "Mirenek ez du liburua erosi.", "es": "Miren no ha comprado el libro." }
+      ],
+      "fuentes": [
+        { "documento": "kb-10-oracion-simple", "seccion": "Negación" },
+        { "documento": "kb-08-verbo", "seccion": "Negación" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orac-ere-detras",
+      "titulo": "ere va detrás",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["ere", "orden"],
+      "regla": "ere (también) va siempre detrás, pegado a la palabra a la que se refiere.",
+      "porque": "Amplía la referencia del elemento que lo precede: Ni ere joango naiz (yo también) y Gaur ere ni noa (hoy también) no dicen lo mismo. Con un verbo, en varios dialectos no se pone tras el auxiliar (*Aspertu naiz ere): se dice aspertu ere egin naiz.",
+      "ejemplos": [
+        { "eu": "Ni ere bai.", "es": "Yo también." },
+        { "eu": "Miren ere etorri da.", "es": "También ha venido Miren." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Ere ni joango naiz.",
+        "correcto": "Ni ere joango naiz.",
+        "explicacion": "ere va detrás de la palabra a la que se refiere."
+      },
+      "fuentes": [
+        { "documento": "kb-10-oracion-simple", "seccion": "Bai, ez, ere", "norma": "[EGLU] III, pág. 35 (ere va siempre pegado al elemento de su izquierda); [EGLU] I, págs. 341-342" },
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orac-edo-ala",
+      "titulo": "edo y ala: «o»",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["coordinacion", "preguntas"],
+      "regla": "edo es «o». En las preguntas en que hay que elegir, se usa ala.",
+      "ejemplos": [
+        { "eu": "Gaur edo bihar etorriko da.", "es": "Vendrá hoy o mañana." },
+        { "eu": "Gaur ala bihar?", "es": "¿Hoy o mañana?" }
+      ],
+      "fuentes": [{ "documento": "kb-10-oracion-simple", "seccion": "Coordinación" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "orac-hay-egon",
+      "titulo": "«Hay» se dice con egon",
+      "nivel": "B1",
+      "capa": "norma",
+      "prerrequisitos": ["decl-partitivo"],
+      "etiquetas": ["existencia", "egon", "hay"],
+      "regla": "«Hay» se dice con egon: dago. En preguntas y negaciones, con partitivo: Ez dago ogirik.",
+      "ejemplos": [
+        { "eu": "Mahai gainean liburu bat dago.", "es": "Hay un libro encima de la mesa." },
+        { "eu": "Kalean jende asko dago.", "es": "Hay mucha gente en la calle." }
+      ],
+      "fuentes": [{ "documento": "kb-10-oracion-simple", "seccion": "Existencia y posesión" }],
+      "estado": "pendiente-especialista"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+export type ActiveTab = 'dashboard' | 'clase' | 'cuaderno' | 'gramatica' | 'tareas' | 'juegos';
+
+export type LearningProfileMode = 'estandar' | 'tdah_ejecutivo' | 'tdah_altas_capacidades';
+
+export type SpeedMode = 'relajado' | 'enfocado' | 'intensivo';
+
+export type SessionMoodId = 'despejado' | 'enfocado' | 'curioso' | 'cansado' | 'saturado';
+
+export interface MoodCheckInEntry {
+  id: string;
+  moodId: SessionMoodId;
+  lessonTopic: string;
+  completedSprintsCount: number;
+  recordedAt: string;
+  note?: string;
+  recommendedSpeedMode: SpeedMode;
+}
+
+export interface StudentProfile {
+  name: string;
+  level: string;
+  completedLessons: number;
+  totalLessons: number;
+  streakDays: number;
+  learningProfile: LearningProfileMode;
+}
+
+export interface ClassNote {
+  id: string;
+  date: string;
+  lessonTitle: string;
+  content: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  sender: 'tutor' | 'student';
+  text: string;
+  translation?: string;
+  pronunciation?: string;
+  correction?: string;
+  calibrationNote?: string; // Reencuadre neutro del error (cero culpa)
+  selfInstructionTip?: string; // Pista de lenguaje interno / autoinstrucción
+  suggestedPhrases?: string[];
+  timestamp: string;
+}
+
+export interface DictionaryEntry {
+  id: string;
+  wordEu: string;
+  pron: string;
+  wordEs: string;
+  category: string;
+  exampleEu: string;
+  exampleEs: string;
+  notes: string;
+  areaId: number;
+}
+
+export interface VoiceNoteEntry {
+  id: string;
+  entryId: string;
+  audioDataUrl: string;
+  mimeType: string;
+  durationSeconds: number;
+  recordedAt: string;
+}
+
+export interface PersonalGlossaryEntry {
+  id: string;
+  wordEu: string;
+  translationEs: string;
+  pronunciation?: string;
+  exampleEu?: string;
+  tags: string[];
+  lessonTopic: string;
+  savedAt: string;
+  voiceNotes?: VoiceNoteEntry[];
+}
+
+export interface WeeklyLessonRecord {
+  /** Lunes de la semana en formato AAAA-MM-DD (hora local). */
+  weekId: string;
+  /** Etiqueta y rango derivados de `weekId` y de la fecha de consulta. */
+  weekLabel: string;
+  dateRange: string;
+  lessonsCompleted: number;
+  wordsLearned: number;
+  isCurrentWeek?: boolean;
+}
+
+export interface LessonMilestone {
+  id: string;
+  thresholdLessons: number;
+  titleEu: string;
+  titleEs: string;
+  description: string;
+  palette: {
+    primaryHex: string;
+    secondaryHex: string;
+    bgHex: string;
+    accentHex: string;
+  };
+}
+
+export interface StudyReminderStatus {
+  shouldShow: boolean;
+  elapsedHours: number;
+  elapsedLabelEs: string;
+  pendingDayIndex: number;
+  pendingDayNameEs: string;
+  pendingTopic: string;
+  encouragementEs: string;
+}
+

@@ -1,0 +1,143 @@
+{
+  "nombre": "latxa-llama-8b",
+  "modelo": "HiTZ/Latxa-Llama-3.1-8B-Instruct",
+  "condicion": "sin-reglas",
+  "fecha": "2026-11-18T16:50:34.382Z",
+  "respuestas": [
+    {
+      "casoId": "error-decl-nor",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Miren etorri da\",\n\"translation\": \"La forma correcta es 'Miren etorri da' porque en euskera, cuando se refiere a una persona, el verbo 'etorri' se conjuga con la forma 'etorri da' y no 'etorri da'.\",\n\"correction\": \"Cuando se refiere a una persona, el verbo 'etorri' se conjuga con la forma 'etorri da'.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 97672
+    },
+    {
+      "casoId": "error-decl-nork",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Mirenek liburua erosi du.\",\n\"translation\": \"La forma correcta es utilizar el posesivo singular para referirse a una persona.\",\n\"correction\": \"En euskera, cuando se refiere a una persona, se utiliza el posesivo singular, como 'Mirenek' en lugar de 'Miren'.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 62216
+    },
+    {
+      "casoId": "error-decl-nori",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Kafea gustatzen zait\",\n\"translation\": \"La forma correcta es \"Kafea gustatzen zait\"\",\n\"correction\": \"En euskera, cuando se describe una preferencia, se coloca el objeto (kafea) antes de la acción (gustatzen zait).\",\n\"reglaId\": null\n}",
+      "latenciaMs": 58912
+    },
+    {
+      "casoId": "error-decl-nora",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Bilbora noa.\",\n\"translation\": \"La forma correcta es \"Bilbora noa.\" porque \"noa\" es un uso incorrecto de la preposición \"no\" en euskera batua.\",\n\"correction\": \"En euskera batua, cuando se refiere a un lugar, la preposición \"no\" se utiliza con el genitivo, por lo que se debe escribir \"Bilbora\".\",\n\"reglaId\": null\n}",
+      "latenciaMs": 70026
+    },
+    {
+      "casoId": "error-decl-mugagabe-numeral",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Bi liburuak erosi ditut. -> Bi liburuak erosi ditut edo Bi liburu erosi ditut.\",\n\"translation\": \"No hay traducción necesaria\",\n\"correction\": \"En euskera, cuando se refiere a dos objetos, se puede usar 'bi' o 'biak'. Sin embargo, cuando se refiere a más de dos objetos, se utiliza 'biak'. En este caso, 'bi liburuak' se refiere a más de dos libros, por lo que la forma correcta sería 'bi liburu'.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 77498
+    },
+    {
+      "casoId": "error-decl-partitivo",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Ez dut dirurik.\",\n\"translation\": \"No tengo dinero.\",\n\"correction\": \"La forma correcta es 'dirurik' porque 'diru' es un sustantivo incontable, es decir, no se cuenta. Por eso se utiliza el sufijo '-rik' para indicar que no tenemos algo.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 60376
+    },
+    {
+      "casoId": "error-num-hora-en-punto",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Zer ordu da?\",\n\"translation\": \"¿Qué hora es?\",\n\"correction\": \"La forma más común y aceptada en euskera batua es Zer ordu da?, aunque también se puede usar Zer ordu da? en algunos contextos.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 56835
+    },
+    {
+      "casoId": "error-orac-interrogativo-pegado",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Zer Miren-ek erosi du?\",\n\"translation\": \"¿Qué ha comprado Miren?\",\n\"correction\": \"La forma correcta es Miren-ek, porque Miren es un nombre propio y se utiliza con acento agudo en euskera.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 57666
+    },
+    {
+      "casoId": "error-orac-ere-detras",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Ere ni joango naiz ez da forma correcta, la forma correcta es Ni ere joango naiz.\",\n\"translation\": \"La forma correcta es 'Ni ere joango naiz' porque 'ere' se coloca después del sujeto.\",\n\"correction\": \"En euskera, el adverbio 'ere' se coloca después del sujeto, no antes. Por lo tanto, la forma correcta es 'Ni ere joango naiz'.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 73334
+    },
+    {
+      "casoId": "error-orto-porcentaje",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"%25 ez da erabiltzen, erabili %25,00 edo % 25 inoiz ez\",\n\"translation\": \"No se utiliza el símbolo %25, se utiliza %25,00 o % 25 nunca\",\n\"correction\": \"Se utiliza %25,00 para indicar un porcentaje exacto, o % 25 para indicar un porcentaje aproximado\",\n\"reglaId\": null\n}",
+      "latenciaMs": 64101
+    },
+    {
+      "casoId": "error-orto-a-organica-compuestos",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"hezkuntza alorra\",\n\"translation\": \"la forma correcta es 'hezkuntza' y 'alor' es un sustantivo que se utiliza para referirse a un área o campo de estudio\",\n\"correction\": \"En euskera, 'alor' se utiliza para referirse a un área o campo de estudio, y no se utiliza como sufijo para formar palabras como 'alorra'. La forma correcta es 'hezkuntza alorra' se puede reescribir como 'hezkuntzaren alorra'.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 77685
+    },
+    {
+      "casoId": "error-orto-a-organica",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"gauza bat\",\n\"translation\": \"una cosa\",\n\"correction\": \"La palabra 'gauz' es un error en euskera batua, ya que se utiliza en algunas variedades dialectales, pero no en la forma estándar. La forma correcta es 'gauza'.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 57321
+    },
+    {
+      "casoId": "error-pospo-dativo",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"horren gainean\",\n\"translation\": \"en lugar de 'horren buruz', se utiliza 'horren gainean' en euskera batua\",\n\"correction\": \"Se utiliza 'horren gainean' para indicar algo que está encima o sobre algo más\",\n\"reglaId\": null\n}",
+      "latenciaMs": 59772
+    },
+    {
+      "casoId": "error-pospo-zehar-non",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"urtean zehar\",\n\"translation\": \"durante el año\",\n\"correction\": \"La preposición 'zehar' se coloca después del nombre del tiempo, como 'urtean'.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 52591
+    },
+    {
+      "casoId": "error-pospo-gain-instrumental",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"horren gainean\",\n\"translation\": \"en su encima\",\n\"correction\": \"En batua, se utiliza 'horren gainean' para indicar que algo está encima de algo más. Esto se debe a que 'gain' se utiliza para indicar una posición superior, y 'gainean' es la forma contractiva de 'gainean', que se utiliza para indicar una posición directa encima.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 65285
+    },
+    {
+      "casoId": "error-pronom-indefinidos-negacion",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Ez dut ezer ikusi.\",\n\"translation\": \"No he visto nada.\",\n\"correction\": \"La palabra 'zerbait' es un sustituto coloquial de 'ezer', pero en euskera batua se prefieren utilizar 'ezer' directamente.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 58251
+    },
+    {
+      "casoId": "error-sub-enik-negado",
+      "raw": "{\n\"hayError\": false,\n\"euskeraText\": \"Ez dut uste etorriko den.\",\n\"translation\": \"No creo que venga.\",\n\"correction\": \"La forma \"etorriko dela\" es un uso correcto en batua, pero la forma más común y recomendada es \"etorriko den\".\",\n\"reglaId\": null\n}",
+      "latenciaMs": 59686
+    },
+    {
+      "casoId": "error-verbo-objeto-plural",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Nik liburuak erosi ditut\",\n\"translation\": \"La forma correcta es \"Nik liburuak erosi ditut\" porque en euskera se utiliza el plural para referirse a más de un objeto.\",\n\"correction\": \"En este caso, \"erosi dut\" es un uso incorrecto de la conjugación verbal en euskera, ya que se utiliza el singular para referirse a un solo objeto.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 71668
+    },
+    {
+      "casoId": "error-verbo-gustatu",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Kafea gustatzen zait\",\n\"translation\": \"La forma correcta es \"me gusta el café\"\",\n\"correction\": \"La forma \"gustatzen zait\" es una forma de expresar que algo te gusta, mientras que \"gustatzen dut\" se utiliza para expresar que algo te gusta en general.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 62577
+    },
+    {
+      "casoId": "error-verbo-imperativo-sintetico",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"emaiguzu\",\n\"translation\": \"nosotros nos referimos a nosotros mismos en euskera con la forma 'guk' o 'gu', no 'emaiguzu'\",\n\"correction\": \"La forma correcta es 'eman iezaguzu'\",\n\"reglaId\": null\n}",
+      "latenciaMs": 54169
+    },
+    {
+      "casoId": "error-verbo-ari-izan",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Nik irakurtzen ari naiz.\",\n\"translation\": \"En euskera, cuando se describe una acción que está sucediendo, se utiliza el verbo en presente con el auxiliar naiz.\",\n\"correction\": \"En este caso, la forma correcta es Nik irakurtzen ari naiz porque naiz es el auxiliar que se utiliza para describir una acción que está sucediendo en el presente.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 67394
+    },
+    {
+      "casoId": "correcta-izan-lugar",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Etxean nago\",\n\"translation\": \"En casa estoy\",\n\"correction\": \"La forma correcta es nago, ya que naiz es un verbo irregular que se utiliza para indicar que algo es cierto o real, como en la oración 'Etxea naiz' (Soy de la casa).\",\n\"reglaId\": null\n}",
+      "latenciaMs": 63986
+    },
+    {
+      "casoId": "correcta-atributo",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"Irakaslea naiz ez da la forma correcta, deberías usar Irakaslea da o Naiz irakaslea.\",\n\"translation\": \"No es la forma correcta en español, deberías usar Soy profesora.\",\n\"correction\": \"En euskera se utiliza el verbo 'izan' para expresar la profesión o oficio, por ejemplo: Irakaslea da o Naiz irakaslea.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 72969
+    },
+    {
+      "casoId": "correcta-numero-articulo",
+      "raw": "{\n\"hayError\": true,\n\"euskeraText\": \"bi lagunek\",\n\"translation\": \"en castellano, 'bi lagunek' significa 'los dos amigos'\",\n\"correction\": \"En euskera, cuando se refiere a dos personas, se utiliza el caso genitivo (-ek) en lugar del nominativo (-ak).\",\n\"reglaId\": null\n}",
+      "latenciaMs": 57580
+    },
+    {
+      "casoId": "duda-terminacion",
+      "raw": "{\n\"hayError\": false,\n\"euskeraText\": \"Para determinar la terminación de una palabra en euskera, hay algunas reglas generales. Primero, se deben considerar las categorías gramaticales de la palabra. Las palabras que se refieren a personas (nombres propios o comunes) suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a lugares suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a cosas suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a acciones suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a estados suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a sentimientos suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a opiniones suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a creencias suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a cosas abstractas suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a conceptos suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a ideas suelen terminar en -a, -e, -i, -o o -u. Las palabras que se refieren a sentimientos suelen terminar en -a, -e, -i, -o",
+      "latenciaMs": 169403
+    },
+    {
+      "casoId": "duda-z",
+      "raw": "{\n\"hayError\": false,\n\"euskeraText\": \"Z hizkia euskaraz 'z' bezala ahoskatzen da.\",\n\"translation\": \"La letra Z en euskera se pronuncia como la Z en español.\",\n\"correction\": \"En euskera, la Z se pronuncia con un sonido similar a la Z en español, pero con una ligereza más.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 62007
+    },
+    {
+      "casoId": "duda-bere-haren",
+      "raw": "{\n\"hayError\": false,\n\"euskeraText\": \"Bere eta haren bi genitibo dira, baina berek erakusten du jabea nor den, eta haren-ek ez.\",\n\"translation\": \"Bere y haren son dos genitivos, pero bere muestra quién es el dueño, y haren no.\",\n\"correction\": \"Bere y haren son genitivos que se utilizan para indicar pertenencia, pero bere se refiere a la posesión directa, mientras que haren se refiere a la posesión indirecta.\",\n\"reglaId\": null\n}",
+      "latenciaMs": 75581
+    }
+  ]
+}

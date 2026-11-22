@@ -1,0 +1,348 @@
+{
+  "descripcion": "Casos de la prueba comparativa del tutor. Se generan con preparar.ts a partir de base_conocimiento/reglas/; no se editan a mano.",
+  "generado": "2026-11-17",
+  "casos": [
+    {
+      "id": "error-decl-nor",
+      "tipo": "error",
+      "reglaId": "decl-nor",
+      "entrada": "Mirenek etorri da.",
+      "esperado": "Miren etorri da.",
+      "incorrecto": "Mirenek etorri da.",
+      "reglasContexto": [
+        "decl-pregunta-terminacion",
+        "decl-nor",
+        "decl-nork"
+      ]
+    },
+    {
+      "id": "error-decl-nork",
+      "tipo": "error",
+      "reglaId": "decl-nork",
+      "entrada": "Miren liburua erosi du.",
+      "esperado": "Mirenek liburua erosi du.",
+      "incorrecto": "Miren liburua erosi du.",
+      "reglasContexto": [
+        "decl-nor",
+        "decl-nork",
+        "decl-nori"
+      ]
+    },
+    {
+      "id": "error-decl-nori",
+      "tipo": "error",
+      "reglaId": "decl-nori",
+      "entrada": "Ni kafea gustatzen zait.",
+      "esperado": "Niri kafea gustatzen zait.",
+      "incorrecto": "Ni kafea gustatzen zait.",
+      "reglasContexto": [
+        "decl-nork",
+        "decl-nori",
+        "decl-noren"
+      ]
+    },
+    {
+      "id": "error-decl-nora",
+      "tipo": "error",
+      "reglaId": "decl-nora",
+      "entrada": "Bilbon noa.",
+      "esperado": "Bilbora noa.",
+      "incorrecto": "Bilbon noa.",
+      "reglasContexto": [
+        "decl-non",
+        "decl-nora",
+        "decl-nondik"
+      ]
+    },
+    {
+      "id": "error-decl-mugagabe-numeral",
+      "tipo": "error",
+      "reglaId": "decl-mugagabe-numeral",
+      "entrada": "Bi liburuak erosi ditut.",
+      "esperado": "Bi liburu erosi ditut.",
+      "incorrecto": "Bi liburuak erosi ditut.",
+      "reglasContexto": [
+        "decl-caso-al-final",
+        "decl-mugagabe-numeral",
+        "decl-partitivo"
+      ]
+    },
+    {
+      "id": "error-decl-partitivo",
+      "tipo": "error",
+      "reglaId": "decl-partitivo",
+      "entrada": "Ez dut dirua.",
+      "esperado": "Ez dut dirurik.",
+      "incorrecto": "Ez dut dirua.",
+      "reglasContexto": [
+        "decl-mugagabe-numeral",
+        "decl-partitivo",
+        "decl-instrumental"
+      ]
+    },
+    {
+      "id": "error-num-hora-en-punto",
+      "tipo": "error",
+      "reglaId": "num-hora-en-punto",
+      "entrada": "Zer ordua da?",
+      "esperado": "Zer ordu da?",
+      "incorrecto": "Zer ordua da?",
+      "reglasContexto": [
+        "num-bat-detras",
+        "num-hora-en-punto",
+        "num-hiru-lau-r"
+      ]
+    },
+    {
+      "id": "error-orac-interrogativo-pegado",
+      "tipo": "error",
+      "reglaId": "orac-interrogativo-pegado",
+      "entrada": "Zer Mirenek erosi du?",
+      "esperado": "Zer erosi du Mirenek?",
+      "incorrecto": "Zer Mirenek erosi du?",
+      "reglasContexto": [
+        "orac-verbo-al-final",
+        "orac-interrogativo-pegado",
+        "orac-foco"
+      ]
+    },
+    {
+      "id": "error-orac-ere-detras",
+      "tipo": "error",
+      "reglaId": "orac-ere-detras",
+      "entrada": "Ere ni joango naiz.",
+      "esperado": "Ni ere joango naiz.",
+      "incorrecto": "Ere ni joango naiz.",
+      "reglasContexto": [
+        "orac-negacion",
+        "orac-ere-detras",
+        "orac-edo-ala"
+      ]
+    },
+    {
+      "id": "error-orto-porcentaje",
+      "tipo": "error",
+      "reglaId": "orto-porcentaje",
+      "entrada": "%25",
+      "esperado": "% 25",
+      "incorrecto": "%25",
+      "reglasContexto": [
+        "orto-a-organica",
+        "orto-porcentaje",
+        "orto-a-organica-compuestos"
+      ]
+    },
+    {
+      "id": "error-orto-a-organica-compuestos",
+      "tipo": "error",
+      "reglaId": "orto-a-organica-compuestos",
+      "entrada": "hezkuntz alorra",
+      "esperado": "hezkuntza alorra",
+      "incorrecto": "hezkuntz alorra",
+      "reglasContexto": [
+        "orto-porcentaje",
+        "orto-a-organica-compuestos",
+        "orto-t-k-tras-n-l"
+      ]
+    },
+    {
+      "id": "error-orto-a-organica",
+      "tipo": "error",
+      "reglaId": "orto-a-organica",
+      "entrada": "gauz bat",
+      "esperado": "gauza bat",
+      "incorrecto": "gauz bat",
+      "reglasContexto": [
+        "orto-t-k-tras-n-l",
+        "orto-a-organica",
+        "orto-porcentaje"
+      ]
+    },
+    {
+      "id": "error-pospo-dativo",
+      "tipo": "error",
+      "reglaId": "pospo-dativo",
+      "entrada": "horren buruz",
+      "esperado": "horri buruz",
+      "incorrecto": "horren buruz",
+      "reglasContexto": [
+        "pospo-genitivo-o-sin-marca",
+        "pospo-dativo",
+        "pospo-zehar-non"
+      ]
+    },
+    {
+      "id": "error-pospo-zehar-non",
+      "tipo": "error",
+      "reglaId": "pospo-zehar-non",
+      "entrada": "urtearen zehar",
+      "esperado": "urtean zehar",
+      "incorrecto": "urtearen zehar",
+      "reglasContexto": [
+        "pospo-dativo",
+        "pospo-zehar-non",
+        "pospo-gain-instrumental"
+      ]
+    },
+    {
+      "id": "error-pospo-gain-instrumental",
+      "tipo": "error",
+      "reglaId": "pospo-gain-instrumental",
+      "entrada": "horren gain",
+      "esperado": "horretaz gain",
+      "incorrecto": "horren gain",
+      "reglasContexto": [
+        "pospo-zehar-non",
+        "pospo-gain-instrumental",
+        "pospo-ko-complemento"
+      ]
+    },
+    {
+      "id": "error-pronom-indefinidos-negacion",
+      "tipo": "error",
+      "reglaId": "pronom-indefinidos-negacion",
+      "entrada": "Ez dut zerbait ikusi.",
+      "esperado": "Ez dut ezer ikusi.",
+      "incorrecto": "Ez dut zerbait ikusi.",
+      "reglasContexto": [
+        "pronom-interrogativos",
+        "pronom-indefinidos-negacion",
+        "pronom-bere-haren"
+      ]
+    },
+    {
+      "id": "error-sub-enik-negado",
+      "tipo": "error",
+      "reglaId": "sub-enik-negado",
+      "entrada": "Ez dut uste etorriko dela.",
+      "esperado": "Ez dut uste etorriko denik.",
+      "incorrecto": "Ez dut uste etorriko dela.",
+      "reglasContexto": [
+        "sub-cambios-sufijo",
+        "sub-enik-negado",
+        "sub-relativa-en"
+      ]
+    },
+    {
+      "id": "error-verbo-objeto-plural",
+      "tipo": "error",
+      "reglaId": "verbo-objeto-plural",
+      "entrada": "Nik liburuak erosi dut.",
+      "esperado": "Nik liburuak erosi ditut.",
+      "incorrecto": "Nik liburuak erosi dut.",
+      "reglasContexto": [
+        "verbo-da-du",
+        "verbo-objeto-plural",
+        "verbo-gustatu"
+      ]
+    },
+    {
+      "id": "error-verbo-gustatu",
+      "tipo": "error",
+      "reglaId": "verbo-gustatu",
+      "entrada": "Kafea gustatzen dut.",
+      "esperado": "Kafea gustatzen zait.",
+      "incorrecto": "Kafea gustatzen dut.",
+      "reglasContexto": [
+        "verbo-objeto-plural",
+        "verbo-gustatu",
+        "verbo-imperativo-sintetico"
+      ]
+    },
+    {
+      "id": "error-verbo-imperativo-sintetico",
+      "tipo": "error",
+      "reglaId": "verbo-imperativo-sintetico",
+      "entrada": "emaiguzu",
+      "esperado": "emaguzu",
+      "incorrecto": "emaiguzu",
+      "reglasContexto": [
+        "verbo-gustatu",
+        "verbo-imperativo-sintetico",
+        "verbo-tres-formas"
+      ]
+    },
+    {
+      "id": "error-verbo-ari-izan",
+      "tipo": "error",
+      "reglaId": "verbo-ari-izan",
+      "entrada": "Nik irakurtzen ari dut.",
+      "esperado": "Ni irakurtzen ari naiz.",
+      "incorrecto": "Nik irakurtzen ari dut.",
+      "reglasContexto": [
+        "verbo-pasado-hoy",
+        "verbo-ari-izan",
+        "verbo-nahi-behar"
+      ]
+    },
+    {
+      "id": "correcta-izan-lugar",
+      "tipo": "correcta",
+      "reglaId": "sint-izan-egon",
+      "entrada": "Etxean naiz.",
+      "esperado": "Etxean naiz.",
+      "reglasContexto": [
+        "sint-atributo-articulo",
+        "sint-izan-egon",
+        "sint-comparativo-ago"
+      ]
+    },
+    {
+      "id": "correcta-atributo",
+      "tipo": "correcta",
+      "reglaId": "sint-atributo-articulo",
+      "entrada": "Irakaslea naiz.",
+      "esperado": "Irakaslea naiz.",
+      "reglasContexto": [
+        "sint-orden-grupo",
+        "sint-atributo-articulo",
+        "sint-izan-egon"
+      ]
+    },
+    {
+      "id": "correcta-numero-articulo",
+      "tipo": "correcta",
+      "reglaId": "num-numero-con-articulo",
+      "entrada": "bi lagunak",
+      "esperado": "bi lagunak",
+      "reglasContexto": [
+        "num-hiru-lau-r",
+        "num-numero-con-articulo",
+        "num-veintenas"
+      ]
+    },
+    {
+      "id": "duda-terminacion",
+      "tipo": "duda",
+      "reglaId": "decl-pregunta-terminacion",
+      "entrada": "¿Cómo sé qué terminación lleva cada palabra?",
+      "reglasContexto": [
+        "decl-plural-a-organica",
+        "decl-pregunta-terminacion",
+        "decl-nor"
+      ]
+    },
+    {
+      "id": "duda-z",
+      "tipo": "duda",
+      "reglaId": "pron-z",
+      "entrada": "¿Cómo se pronuncia la z en euskera?",
+      "reglasContexto": [
+        "pron-ez-verbo",
+        "pron-z",
+        "pron-s"
+      ]
+    },
+    {
+      "id": "duda-bere-haren",
+      "tipo": "duda",
+      "reglaId": "pronom-bere-haren",
+      "entrada": "¿Qué diferencia hay entre bere y haren?",
+      "reglasContexto": [
+        "pronom-indefinidos-negacion",
+        "pronom-bere-haren",
+        "pronom-sujeto-omitido"
+      ]
+    }
+  ]
+}

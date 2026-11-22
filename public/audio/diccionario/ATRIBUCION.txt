@@ -1,0 +1,11 @@
+Audio del diccionario en red de Euskera mágico
+
+Voz sintética generada con Pocket TTS en euskera (itzune/pocket-tts-basque-onnx, licencia CC BY 4.0),
+basado en Pocket TTS de Kyutai. Voz: Maider, del corpus de estudio de HiTZ-Aholab (CC BY 4.0).
+El modelo se entrenó con el corpus BSSD (itzune/bssd, CC BY-SA 4.0).
+
+Modelo: https://huggingface.co/itzune/pocket-tts-basque-onnx (versión 96344d1)
+Generado el 22-11-2026 con scripts/generar_audio_diccionario.py.
+
+Es voz sintética: puede tener errores. Solo los audios marcados con «revisado»: true en
+base_conocimiento/diccionario_en_red.json han sido escuchados y aceptados por una persona.

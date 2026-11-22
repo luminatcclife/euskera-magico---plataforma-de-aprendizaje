@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "dominio": "pronunciacion",
+  "descripcion": "Reglas de pronunciación para el tutor y para el evaluador por sonidos. Cada regla dice qué sonido se espera, con cuál se confunde, qué variantes son válidas y con qué pares practicarlo. Los símbolos AFI son los de src/utils/euskeraPhonetics.ts.",
+  "estado": "Extraído de la base el 17-11-2026. Las reglas «verificado» se contrastaron con la norma 87 [EBAZ]; el resto queda pendiente de revisión por un especialista.",
+  "reglas": [
+    {
+      "id": "pron-z",
+      "titulo": "La z: una s suave, con la lengua plana",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sibilantes", "z", "fricativas"],
+      "regla": "La z suena como una s suave, con la lengua plana detrás de los dientes. Nunca como la z castellana.",
+      "porque": "En euskera la z y la s son dos sonidos distintos que cambian el significado: zu es «tú» y su es «fuego». La pronunciación cuidada prefiere distinguirlas y rechaza la z castellana de «zapato».",
+      "ejemplos": [
+        { "eu": "zu", "es": "tú" },
+        { "eu": "zazpi", "es": "siete" }
+      ],
+      "pronunciacion": {
+        "grafema": "z",
+        "fonema": "s̻",
+        "seConfundeCon": [{ "grafema": "s", "fonema": "s̺" }],
+        "paresMinimos": [
+          { "esperado": { "eu": "zu", "es": "tú" }, "contraste": { "eu": "su", "es": "fuego" } },
+          { "esperado": { "eu": "hazi", "es": "crecer" }, "contraste": { "eu": "hasi", "es": "empezar" } }
+        ],
+        "consejo": "s suave, con la lengua plana tras los dientes. No es la z castellana."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] regla V.2" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "pron-s",
+      "titulo": "La s: con la punta de la lengua hacia arriba",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sibilantes", "s", "fricativas"],
+      "regla": "La s se pronuncia con la punta de la lengua hacia arriba, como la s del norte de España.",
+      "porque": "Es la pareja de la z: si se pronuncian igual, se confunden palabras como su (fuego) y zu (tú).",
+      "ejemplos": [
+        { "eu": "su", "es": "fuego" },
+        { "eu": "sei", "es": "seis" }
+      ],
+      "pronunciacion": {
+        "grafema": "s",
+        "fonema": "s̺",
+        "seConfundeCon": [{ "grafema": "z", "fonema": "s̻" }],
+        "paresMinimos": [
+          { "esperado": { "eu": "su", "es": "fuego" }, "contraste": { "eu": "zu", "es": "tú" } },
+          { "esperado": { "eu": "hasi", "es": "empezar" }, "contraste": { "eu": "hazi", "es": "crecer" } }
+        ],
+        "consejo": "s con la punta de la lengua hacia arriba."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] regla V.2" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "pron-x",
+      "titulo": "La x: como «sh»",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sibilantes", "x", "fricativas"],
+      "regla": "En las palabras propias del euskera, la x suena como «sh» en inglés.",
+      "porque": "En los préstamos, la pronunciación cuidada prefiere [ks]: taxia, sexua.",
+      "ejemplos": [
+        { "eu": "kaixo", "es": "hola" },
+        { "eu": "xagu", "es": "ratón" }
+      ],
+      "pronunciacion": {
+        "grafema": "x",
+        "fonema": "ʃ",
+        "consejo": "como «sh»."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] reglas IX.1 y IX.2" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "pron-tz",
+      "titulo": "La tz: t + z en un solo golpe",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["pron-z"],
+      "etiquetas": ["sibilantes", "tz", "africadas"],
+      "regla": "La tz une t y z en un solo sonido.",
+      "porque": "Es la versión africada de la z, y se distingue de ts igual que z de s: hotz (frío) y hots (sonido).",
+      "ejemplos": [
+        { "eu": "hotz", "es": "frío" },
+        { "eu": "atzo", "es": "ayer" }
+      ],
+      "pronunciacion": {
+        "grafema": "tz",
+        "fonema": "t͡s̻",
+        "seConfundeCon": [{ "grafema": "ts", "fonema": "t͡s̺" }],
+        "paresMinimos": [
+          { "esperado": { "eu": "hotz", "es": "frío" }, "contraste": { "eu": "hots", "es": "sonido" } },
+          { "esperado": { "eu": "atzo", "es": "ayer" }, "contraste": { "eu": "atso", "es": "anciana" } }
+        ],
+        "consejo": "t + z en un solo golpe."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] regla V.2" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "pron-ts",
+      "titulo": "La ts: t + s en un solo golpe",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": ["pron-s"],
+      "etiquetas": ["sibilantes", "ts", "africadas"],
+      "regla": "La ts une t y s en un solo sonido.",
+      "porque": "Es la versión africada de la s, y se distingue de tz igual que s de z: hots (sonido) y hotz (frío).",
+      "ejemplos": [
+        { "eu": "hots", "es": "sonido" },
+        { "eu": "atso", "es": "anciana" }
+      ],
+      "pronunciacion": {
+        "grafema": "ts",
+        "fonema": "t͡s̺",
+        "seConfundeCon": [{ "grafema": "tz", "fonema": "t͡s̻" }],
+        "paresMinimos": [
+          { "esperado": { "eu": "hots", "es": "sonido" }, "contraste": { "eu": "hotz", "es": "frío" } },
+          { "esperado": { "eu": "atso", "es": "anciana" }, "contraste": { "eu": "atzo", "es": "ayer" } }
+        ],
+        "consejo": "t + s en un solo golpe."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] regla V.2" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "pron-tx",
+      "titulo": "La tx: como la «ch» castellana",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["sibilantes", "tx", "africadas"],
+      "regla": "La tx suena como la «ch» castellana.",
+      "ejemplos": [
+        { "eu": "etxe", "es": "casa" },
+        { "eu": "txakur", "es": "perro" }
+      ],
+      "pronunciacion": {
+        "grafema": "tx",
+        "fonema": "t͡ʃ",
+        "consejo": "como la «ch» castellana."
+      },
+      "fuentes": [{ "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" }],
+      "estado": "pendiente-especialista"
+    },
+    {
+      "id": "pron-j",
+      "titulo": "La j: «y» en la pronunciación cuidada; otras variantes valen",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["j", "variantes"],
+      "regla": "En la pronunciación cuidada, la j suena como la «y» de «yo». En muchas zonas se dice como la jota castellana, y también es válido.",
+      "porque": "La norma prefiere [j] para el uso formal, pero acepta la jota en algunas palabras, sobre todo en el sur, y [ʒ] en algunas palabras del norte. El evaluador no debe marcarlas como error.",
+      "ejemplos": [
+        { "eu": "jan", "es": "comer" },
+        { "eu": "jakin", "es": "saber" }
+      ],
+      "pronunciacion": {
+        "grafema": "j",
+        "fonema": "j",
+        "variantesValidas": [
+          { "fonema": "x", "nota": "Como la jota castellana. Frecuente en muchas zonas, sobre todo en el sur." },
+          { "fonema": "ʒ", "nota": "En algunas palabras del norte." }
+        ],
+        "consejo": "como la «y» de «yo» en la pronunciación cuidada."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] regla VIII" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "pron-h",
+      "titulo": "La h: muda en el sur, aspirada en el norte",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["h", "variantes"],
+      "regla": "Al sur de los Pirineos la h no se pronuncia; al norte, se aspira. Las dos pronunciaciones son correctas.",
+      "ejemplos": [
+        { "eu": "hiru", "es": "tres" },
+        { "eu": "ahal", "es": "poder" }
+      ],
+      "pronunciacion": {
+        "grafema": "h",
+        "fonema": null,
+        "variantesValidas": [{ "fonema": "h", "nota": "Aspirada, en los dialectos del norte." }],
+        "consejo": "En la pronunciación general del sur, no suena."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] regla VI" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "pron-palatalizacion",
+      "titulo": "il, in: pueden sonar ll y ñ",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": [],
+      "etiquetas": ["palatalizacion", "l", "n", "variantes"],
+      "regla": "Tras i, la l y la n seguidas de vocal suelen pronunciarse como ll y ñ. Se escriben siempre l y n. Las dos pronunciaciones son correctas.",
+      "ejemplos": [
+        { "eu": "mutila", "es": "el chico" },
+        { "eu": "baina", "es": "pero" }
+      ],
+      "pronunciacion": {
+        "grafema": "il, in",
+        "fonema": null,
+        "variantesValidas": [
+          { "fonema": "ʎ", "nota": "mutila se puede decir [mutilla]." },
+          { "fonema": "ɲ", "nota": "baina se puede decir [baña]." }
+        ],
+        "consejo": "Con ll y ñ o sin ellas: las dos valen."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Palatalización" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] regla VII" }
+      ],
+      "estado": "verificado"
+    },
+    {
+      "id": "pron-ez-verbo",
+      "titulo": "ez + verbo: se escribe separado, se pronuncia unido",
+      "nivel": "A2",
+      "capa": "norma",
+      "prerrequisitos": ["orac-negacion"],
+      "etiquetas": ["negacion", "asimilacion", "ez"],
+      "regla": "Ez se escribe separado del verbo, pero al hablar se une a él y cambia el sonido: ez da se dice [ezta].",
+      "porque": "La z de ez se junta con la consonante del verbo. Con n, l y h la norma acepta dos pronunciaciones: [enaiz] o [eznaiz].",
+      "ejemplos": [
+        { "eu": "ez da", "es": "no es" },
+        { "eu": "ez naiz", "es": "no soy" }
+      ],
+      "pronunciacion": {
+        "asimilaciones": [
+          { "escrito": "ez da", "oral": ["ezta"] },
+          { "escrito": "ez dut", "oral": ["eztut"] },
+          { "escrito": "ez gara", "oral": ["ezkara"] },
+          { "escrito": "ez bada", "oral": ["ezpada"] },
+          { "escrito": "ez naiz", "oral": ["enaiz", "eznaiz"] },
+          { "escrito": "ez luke", "oral": ["eluke", "ezluke"] },
+          { "escrito": "ez zen", "oral": ["etzen"] }
+        ],
+        "consejo": "Di ez y el verbo de un tirón."
+      },
+      "fuentes": [
+        { "documento": "kb-01-fonetica", "seccion": "Ez + verbo (pronunciación)" },
+        { "documento": "kb-01-fonetica", "seccion": "La pronunciación cuidada: EBAZ", "norma": "[EBAZ] reglas X, XI y XIII" }
+      ],
+      "estado": "verificado"
+    }
+  ]
+}

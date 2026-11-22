@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+
+  --color-surface: #FBF9F4;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-sunken: #EFECE4;
+  --color-ink: #1C1B1A;
+  --color-ink-muted: #66625C;
+  --color-line: #E4DFD5;
+  --color-line-strong: #C4BCAD;
+
+  --color-brand: #C04A38;
+  --color-on-brand: #FFFFFF;
+  --color-accent: #2D5D46;
+  --color-on-accent: #FFFFFF;
+  --color-sun: #D9822B;
+  --color-mar: #2B6CB0;
+}
+
+/* Custom typography classes according to Euskera Mágico design manual */
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.font-word {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.font-word-sm {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.8rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.font-gloss {
+  font-family: var(--font-sans);
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.font-pron {
+  font-family: var(--font-sans);
+  color: var(--color-ink-muted);
+  font-weight: 500;
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #1c1b1a !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-page {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    padding: 20mm 20mm 25mm 20mm !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+}

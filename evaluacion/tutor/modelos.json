@@ -1,0 +1,68 @@
+{
+  "descripcion": "Modelos de la prueba comparativa. Pon \"activo\": true en los que tengas en marcha y ajusta baseUrl a tu servidor (llama.cpp, vLLM, LM Studio o un proveedor). Los dos simulados sirven para comprobar la prueba sin ningún modelo.",
+  "modelos": [
+    {
+      "nombre": "latxa-llama-8b",
+      "modelo": "HiTZ/Latxa-Llama-3.1-8B-Instruct",
+      "baseUrl": "http://localhost:8080/v1",
+      "activo": false,
+      "formatoJson": false,
+      "notas": "Candidato principal. Licencia Llama 3.1 Community."
+    },
+    {
+      "nombre": "latxa-qwen-4b",
+      "modelo": "HiTZ/Latxa-Qwen3.5-4B",
+      "baseUrl": "http://localhost:8081/v1",
+      "activo": false,
+      "formatoJson": false,
+      "notas": "Alternativa ligera. Apache-2.0. Es un modelo de texto e imagen."
+    },
+    {
+      "nombre": "latxa-qwen-4b-q8",
+      "modelo": "HiTZ/Latxa-Qwen3.5-4B (Q8_0)",
+      "baseUrl": "http://localhost:8083/v1",
+      "activo": false,
+      "formatoJson": false,
+      "notas": "El mismo Latxa-Qwen 4B con menos compresión (Q8_0, 4,48 GB, itzune). Arrancar llama-server con --reasoning off."
+    },
+    {
+      "nombre": "gemma-kimu-9b",
+      "modelo": "orai-nlp/Gemma-Kimu-9b-it",
+      "baseUrl": "http://localhost:8084/v1",
+      "activo": false,
+      "formatoJson": false,
+      "notas": "Orai, Gemma 2 9B (Q4_K_M, 5,76 GB, itzune). Licencia Gemma, con restricciones de uso."
+    },
+    {
+      "nombre": "salamandra-7b",
+      "modelo": "BSC-LT/salamandra-7b-instruct-2606",
+      "baseUrl": "http://localhost:8082/v1",
+      "activo": false,
+      "formatoJson": false,
+      "notas": "Apache-2.0. Su ficha desaconseja Ollama; usar vLLM o llama.cpp."
+    },
+    {
+      "nombre": "gemini-actual",
+      "modelo": "gemini-4-hydrogen",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "activo": false,
+      "formatoJson": true,
+      "notas": "Línea base opcional: el modelo que usa hoy la aplicación. Envía los casos a Google. Dirección compatible con OpenAI sin comprobar."
+    },
+    {
+      "nombre": "simulado-perfecto",
+      "modelo": "simulado",
+      "simulado": "perfecto",
+      "activo": false,
+      "notas": "Comprobación de la prueba: debe sacar 100 %."
+    },
+    {
+      "nombre": "simulado-malo",
+      "modelo": "simulado",
+      "simulado": "malo",
+      "activo": false,
+      "notas": "Comprobación de la prueba: debe sacar una puntuación baja."
+    }
+  ]
+}

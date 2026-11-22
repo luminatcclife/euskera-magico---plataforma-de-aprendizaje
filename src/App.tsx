@@ -1,0 +1,561 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ActiveTab,
+  StudentProfile,
+  MoodCheckInEntry,
+  PersonalGlossaryEntry,
+  VoiceNoteEntry,
+  WeeklyLessonRecord,
+} from './types';
+import { Header } from './components/Header';
+import { DashboardView } from './components/DashboardView';
+import { ClassroomView } from './components/ClassroomView';
+import { NotebookView } from './components/NotebookView';
+import { GrammarToolsView } from './components/GrammarToolsView';
+import { HomeworkTasksView } from './components/HomeworkTasksView';
+import { OralGamesView } from './components/OralGamesView';
+import { PrintableSheetModal } from './components/PrintableSheetModal';
+import { TaskModal } from './components/TaskModal';
+import { SpacedReviewModal } from './components/SpacedReviewModal';
+import { WEEKLY_SCHEDULE, INITIAL_HOMEWORK_LIST, HomeworkTask, DayLessonPlan } from './utils/classSchedule';
+import {
+  getRecentWeeks,
+  getTotalLessons,
+  normalizeWeeklyHistory,
+  recordLessonCompletionInWeeklyHistory,
+  recordWordLearnedInWeeklyHistory,
+} from './utils/weeklyProgress';
+import {
+  addWordToPersonalGlossary,
+  removeWordFromPersonalGlossary,
+  toggleTagOnGlossaryEntry,
+} from './utils/personalGlossary';
+import {
+  addVoiceNoteToGlossaryEntries,
+  removeVoiceNoteFromGlossaryEntries,
+} from './utils/voiceNotes';
+import { LAST_SESSION_STORAGE_KEY, evaluateStudyInactivity } from './utils/studyReminder';
+import {
+  DEFAULT_STUDENT_PROFILE,
+  HOMEWORK_TASKS_STORAGE_KEY,
+  STUDENT_PROFILE_STORAGE_KEY,
+  normalizeHomeworkTasks,
+  normalizeStudentProfile,
+  readStoredJson,
+  readStoredText,
+  writeStoredJson,
+  writeStoredText,
+} from './utils/profileStorage';
+import {
+  REVIEW_SCHEDULE_STORAGE_KEY,
+  REVIEW_SESSION_SIZE,
+  ReviewCard,
+  ReviewOutcome,
+  ReviewSchedule,
+  applyReviewOutcome,
+  buildReviewCards,
+  getDueReviewCards,
+  getReviewSummary,
+  glossaryCardId,
+  introduceUnitReviewCards,
+  normalizeReviewSchedule,
+  removeReviewCard,
+  toDateKey,
+} from './utils/spacedReview';
+import {
+  ALL_OBJECTIVES,
+  COURSE_UNITS,
+  EvidenceResult,
+  EvidenceSource,
+  OBJECTIVE_EVIDENCE_STORAGE_KEY,
+  OBJECTIVE_SELF_ASSESSMENT_STORAGE_KEY,
+  ObjectiveAction,
+  ObjectiveEvidence,
+  SelfAssessmentRating,
+  SelfAssessments,
+  appendEvidence,
+  computeUnitProgress,
+  createEvidence,
+  getClassObjectiveIds,
+  getObjectiveAction,
+  normalizeObjectiveEvidence,
+  normalizeSelfAssessments,
+  objectiveIdsForClassItem,
+  objectiveIdsForGame,
+  objectiveIdsForReviewCard,
+  objectiveIdsForSprint,
+  objectiveIdsForTask,
+} from './utils/courseObjectives';
+
+const WEEKLY_LESSONS_STORAGE_KEY = 'euskera_weekly_lessons';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeTab]);
+
+  // Histórico completo por semanas reales del calendario; el gráfico muestra las últimas.
+  const [weeklyLessons, setWeeklyLessons] = useState<WeeklyLessonRecord[]>(() =>
+    normalizeWeeklyHistory(readStoredJson(WEEKLY_LESSONS_STORAGE_KEY))
+  );
+  useEffect(() => {
+    writeStoredJson(WEEKLY_LESSONS_STORAGE_KEY, weeklyLessons);
+  }, [weeklyLessons]);
+
+  const [profile, setProfile] = useState<StudentProfile>(() => {
+    const stored = readStoredJson(STUDENT_PROFILE_STORAGE_KEY);
+    if (stored !== null) return normalizeStudentProfile(stored);
+    // Sin perfil guardado, el contador parte de las lecciones que ya consten en el histórico.
+    return { ...DEFAULT_STUDENT_PROFILE, completedLessons: getTotalLessons(weeklyLessons) };
+  });
+  useEffect(() => {
+    writeStoredJson(STUDENT_PROFILE_STORAGE_KEY, profile);
+  }, [profile]);
+
+  const [completedSprintIds, setCompletedSprintIds] = useState<string[]>([]);
+  // Tras finalizar una clase, la siguiente arranca con el ciclo de micro-sprints a cero.
+  const shouldResetSprintsRef = useRef<boolean>(false);
+  const [moodHistory, setMoodHistory] = useState<MoodCheckInEntry[]>(() => {
+    try {
+      const saved = localStorage.getItem('euskera_mood_history');
+      return saved ? (JSON.parse(saved) as MoodCheckInEntry[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const latestMood = moodHistory.length > 0 ? moodHistory[moodHistory.length - 1] : null;
+
+  const [currentPlan, setCurrentPlan] = useState<DayLessonPlan>(() => {
+    const dayOfWeek = new Date().getDay() || 1;
+    return WEEKLY_SCHEDULE[dayOfWeek] || WEEKLY_SCHEDULE[1];
+  });
+
+  const [tasks, setTasks] = useState<HomeworkTask[]>(() =>
+    normalizeHomeworkTasks(readStoredJson(HOMEWORK_TASKS_STORAGE_KEY), INITIAL_HOMEWORK_LIST)
+  );
+  useEffect(() => {
+    writeStoredJson(HOMEWORK_TASKS_STORAGE_KEY, tasks);
+  }, [tasks]);
+  const [personalGlossary, setPersonalGlossary] = useState<PersonalGlossaryEntry[]>(() => {
+    const saved = readStoredJson('euskera_personal_glossary');
+    return Array.isArray(saved) ? (saved as PersonalGlossaryEntry[]) : [];
+  });
+  const [printableSheetId, setPrintableSheetId] = useState<string | null>(null);
+  const [glossaryPrintSnapshot, setGlossaryPrintSnapshot] = useState<{
+    entries: PersonalGlossaryEntry[];
+    activeTag: string | null;
+    searchQuery: string;
+  } | null>(null);
+  const [activeTaskModal, setActiveTaskModal] = useState<HomeworkTask | null>(null);
+
+  // Repaso espaciado: programación por tarjeta y sesión en curso (instantánea de las que tocaban al empezar).
+  const [reviewSchedule, setReviewSchedule] = useState<ReviewSchedule>(() =>
+    normalizeReviewSchedule(readStoredJson(REVIEW_SCHEDULE_STORAGE_KEY))
+  );
+  useEffect(() => {
+    writeStoredJson(REVIEW_SCHEDULE_STORAGE_KEY, reviewSchedule);
+  }, [reviewSchedule]);
+  const [reviewSession, setReviewSession] = useState<{ id: number; cards: ReviewCard[] } | null>(null);
+  const reviewCards = buildReviewCards(personalGlossary, reviewSchedule, new Date());
+  const reviewSummary = getReviewSummary(reviewCards, new Date());
+
+  // Objetivos «Puedo…»: evidencias de la práctica y valoración del alumno.
+  const [objectiveEvidence, setObjectiveEvidence] = useState<ObjectiveEvidence[]>(() =>
+    normalizeObjectiveEvidence(readStoredJson(OBJECTIVE_EVIDENCE_STORAGE_KEY))
+  );
+  useEffect(() => {
+    writeStoredJson(OBJECTIVE_EVIDENCE_STORAGE_KEY, objectiveEvidence);
+  }, [objectiveEvidence]);
+  const [selfAssessments, setSelfAssessments] = useState<SelfAssessments>(() =>
+    normalizeSelfAssessments(readStoredJson(OBJECTIVE_SELF_ASSESSMENT_STORAGE_KEY))
+  );
+  useEffect(() => {
+    writeStoredJson(OBJECTIVE_SELF_ASSESSMENT_STORAGE_KEY, selfAssessments);
+  }, [selfAssessments]);
+
+  const unitProgress = computeUnitProgress(COURSE_UNITS[0], objectiveEvidence, selfAssessments);
+  const classObjectiveIds = getClassObjectiveIds();
+  const sessionObjectives = unitProgress.objectives.filter(p => classObjectiveIds.includes(p.objective.id));
+  const dueReviewCards = getDueReviewCards(reviewCards, new Date());
+  const objectiveActions: Record<string, ObjectiveAction> = Object.fromEntries(
+    ALL_OBJECTIVES.map(objective => {
+      const dueForObjective = dueReviewCards.filter(card =>
+        objectiveIdsForReviewCard(card, personalGlossary).includes(objective.id)
+      ).length;
+      return [objective.id, getObjectiveAction(objective, dueForObjective)];
+    })
+  );
+
+  const recordObjectiveEvidence = (objectiveIds: string[], result: EvidenceResult, source: EvidenceSource) => {
+    if (objectiveIds.length === 0) return;
+    setObjectiveEvidence(prev => appendEvidence(prev, createEvidence(objectiveIds, result, source, new Date())));
+  };
+
+  // Sin sesiones registradas no hay inactividad que avisar: el recordatorio parte de la actividad real.
+  const [lastSessionAt, setLastSessionAt] = useState<string | null>(() =>
+    readStoredText(LAST_SESSION_STORAGE_KEY)
+  );
+  const [isStudyReminderDismissed, setIsStudyReminderDismissed] = useState<boolean>(false);
+
+  const recordSessionActivity = () => {
+    const nowIso = new Date().toISOString();
+    setLastSessionAt(nowIso);
+    setIsStudyReminderDismissed(false);
+    writeStoredText(LAST_SESSION_STORAGE_KEY, nowIso);
+  };
+
+  const studyReminderStatus = evaluateStudyInactivity({
+    lastSessionAtIso: lastSessionAt,
+    completedLessons: profile.completedLessons,
+    isDismissed: isStudyReminderDismissed,
+  });
+
+  const prepareClassSession = () => {
+    if (shouldResetSprintsRef.current) {
+      shouldResetSprintsRef.current = false;
+      setCompletedSprintIds([]);
+    }
+  };
+
+  const handleSelectTab = (tab: ActiveTab) => {
+    if (tab === 'clase') {
+      prepareClassSession();
+    }
+    setActiveTab(tab);
+  };
+
+  // Navegar a la clase interactiva con el plan seleccionado
+  const handleOpenClass = (plan: DayLessonPlan) => {
+    recordSessionActivity();
+    prepareClassSession();
+    setCurrentPlan(plan);
+    setActiveTab('clase');
+  };
+
+  const startReviewSession = (filter?: (card: ReviewCard) => boolean) => {
+    const now = new Date();
+    const due = getDueReviewCards(buildReviewCards(personalGlossary, reviewSchedule, now), now);
+    const cards = (filter ? due.filter(filter) : due).slice(0, REVIEW_SESSION_SIZE);
+    if (cards.length > 0) {
+      setReviewSession({ id: Date.now(), cards });
+    }
+  };
+
+  const handleStartReview = () => startReviewSession();
+
+  const handleReviewAnswer = (card: ReviewCard, outcome: ReviewOutcome) => {
+    recordSessionActivity();
+    setReviewSchedule(prev => applyReviewOutcome(prev, card, outcome, new Date()));
+    // «Casi» cuenta como práctica, no como acierto ni como ajuste
+    const result: EvidenceResult = outcome === 'correcta' ? 'correcta' : outcome === 'casi' ? 'practicada' : 'incorrecta';
+    recordObjectiveEvidence(objectiveIdsForReviewCard(card, personalGlossary), result, 'repaso');
+  };
+
+  const handleSprintAnswer = (sprintId: string, isCorrect: boolean) => {
+    recordObjectiveEvidence(objectiveIdsForSprint(sprintId), isCorrect ? 'correcta' : 'incorrecta', 'sprint');
+  };
+
+  const handleClassItemAnswer = (itemId: string, isCorrect: boolean) => {
+    recordObjectiveEvidence(objectiveIdsForClassItem(itemId), isCorrect ? 'correcta' : 'incorrecta', 'clase');
+  };
+
+  const handleGameAnswer = (gameKey: string, isCorrect: boolean) => {
+    recordSessionActivity();
+    recordObjectiveEvidence(objectiveIdsForGame(gameKey), isCorrect ? 'correcta' : 'incorrecta', 'juego');
+  };
+
+  const handleSelfAssess = (objectiveId: string, rating: SelfAssessmentRating) => {
+    setSelfAssessments(prev => {
+      // Pulsar de nuevo la misma valoración la retira
+      if (prev[objectiveId]?.rating === rating) {
+        const { [objectiveId]: _removed, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, [objectiveId]: { rating, on: toDateKey(new Date()) } };
+    });
+  };
+
+  const handlePracticeObjective = (objectiveId: string) => {
+    const action = objectiveActions[objectiveId];
+    if (!action) return;
+    if (action.target === 'repaso') {
+      startReviewSession(card => objectiveIdsForReviewCard(card, personalGlossary).includes(objectiveId));
+    } else if (action.target === 'clase') {
+      handleOpenClass(currentPlan);
+    } else {
+      handleSelectTab(action.target);
+    }
+  };
+
+  const handleFinishClass = (moodEntry?: MoodCheckInEntry | null) => {
+    recordSessionActivity();
+    shouldResetSprintsRef.current = true;
+    // Las estructuras y expresiones de la unidad entran en el repaso y vuelven al día siguiente.
+    setReviewSchedule(prev => introduceUnitReviewCards(prev, new Date()));
+    setProfile(prev => ({ ...prev, completedLessons: prev.completedLessons + 1 }));
+    setWeeklyLessons(prev => recordLessonCompletionInWeeklyHistory(prev));
+    if (moodEntry) {
+      setMoodHistory(prev => {
+        const updated = [...prev, moodEntry];
+        try {
+          localStorage.setItem('euskera_mood_history', JSON.stringify(updated));
+        } catch {
+          // Ignorar errores de cuota de almacenamiento
+        }
+        return updated;
+      });
+    }
+    setActiveTab('dashboard');
+  };
+
+  const handleSaveToPersonalGlossary = (input: {
+    wordEu: string;
+    translationEs: string;
+    pronunciation?: string;
+    exampleEu?: string;
+    tags?: string[];
+    lessonTopic?: string;
+  }) => {
+    const { entries, added } = addWordToPersonalGlossary(personalGlossary, input);
+    setPersonalGlossary(entries);
+    try {
+      localStorage.setItem('euskera_personal_glossary', JSON.stringify(entries));
+    } catch {
+      // Ignorar errores de cuota de almacenamiento
+    }
+    if (added) {
+      setWeeklyLessons(prevWeeks => recordWordLearnedInWeeklyHistory(prevWeeks, 1));
+    }
+  };
+
+  const handleToggleGlossaryTag = (entryId: string, tag: string) => {
+    setPersonalGlossary(prev => {
+      const updated = toggleTagOnGlossaryEntry(prev, entryId, tag);
+      try {
+        localStorage.setItem('euskera_personal_glossary', JSON.stringify(updated));
+      } catch {
+        // Ignorar errores de cuota de almacenamiento
+      }
+      return updated;
+    });
+  };
+
+  const handleRemoveGlossaryEntry = (entryId: string) => {
+    setReviewSchedule(prev => removeReviewCard(prev, glossaryCardId(entryId)));
+    setPersonalGlossary(prev => {
+      const updated = removeWordFromPersonalGlossary(prev, entryId);
+      try {
+        localStorage.setItem('euskera_personal_glossary', JSON.stringify(updated));
+      } catch {
+        // Ignorar errores de cuota de almacenamiento
+      }
+      return updated;
+    });
+  };
+
+  const handleAddVoiceNote = (entryId: string, voiceNote: VoiceNoteEntry) => {
+    setPersonalGlossary(prev => {
+      const updated = addVoiceNoteToGlossaryEntries(prev, entryId, voiceNote);
+      try {
+        localStorage.setItem('euskera_personal_glossary', JSON.stringify(updated));
+      } catch {
+        // Ignorar errores de cuota de almacenamiento
+      }
+      return updated;
+    });
+  };
+
+  const handleRemoveVoiceNote = (entryId: string, voiceNoteId: string) => {
+    setPersonalGlossary(prev => {
+      const updated = removeVoiceNoteFromGlossaryEntries(prev, entryId, voiceNoteId);
+      try {
+        localStorage.setItem('euskera_personal_glossary', JSON.stringify(updated));
+      } catch {
+        // Ignorar errores de cuota de almacenamiento
+      }
+      return updated;
+    });
+  };
+
+  const handleCompleteSprint = (sprintId: string) => {
+    setCompletedSprintIds(prev => (prev.includes(sprintId) ? prev : [...prev, sprintId]));
+  };
+
+  const handleResetSprints = () => {
+    setCompletedSprintIds([]);
+  };
+
+  const handleUpdateTaskStatus = (
+    taskId: string,
+    newStatus: HomeworkTask['status'],
+    submissionText?: string
+  ) => {
+    if (newStatus === 'entregada' && submissionText?.trim()) {
+      recordObjectiveEvidence(objectiveIdsForTask(taskId), 'practicada', 'tarea');
+    }
+    setTasks(prev => prev.map(t => {
+      if (t.id === taskId) {
+        const hasSubmission = Boolean(submissionText?.trim());
+        return {
+          ...t,
+          status: newStatus,
+          statusLabelEs: newStatus === 'entregada' ? 'entregada pendiente de corregir' : t.statusLabelEs,
+          submittedAnswer: hasSubmission ? submissionText!.trim() : t.submittedAnswer,
+          submittedAt: hasSubmission ? new Date().toISOString() : t.submittedAt,
+        };
+      }
+      return t;
+    }));
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FBF9F4] text-[#1C1B1A] flex flex-col font-sans selection:bg-[#E4DFD5]">
+      {/* Cabecera general de navegación */}
+      <Header
+        activeTab={activeTab}
+        setActiveTab={handleSelectTab}
+        profile={profile}
+        setProfile={setProfile}
+      />
+
+      {/* Contenido principal por pestañas */}
+      <main
+        className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 ${
+          printableSheetId ? 'no-print' : ''
+        }`}
+      >
+        {activeTab === 'dashboard' && (
+          <DashboardView
+            profile={profile}
+            setProfile={setProfile}
+            setActiveTab={handleSelectTab}
+            tasks={tasks}
+            completedSprintIds={completedSprintIds}
+            latestMood={latestMood}
+            weeklyLessons={getRecentWeeks(weeklyLessons)}
+            studyReminderStatus={studyReminderStatus}
+            onDismissStudyReminder={() => setIsStudyReminderDismissed(true)}
+            reviewSummary={reviewSummary}
+            onStartReview={handleStartReview}
+            unitProgress={unitProgress}
+            objectiveActions={objectiveActions}
+            onPracticeObjective={handlePracticeObjective}
+            onSelfAssessObjective={handleSelfAssess}
+            onOpenClass={handleOpenClass}
+            onOpenTaskModal={(t) => setActiveTaskModal(t)}
+            onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
+          />
+        )}
+
+        {activeTab === 'clase' && (
+          <ClassroomView
+            currentPlan={currentPlan}
+            profile={profile}
+            completedSprintIds={completedSprintIds}
+            latestMood={latestMood}
+            personalGlossary={personalGlossary}
+            sessionObjectives={sessionObjectives}
+            nextHomework={tasks.find(t => t.status === 'pendiente') ?? null}
+            onSaveToPersonalGlossary={handleSaveToPersonalGlossary}
+            onCompleteSprint={handleCompleteSprint}
+            onResetSprints={handleResetSprints}
+            onSprintAnswer={handleSprintAnswer}
+            onClassItemAnswer={handleClassItemAnswer}
+            onSelfAssess={handleSelfAssess}
+            onBackToDashboard={() => setActiveTab('dashboard')}
+            onFinishClass={handleFinishClass}
+            onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
+          />
+        )}
+
+        {activeTab === 'cuaderno' && (
+          <NotebookView
+            personalGlossary={personalGlossary}
+            onToggleGlossaryTag={handleToggleGlossaryTag}
+            onRemoveGlossaryEntry={handleRemoveGlossaryEntry}
+            onAddVoiceNote={handleAddVoiceNote}
+            onRemoveVoiceNote={handleRemoveVoiceNote}
+            onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
+            onExportGlossaryPdf={(entries, activeTag, searchQuery) => {
+              setGlossaryPrintSnapshot({ entries, activeTag, searchQuery });
+              setPrintableSheetId('sheet-glosario-personal');
+            }}
+          />
+        )}
+
+        {activeTab === 'gramatica' && (
+          <GrammarToolsView />
+        )}
+
+        {activeTab === 'tareas' && (
+          <HomeworkTasksView
+            tasks={tasks}
+            onUpdateTaskStatus={handleUpdateTaskStatus}
+            onOpenTaskModal={(t) => setActiveTaskModal(t)}
+          />
+        )}
+
+        {activeTab === 'juegos' && (
+          <OralGamesView onGameAnswer={handleGameAnswer} />
+        )}
+      </main>
+
+      {/* Pie de página tranquilo y respetuoso con la estética del curso */}
+      <footer className="border-t border-[#E4DFD5] bg-[#FBF9F4] py-8 text-center text-xs text-[#66625C] no-print">
+        <div className="max-w-7xl mx-auto px-4 space-y-1">
+          <div className="font-display text-sm font-semibold text-[#1C1B1A]">
+            Euskera mágico
+          </div>
+          <p>
+            Sistema pedagógico para el aprendizaje del euskera desde cero · Euskera batua eta metodologia aktiboa
+          </p>
+          <p className="text-[11px] text-[#ADA493] pt-2">
+            Material descargable e imprimible adaptado a norma A4 · Papel crema y tinta oscura
+          </p>
+        </div>
+      </footer>
+
+      {/* Modal de impresión A4 */}
+      <PrintableSheetModal
+        sheetId={printableSheetId}
+        onClose={() => {
+          setPrintableSheetId(null);
+          setGlossaryPrintSnapshot(null);
+        }}
+        glossaryEntries={glossaryPrintSnapshot?.entries ?? personalGlossary}
+        glossaryFilterTag={glossaryPrintSnapshot?.activeTag ?? null}
+        glossarySearchQuery={glossaryPrintSnapshot?.searchQuery ?? ''}
+        studentName={profile.name}
+        studentLevel={profile.level}
+        diaryDayIndex={currentPlan.dayIndex}
+      />
+
+      {/* Sesión de repaso espaciado */}
+      {reviewSession && (
+        <SpacedReviewModal
+          key={reviewSession.id}
+          cards={reviewSession.cards}
+          remainingDueCount={reviewSummary.dueCount}
+          onAnswer={handleReviewAnswer}
+          onContinue={handleStartReview}
+          onClose={() => setReviewSession(null)}
+        />
+      )}
+
+      {/* Modal de entrega de tarea */}
+      <TaskModal
+        key={activeTaskModal?.id ?? 'sin-tarea'}
+        task={activeTaskModal}
+        onClose={() => setActiveTaskModal(null)}
+        onSubmit={(taskId, answerText) => handleUpdateTaskStatus(taskId, 'entregada', answerText)}
+      />
+    </div>
+  );
+}
