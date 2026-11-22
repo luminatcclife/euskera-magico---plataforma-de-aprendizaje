@@ -305,3 +305,8 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
       - Anotado en «Decisiones tomadas» y en la propuesta de unidades.
     - **Elegida la opción A:** la v1 es la Unidad 1, y la Unidad 6 va justo después. Motivos: comprueba la plataforma con lo que ya está hecho, el hito no espera a ninguna verificación y deja 8 reglas por verificar. Anotado en la propuesta (§3 y §5), en el borrador v2 (§4 y §10) y en «Decisiones tomadas».
   - Reglas: `estilo-saludos` partida en dos (17:30). Se queda en A1 con *egun on, arratsalde on, gabon, kaixo y agur*; *aupa* y *epa* pasan a `estilo-saludos-informales` (A2), fuera de la v1. Ahora hay 164 reglas y 5 con «⚠ comprobar»; el dominio `estilo` tiene 13. Tests de reglas 8/8. Alcance v2: el hito de la v1 exige corregir *Ane ura edan du* con `decl-nork`.
+  - Reglas: la Gramática Laburra ([EGLB] §1.2.2, págs. 8-12) pasa a ser fuente de `decl-nor`, `decl-nork` y `verbo-da-du`, a petición de la usuaria. Comprobada en el PDF (2.ª ed., 2002, mismo texto que la de 1993).
+    - Se cita en `fuentes[].norma`, que es el formato actual, y en las «Fuentes» de los cap. 05 y 08.
+    - Las tres siguen `pendiente-especialista`: según la tarea 16, la Laburra es de consulta, no norma.
+    - La misma sección matiza las reglas: *afaldu*, *irakin*, *lo egin*… llevan ergativo y *du* sin objeto (págs. 10-12), y en una zona amplia se dice *bazkaldu naiz*. El texto de las reglas no se ha tocado, porque la prueba del tutor lo envía.
+    - Ahora 33 de 164 reglas citan una fuente externa. Tests con `node --test` (reglas, diccionario y prueba del tutor): 27/27.

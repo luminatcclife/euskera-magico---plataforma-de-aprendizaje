@@ -265,6 +265,7 @@ Sobre el genitivo se puede añadir artículo y un nuevo caso: *Mirenena* (el de 
 ## Fuentes
 
 - [EG2021], parte de la declinación; [EGLU] I.
+- [EGLB], §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-12 (2.ª ed., 2002): NOR y NORK. El sujeto de la intransitiva y el objeto de la transitiva van en absolutivo (pág. 10). Algunos verbos llevan ergativo sin objeto: *afaldu*, *irakin*, *lo egin*… (págs. 10-12).
 - [EBE], apartados de declinación.
 - [Zubiri1995], temas de cada caso, con ejercicios.
 - [deRijk2008], capítulos de casos.

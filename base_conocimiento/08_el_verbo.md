@@ -403,6 +403,7 @@ Con *hi*, además de las formas de segunda persona (*haiz, duk, dun*), el verbo 
 ## Fuentes
 
 - [EG2021], parte del verbo; [EGLU] II.
+- [EGLB], §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-12 (2.ª ed., 2002): elección del auxiliar. La transitiva lleva *edun* y ergativo; la intransitiva, *izan* (págs. 8-9). Algunos verbos llevan *du* sin objeto: *afaldu*, *irakin*, *lo egin*… (págs. 10-12).
 - [HO2003], capítulos del verbo y de la estructura de la oración.
 - [deRijk2008], capítulos de conjugación, aspecto y modo.
 - [Zubiri1995], temas del verbo; [ZubiriOsoa].

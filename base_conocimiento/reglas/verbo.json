@@ -25,7 +25,11 @@
       "fuentes": [
         { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" },
         { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
-        { "documento": "kb-08-verbo", "seccion": "El auxiliar depende de si hay objeto" }
+        {
+          "documento": "kb-08-verbo",
+          "seccion": "El auxiliar depende de si hay objeto",
+          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-9 (2.ª ed., 2002): transitiva con *edun, intransitiva con izan. En las págs. 10-12, verbos con du y sin objeto (afaldu, irakin, lo egin…)"
+        }
       ],
       "estado": "pendiente-especialista"
     },
