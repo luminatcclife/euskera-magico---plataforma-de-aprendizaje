@@ -17,6 +17,11 @@
         { "eu": "Miren etorri da.", "es": "Miren ha venido." },
         { "eu": "Mirenek liburua erosi du.", "es": "Miren ha comprado el libro." }
       ],
+      "noCorregir": [
+        { "eu": "Nik lan egin dut.", "es": "He trabajado." },
+        { "eu": "Bazkaldu dut.", "es": "He comido." },
+        { "eu": "Urak irakin du.", "es": "El agua ha hervido." }
+      ],
       "variantes": [
         {
           "forma": "bazkaldu naiz",

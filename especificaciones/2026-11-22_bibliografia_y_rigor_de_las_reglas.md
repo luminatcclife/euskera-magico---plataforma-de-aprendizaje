@@ -54,7 +54,7 @@ Con estos pesos, el tutor distingue tres casos:
 
 | Caso | Cuándo | Qué hace el tutor |
 | :--- | :--- | :--- |
-| Error | Va contra una araua, o todas las fuentes de consulta lo dan por incorrecto. Ejemplo: sujeto con *-k* en *ari izan* (EGLU II, p. 438) | Lo corrige y explica el porqué |
+| Error | Va contra una araua, o todas las fuentes de consulta lo dan por incorrecto: al menos una lo dice expresamente y ninguna de las consultadas describe variación, y se han consultado al menos dos obras (alcance v2, §4). Cada regla lo anota en el campo `consultadas` (obra y página). Ejemplo: sujeto con *-k* en *ari izan* (EGLU II, p. 438) | Lo corrige y explica el porqué |
 | Variante | Existe y está descrita, pero no es lo más habitual en batua. Ejemplo: *ari du* con un sujeto de persona | No lo marca como error. Puede decir cuál es la forma más habitual y por qué |
 | Correcto | Lo habitual | Nada (`noCorregir` protege los casos delicados) |
 

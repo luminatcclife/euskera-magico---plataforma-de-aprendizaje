@@ -407,7 +407,7 @@ Con *hi*, además de las formas de segunda persona (*haiz, duk, dun*), el verbo 
 ## Fuentes
 
 - [EG2021], parte del verbo; [EGLU] II.
-- [EGLB], §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-12 (2.ª ed., 2002): elección del auxiliar. La transitiva lleva *edun* y ergativo; la intransitiva, *izan* (págs. 8-9). Algunos verbos llevan *du* sin objeto: *afaldu*, *irakin*, *lo egin*… (págs. 10-12); el cuadro de la pág. 15 cuenta entre ellos *irakin*, *iraun* y *hitz egin*.
+- [EGLB], §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-15 (2.ª ed., 2002): elección del auxiliar. La transitiva lleva *edun* y ergativo; la intransitiva, *izan* (págs. 8-9). Algunos verbos llevan *du* sin objeto: *afaldu*, *irakin*, *lo egin*… (págs. 10-12); el cuadro de la pág. 15 cuenta entre ellos *irakin*, *iraun* y *hitz egin*.
 - [EGLB], §9.2.1 «Nor eta nor-nork», pág. 207: *bazkaldu*, *gosaldu*, *afaldu*, *irakin*… no tienen objeto, pero llevan *du*. En los dialectos del este, *bazkaldu* y *gosaldu* pueden llevar *izan*. Y §9.1.2 «Aditz elkartuak», págs. 203-204: verbos de nombre + *egin* (*negar egin*, *lo egin*, *hitz egin*) y *ez du lan egin*.
 - [HO2003], capítulos del verbo y de la estructura de la oración.
 - [deRijk2008], capítulos de conjugación, aspecto y modo.

@@ -104,7 +104,7 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
 - **Hoy (19-11-2026):** es el recibidor, con barra de áreas. Deberes tiene pantalla propia.
 - **Visibilidad sin castigo (19-11-2026):** sustituye a «sin culpa» a secas. Sin rachas que se rompen ni rojo agresivo, pero se dice lo no hecho, con fecha y sin adjetivos.
 - **Deberes (19-11-2026):** el tutor fija la fecha, corrige solo y lo cuenta al empezar la clase siguiente. Formulario solo si el enunciado viene estructurado.
-- **Cuándo marca error el tutor (22-11-2026):** con una araua numerada, o cuando todas las fuentes de consulta de Euskaltzaindia (EGLU, EG2021, EBE, EH) lo dan por incorrecto. Si describen variación, es una variante: no se marca como error, y el tutor puede decir cuál es la forma habitual. Es la regla de la tarea 16 (§2 bis); el borrador del alcance v2 está alineado.
+- **Cuándo marca error el tutor (22-11-2026):** con una araua numerada, o cuando todas las fuentes de consulta de Euskaltzaindia (EGLU, EG2021, EBE, EH) lo dan por incorrecto. Si describen variación, es una variante: no se marca como error, y el tutor puede decir cuál es la forma habitual. Es la regla de la tarea 16 (§2 bis); el borrador del alcance v2 está alineado. «Todas las fuentes» quiere decir: al menos una obra de consulta de Euskaltzaindia lo da expresamente por incorrecto, y ninguna de las consultadas describe variación; mínimo dos obras consultadas, anotadas en el campo `consultadas` de la regla (alcance v2, §4).
 - **Unidades de la v1 (22-11-2026):** solo la Unidad 1, *Lehen urratsak*, con una segunda clase de saludos y números (sirve también para el hito, con `num-veintenas`). Justo después de la v1, la Unidad 6, *Zer ordu da?*, adelantada. La v1 sirve para comprobar la plataforma, no el curso entero.
 
 ## Registro de sesiones
@@ -304,8 +304,13 @@ Después: **quinto lote de reglas**, con las capas 2–3 que faltan:
       - El criterio 3 (el hito) sigue pidiendo una regla de nivel 1, más que el §3.4 («una regla verificada»). No se ha tocado.
       - Anotado en «Decisiones tomadas» y en la propuesta de unidades.
     - **Elegida la opción A:** la v1 es la Unidad 1, y la Unidad 6 va justo después. Motivos: comprueba la plataforma con lo que ya está hecho, el hito no espera a ninguna verificación y deja 8 reglas por verificar. Anotado en la propuesta (§3 y §5), en el borrador v2 (§4 y §10) y en «Decisiones tomadas».
+  - Revisión del alcance v2.0 (candidato a aprobación), a petición de la usuaria:
+    - `noCorregir` nuevo en `decl-nor` (*Nik lan egin dut.*, *Umeak negar egin du.*, *Urak irakin du.*) y en `verbo-da-du` (*Nik lan egin dut.*, *Bazkaldu dut.*, *Urak irakin du.*), con las frases del cap. 08. Tests con `node --test`: 27/27.
+    - En el alcance: condición 2 del §4 resuelta en los datos (falta que `renderRule` muestre `noCorregir` y `variantes`, al conectar el tutor), cifras del §4 al día (5 con `noCorregir`, 34 con fuente externa) y quién y cuándo de las 12 decisiones abiertas, con fechas propuestas.
+    - `evaluacion/tutor/` sin tocar: la revisión manual sigue en curso.
+    - Aplicados después, con el visto bueno de la usuaria: dos decisiones abiertas nuevas (13, umbral de la prueba del tutor; 14, tiempo de respuesta, las dos el 06-12-2026); qué quiere decir «todas las fuentes» (§4, también en la tarea 16 y en «Decisiones tomadas»); y las páginas de la Laburra unificadas en 8-12 y 10-12.
   - Reglas: `estilo-saludos` partida en dos (17:30). Se queda en A1 con *egun on, arratsalde on, gabon, kaixo y agur*; *aupa* y *epa* pasan a `estilo-saludos-informales` (A2), fuera de la v1. Ahora hay 164 reglas y 5 con «⚠ comprobar»; el dominio `estilo` tiene 13. Tests de reglas 8/8. Alcance v2: el hito de la v1 exige corregir *Ane ura edan du* con `decl-nork`.
-  - Reglas: la Gramática Laburra ([EGLB] §1.2.2, págs. 8-12) pasa a ser fuente de `decl-nor`, `decl-nork` y `verbo-da-du`, a petición de la usuaria. Comprobada en el PDF (2.ª ed., 2002, mismo texto que la de 1993).
+  - Reglas: la Gramática Laburra ([EGLB] §1.2.2, págs. 8-15) pasa a ser fuente de `decl-nor`, `decl-nork` y `verbo-da-du`, a petición de la usuaria. Comprobada en el PDF (2.ª ed., 2002, mismo texto que la de 1993).
     - Se cita en `fuentes[].norma`, que es el formato actual, y en las «Fuentes» de los cap. 05 y 08.
     - Las tres siguen `pendiente-especialista`: según la tarea 16, la Laburra es de consulta, no norma.
     - La misma sección matiza las reglas: *afaldu*, *irakin*, *lo egin*… llevan ergativo y *du* sin objeto (págs. 10-12), y en una zona amplia se dice *bazkaldu naiz*. El texto de las reglas no se ha tocado, porque la prueba del tutor lo envía.

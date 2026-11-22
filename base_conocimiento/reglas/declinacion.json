@@ -45,6 +45,11 @@
         "correcto": "Miren etorri da.",
         "explicacion": "etorri no tiene objeto ni es de los verbos que piden -k: el sujeto va en NOR, sin -k."
       },
+      "noCorregir": [
+        { "eu": "Nik lan egin dut.", "es": "He trabajado." },
+        { "eu": "Umeak negar egin du.", "es": "El niño ha llorado." },
+        { "eu": "Urak irakin du.", "es": "El agua ha hervido." }
+      ],
       "anclaVisual": { "color": "NOR", "esquema": "Esquema 4 · ¿Hay objeto?" },
       "fuentes": [
         {
