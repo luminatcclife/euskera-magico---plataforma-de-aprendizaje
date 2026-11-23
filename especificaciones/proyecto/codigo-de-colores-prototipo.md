@@ -1,0 +1,82 @@
+# Código de colores · prototipo
+
+**Fecha:** 18-11-2026 · **Estado:** decidido para el prototipo (versión 2). Falta confirmar con los vídeos de Biok.
+**Para qué:** definir qué se colorea en el Aula (piezas de las burbujas de la profesora, desglose de «No lo entiendo», fichas) y con qué.
+**Relacionado:** «Aula virtual (definición)» §12.
+
+## 1. Decisión
+
+**El color lo pone Biok. Los roles de la frase (NORK, NORI, NOR) se marcan con subrayado y etiqueta, sin color propio.**
+
+Por qué:
+
+1. Es lo único que se puede atribuir a Biok con evidencia.
+2. Mantiene la carga baja: cuatro colores y nada más.
+3. Los roles no dependen del color, lo que sirve para daltonismo y para «no usar el rojo para errores».
+4. Si se quieren colores por rol, será una **vista aparte** («Roles»), nunca las dos capas a la vez en la misma burbuja.
+
+## 2. Qué se vio y qué no
+
+**Evidencia directa de Biok:** capturas de la web del curso (videoclase de gramática y hoja de práctica 1.6). Están borrosas, así que **hay que confirmarlas con los vídeos**.
+
+| Elemento | Color visible en Biok |
+| :--- | :--- |
+| Auxiliar IZAN | Verde |
+| Auxiliar UKAN | Rojo |
+| Marca -ko | Azul |
+| Marca -tzen | Naranja / amarillo |
+| Verbos en la hoja de práctica (*da*, *zara*, *gara*, *naiz*) | Verde |
+| «V» en la estructura S R V | Resaltada en amarillo |
+
+**Lo que NO es evidencia de Biok:**
+
+- **El código por casos** (NORK rojo/naranja, NORI verde, NOR azul, verbo amarillo/morado): no aparece en ninguna captura ni documento aportado.
+- **La infografía de bloques** (marca «Gemini Notebook»): síntesis hecha con IA (azul raíz, rosa determinantes, verde verbos, naranja/amarillo marcas de caso).
+- **El informe técnico (PDF):** solo menciona el rosa para artículos y determinantes; sin fuente.
+- **El código de la base de conocimiento** (`indice.json`, caps. 14 y 15): NORK verde, NORI ocre, NOR azul, verbo rojo. Sin fuente documentada, y **choca** con lo de Biok (verde = IZAN, rojo = UKAN).
+
+## 3. Tabla del prototipo
+
+| Qué se marca | Color propuesto | Contraste sobre crema `#FBF9F4` | Señal adicional |
+| :--- | :--- | :--- | :--- |
+| Auxiliar IZAN | Verde `#2F7D4A` | 4,8 | Etiqueta «IZAN» |
+| Auxiliar UKAN | Rojo `#B3392B` | 5,6 | Etiqueta «UKAN» (el rojo **no** se usa para errores) |
+| Marca -ko | Azul `#2B6CB0` | 5,2 | Etiqueta «-ko» |
+| Marca -tzen | Naranja `#B35F12` | 4,4 | Etiqueta «-tzen» |
+
+| Rol de la frase | Subrayado | Etiqueta |
+| :--- | :--- | :--- |
+| NORK | Continuo | NORK |
+| NORI | Discontinuo | NORI |
+| NOR | Doble | NOR |
+
+*Los hexadecimales son propuestas a validar en el wireframe. Todos pasan el mínimo de contraste.*
+
+## 4. Reglas de uso
+
+1. **El color nunca es la única señal.** Cada pieza lleva etiqueta y, en los roles, un subrayado distinto.
+2. **Verde y rojo se confunden con protanopia y deuteranopia.** Por eso IZAN y UKAN siempre llevan su etiqueta. Es una limitación del propio esquema de Biok, no del prototipo.
+3. **«Color de apoyo: No»:** quedan solo etiqueta y subrayado.
+4. **El color se asigna por la función en la frase, nunca por la terminación.** *-ak* es ambiguo (*lagunak* puede ser NORK singular o NOR plural): lo decide el análisis, no el sufijo.
+5. **Una pantalla, una capa.** Auxiliares/marcas en color o roles en vista «Roles», no las dos a la vez en la misma burbuja.
+6. **Los colores del método no se reutilizan** para estados de la interfaz (éxito, aviso, pausa). El verde de la marca de la app `#2D5D46` es más oscuro que el verde de IZAN; hay que mantenerlos separados.
+7. **Los ajustes (correcciones) van en estilo neutro,** sin rojo.
+8. **Sobre fondo crema:** tinta oscura sobre relleno suave del color, con borde o subrayado del color pleno.
+
+## 5. Qué aporta el texto de Sol que se conserva
+
+| Idea | Estado |
+| :--- | :--- |
+| **Color dentro del auxiliar:** cada pieza del auxiliar (*d-izki-zu-t*) con una marca del papel al que se refiere | **Después.** Buena idea para el desglose de nivel 4, con subrayado y etiqueta en vez de color |
+| Anatomía del auxiliar en presente y pasado | Contrastar con los capítulos 08, 09 y 15 de la base antes de usarla |
+| Mapa de estructura de la frase (NORK, tiempo/lugar, NORI, NOR, verbo) | Contrastar con el capítulo 10 |
+| Tabla de declinación rápida | Reutilizar la de la base |
+
+Los ejemplos (*Nik zuri liburuak eman dizkizut*, *Zuk niri giltzak eman zenizkidan*, *Amak umeari sagarra eman dio*) no tienen errores evidentes, pero **no están certificados**: la revisión por un especialista sigue pendiente.
+
+## 6. Pendiente
+
+1. **Confirmar con los vídeos** los colores de IZAN, UKAN, -ko y -tzen y si cambian por nivel.
+2. **Cuando se conecte la base:** actualizar `indice.json` y los capítulos 14 y 15, que hoy usan el otro código.
+3. **Derechos:** fuera de alcance mientras sea un prototipo de uso personal. Se retoma solo si hay opción de comercializar.
+4. **Opcional:** vista «Roles» con colores propios, si resulta útil.

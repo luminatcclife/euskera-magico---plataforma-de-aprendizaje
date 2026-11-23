@@ -123,14 +123,16 @@ Error frecuente: \*_gauz bat_, \*_hizkuntz asko_. Lo correcto: *gauza bat*, *hiz
 | Qué | Cómo se escribe | Cómo se lee |
 | :--- | :--- | :--- |
 | Decimales, con coma | *3,5* | *hiru koma bost* |
-| Millares, con punto | *12.500* | *hamabi mila eta bostehun* |
-| Años, sin punto | *2026* | *bi mila eta hogeita sei* |
+| Millares, con espacio | *12 500* | *hamabi mila eta bostehun* |
+| Años, sin espacio ni punto | *2026* | *bi mila eta hogeita sei* |
 | Ordinales, con punto | *3. solairua* · *XXI. mendea* | *hirugarren solairua* · *hogeita batgarren mendea* |
 | Porcentaje, con el signo delante | *% 20* | *ehuneko hogei* |
 | Hora | *10:30* | *hamar eta erdiak* |
 | Fecha completa | *2026ko azaroaren 16a* | |
 | Fecha en cifras (año, mes, día) | *2026-11-16* | |
 | Lugar y fecha, en una carta | *Bilbon, 2026ko azaroaren 16an* | |
+
+**Millares.** Las cifras se agrupan de tres en tres, empezando por la derecha, y los grupos se separan con un espacio: *12 500*, *256 089*, *1 000 000*. Conviene que sea un espacio de no separación, para que el número no quede partido entre dos líneas. Con cuatro cifras, en el texto no se separan: *4687*. En una columna con números de cinco cifras o más, sí: *7 000* junto a *12 000*. Los años nunca se separan: *2026*. Así lo recomienda la norma 203, §3.2.1.1 y §3.2.1.2 [Arauak]. En Hegoalde está muy extendido el punto (*12.500*): la norma no lo prohíbe, pero recomienda el espacio, que es lo que fijan las normas internacionales.
 
 Las cifras llevan la terminación del caso pegada, sin guion, según cómo se leen: *2026an* (en 2026), *16an* (el 16), *1ean* (el 1), *5ean*, *10ean*, *11n*, *31n*, *10:30ean*.
 

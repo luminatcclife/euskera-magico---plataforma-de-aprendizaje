@@ -27,6 +27,21 @@
           "forma": "bazkaldu naiz",
           "nota": "Con izan en lugar de du. Se usa en los dialectos del este (pág. 207); la pág. 10 dice «en una zona amplia». La base da Bazkaldu dut.",
           "fuente": "[EGLB] §1.2.2, pág. 10; §9.2.1, pág. 207"
+        },
+        {
+          "forma": "afaldu da",
+          "nota": "afaldu alterna da y du. La base da Afaldu dugu.",
+          "fuente": "[EG2021] §23.2.2.4d"
+        },
+        {
+          "forma": "dantzatu da",
+          "nota": "dantzatu alterna da y du. La base da Mirenek ondo dantzatzen du.",
+          "fuente": "[EG2021] §23.2.2.4d"
+        },
+        {
+          "forma": "irten du",
+          "nota": "En vizcaíno, irten lleva también du, con el sujeto en ergativo (Mogel: irteten duenak elizatik). Lo habitual es irten da.",
+          "fuente": "[EG2021] §18.3.2a; [EGLB] §1.2.2, pág. 13"
         }
       ],
       "anclaVisual": {
@@ -40,7 +55,7 @@
         {
           "documento": "kb-08-verbo",
           "seccion": "El auxiliar depende de si hay objeto",
-          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-9 (2.ª ed., 2002): transitiva con *edun, intransitiva con izan. En las págs. 10-12, verbos con du y sin objeto (afaldu, irakin, lo egin…)"
+          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-9 (2.ª ed., 2002): transitiva con *edun, intransitiva con izan. En las págs. 10-12, verbos con du y sin objeto (afaldu, irakin, lo egin…); [EG2021] §23.2.2.1b: da, por lo general, con los intransitivos y du con los transitivos; §1.8b: elección entre izan y *edun; §23.2.2.4a y d: intransitivos con du"
         },
         { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }
       ],
@@ -306,7 +321,7 @@
         {
           "documento": "kb-08-verbo",
           "seccion": "Verbos con sujeto en NORK y sin objeto",
-          "norma": "[EGLB] §9.2.1 «Nor eta nor-nork», pág. 207; §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 10-15; §9.1.2 «Aditz elkartuak», págs. 203-204 (2.ª ed., 2002)"
+          "norma": "[EGLB] §9.2.1 «Nor eta nor-nork», pág. 207; §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 10-15; §9.1.2 «Aditz elkartuak», págs. 203-204 (2.ª ed., 2002); [EG2021] §23.2.1.3.1i: Jonek bi orduan lan egin du; §23.2.2.4a y d: bazkaldu, afaldu, irakin, iraun… piden sujeto en ergativo"
         }
       ],
       "estado": "pendiente-especialista"

@@ -55,20 +55,22 @@ Método: ¿cuántas veintenas caben? ¿Cuánto sobra? 57 = 2 veintenas (*berroge
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| 100 | *ehun* | 1.000 | *mila* |
-| 101 | *ehun eta bat* | 1.200 | *mila eta berrehun* |
-| 200 | *berrehun* | 1.250 | *mila berrehun eta berrogeita hamar* |
-| 300 | *hirurehun* | 2.000 | *bi mila* |
-| 400 | *laurehun* | 2.026 | *bi mila eta hogeita sei* |
-| 500 | *bostehun* | 10.000 | *hamar mila* |
-| 600 | *seiehun* | 100.000 | *ehun mila* |
-| 700 | *zazpiehun* | 1.000.000 | *milioi bat* |
-| 800 | *zortziehun* | 2.000.000 | *bi milioi* |
+| 100 | *ehun* | 1 000 | *mila* |
+| 101 | *ehun eta bat* | 1 200 | *mila eta berrehun* |
+| 200 | *berrehun* | 1 250 | *mila berrehun eta berrogeita hamar* |
+| 300 | *hirurehun* | 2 000 | *bi mila* |
+| 400 | *laurehun* | 2 026 | *bi mila eta hogeita sei* |
+| 500 | *bostehun* | 10 000 | *hamar mila* |
+| 600 | *seiehun* | 100 000 | *ehun mila* |
+| 700 | *zazpiehun* | 1 000 000 | *milioi bat* |
+| 800 | *zortziehun* | 2 000 000 | *bi milioi* |
 | 900 | *bederatziehun* | | |
 
 **Escritura:** *hogeita* y sus compañeras se escriben unidas a *-ta* y separadas del resto: *hogeita bat*, *berrogeita hamar*. Las centenas van en una palabra: *berrehun*. *Mila* va aparte: *bi mila*.
 
-**La conjunción *eta*** aparece una sola vez, ante el último elemento: *ehun eta bost* (105), *berrehun eta hogei* (220), *mila eta berrehun* (1.200), *mila berrehun eta bat* (1.201).
+**En cifras**, los millares se separan con un espacio, no con punto: *10 000*, *1 000 000*. Con cuatro cifras, en el texto, sin espacio (*1200*). En una columna como la de arriba, con todas separadas (norma 203, §3.2.1.1 [Arauak]). Ver el [capítulo 02](02_ortografia.md).
+
+**La conjunción *eta*** aparece una sola vez, ante el último elemento: *ehun eta bost* (105), *berrehun eta hogei* (220), *mila eta berrehun* (1200), *mila berrehun eta bat* (1201).
 
 ### Ordinales
 
@@ -197,7 +199,7 @@ El sistema por veintenas es el tradicional y el único normativo: 70 es *hirurog
 
 **E2.** ¿Qué número es? *hogeita hamaika* · *berrogeita bi* · *hirurogeita hamar* · *laurogeita hamasei* · *berrogeita hemeretzi*.
 
-**E3.** Escribe con letras: 101 · 250 · 1.000 · 1.990 · 2.026.
+**E3.** Escribe con letras: 101 · 250 · 1000 · 1990 · 2026.
 
 **E4.** Di la hora: 1:00 · 2:00 · 5:00 · 5:15 · 5:30 · 5:45 · 10:10.
 

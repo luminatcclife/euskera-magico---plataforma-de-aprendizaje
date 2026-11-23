@@ -1,0 +1,202 @@
+# Hoy · pantalla de inicio de Euskera mágico
+
+**Fecha:** 18-11-2026 · **Estado:** definido y con wireframes hechos (móvil y escritorio, en el lienzo «Hoy · wireframes»). Pendientes de revisar por Sol.
+**Sustituye a:** «Mis clases» (el panel actual). Se parte de cero; la app actual solo sirve de referencia.
+**Decisiones de Sol (18-11-2026):** ritmo libre con sugerencia · «Tengo poco tiempo» como control opcional · progreso en una vista aparte · objetivos «Puedo…» como único indicador de avance · **la mascota aparece en Hoy** (más adelante tendrá otras funciones).
+
+## 1. Para qué sirve
+
+Decir qué toca ahora y dejar empezar con un clic. Hoy no enseña, no consulta y no mide: **orienta y arranca**.
+
+**Pregunta que responde el alumno al abrirla:** «¿Qué hago ahora?». Debe poder contestarla en menos de dos segundos, sin leer párrafos.
+
+## 2. Principios
+
+1. **Una sola acción principal** visible. El resto, en segundo plano y a un nivel de interacción.
+2. **Sin scroll:** todo cabe en la pantalla, en móvil y en escritorio.
+3. **Sin culpa:** ningún mensaje habla de días sin venir, rachas perdidas ni retrasos.
+4. **Sin reloj:** no hay cuentas atrás ni temporizadores. Los tiempos que se muestran son estimaciones.
+5. **Ritmo libre.** No hay agenda por días de la semana; la plataforma sugiere, no impone.
+6. **Un solo control opcional** («Tengo poco tiempo»). Si el alumno no lo toca, no tiene que decidir nada.
+7. **La mascota acompaña, no compite:** no tapa la tarjeta principal ni añade una segunda acción (ver §3).
+
+## 3. Contenido de la pantalla
+
+| Zona | Qué muestra | Comportamiento |
+| :--- | :--- | :--- |
+| Saludo y mascota | «Kaixo» y el nombre, si lo hay, con la **mascota** al lado. Acceso a Ajustes | Una línea; sin métricas |
+| **Tarjeta principal** | La acción recomendada: qué, dónde se quedó y duración estimada | Botón **Continuar**; es el foco de la pantalla |
+| Enlace «Tengo poco tiempo» | Cambia la tarjeta por un camino corto (ver §5) | Opcional; no se recuerda para la próxima vez |
+| Lista secundaria | Repaso de hoy · Deberes pendientes · Objetivos de la unidad | Tres líneas, cada una con su número y un acceso directo |
+| Pie | La siguiente sugerencia, en una línea | Informativo; no obliga |
+
+### La mascota en Hoy
+
+Según el sistema «Euskera mágico — Plataforma»:
+
+| Dónde | Tamaño | Notas |
+| :--- | :--- | :--- |
+| Móvil | 48 px, junto al saludo | Avatar; no ocupa espacio de la tarjeta |
+| Escritorio | 120 px, a la izquierda del saludo | |
+| Primer uso (bienvenida) | 240 px, sobre la tarjeta de primera clase | Única pantalla donde es grande |
+
+- **Máximo una por pantalla** y nunca encima de la tarjeta principal ni de sus botones.
+- **No se pone triste ni decepcionada** ante nada; en Hoy no hay errores que marcar.
+- **No explica reglas:** eso lo hace la profesora (el tutor), en el Aula. La mascota anima.
+- **Pendiente:** qué «dice» la mascota en Hoy, si algo (un saludo breve, o nada). Por ahora, sin burbuja de texto, para no sumar lectura.
+- **Más adelante** tendrá otras funciones (por decidir al definir cada área).
+- Hasta que existan las poses de uso (saluda, piensa, celebra, descansa), el wireframe usa un hueco con borde discontinuo.
+
+### Boceto
+
+```
+┌──────────────────────────────────────────┐
+│  ◯ Kaixo, Sol                 ⚙ Ajustes  │
+│                                          │
+│  ┌────────────────────────────────────┐  │
+│  │  Seguimos donde lo dejaste         │  │
+│  │  Clase · Unidad 1 · La regla       │  │
+│  │  quedan unos 20 min                │  │
+│  │          [  Continuar  ]           │  │
+│  └────────────────────────────────────┘  │
+│   Tengo poco tiempo →                    │
+│                                          │
+│  Repaso de hoy · 8 palabras · ~3 min  →  │
+│  Deberes pendientes · 2               →  │
+│  Unidad 1: 1 de 4 objetivos logrados  →  │
+│                                          │
+│  Siguiente sugerencia: Práctica oral     │
+└──────────────────────────────────────────┘
+```
+
+(◯ = mascota, 48 px en móvil).
+
+## 4. Qué propone la tarjeta principal
+
+Se evalúa en este orden y se muestra **solo la primera** que se cumpla:
+
+| # | Situación | Tarjeta | Botón |
+| :--- | :--- | :--- | :--- |
+| 1 | Hay una clase a medias | «Seguimos donde lo dejaste» + fase y minutos aproximados | Continuar |
+| 2 | No hay clase a medias y toca la siguiente de la unidad | «Clase nueva» + título y duración estimada | Empezar clase |
+| 3 | Ya se ha hecho clase hoy y hay repaso pendiente | «Repaso de hoy» + número de palabras y minutos | Repasar |
+| 4 | Ya se ha hecho clase y no hay repaso, pero hay deberes | «Deberes» + la siguiente cápsula | Continuar |
+| 5 | Todo al día | «Todo al día por hoy» + una práctica libre opcional | Practicar un rato |
+
+**Ritmo libre con sugerencia:** la «siguiente clase» es el siguiente paso de la unidad, no la del día de la semana. Si el alumno no viene en una semana, no se acumula nada.
+
+**Primer uso (sin datos):** una sola tarjeta: «Primera clase» con el botón Empezar clase, y la mascota grande como bienvenida. La lista secundaria y los objetivos no se muestran hasta que haya algo que mostrar.
+
+## 5. «Tengo poco tiempo» (opcional)
+
+Un enlace bajo la tarjeta. Al tocarlo, la tarjeta ofrece tres opciones y propone el camino:
+
+| Tiempo | Camino |
+| :--- | :--- |
+| 5 min | Repaso de hoy. Si no hay repaso pendiente, una práctica corta |
+| 15 min | Repaso breve + una práctica corta |
+| 45 min | Clase completa (o retomar la que esté a medias) |
+
+- La elección **vale solo para esa visita**; no se recuerda ni se convierte en ajuste.
+- Si el alumno no toca el enlace, la pantalla funciona igual.
+- Las «prácticas cortas» usan lo que exista en cada momento en el Patio de juegos, sin depender de cómo se rediseñe.
+- **Pendiente:** si el enlace aparece también en «Todo al día» (hoy el wireframe no lo muestra, porque no hay nada que acortar).
+
+## 6. Lista secundaria
+
+| Línea | Qué muestra | Al tocar |
+| :--- | :--- | :--- |
+| Repaso de hoy | Número de palabras y minutos aproximados | Abre el repaso |
+| Deberes pendientes | Número y la siguiente cápsula | Abre Deberes |
+| Objetivos de la unidad | «N de 4 objetivos logrados» | Abre la vista de progreso en la sección de objetivos |
+
+- Una línea se oculta si su número es cero. No se muestra «0 pendientes».
+- Los números son informativos, no urgentes: sin rojos ni insignias de aviso.
+
+## 7. Objetivos «Puedo…»
+
+Se mantiene el sistema actual como **único indicador de avance** visible en Hoy:
+
+- Cuatro objetivos en la unidad 1, cada uno con estado: sin empezar, en práctica o logrado.
+- Se considera logrado al acertar en dos días distintos, con el último intento correcto.
+- La evidencia sale del primer intento en clases, juegos, repaso y tareas.
+- La autovaloración del alumno («Lo consigo», «Casi», «Todavía no») vive en la vista de progreso, no en Hoy.
+
+## 8. Progreso (vista aparte)
+
+Accesible con un enlace discreto, no es la octava área ni una pestaña.
+
+| Contenido | Estado por defecto |
+| :--- | :--- |
+| Objetivos de la unidad, con su estado y la autovaloración | Visible |
+| Clases completadas y palabras guardadas | Visible, sin metas |
+| Gráfico semanal | Oculto; se activa en Ajustes |
+| Medallas e insignias | Ocultas; se activan en Ajustes |
+
+## 9. Ajustes
+
+Accesibles desde el icono de Hoy. Nada de esto aparece en la pantalla principal.
+
+- Nombre del alumno.
+- Perfil de aprendizaje: **pendiente** (decisión 5 de la matriz: hoy hay tres perfiles fijos; falta decidir si se pasa a ajustes por dimensión; para el Aula ya se decidió ajustes por dimensión).
+- Tiempo: avisos de tiempo activados o no.
+- Sonido y voz.
+- Recompensas visibles: gráfico semanal y medallas (desactivadas por defecto).
+
+## 10. Lo que ya no está en Hoy
+
+| Elemento actual | Destino |
+| :--- | :--- |
+| Agenda semanal de seis días | Sustituida por la sugerencia; se elimina |
+| Temporizador maestro de 45 minutos en el panel | Se elimina. El tiempo es una estimación, no un reloj |
+| Gráfico semanal | Vista de progreso, oculto por defecto |
+| Medallas por hitos y barra de impulso | Vista de progreso, ocultas por defecto |
+| Aviso tras 48 horas sin sesión | Se elimina; lo sustituye «Seguimos donde lo dejaste» |
+| Registro de ánimo como señal de adaptación | Fuera de Hoy; en el Aula solo hay una pregunta opcional de esfuerzo al cierre |
+| Nombre y selector de perfil en la cabecera | Ajustes |
+| Calibración visible del modo de velocidad | Se elimina de Hoy |
+
+## 11. Lo que Hoy necesita de las demás áreas
+
+Hoy no depende del diseño interno de cada área, solo de que cada una responda a una pregunta sencilla:
+
+| Área | Qué debe poder decirle a Hoy |
+| :--- | :--- |
+| Aula | ¿Hay clase a medias? ¿En qué fase y cuántos minutos aproximados quedan? ¿Cuál es la siguiente clase y cuánto dura? ¿Se hizo clase hoy? |
+| Vocabulario | ¿Cuántas palabras tocan hoy y cuánto tiempo llevan? |
+| Deberes | ¿Cuántos hay pendientes y cuál es la siguiente cápsula? |
+| Patio de juegos | Una práctica corta lista para lanzar |
+| Objetivos | Estado de cada objetivo de la unidad |
+
+## 12. Criterios de aceptación
+
+Hoy pasa si:
+
+1. En menos de dos segundos se entiende cuál es la acción principal.
+2. Solo hay un botón principal visible.
+3. Todo cabe sin hacer scroll en móvil y en escritorio.
+4. Ningún mensaje culpa, urge o compara.
+5. El color se usa para algo con significado y nunca es la única señal.
+6. Si el alumno vuelve tras una interrupción, ve en una línea dónde se quedó y puede reanudar con un clic.
+7. Funciona igual sin tocar «Tengo poco tiempo».
+8. La mascota está presente pero no tapa la tarjeta ni compite con el botón principal.
+
+## 13. Casos límite
+
+| Caso | Qué pasa |
+| :--- | :--- |
+| Sin datos (primer uso) | Solo la tarjeta de primera clase, con la mascota grande |
+| Clase a medias de hace varios días | «Seguimos donde lo dejaste», sin mencionar el tiempo transcurrido |
+| Nada pendiente y clase hecha | «Todo al día por hoy» + práctica libre opcional |
+| Unidad terminada | Tarjeta de cierre con la siguiente unidad o un repaso general |
+| Sin conexión | Funciona con lo que esté guardado; el tutor avisa cuando lo necesite |
+
+## 14. Pendiente
+
+- **Revisar los wireframes** (móvil 1–4 y escritorio) y ajustar.
+- **Qué hace o dice la mascota en Hoy** (§3).
+- **Si «Tengo poco tiempo» aparece en «Todo al día»** (§5).
+- Redacción final de los textos de las tarjetas.
+- Cómo se estiman los minutos de «quedan unos X min» (según el ritmo del alumno o fijo).
+- Perfil de aprendizaje en Ajustes (decisión 5 de la matriz).
+- Poses de la mascota para Hoy (hasta entonces, hueco en el wireframe).

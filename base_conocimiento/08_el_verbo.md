@@ -213,6 +213,8 @@ Algunos verbos piden sujeto con *-k* aunque no haya objeto visible:
 
 En los dialectos del este, *bazkaldu*, *gosaldu* y otros como ellos pueden llevar *izan*: *bazkaldu naiz*. Es una variante, no un error [EGLB, §9.2.1, pág. 207; la pág. 10 dice que se usa «en una zona amplia»].
 
+Otros verbos alternan *da* y *du*: *afaldu da* / *afaldu du*, *dantzatu da* / *dantzatu du*, *borrokatu*, *saltatu* [EG2021, §23.2.2.4d]. Respalda en parte *Mirenek ondo dantzatzen du*: *dantzatu* con *du* y, en general, el sujeto en ergativo de estos verbos (§23.2.2.4a), aunque no hay un ejemplo literal con *dantzatu*. En vizcaíno, *irten* lleva también *du* (*irten du*, *urten*), con el sujeto en ergativo, como en una cita de Mogel: *irteten duenak elizatik* [EG2021, §18.3.2a; EGLB, §1.2.2, pág. 13].
+
 ### Verbos con dos usos
 
 Muchos verbos funcionan sin objeto (auxiliar NOR) y con objeto (NOR-NORK):
@@ -407,6 +409,7 @@ Con *hi*, además de las formas de segunda persona (*haiz, duk, dun*), el verbo 
 ## Fuentes
 
 - [EG2021], parte del verbo; [EGLU] II.
+- [EG2021], §1.8b y §23.2.2.1b-c: el auxiliar se elige entre *izan* y *edun* según el verbo; *da* corresponde, por lo general, a los intransitivos, y *du* a los transitivos. §23.2.1.3.1i: *Jonek bi orduan lan egin du*. §23.2.2.4: intransitivos con *du* (*bazkaldu*, *afaldu*, *irakin*, *iraun*…).
 - [EGLB], §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-15 (2.ª ed., 2002): elección del auxiliar. La transitiva lleva *edun* y ergativo; la intransitiva, *izan* (págs. 8-9). Algunos verbos llevan *du* sin objeto: *afaldu*, *irakin*, *lo egin*… (págs. 10-12); el cuadro de la pág. 15 cuenta entre ellos *irakin*, *iraun* y *hitz egin*.
 - [EGLB], §9.2.1 «Nor eta nor-nork», pág. 207: *bazkaldu*, *gosaldu*, *afaldu*, *irakin*… no tienen objeto, pero llevan *du*. En los dialectos del este, *bazkaldu* y *gosaldu* pueden llevar *izan*. Y §9.1.2 «Aditz elkartuak», págs. 203-204: verbos de nombre + *egin* (*negar egin*, *lo egin*, *hitz egin*) y *ez du lan egin*.
 - [HO2003], capítulos del verbo y de la estructura de la oración.

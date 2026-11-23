@@ -37,7 +37,7 @@ Esta base no tiene exámenes de B1 en adelante ni contenidos de C1 y C2. Ikasbil
 | Primeros pasos: frases y diálogos básicos para leer y escuchar | [Pixkanaka](https://www.ikasbil.eus/es/pixkanaka) | Inicial; no indica nivel |
 | Gramática con explicación y ejercicios autocorregidos | [Gramatika gaitasuna lantzen](https://www.ikasbil.eus/es/gramatika-gaitasuna-lantzen) | No indica nivel MCER |
 | Fichas de reglas lingüísticas (unas 470) | [Reglas lingüísticas](https://www.ikasbil.eus/es/bilatzaile-orokorra?filtros=Helburu_didaktikoa&Helburu_didaktikoa=20576101&ordenarPor=Pub.+data) | En la muestra, C1 |
-| Lecturas graduadas (más de 1.000) | [Irakurgai mailakatuak](https://www.ikasbil.eus/es/bilatzaile-orokorra?filtros=Baliabideak&Baliabideak=16111142&ordenarPor=Pub.+data) | En la muestra, de B1 a C2 |
+| Lecturas graduadas (más de 1000) | [Irakurgai mailakatuak](https://www.ikasbil.eus/es/bilatzaile-orokorra?filtros=Baliabideak&Baliabideak=16111142&ordenarPor=Pub.+data) | En la muestra, de B1 a C2 |
 
 ## 2. Diccionarios y consulta
 
@@ -71,7 +71,7 @@ Para el diccionario con audio, la síntesis de voz y la evaluación de pronuncia
 
 | Recurso | Qué es | Licencia | Estado |
 | :--- | :--- | :--- | :--- |
-| [Mozilla Common Voice 27.0, euskera](https://mozilladatacollective.com/datasets/cmu5xc07l00e6o10740qugb6a) | Frases leídas por voluntarios, con su texto. Se descarga entera en el Data Collective de Mozilla (MP3, 14,49 GB). La versión 25.0 reunía 702 horas grabadas (472 validadas) de 11.048 voces; las cifras de la 27.0 no se pudieron leer | CC0-1.0 | Leído (catálogo de Mozilla Data Collective, 17-11-2026) |
+| [Mozilla Common Voice 27.0, euskera](https://mozilladatacollective.com/datasets/cmu5xc07l00e6o10740qugb6a) | Frases leídas por voluntarios, con su texto. Se descarga entera en el Data Collective de Mozilla (MP3, 14,49 GB). La versión 25.0 reunía 702 horas grabadas (472 validadas) de 11 048 voces; las cifras de la 27.0 no se pudieron leer | CC0-1.0 | Leído (catálogo de Mozilla Data Collective, 17-11-2026) |
 | [HiTZ/composite_corpus_eu_v2.1](https://huggingface.co/datasets/HiTZ/composite_corpus_eu_v2.1) | Corpus compuesto de voz en euskera, de HiTZ | Ver su ficha | Buscado (existencia) |
 
 ### Reconocimiento de voz (voz a texto)

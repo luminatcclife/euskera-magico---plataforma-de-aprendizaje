@@ -268,6 +268,7 @@ Sobre el genitivo se puede añadir artículo y un nuevo caso: *Mirenena* (el de 
 ## Fuentes
 
 - [EG2021], parte de la declinación; [EGLU] I.
+- [EG2021], §18.3.1a: el euskera es ergativo. El sujeto de un verbo con objeto lleva *-k*; el sujeto de un verbo sin objeto y el objeto van sin marca (*Miren etorri da* / *Jonek Miren agurtu du*). Los intransitivos con ergativo, en el §23.2.2.4.
 - [EGLB], §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-15 (2.ª ed., 2002): NOR y NORK. El sujeto de la intransitiva y el objeto de la transitiva van en absolutivo (pág. 10). Algunos verbos llevan ergativo sin objeto: *afaldu*, *irakin*, *lo egin*… (págs. 10-12).
 - [EBE], apartados de declinación.
 - [Zubiri1995], temas de cada caso, con ejercicios.

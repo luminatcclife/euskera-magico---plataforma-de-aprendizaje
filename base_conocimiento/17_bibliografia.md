@@ -11,6 +11,7 @@ Obras en las que se apoya esta base y a las que remite cada capítulo. La column
 
 - **Comprobada:** los datos (autor, título, año, editorial o norma) se contrastaron en la web el 16-11-2026.
 - **De memoria:** la obra existe y es de uso común, pero el año o la edición no se contrastaron. Conviene verificarlos en un catálogo antes de citarlos.
+- **Consultada directamente:** además, se leyó el texto de la obra (en PDF o en línea), en la edición y los apartados que se indican.
 
 Nota importante: se comprobaron los **datos bibliográficos**, no el contenido de cada obra. Las afirmaciones lingüísticas de la base proceden del conocimiento general de estas fuentes y están pendientes de revisión por un especialista.
 
@@ -18,10 +19,10 @@ Nota importante: se comprobaron los **datos bibliográficos**, no el contenido d
 
 | Clave | Referencia | Para qué sirve | Estado |
 | :--- | :--- | :--- | :--- |
-| [EG2021] | Euskaltzaindia (2021). *Euskararen Gramatika*. Bilbao: Euskaltzaindia. Preparada por la Comisión de Gramática; presentada en diciembre de 2021. | La gramática académica más reciente. Descriptiva, no prescriptiva | Comprobada |
-| [EGLU] | Euskaltzaindia. *Euskal Gramatika. Lehen Urratsak* (EGLU), varios volúmenes. Bilbao: Euskaltzaindia. | La serie anterior, base de [EG2021]: sintagma nominal, verbo, conectores, subordinación | De memoria (volúmenes y años) |
-| [EGLB] | Euskaltzaindia. *Euskal Gramatika Laburra: Perpaus Bakuna*. Bilbao: Euskaltzaindia. | Gramática breve de la oración simple | De memoria |
-| [Arauak] | Euskaltzaindia. *Euskaltzaindiaren Arauak* (normas académicas, desde 1994). En línea: [euskaltzaindia.eus](https://www.euskaltzaindia.eus). | Normas sobre ortografía, declinación, verbo, léxico, topónimos. Citadas aquí: norma 17 (nombres de las letras), norma 25 (*Hitz elkartuen osaera eta idazkera*), norma 87 (pronunciación), norma 203 (*Zenbakizko adierazpenak*, 2025) | Comprobadas la 25, la 87 y la 203, con lectura del texto oficial; de la 17, comprobado el título, no la fecha |
+| [EG2021] | Euskaltzaindia (2021). *Euskararen Gramatika*. Bilbao: Euskaltzaindia. Preparada por la Comisión de Gramática; presentada en diciembre de 2021. En línea: [euskaltzaindia.eus](https://www.euskaltzaindia.eus/index.php?Itemid=1765&lang=eu&maila=1&option=com_liburuak&task=gramatika). La edición en línea no tiene páginas: se cita por apartado. | La gramática académica más reciente. Descriptiva, no prescriptiva | Comprobada. Consultada directamente en línea del 22 al 23-11-2026: §1.8, §16.2.2, §16.2.5, §18.3, §20.1, §20.2.1.1, §20.3, §23.2.1.3, §23.2.2.1 y §23.2.2.4 |
+| [EGLU] | Euskaltzaindia. *Euskal Gramatika. Lehen Urratsak* (EGLU), varios volúmenes. Bilbao: Euskaltzaindia. | La serie anterior, base de [EG2021]: sintagma nominal, verbo, conectores, subordinación | Volumen II consultado directamente: reimpresión de 1997 (1.ª ed., 1987), PDF de Euskaltzaindia, 21 y 22-11-2026 (§8.2.2 y §15.1.1; págs. 158, 161 y 437-440). Los demás volúmenes, de memoria |
+| [EGLB] | Euskaltzaindia (1993). *Euskal Gramatika Laburra: Perpaus Bakuna*. Bilbao: Euskaltzaindia. 2.ª ed., 2002, con el mismo texto que la primera. | Gramática breve de la oración simple | Consultada directamente: 2.ª ed. (2002), PDF de Euskaltzaindia, 22 y 23-11-2026 (§1.2.2, §4.2.1, §9.1.2, §9.2.1, §21.2 y §21.3). Se cita por página impresa |
+| [Arauak] | Euskaltzaindia. *Euskaltzaindiaren Arauak* (normas académicas, desde 1994). En línea: [euskaltzaindia.eus](https://www.euskaltzaindia.eus). | Normas sobre ortografía, declinación, verbo, léxico, topónimos. Citadas aquí: norma 17 (nombres de las letras), norma 25 (*Hitz elkartuen osaera eta idazkera*), norma 87 (pronunciación), norma 202 (*EBO V: Ortografia-markak*), norma 203 (*Zenbakizko adierazpenak*, 2025) | Comprobadas la 25, la 87, la 202 y la 203, con lectura del texto oficial; de la 17, comprobado el título, no la fecha |
 | [EBAZ] | Euskaltzaindia (1998). «Euskara Batuaren Ahoskera Zaindua», norma 87, aprobada el 26 de junio de 1998. *Euskera* 43, pp. 485–490. Versión actualizada aprobada el 19 de diciembre de 2025 (Baiona). | Pronunciación cuidada del batua para usos formales | Comprobada |
 | [EBE] | Euskaltzaindia (2018). *Euskara Batuaren Eskuliburua* (EBE). Presentado en octubre de 2018; de acceso libre en línea. | Manual que reúne normas, recomendaciones y criterios con orientación didáctica | Comprobada |
 | [EH] | Euskaltzaindia. *Euskaltzaindiaren Hiztegia*. En línea en [euskaltzaindia.eus](https://www.euskaltzaindia.eus). | Diccionario normativo: grafía, forma y uso de cada palabra | De memoria (ediciones). Consultado en línea el 21-11-2026 para el diccionario en red |
@@ -89,3 +90,23 @@ Las comprobaciones se hicieron con búsquedas en la web sobre: la publicación d
 ## Comprobaciones del 17-11-2026
 
 Se leyó el texto oficial de las normas 25, 87 (versión actualizada) y 203, la ficha «aditz trinkoak» del [EBE] y dos respuestas de Jagonet, el servicio de consultas de Euskaltzaindia. Con ello se resolvieron los cuatro puntos marcados «⚠ comprobar» en los capítulos 01, 03, 07 y 09.
+
+## Comprobaciones del 21 al 23-11-2026
+
+Para las reglas en JSON se leyó el texto de estas obras de Euskaltzaindia, en sus PDF o en línea. No se guardó ninguna copia en el proyecto.
+
+- **[EGLU] II** (reimpresión de 1997): §8.2.2 y §15.1.1, sobre *ari izan* (págs. 158, 161 y 437-440).
+- **[EGLB]** (2.ª ed., 2002):
+  - §1.2.2: oraciones transitivas e intransitivas, ergativo y absolutivo (págs. 8-15);
+  - §4.2.1: posición del número (págs. 86 y 94);
+  - §9.1.2 y §9.2.1: verbos con *du* sin objeto (págs. 203-207);
+  - §21.2 y §21.3: inesivo y adlativo (págs. 465-474);
+  - págs. 272 y 411-413: *ari du* y *egon* + *-tzen*.
+- **[EG2021]**, en línea:
+  - §1.8: elección del auxiliar;
+  - §16.2.2 y §16.2.5: posición de *bat* y *bi*;
+  - §18.3: ergativo;
+  - §20.1, §20.2.1.1 y §20.3: inesivo y adlativo;
+  - §23.2.1.3 y §23.2.2.1-4: clases de verbo.
+- **[EBE]**: «h letra (hatxe)», «ari izan ≠ egon», «elurra (ari) izan», «zenbaki kardinalak» y «bi zenbatzailea». Esta última dice que lo occidental es poner *bi* delante del nombre, al contrario que [EG2021] (§16.2.5b) y [EGLB] (pág. 94). Puede ser una errata, y no se cita hasta aclararlo.
+- **[Arauak]**: normas 25 (II.2), 202 (§2.1.2.2.1) y 203 (§3.2.1.1, §3.2.1.2, §4, §5, §8, §12.1, §14 y §15).

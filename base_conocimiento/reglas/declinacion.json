@@ -50,12 +50,19 @@
         { "eu": "Umeak negar egin du.", "es": "El niño ha llorado." },
         { "eu": "Urak irakin du.", "es": "El agua ha hervido." }
       ],
+      "variantes": [
+        {
+          "forma": "irten du",
+          "nota": "En vizcaíno, irten lleva también du, con el sujeto en ergativo (Mogel: irteten duenak elizatik). Lo habitual es irten da.",
+          "fuente": "[EG2021] §18.3.2a; [EGLB] §1.2.2, pág. 13"
+        }
+      ],
       "anclaVisual": { "color": "NOR", "esquema": "Esquema 4 · ¿Hay objeto?" },
       "fuentes": [
         {
           "documento": "kb-05-declinacion",
           "seccion": "Capa 1 · Lo esencial",
-          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-10 (2.ª ed., 2002): el sujeto de la intransitiva y el objeto de la transitiva van en absolutivo. En las págs. 10-12, verbos con ergativo y sin objeto (afaldu, irakin, lo egin…)"
+          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-10 (2.ª ed., 2002): el sujeto de la intransitiva y el objeto de la transitiva van en absolutivo. En las págs. 10-12, verbos con ergativo y sin objeto (afaldu, irakin, lo egin…); [EG2021] §18.3.1a: el euskera es ergativo; el sujeto intransitivo y el objeto van sin marca (Miren etorri da). §23.2.2.4a y d: intransitivos con ergativo"
         },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
         { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" },
@@ -91,7 +98,7 @@
         {
           "documento": "kb-05-declinacion",
           "seccion": "Capa 1 · Lo esencial",
-          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-10 (2.ª ed., 2002): la oración transitiva lleva ergativo. En las págs. 10-12, verbos con ergativo y sin objeto (afaldu, irakin, lo egin…)"
+          "norma": "[EGLB] §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 8-10 (2.ª ed., 2002): la oración transitiva lleva ergativo. En las págs. 10-12, verbos con ergativo y sin objeto (afaldu, irakin, lo egin…); [EG2021] §18.3.1a: el sujeto transitivo lleva -k (Jonek Miren agurtu du); §23.2.2.1c (Haurrek aulkia bota dute); §23.2.1.3.1i: Jonek bi orduan lan egin du"
         },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
         { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
