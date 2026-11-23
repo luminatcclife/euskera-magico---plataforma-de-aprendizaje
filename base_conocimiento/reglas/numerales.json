@@ -36,13 +36,27 @@
       "capa": "esencial",
       "prerrequisitos": [],
       "etiquetas": ["numeros", "orden", "mugagabe"],
-      "regla": "bat va detrás del nombre. Los demás números van delante, y el nombre no lleva artículo ni plural.",
+      "regla": "bat va detrás del nombre. Los demás números van delante, y el nombre no lleva artículo ni plural. Excepción: bi puede ir también detrás (etxe bi; ver num-bi-detras).",
       "ejemplos": [
         { "eu": "etxe bat", "es": "una casa" },
         { "eu": "bi etxe", "es": "dos casas" },
         { "eu": "hamar urte", "es": "diez años" }
       ],
-      "fuentes": [{ "documento": "kb-07-numerales", "seccion": "Dónde va el número" }],
+      "variantes": [
+        {
+          "forma": "etxe bi",
+          "nota": "bi detrás del nombre: según el dialecto o el estilo; hoy sobre todo en el oeste (vizcaíno). Delante (bi etxe) se usa en todos los dialectos.",
+          "fuente": "[EGLB] §4.2.1, págs. 86 y 94; [EG2021] §16.2.2l y §16.2.5b"
+        }
+      ],
+      "fuentes": [
+        {
+          "documento": "kb-07-numerales",
+          "seccion": "Dónde va el número",
+          "norma": "[EGLB] §4.2.1 «Zenbatzaile zehaztuak», págs. 86 y 94 (2.ª ed., 2002); [EG2021] §16.2.2a y l, §16.2.5b y c"
+        },
+        { "documento": "kb-07-numerales", "seccion": "Bat, bi y sus particularidades" }
+      ],
       "estado": "pendiente-especialista"
     },
     {

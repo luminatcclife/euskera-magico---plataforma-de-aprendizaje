@@ -174,8 +174,8 @@ export interface ModelSentence {
 }
 
 export const MODEL_TEXT: { titleEu: string; titleEs: string; introEs: string; sentences: ModelSentence[] } = {
-  titleEu: 'Mirenen eguna',
-  titleEs: 'El día de Miren',
+  titleEu: 'Gaur',
+  titleEs: 'Hoy',
   introEs: 'Miren cuenta qué ha hecho hoy. Escúchalo y léelo. Toca una palabra para ver qué significa.',
   sentences: [
     {

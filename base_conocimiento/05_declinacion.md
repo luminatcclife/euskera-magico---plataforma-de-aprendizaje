@@ -193,6 +193,9 @@ Los casos de lugar no se unen directamente a nombres de persona o animal. Se usa
 - ***r* final.** Fuerte: *lur → lurra, lurrean, lurrik*. Suave: *ur → ura, uretan, urik*.
 - **Grupos con numeral o *bat*.** El caso se une al último elemento: *etxe batean* (en una casa), *bi etxetan* (en dos casas), *etxe batzuetan*, *etxe askotan*.
 - ***bat* declinado:** *batek, bati, baten, batekin, batean, batera, batetik*. ***batzuk*:** *batzuek, batzuei, batzuen, batzuekin, batzuetan*.
+- **Variantes de NORA.** La forma habitual es *-ra* / *-era* (*etxera*, *Gasteizera*). Las gramáticas de Euskaltzaindia describen además estas variantes:
+  - En el este, *-rat*: *etxerat*, *mendietarat* [EGLB, §21.3.1, pág. 473; EG2021, §20.3].
+  - En topónimos acabados en consonante, solo *-a*: *Zarautza* junto a *Zarautzera*, *Gasteiza* junto a *Gasteizera*. Euskaltzaindia acepta las dos formas. La gramática prefiere *-era*, pero no hay norma [EG2021, §20.2.1.1c-e y nota 178 del §20.3.1.1; EGLB, pág. 473].
 
 ### Plural de cercanía
 

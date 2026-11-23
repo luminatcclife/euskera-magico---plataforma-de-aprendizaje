@@ -71,10 +71,11 @@
       "prerrequisitos": ["decl-nor"],
       "etiquetas": ["casos", "NORK", "ergativo"],
       "regla": "El sujeto de un verbo con objeto lleva -k (NORK). Tras consonante, -ek. También lo llevan algunos verbos sin objeto: los formados con egin, los de las comidas e irakin.",
-      "porque": "Quien hace algo sobre algo se marca con -k. Por eso se dice Miren etorri da, pero Mirenek liburua erosi du. Con lan egin, bazkaldu o irakin el sujeto lleva -k aunque no se vea objeto: Nik lan egin dut, Urak irakin du (ver verbo-nork-sin-objeto).",
+      "porque": "Quien hace algo sobre algo se marca con -k. Por eso se dice Miren etorri da, pero Mirenek liburua erosi du. Con lan egin, bazkaldu o irakin el sujeto lleva -k aunque no se vea objeto: Nik lan egin dut, Urak irakin du (ver verbo-nork-sin-objeto). Los pronombres siguen la misma regla: ni → nik.",
       "ejemplos": [
         { "eu": "Gizonak liburua erosi du.", "es": "El hombre ha comprado el libro." },
-        { "eu": "Mirenek liburua erosi du.", "es": "Miren ha comprado el libro." }
+        { "eu": "Mirenek liburua erosi du.", "es": "Miren ha comprado el libro." },
+        { "eu": "Nik liburua erosi dut.", "es": "He comprado el libro." }
       ],
       "errorTipico": {
         "incorrecto": "Miren liburua erosi du.",
@@ -94,7 +95,8 @@
         },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
         { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
-        { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }
+        { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" },
+        { "documento": "kb-08-verbo", "seccion": "El auxiliar depende de si hay objeto" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -194,7 +196,11 @@
         { "eu": "Bilbon", "es": "en Bilbao" }
       ],
       "fuentes": [
-        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        {
+          "documento": "kb-05-declinacion",
+          "seccion": "Capa 1 · Lo esencial",
+          "norma": "[EGLB] §21.2.1 «Forma», pág. 467, y §21.2.2 «Erabilera», págs. 468-472 (2.ª ed., 2002); [EG2021] §20.1.1, §20.1.2a y g, §20.1.4.1a"
+        },
         { "documento": "kb-15-esquemas", "seccion": "Esquema 2 · La pregunta te da la terminación" }
       ],
       "estado": "pendiente-especialista"
@@ -206,7 +212,7 @@
       "capa": "esencial",
       "prerrequisitos": ["decl-non"],
       "etiquetas": ["casos", "NORA", "adlativo", "lugar", "movimiento"],
-      "regla": "El destino de un movimiento lleva -ra (-era tras consonante).",
+      "regla": "El destino de un movimiento lleva -ra (-era tras consonante): es la forma habitual. Hay variantes: -rat en el este y, en algunos topónimos, solo -a.",
       "ejemplos": [
         { "eu": "etxera", "es": "a casa" },
         { "eu": "Bilbora", "es": "a Bilbao" }
@@ -216,8 +222,30 @@
         "correcto": "Bilbora noa.",
         "explicacion": "Con movimiento, NORA, no NON."
       },
+      "variantes": [
+        {
+          "forma": "etxerat",
+          "nota": "-rat en lugar de -ra: se usa en el este. Lo habitual es etxera.",
+          "fuente": "[EGLB] §21.3.1, pág. 473; [EG2021] §20.3"
+        },
+        {
+          "forma": "Zarautza",
+          "nota": "Topónimo acabado en consonante, con solo -a. Euskaltzaindia acepta las dos formas; la gramática prefiere Zarautzera, sin norma.",
+          "fuente": "[EG2021] §20.2.1.1c-e y nota 178 del §20.3.1.1; [EGLB] §21.3.1, pág. 473"
+        },
+        {
+          "forma": "Gasteiza",
+          "nota": "Topónimo acabado en consonante, con solo -a. Euskaltzaindia acepta las dos formas; la gramática prefiere Gasteizera, sin norma.",
+          "fuente": "[EG2021] §20.2.1.1c-e y nota 178 del §20.3.1.1"
+        }
+      ],
       "fuentes": [
-        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        {
+          "documento": "kb-05-declinacion",
+          "seccion": "Capa 1 · Lo esencial",
+          "norma": "[EGLB] §21.3.1 «Forma», pág. 473, §21.3.2 «Erabilera», pág. 474, y pág. 425 (Bilbora) (2.ª ed., 2002); [EG2021] §20.3, §20.3.1.1 y §20.3.2a"
+        },
+        { "documento": "kb-05-declinacion", "seccion": "Detalles de forma" },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
       ],
       "estado": "pendiente-especialista"
