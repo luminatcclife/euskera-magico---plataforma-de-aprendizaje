@@ -8,7 +8,7 @@ Actualizado: 22-11-2026
 > La aplicación todavía no consulta las reglas. Wireframes hechos de Hoy, Aula y Deberes (escritorio; falta el móvil de Deberes); el resto de áreas, en pausa. Ver «Matriz de pantallas» y «Decisiones 19-11» (en el Project).
 > Tutor: terminada la prueba automática de los tres modelos abiertos. Con reglas: Gemma-Kimu-9B 87 %, Latxa-Qwen3.5-4B (Q4_K_M) 84 % y Latxa-Llama-8B 82 % (cada caso vale unos 4 puntos). Faltan la revisión manual y la elección. Ojo: «Aula virtual (definición)» ya dice «modelo elegido: Latxa-Llama-3.1-8B»; hay que aclarar cuál vale.
 
-> Alcance v2.0, candidato a aprobación: la v1 es Hoy, Aula, Deberes y la Unidad 1; el hito es que el tutor corrija *Ane ura edan du* con `decl-nork`. Decisiones abiertas, con quién y cuándo, en su §11 ([alcance v2.0](especificaciones/2026-11-22_documento_de_alcance_v2.md)).
+> Alcance v2.0, aprobado el 23-11-2026 (sustituye al v1.2): la v1 es Hoy, Aula, Deberes y la Unidad 1; el hito es que el tutor corrija *Ane ura edan du* con `decl-nork`. Decisiones abiertas, con quién y cuándo, en su §11 ([alcance v2.0](especificaciones/2026-11-22_documento_de_alcance_v2.md)).
 
 *(Estas líneas son las que se pegan en la plantilla al empezar una sesión).*
 
@@ -114,6 +114,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
 - **Deberes (19-11-2026):** el tutor fija la fecha, corrige solo y lo cuenta al empezar la clase siguiente. Formulario solo si el enunciado viene estructurado.
 - **Cuándo marca error el tutor (22-11-2026):** con una araua numerada, o cuando todas las fuentes de consulta de Euskaltzaindia (EGLU, EG2021, EBE, EH y la Gramática Laburra, EGLB) lo dan por incorrecto. Si describen variación, es una variante: no se marca como error, y el tutor puede decir cuál es la forma habitual. Es la regla de la tarea 16 (§2 bis); el borrador del alcance v2 está alineado. «Todas las fuentes» quiere decir: al menos una obra de consulta de Euskaltzaindia lo da expresamente por incorrecto, y ninguna de las consultadas describe variación; mínimo dos obras consultadas, anotadas en el campo `consultadas` de la regla (alcance v2, §4).
 - **Unidades de la v1 (22-11-2026):** solo la Unidad 1, *Lehen urratsak*, con una segunda clase de saludos y números. Esa clase no sirve para el hito: el hito exige que el tutor corrija *Ane ura edan du* con `decl-nork` (alcance v2, §3.4). Justo después de la v1, la Unidad 6, *Zer ordu da?*, adelantada. La v1 sirve para comprobar la plataforma, no el curso entero.
+- **Alcance v2.0 aprobado (23-11-2026):** sustituye al v1.2 (`.aistudio/artifacts/brain/…/documento_alcance.md`), que queda como histórico. Se aprueba con sus 14 decisiones abiertas (§11): se cierran en este índice, con las fechas que propone el alcance. La cabecera del documento sigue diciendo «candidato a aprobación» porque el alcance no se toca; vale lo que dice aquí.
 - **Se trabaja según este índice (22-11-2026):** el documento de alcance v2.0 no se toca. Las decisiones nuevas, las fechas, las cifras y los avances se anotan aquí. Si algo deja de coincidir con el alcance, se apunta aquí y se avisa a la usuaria.
 
 ## Registro de sesiones
@@ -344,3 +345,5 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
     - «Siguiente paso propuesto»: después del modelo, la ruta de la v1 (tareas 22 y 20, reglas de la Unidad 1, decisiones 4 y 5, conectar el tutor, hito). El quinto lote (tarea 18) queda aplazado hasta cumplir el hito.
     - Fechas del alcance en las filas 4, 6, 11 y 13; fila 19 con la equivalencia de los puntos 5.2 y 5.4; «23 verificadas» sin decir «con norma»; 5 con `noCorregir`; el número de commits ya no se apunta (ver `git log`).
     - Línea nueva en «Estado actual» con lo esencial del alcance.
+- **23-11-2026:**
+  - Alcance v2.0 aprobado por la usuaria, sin esperar a cerrar sus 14 decisiones abiertas. Anotado en «Estado actual» y en «Decisiones tomadas». El documento no se ha tocado: su cabecera sigue diciendo «candidato a aprobación».
