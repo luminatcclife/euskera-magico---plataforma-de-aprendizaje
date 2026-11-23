@@ -3,7 +3,7 @@
 **Fecha:** 19-11-2026 · **Estado:** borrador. Se trabaja por orden: Hoy (recibidor, wireframes hechos) → Aula virtual (wireframes hechos) → Deberes (wireframes hechos, estructura de la plataforma actual). Las áreas 3 a 7 están **en pausa**: lo que figura aquí sobre ellas es una propuesta sin decidir.
 **Alcance:** las 7 áreas de la plataforma, qué hace cada una y qué funciones integraría. **No se asocia todavía con la base de conocimiento**, que se desarrolla aparte y se conectará después.
 **Origen de la estructura:** la definió Sol; no hay rastro escrito previo en la carpeta ni en el Project, así que este documento pasa a ser la referencia.
-**Actualizado el 19-11** con «Decisiones 19-11 (recibidor, deberes, visibilidad sin castigo)»; ese documento detalla las decisiones.
+**Actualizado el 19-11** con «Decisiones 19-11 (recibidor, deberes, visibilidad sin castigo)»; ese documento detalla las decisiones. **Comprobado el 23-11-2026:** no quedan contradicciones con «Decisiones 19-11», que está integrado también en «Aula virtual» y en «Hoy». Las decisiones abiertas de abajo tienen ya fecha en el alcance v2 (§11), y las posteriores viven en `_master_index.md`.
 
 ## Orden de trabajo
 

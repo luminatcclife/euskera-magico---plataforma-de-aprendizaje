@@ -1,6 +1,6 @@
 # Decisiones 19-11-2026 · recibidor, Deberes y «visibilidad sin castigo»
 
-**Estado:** vigente. **Donde difiera de «Aula virtual (definición)», «Hoy (pantalla de inicio)» o «Matriz de pantallas», manda este documento** hasta que se integren en ellos.
+**Estado:** **integrado el 23-11-2026** en «Aula virtual (definición)», «Hoy (pantalla de inicio)» y «Matriz de pantallas» (punto 5.5 de abajo y decisión 12 del alcance v2). Queda como registro de lo decidido el 19-11; la referencia son ya esos tres documentos.
 
 ## 1. Hoy es el recibidor
 
