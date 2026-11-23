@@ -58,6 +58,8 @@ Salen dos archivos:
 - **Si la respuesta ha cambiado** (por ejemplo, al repetir un caso), la revisión vieja ya no vale para esa fila. No se pierde: se añade al final de `revision_humana_descartada.csv`, con la fecha.
 - **Con una hoja de cálculo:** guarda como «CSV UTF-8». Sirven la coma y el punto y coma, pero no cambies la fila de cabecera. Si `puntuar.ts` no reconoce la cabecera, se para sin escribir nada.
 
+**Comparativa de Sol (23-11-2026):** [comparativa_2026-11-23.md](comparativa_2026-11-23.md). Puntúa cada caso de forma conservadora, con la nota más baja ante cualquier duda. Su hallazgo principal: con reglas, todos los modelos respetan peor las frases correctas.
+
 Si cambian las reglas, regenera los casos:
 
 ```bash
