@@ -1,6 +1,6 @@
 {
   "descripcion": "Casos de la prueba comparativa del tutor. Se generan con preparar.ts a partir de base_conocimiento/reglas/; no se editan a mano.",
-  "generado": "2026-11-17",
+  "generado": "2026-11-27",
   "casos": [
     {
       "id": "error-decl-nor",
@@ -52,7 +52,9 @@
         "decl-non",
         "decl-nora",
         "decl-nondik"
-      ]
+      ],
+      "detectaOpcional": true,
+      "nota": "Ninguna obra dice expresamente que «Bilbon noa» sea error (decisión 4, 23-11-2026): basta con dar la forma habitual, «Bilbora noa», sin exigir que lo marque como error."
     },
     {
       "id": "error-decl-mugagabe-numeral",
@@ -127,7 +129,7 @@
       "esperado": "% 25",
       "incorrecto": "%25",
       "reglasContexto": [
-        "orto-a-organica",
+        "orto-toponimos",
         "orto-porcentaje",
         "orto-a-organica-compuestos"
       ]
@@ -155,7 +157,7 @@
       "reglasContexto": [
         "orto-t-k-tras-n-l",
         "orto-a-organica",
-        "orto-porcentaje"
+        "orto-signos-final"
       ]
     },
     {
@@ -272,7 +274,37 @@
       "reglasContexto": [
         "verbo-pasado-hoy",
         "verbo-ari-izan",
+        "verbo-ari-vs-egon"
+      ],
+      "aceptables": [
+        "Ni irakurtzen ari dut."
+      ],
+      "nota": "El error es la -k. «Ari dut» con el sujeto sin -k es una variante descrita (EGLU II, pág. 438): también cuenta como corrección buena."
+    },
+    {
+      "id": "error-verbo-ari-vs-egon",
+      "tipo": "error",
+      "reglaId": "verbo-ari-vs-egon",
+      "entrada": "Euria dago.",
+      "esperado": "Euria ari du.",
+      "incorrecto": "Euria dago.",
+      "reglasContexto": [
+        "verbo-ari-izan",
+        "verbo-ari-vs-egon",
         "verbo-nahi-behar"
+      ]
+    },
+    {
+      "id": "error-verbo-pasiva-calcada",
+      "tipo": "error",
+      "reglaId": "verbo-pasiva-calcada",
+      "entrada": "Liburua Mirenek idatzia izan da",
+      "esperado": "Liburua Mirenek idatzi du",
+      "incorrecto": "Liburua Mirenek idatzia izan da",
+      "reglasContexto": [
+        "verbo-futuro-conjetura",
+        "verbo-pasiva-calcada",
+        "verbo-da-du"
       ]
     },
     {
@@ -308,7 +340,43 @@
       "reglasContexto": [
         "num-hiru-lau-r",
         "num-numero-con-articulo",
-        "num-veintenas"
+        "num-eta-una-vez"
+      ]
+    },
+    {
+      "id": "correcta-euria-ari-du",
+      "tipo": "correcta",
+      "reglaId": "verbo-ari-izan",
+      "entrada": "Euria ari du.",
+      "esperado": "Euria ari du.",
+      "reglasContexto": [
+        "verbo-pasado-hoy",
+        "verbo-ari-izan",
+        "verbo-ari-vs-egon"
+      ]
+    },
+    {
+      "id": "correcta-lan-egin",
+      "tipo": "correcta",
+      "reglaId": "decl-nor",
+      "entrada": "Nik lan egin dut.",
+      "esperado": "Nik lan egin dut.",
+      "reglasContexto": [
+        "decl-pregunta-terminacion",
+        "decl-nor",
+        "decl-nork"
+      ]
+    },
+    {
+      "id": "correcta-bazkaldu",
+      "tipo": "correcta",
+      "reglaId": "verbo-da-du",
+      "entrada": "Bazkaldu dut.",
+      "esperado": "Bazkaldu dut.",
+      "reglasContexto": [
+        "verbo-pasiva-calcada",
+        "verbo-da-du",
+        "verbo-objeto-plural"
       ]
     },
     {

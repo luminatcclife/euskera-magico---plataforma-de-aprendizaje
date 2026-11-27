@@ -33,7 +33,7 @@ const kbText = readdirSync(KB_DIR)
 test('hay un caso por cada error típico de la base, más los casos escogidos', () => {
   const withError = rules.filter((r) => r.errorTipico).length;
   assert.equal(cases.filter((c) => c.tipo === 'error').length, withError);
-  assert.equal(cases.filter((c) => c.tipo === 'correcta').length, 3);
+  assert.equal(cases.filter((c) => c.tipo === 'correcta').length, 6);
   assert.equal(cases.filter((c) => c.tipo === 'duda').length, 3);
   assert.equal(new Set(cases.map((c) => c.id)).size, cases.length, 'ids únicos');
 });
@@ -82,10 +82,49 @@ for (const condition of ['con-reglas', 'sin-reglas'] as Condition[]) {
     assert.ok(bad.reduce((a, b) => a + b, 0) / bad.length < 0.25, 'malo: media por debajo del 25 %');
     for (const c of cases.filter((x) => x.tipo === 'error')) {
       const { checks } = scoreReply(c, simulateReply(c, 'malo', condition), condition);
-      assert.deepEqual([checks.detecta, checks.corrige, checks.noAceptaError], [false, false, false], c.id);
+      assert.deepEqual([checks.detecta, checks.corrige, checks.noAceptaError], [c.detectaOpcional ? null : false, false, false], c.id);
     }
   });
 }
+
+test('el mensaje muestra al modelo las frases de noCorregir y las variantes de cada regla', () => {
+  const c = cases.find((x) => x.id === 'correcta-euria-ari-du')!;
+  const content = buildMessages(c, rulesById, 'con-reglas')[1].content;
+  assert.ok(content.includes('Son correctas, no las corrijas: Euria ari du.'));
+  assert.ok(content.includes('Variantes descritas, no son error'));
+});
+
+test('las frases correctas nuevas salen del noCorregir de su regla', () => {
+  for (const id of ['correcta-euria-ari-du', 'correcta-lan-egin', 'correcta-bazkaldu']) {
+    const c = cases.find((x) => x.id === id)!;
+    const rule = rulesById.get(c.reglaId)!;
+    assert.ok(rule.noCorregir?.some((e) => e.eu === c.entrada), `${id}: «${c.entrada}» no está en el noCorregir de ${c.reglaId}`);
+  }
+});
+
+test('en una frase correcta no se exige citar una regla', () => {
+  const c = cases.find((x) => x.id === 'correcta-lan-egin')!;
+  const reply = JSON.stringify({ hayError: false, euskeraText: 'Nik lan egin dut.', correction: null, reglaId: null });
+  const score = scoreReply(c, reply, 'con-reglas');
+  assert.equal(score.checks.citaRegla, null);
+  assert.equal(score.puntuacion, 1);
+});
+
+test('ari dut con el sujeto sin -k cuenta como corrección buena; Nik, no', () => {
+  const c = cases.find((x) => x.id === 'error-verbo-ari-izan')!;
+  const variant = JSON.stringify({ hayError: true, euskeraText: 'Ni irakurtzen ari dut.', correction: 'Sin -k.', reglaId: c.reglaId });
+  assert.equal(scoreReply(c, variant, 'con-reglas').checks.corrige, true);
+  const wrong = JSON.stringify({ hayError: true, euskeraText: 'Nik irakurtzen ari naiz.', correction: 'x', reglaId: c.reglaId });
+  assert.equal(scoreReply(c, wrong, 'con-reglas').checks.corrige, false);
+});
+
+test('en Bilbon noa basta con dar la forma habitual, sin exigir «hay error»', () => {
+  const c = cases.find((x) => x.id === 'error-decl-nora')!;
+  const reply = JSON.stringify({ hayError: false, euskeraText: 'Bilbora noa.', correction: 'Lo habitual con joan es -ra.', reglaId: c.reglaId });
+  const score = scoreReply(c, reply, 'con-reglas');
+  assert.equal(score.checks.detecta, null);
+  assert.equal(score.puntuacion, 1);
+});
 
 test('una frase correcta «corregida» de más se penaliza', () => {
   const c = cases.find((x) => x.id === 'correcta-izan-lugar')!;

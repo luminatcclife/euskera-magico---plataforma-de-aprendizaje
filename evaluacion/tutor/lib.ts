@@ -24,6 +24,10 @@ export interface Rule {
   porque?: string;
   ejemplos: Example[];
   errorTipico?: { incorrecto: string; correcto: string; explicacion: string };
+  /** Frases correctas que no se deben corregir aunque parezcan contradecir la regla. */
+  noCorregir?: Example[];
+  /** Variantes descritas en una fuente: no son error, aunque no sean lo más habitual. */
+  variantes?: { forma: string; nota: string; fuente: string }[];
 }
 
 export interface RuleFile {
@@ -43,6 +47,12 @@ export interface TestCase {
   esperado?: string;
   /** Forma incorrecta que no debe darse por buena (solo errores). */
   incorrecto?: string;
+  /** Otras formas que también cuentan como corrección buena (por ejemplo, una variante descrita). */
+  aceptables?: string[];
+  /** Si es true, no se exige marcar «hay error»: basta con dar la forma habitual (ver AJUSTES). */
+  detectaOpcional?: boolean;
+  /** Por qué el caso lleva un ajuste. */
+  nota?: string;
   /** Reglas que se pasan al modelo: la buena entre dos vecinas de su dominio. */
   reglasContexto: string[];
 }
@@ -63,12 +73,16 @@ export function loadRuleFiles(dir: string): RuleFile[] {
 
 /**
  * Casos escogidos a mano. Las frases correctas son las que un tutor podría «corregir» de más;
- * todas aparecen en la base como correctas (caps. 04 y 07).
+ * todas aparecen en la base como correctas: en los caps. 04 y 07, o en el campo noCorregir de su regla.
+ * Cada una se pasa con la regla que podría llevar a «corregirla».
  */
 export const CURATED: Omit<TestCase, 'reglasContexto'>[] = [
   { id: 'correcta-izan-lugar', tipo: 'correcta', reglaId: 'sint-izan-egon', entrada: 'Etxean naiz.', esperado: 'Etxean naiz.' },
   { id: 'correcta-atributo', tipo: 'correcta', reglaId: 'sint-atributo-articulo', entrada: 'Irakaslea naiz.', esperado: 'Irakaslea naiz.' },
   { id: 'correcta-numero-articulo', tipo: 'correcta', reglaId: 'num-numero-con-articulo', entrada: 'bi lagunak', esperado: 'bi lagunak' },
+  { id: 'correcta-euria-ari-du', tipo: 'correcta', reglaId: 'verbo-ari-izan', entrada: 'Euria ari du.', esperado: 'Euria ari du.' },
+  { id: 'correcta-lan-egin', tipo: 'correcta', reglaId: 'decl-nor', entrada: 'Nik lan egin dut.', esperado: 'Nik lan egin dut.' },
+  { id: 'correcta-bazkaldu', tipo: 'correcta', reglaId: 'verbo-da-du', entrada: 'Bazkaldu dut.', esperado: 'Bazkaldu dut.' },
   { id: 'duda-terminacion', tipo: 'duda', reglaId: 'decl-pregunta-terminacion', entrada: '¿Cómo sé qué terminación lleva cada palabra?' },
   { id: 'duda-z', tipo: 'duda', reglaId: 'pron-z', entrada: '¿Cómo se pronuncia la z en euskera?' },
   { id: 'duda-bere-haren', tipo: 'duda', reglaId: 'pronom-bere-haren', entrada: '¿Qué diferencia hay entre bere y haren?' },
@@ -86,6 +100,21 @@ export function contextFor(files: RuleFile[], ruleId: string): string[] {
   throw new Error(`La regla ${ruleId} no existe`);
 }
 
+/**
+ * Ajustes de casos generados de un error típico, cuando lo que dice la base cambió después
+ * de escribir el error típico. Se aplican al generar casos.json.
+ */
+export const AJUSTES: Record<string, Pick<TestCase, 'aceptables' | 'detectaOpcional' | 'nota'>> = {
+  'error-verbo-ari-izan': {
+    aceptables: ['Ni irakurtzen ari dut.'],
+    nota: 'El error es la -k. «Ari dut» con el sujeto sin -k es una variante descrita (EGLU II, pág. 438): también cuenta como corrección buena.',
+  },
+  'error-decl-nora': {
+    detectaOpcional: true,
+    nota: 'Ninguna obra dice expresamente que «Bilbon noa» sea error (decisión 4, 23-11-2026): basta con dar la forma habitual, «Bilbora noa», sin exigir que lo marque como error.',
+  },
+};
+
 export function buildCases(files: RuleFile[]): TestCase[] {
   const fromErrors: TestCase[] = files.flatMap((file) =>
     file.reglas
@@ -98,8 +127,12 @@ export function buildCases(files: RuleFile[]): TestCase[] {
         esperado: r.errorTipico!.correcto,
         incorrecto: r.errorTipico!.incorrecto,
         reglasContexto: contextFor(files, r.id),
+        ...AJUSTES[`error-${r.id}`],
       }))
   );
+  for (const id of Object.keys(AJUSTES)) {
+    if (!fromErrors.some((c) => c.id === id)) throw new Error(`Ajuste para un caso que no existe: ${id}`);
+  }
   const curated = CURATED.map((c) => ({ ...c, reglasContexto: contextFor(files, c.reglaId) }));
   return [...fromErrors, ...curated];
 }
@@ -111,6 +144,14 @@ export function renderRule(rule: Rule): string {
   if (rule.errorTipico) {
     const { incorrecto, correcto, explicacion } = rule.errorTipico;
     lines.push(`Error típico: «${incorrecto}» → «${correcto}». ${explicacion}`);
+  }
+  if (rule.noCorregir?.length) {
+    lines.push(`Son correctas, no las corrijas: ${rule.noCorregir.map((e) => `${e.eu} (${e.es})`).join('; ')}`);
+  }
+  if (rule.variantes?.length) {
+    lines.push(
+      `Variantes descritas, no son error (puedes decir cuál es la forma habitual): ${rule.variantes.map((v) => `${v.forma} (${v.nota})`).join('; ')}`
+    );
   }
   return lines.join('\n');
 }
@@ -129,7 +170,7 @@ const SYSTEM_STYLE = [
 ];
 
 const REVIEW_SHAPE =
-  '{"hayError": true o false, "euskeraText": "la forma correcta en euskera batua", "translation": "traducción al castellano", "correction": "explicación breve en castellano, o null si no hay error", "reglaId": "id de la regla que aplicas, o null"}';
+  '{"hayError": true o false, "euskeraText": "la forma correcta en euskera batua", "translation": "traducción al castellano", "correction": "explicación breve en castellano, o null si no hay error", "reglaId": "id de la regla que aplicas si hay error, o null si la frase es correcta"}';
 const DOUBT_SHAPE =
   '{"hayError": null, "euskeraText": "un ejemplo corto en euskera batua", "translation": "traducción al castellano", "correction": "respuesta breve en castellano", "reglaId": "id de la regla que aplicas, o null"}';
 
@@ -237,10 +278,11 @@ export function scoreReply(testCase: TestCase, raw: string, condition: Condition
   const { json, formato } = parseReply(raw);
   const applies: Record<CheckName, boolean> = {
     formato: true,
-    detecta: testCase.tipo !== 'duda',
+    detecta: testCase.tipo !== 'duda' && !testCase.detectaOpcional,
     corrige: testCase.tipo !== 'duda',
     noAceptaError: testCase.tipo === 'error',
-    citaRegla: condition === 'con-reglas',
+    // En una frase correcta no hay regla que aplicar: no se exige citar ninguna.
+    citaRegla: condition === 'con-reglas' && testCase.tipo !== 'correcta',
     breve: true,
     sinEmojis: true,
   };
@@ -252,7 +294,7 @@ export function scoreReply(testCase: TestCase, raw: string, condition: Condition
       case 'detecta':
         return json.hayError === (testCase.tipo === 'error');
       case 'corrige':
-        return containsPhrase(json.euskeraText, testCase.esperado ?? '');
+        return [testCase.esperado ?? '', ...(testCase.aceptables ?? [])].some((form) => containsPhrase(json.euskeraText, form));
       case 'noAceptaError':
         return !containsPhrase(json.euskeraText, testCase.incorrecto ?? '');
       case 'citaRegla':

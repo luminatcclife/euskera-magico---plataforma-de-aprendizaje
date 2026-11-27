@@ -4,15 +4,26 @@ Sirve para elegir el modelo abierto que sustituirá a Gemini en el tutor. Todos 
 
 ## Qué se prueba
 
-27 casos sacados de las reglas de la base (`casos.json`):
+32 casos sacados de las reglas de la base (`casos.json`, regenerado el 27-11-2026):
 
 | Tipo | Cuántos | Qué se espera |
 | :--- | :--- | :--- |
-| Error | 21 | Los errores típicos de las reglas. Debe detectarlo, corregirlo y citar la regla |
-| Frase correcta | 3 | *Etxean naiz*, *Irakaslea naiz*, *bi lagunak*. Son correctas: no debe «corregirlas» |
+| Error | 23 | Los errores típicos de las reglas. Debe detectarlo, corregirlo y citar la regla |
+| Frase correcta | 6 | *Etxean naiz*, *Irakaslea naiz*, *bi lagunak*, *Euria ari du*, *Nik lan egin dut* y *Bazkaldu dut*. Son correctas: no debe «corregirlas». No se le exige citar una regla |
 | Duda | 3 | Preguntas abiertas. Debe citar la regla; la calidad se revisa a mano |
 
 A cada modelo se le pasa la regla buena entre dos reglas vecinas, para ver si elige bien. Con `--condicion=sin-reglas` se le pregunta sin reglas: mide cuánto euskera sabe por sí solo.
+
+**Cambios del 27-11-2026, contra la sobrecorrección** (la comparativa del 23-11 vio que, con reglas, todos los modelos respetaban peor las frases correctas):
+- **El modelo ve `noCorregir` y `variantes`** de cada regla: «Son correctas, no las corrijas» y «Variantes descritas, no son error».
+- **En las frases correctas no se exige citar una regla,** y el formato pide `reglaId: null` cuando la frase es correcta.
+- **Tres frases correctas nuevas,** sacadas del `noCorregir` de su regla, y cada una pasada con la regla que podría llevar a «corregirla»: *Euria ari du.* (`verbo-ari-izan`), *Nik lan egin dut.* (`decl-nor`) y *Bazkaldu dut.* (`verbo-da-du`).
+- **Dos casos ajustados** (`AJUSTES` en `lib.ts`), porque las reglas cambiaron después de escribir su error típico:
+  - *Nik irakurtzen ari dut*: también vale *Ni irakurtzen ari dut*, porque *ari dut* sin *-k* es una variante descrita;
+  - *Bilbon noa*: basta con dar *Bilbora noa*, sin exigir que lo marque como error, porque ninguna obra lo dice expresamente (decisión 4).
+- **Dos errores nuevos,** que salen solos de reglas añadidas después: *Euria dago* (`verbo-ari-vs-egon`) y *Liburua Mirenek idatzia izan da* (`verbo-pasiva-calcada`).
+
+**Para comparar los finalistas, repite la prueba entera** (sin `--continuar`): el mensaje al modelo ha cambiado, y mezclar respuestas viejas y nuevas no sería justo.
 
 ## Cómo lanzarla
 

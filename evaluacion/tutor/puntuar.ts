@@ -94,7 +94,11 @@ for (const run of runs) {
       const failed = CHECKS.filter((name) => s.score.checks[name] === false).map((name) => CHECK_LABELS[name].toLowerCase());
       return `- \`${s.score.casoId}\`: ${failed.join(', ')}`;
     });
-  failureSections.push(`### ${run.nombre} · ${run.condicion}\n\n${failures.length ? failures.join('\n') : 'Ninguno.'}`);
+  const missing = cases.filter((c) => !run.respuestas.some((r) => r.casoId === c.id)).map((c) => `\`${c.id}\``);
+  const missingNote = missing.length
+    ? `\n\nSin respuesta en ${missing.length} ${missing.length === 1 ? 'caso' : 'casos'} (la puntuación no los cuenta; si el mensaje al modelo cambió desde esta ejecución, repite la prueba entera en lugar de usar \`--continuar\`): ${missing.join(', ')}.`
+    : '';
+  failureSections.push(`### ${run.nombre} · ${run.condicion}\n\n${failures.length ? failures.join('\n') : 'Ninguno.'}${missingNote}`);
 
   for (const r of run.respuestas) {
     const testCase = caseById.get(r.casoId)!;
@@ -129,7 +133,7 @@ ${summaryRows.join('\n')}
 - **Detecta:** dice que hay error cuando lo hay, y que no lo hay en las frases correctas.
 - **Corrige:** la forma correcta aparece en su respuesta.
 - **No acepta el error:** no repite la forma incorrecta como buena.
-- **Cita la regla:** elige la regla buena entre las tres que se le pasan (solo con reglas).
+- **Cita la regla:** elige la regla buena entre las tres que se le pasan (solo con reglas). No se exige en las frases correctas.
 - **Breve:** la explicación cabe en ${MAX_EXPLANATION} caracteres.
 - **Sin emojis.**
 
