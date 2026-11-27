@@ -13,6 +13,8 @@ Obras en las que se apoya esta base y a las que remite cada capítulo. La column
 - **De memoria:** la obra existe y es de uso común, pero el año o la edición no se contrastaron. Conviene verificarlos en un catálogo antes de citarlos.
 - **Consultada directamente:** además, se leyó el texto de la obra (en PDF o en línea), en la edición y los apartados que se indican.
 
+**La misma bibliografía, como datos:** `bibliografia.json`, con el peso de cada obra (norma, consulta de Euskaltzaindia, descriptiva, didáctica u otra referencia), el tipo de consulta y, cuando la usuaria tiene la obra en PDF, el nombre del archivo. Los PDF no se guardan en el proyecto. Un test comprueba que las claves de este capítulo y las del archivo coinciden.
+
 Nota importante: se comprobaron los **datos bibliográficos**, no el contenido de cada obra. Las afirmaciones lingüísticas de la base proceden del conocimiento general de estas fuentes y están pendientes de revisión por un especialista.
 
 ## Norma y referencia académica
@@ -20,13 +22,15 @@ Nota importante: se comprobaron los **datos bibliográficos**, no el contenido d
 | Clave | Referencia | Para qué sirve | Estado |
 | :--- | :--- | :--- | :--- |
 | [EG2021] | Euskaltzaindia (2021). *Euskararen Gramatika*. Bilbao: Euskaltzaindia. Preparada por la Comisión de Gramática; presentada en diciembre de 2021. En línea: [euskaltzaindia.eus](https://www.euskaltzaindia.eus/index.php?Itemid=1765&lang=eu&maila=1&option=com_liburuak&task=gramatika). La edición en línea no tiene páginas: se cita por apartado. | La gramática académica más reciente. Descriptiva, no prescriptiva | Comprobada. Consultada directamente en línea del 22 al 23-11-2026: §1.8, §16.2.2, §16.2.5, §18.3, §20.1, §20.2.1.1, §20.3, §23.2.1.3, §23.2.2.1 y §23.2.2.4 |
-| [EGLU] | Euskaltzaindia. *Euskal Gramatika. Lehen Urratsak* (EGLU), varios volúmenes. Bilbao: Euskaltzaindia. | La serie anterior, base de [EG2021]: sintagma nominal, verbo, conectores, subordinación | Volumen II consultado directamente: reimpresión de 1997 (1.ª ed., 1987), PDF de Euskaltzaindia, 21 y 22-11-2026 (§8.2.2 y §15.1.1; págs. 158, 161 y 437-440). Los demás volúmenes, de memoria |
+| [EGLU] | Euskaltzaindia. *Euskal Gramatika. Lehen Urratsak* (EGLU), varios volúmenes. Bilbao: Euskaltzaindia. | La serie anterior, base de [EG2021]: sintagma nominal, verbo, conectores, subordinación | Volumen II consultado directamente: reimpresión de 1997 (1.ª ed., 1987), PDF de Euskaltzaindia, 21 y 22-11-2026 (§8.2.2 y §15.1.1; págs. 158, 161 y 437-440). Los demás volúmenes (I, I eraskina, III, IV, V, VI, VII y el índice temático de 1988), comprobados con la portada del PDF de la usuaria el 23-11-2026; su contenido, sin consultar |
 | [EGLB] | Euskaltzaindia (1993). *Euskal Gramatika Laburra: Perpaus Bakuna*. Bilbao: Euskaltzaindia. 2.ª ed., 2002, con el mismo texto que la primera. | Gramática breve de la oración simple | Consultada directamente: 2.ª ed. (2002), PDF de Euskaltzaindia, 22 y 23-11-2026 (§1.2.2, §4.2.1, §9.1.2, §9.2.1, §21.2 y §21.3). Se cita por página impresa |
 | [Arauak] | Euskaltzaindia. *Euskaltzaindiaren Arauak* (normas académicas, desde 1994). En línea: [euskaltzaindia.eus](https://www.euskaltzaindia.eus). | Normas sobre ortografía, declinación, verbo, léxico, topónimos. Citadas aquí: norma 17 (nombres de las letras), norma 25 (*Hitz elkartuen osaera eta idazkera*), norma 87 (pronunciación), norma 202 (*EBO V: Ortografia-markak*), norma 203 (*Zenbakizko adierazpenak*, 2025) | Comprobadas la 25, la 87, la 202 y la 203, con lectura del texto oficial; de la 17, comprobado el título, no la fecha |
 | [EBAZ] | Euskaltzaindia (1998). «Euskara Batuaren Ahoskera Zaindua», norma 87, aprobada el 26 de junio de 1998. *Euskera* 43, pp. 485–490. Versión actualizada aprobada el 19 de diciembre de 2025 (Baiona). | Pronunciación cuidada del batua para usos formales | Comprobada |
 | [EBE] | Euskaltzaindia (2018). *Euskara Batuaren Eskuliburua* (EBE). Presentado en octubre de 2018; de acceso libre en línea. | Manual que reúne normas, recomendaciones y criterios con orientación didáctica | Comprobada |
 | [EH] | Euskaltzaindia. *Euskaltzaindiaren Hiztegia*. En línea en [euskaltzaindia.eus](https://www.euskaltzaindia.eus). | Diccionario normativo: grafía, forma y uso de cada palabra | De memoria (ediciones). Consultado en línea el 21-11-2026 para el diccionario en red |
 | [OEH] | Mitxelena, K. y Sarasola, I. *Orotariko Euskal Hiztegia*. Bilbao: Euskaltzaindia. | Diccionario histórico general | De memoria. Consultado en línea el 21-11-2026 (entradas *ola*, *ikastola*, *bizpahiru*, *hiruzpalau*, *elkarrizketa*) |
+| [EAB1979] | Euskaltzaindia (1979). *Euskal Aditz Batua*. Tablas preparadas por Txillardegi. Donostia: Euskaltzaindia. ISBN 84-85479-05-X. | Las formas unificadas del verbo (auxiliar y verbos sintéticos) que fijó Euskaltzaindia. Falta comprobar si alguna parte tiene rango de araua; hasta entonces, obra de consulta | Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar |
+| [TestuAnt2008] | Euskaltzaindia, Jagon saila, Corpus Batzordea (2008). *Testu-antolatzaileak. Erabilera estrategikoa*. Jagon bilduma, 7. Bilbao: Euskaltzaindia. | Uso de los conectores y organizadores del texto | Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar |
 
 ## Gramáticas descriptivas
 
@@ -39,13 +43,16 @@ Nota importante: se comprobaron los **datos bibliográficos**, no el contenido d
 | [Laka1996] | Laka, I. *A Brief Grammar of Euskara, the Basque Language*. UPV/EHU. [Repositorio ADDI](https://addi.ehu.eus/handle/10810/14282). | Introducción breve y libre, en inglés | Comprobada (existencia); año, de memoria |
 | [Hualde1991] | Hualde, J. I. (1991). *Basque Phonology*. Londres: Routledge. | Fonología | De memoria |
 | [Trask1997] | Trask, R. L. (1997). *The History of Basque*. Londres: Routledge. | Historia de la lengua | De memoria |
+| [Azkue1923] | Azkue, R. M. de. *Morfología vasca*. Bilbao: Academia de la Lengua Vasca (Euskaltzaindia). Primera edición, 1923-1925 (de memoria); la edición del PDF, por comprobar. | Morfología descriptiva clásica, anterior al batua. Sirve para la historia de las formas, no como referencia del batua | Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar |
+| [Etxebarne2015] | Etxebarne Karrikaberri, J. (2015). *Gramatika emendakinak Zuberoako euskaraz* (edizio zuzendua). Jagon bilduma, 12. Bilbao: Euskaltzaindia. | Gramática del suletino. Dialectal: no describe el batua | Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar |
 
 ## Gramáticas y manuales didácticos
 
 | Clave | Referencia | Para qué sirve | Estado |
 | :--- | :--- | :--- | :--- |
 | [Zubiri1995] | Zubiri, I. (1995). *Gramática didáctica del euskera*. Bilbao: Didaktiker. Hay citas de una edición anterior (HABE, 1991). | La gramática didáctica más usada en castellano, por temas y con ejercicios | Comprobada (dos fechas en circulación) |
-| [ZubiriOsoa] | Zubiri, I. y Zubiri, E. (1995). *Euskal Gramatika Osoa*. Bilbao: Didaktiker. | Gramática completa en euskera, con tablas de conjugación | Comprobada |
+| [ZubiriOsoa] | Zubiri, I. y Zubiri, E. (1995). *Euskal Gramatika Osoa*. Bilbao: Didaktiker. | Gramática completa en euskera, con tablas de conjugación | Comprobada. El PDF de la usuaria es una imagen escaneada, sin texto buscable; su edición, por comprobar |
+| [ZubiriErraza2012] | Zubiri, I. y Zubiri, E. (2012). *Euskal Gramatika Erraza* (eskola-gramatika). Bilbao: ikasBook. | Gramática escolar en euskera | Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar |
 | [King1994] | King, A. R. (1994). *The Basque Language: A Practical Introduction*. Reno: University of Nevada Press. | Curso y gramática para principiantes, en inglés | De memoria |
 | [Adizkitegia] | Instituto de Euskera, UPV/EHU. *Adizkitegia*. [ehu.eus/en/web/eins/adizkitegia](https://www.ehu.eus/en/web/eins/adizkitegia). | Conjugador en línea | Comprobada (existencia) |
 

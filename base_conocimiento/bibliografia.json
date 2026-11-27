@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "actualizado": "2026-11-23",
+  "descripcion": "Bibliografía de la base como datos (tarea 16). El cap. 17 es la versión legible; un test comprueba que los dos coinciden y que las reglas solo citan claves que existen aquí. Los PDF son de la usuaria y no se guardan en el proyecto: aquí solo va el nombre del archivo, para encontrarlo.",
+  "pesos": {
+    "norma": "Araua numerada de Euskaltzaindia. Decide qué es correcto (nivel 1)",
+    "euskaltzaindia-consulta": "Obra de consulta de Euskaltzaindia: describe el batua, no dicta norma (nivel 2)",
+    "descriptiva": "Gramática descriptiva externa o histórica: explica cómo funciona, sin autoridad sobre el batua",
+    "didactica": "Material para enseñar: ayuda a explicar, no respalda reglas",
+    "referencia": "Currículo, estilo o diccionario bilingüe: orienta, no respalda reglas gramaticales"
+  },
+  "consultas": {
+    "directa": "Se leyó el texto de la obra (en PDF o en línea), en los apartados que indica el cap. 17",
+    "comprobada": "Se comprobaron los datos bibliográficos, no el contenido",
+    "memoria": "Los datos no se han contrastado"
+  },
+  "textoPdf": {
+    "buscable": "El PDF tiene texto: se puede buscar",
+    "parcial": "Solo algunas páginas tienen texto",
+    "sin-texto": "El PDF es una imagen escaneada: se puede leer, pero no buscar"
+  },
+  "fuentes": [
+    {
+      "clave": "EG2021",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia (2021). *Euskararen Gramatika*. Bilbao: Euskaltzaindia. Preparada por la Comisión de Gramática; presentada en diciembre de 2021. En línea: [euskaltzaindia.eus](https://www.euskaltzaindia.eus/index.php?Itemid=1765&lang=eu&maila=1&option=com_liburuak&task=gramatika). La edición en línea no tiene páginas: se cita por apartado.",
+      "para": "La gramática académica más reciente. Descriptiva, no prescriptiva",
+      "peso": "euskaltzaindia-consulta",
+      "consulta": "directa",
+      "estado": "Comprobada. Consultada directamente en línea del 22 al 23-11-2026: §1.8, §16.2.2, §16.2.5, §18.3, §20.1, §20.2.1.1, §20.3, §23.2.1.3, §23.2.2.1 y §23.2.2.4",
+      "enlace": "https://www.euskaltzaindia.eus/index.php?Itemid=1765&lang=eu&maila=1&option=com_liburuak&task=gramatika"
+    },
+    {
+      "clave": "EGLU",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia. *Euskal Gramatika. Lehen Urratsak* (EGLU), varios volúmenes. Bilbao: Euskaltzaindia.",
+      "para": "La serie anterior, base de [EG2021]: sintagma nominal, verbo, conectores, subordinación",
+      "peso": "euskaltzaindia-consulta",
+      "consulta": "directa",
+      "estado": "Volumen II consultado directamente: reimpresión de 1997 (1.ª ed., 1987), PDF de Euskaltzaindia, 21 y 22-11-2026 (§8.2.2 y §15.1.1; págs. 158, 161 y 437-440). Los demás volúmenes (I, I eraskina, III, IV, V, VI, VII y el índice temático de 1988), comprobados con la portada del PDF de la usuaria el 23-11-2026; su contenido, sin consultar",
+      "enlace": null,
+      "volumenes": [
+        {
+          "volumen": "I",
+          "titulo": "Euskal Gramatika. Lehen Urratsak-I",
+          "anio": 1985,
+          "edicionPdf": "1991, con el anexo y el índice temático",
+          "consulta": "comprobada",
+          "pdf": {
+            "archivo": "6844.pdf",
+            "texto": "buscable"
+          }
+        },
+        {
+          "volumen": "I (eraskina)",
+          "titulo": "Euskal Gramatika. Lehen Urratsak-I (Eraskina)",
+          "anio": 1987,
+          "consulta": "comprobada",
+          "pdf": {
+            "archivo": "6847.pdf",
+            "texto": "buscable"
+          }
+        },
+        {
+          "volumen": "II",
+          "titulo": "Euskal Gramatika. Lehen Urratsak-II",
+          "anio": 1987,
+          "edicionPdf": "reimpresión de 1997",
+          "consulta": "directa",
+          "pdf": {
+            "archivo": "24569.pdf",
+            "texto": "buscable"
+          }
+        },
+        {
+          "volumen": "I-II (gai aurkibidea)",
+          "titulo": "Euskal Gramatika. Lehen Urratsak (Gai aurkibidea)",
+          "anio": 1988,
+          "consulta": "comprobada",
+          "pdf": {
+            "archivo": "3813.pdf",
+            "texto": "buscable"
+          }
+        },
+        {
+          "volumen": "III",
+          "titulo": "Euskal Gramatika. Lehen Urratsak-III (Lokailuak)",
+          "anio": 1990,
+          "consulta": "comprobada",
+          "pdf": {
+            "archivo": "3812.pdf",
+            "texto": "buscable"
+          }
+        },
+        {
+          "volumen": "IV",
+          "titulo": "Euskal Gramatika. Lehen Urratsak-IV (Juntagailuak)",
+          "anio": 1994,
+          "consulta": "comprobada",
+          "pdf": {
+            "archivo": "7630.pdf",
+            "texto": "buscable"
+          }
+        },
+        {
+          "volumen": "V",
+          "titulo": "Euskal Gramatika. Lehen Urratsak-V (Mendeko perpausak-1: osagarriak, erlatiboak, konparaziozkoak, ondoriozkoak)",
+          "anio": 1999,
+          "consulta": "comprobada",
+          "pdf": {
+            "archivo": "37035.pdf",
+            "texto": "buscable"
+          }
+        },
+        {
+          "volumen": "VI",
+          "titulo": "Euskal Gramatika. Lehen Urratsak-VI (Mendeko perpausak-2: baldintzazkoak, denborazkoak, helburuzkoak, kausazkoak, kontzesiozkoak eta moduzkoak)",
+          "anio": 2005,
+          "consulta": "comprobada",
+          "pdf": {
+            "archivo": "59143.pdf",
+            "texto": "buscable"
+          }
+        },
+        {
+          "volumen": "VII",
+          "titulo": "Euskal Gramatika. Lehen Urratsak-VII (Perpaus jokatugabeak)",
+          "anio": 2011,
+          "consulta": "comprobada",
+          "pdf": {
+            "archivo": "75445.pdf",
+            "texto": "buscable"
+          }
+        }
+      ]
+    },
+    {
+      "clave": "EGLB",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia (1993). *Euskal Gramatika Laburra: Perpaus Bakuna*. Bilbao: Euskaltzaindia. 2.ª ed., 2002, con el mismo texto que la primera.",
+      "para": "Gramática breve de la oración simple",
+      "peso": "euskaltzaindia-consulta",
+      "consulta": "directa",
+      "estado": "Consultada directamente: 2.ª ed. (2002), PDF de Euskaltzaindia, 22 y 23-11-2026 (§1.2.2, §4.2.1, §9.1.2, §9.2.1, §21.2 y §21.3). Se cita por página impresa",
+      "enlace": null,
+      "pdf": {
+        "archivo": "67697.pdf",
+        "texto": "buscable",
+        "edicion": "2.ª ed., 2002 (ISBN 84-85479-70-X)"
+      }
+    },
+    {
+      "clave": "Arauak",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia. *Euskaltzaindiaren Arauak* (normas académicas, desde 1994). En línea: [euskaltzaindia.eus](https://www.euskaltzaindia.eus).",
+      "para": "Normas sobre ortografía, declinación, verbo, léxico, topónimos. Citadas aquí: norma 17 (nombres de las letras), norma 25 (*Hitz elkartuen osaera eta idazkera*), norma 87 (pronunciación), norma 202 (*EBO V: Ortografia-markak*), norma 203 (*Zenbakizko adierazpenak*, 2025)",
+      "peso": "norma",
+      "consulta": "directa",
+      "estado": "Comprobadas la 25, la 87, la 202 y la 203, con lectura del texto oficial; de la 17, comprobado el título, no la fecha",
+      "enlace": "https://www.euskaltzaindia.eus"
+    },
+    {
+      "clave": "EBAZ",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia (1998). «Euskara Batuaren Ahoskera Zaindua», norma 87, aprobada el 26 de junio de 1998. *Euskera* 43, pp. 485–490. Versión actualizada aprobada el 19 de diciembre de 2025 (Baiona).",
+      "para": "Pronunciación cuidada del batua para usos formales",
+      "peso": "norma",
+      "consulta": "directa",
+      "estado": "Comprobada",
+      "enlace": null,
+      "notaConsulta": "Texto oficial de la norma 87 (versión actualizada) leído el 17-11-2026 (cap. 17, «Comprobaciones del 17-11-2026»)"
+    },
+    {
+      "clave": "EBE",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia (2018). *Euskara Batuaren Eskuliburua* (EBE). Presentado en octubre de 2018; de acceso libre en línea.",
+      "para": "Manual que reúne normas, recomendaciones y criterios con orientación didáctica",
+      "peso": "euskaltzaindia-consulta",
+      "consulta": "directa",
+      "estado": "Comprobada",
+      "enlace": null,
+      "notaConsulta": "Fichas leídas en línea: «h letra (hatxe)», «ari izan ≠ egon», «elurra (ari) izan», «zenbaki kardinalak», «bi zenbatzailea» y «aditz trinkoak»"
+    },
+    {
+      "clave": "EH",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia. *Euskaltzaindiaren Hiztegia*. En línea en [euskaltzaindia.eus](https://www.euskaltzaindia.eus).",
+      "para": "Diccionario normativo: grafía, forma y uso de cada palabra",
+      "peso": "euskaltzaindia-consulta",
+      "consulta": "directa",
+      "estado": "De memoria (ediciones). Consultado en línea el 21-11-2026 para el diccionario en red",
+      "enlace": "https://www.euskaltzaindia.eus"
+    },
+    {
+      "clave": "OEH",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Mitxelena, K. y Sarasola, I. *Orotariko Euskal Hiztegia*. Bilbao: Euskaltzaindia.",
+      "para": "Diccionario histórico general",
+      "peso": "euskaltzaindia-consulta",
+      "consulta": "directa",
+      "estado": "De memoria. Consultado en línea el 21-11-2026 (entradas *ola*, *ikastola*, *bizpahiru*, *hiruzpalau*, *elkarrizketa*)",
+      "enlace": null
+    },
+    {
+      "clave": "HO2003",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "Hualde, J. I. y Ortiz de Urbina, J. (eds.) (2003). *A Grammar of Basque*. Berlín: Mouton de Gruyter. [Ficha de la editorial](https://www.degruyterbrill.com/document/doi/10.1515/9783110895285/html).",
+      "para": "La gramática de referencia más completa en inglés: fonología, morfología, sintaxis",
+      "peso": "descriptiva",
+      "consulta": "comprobada",
+      "estado": "Comprobada",
+      "enlace": "https://www.degruyterbrill.com/document/doi/10.1515/9783110895285/html"
+    },
+    {
+      "clave": "deRijk2008",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "de Rijk, R. P. G. (2008). *Standard Basque: A Progressive Grammar*. Cambridge (Mass.): MIT Press. Reedición en rústica, 2022.",
+      "para": "Gramática progresiva del batua, con vocabulario y ejercicios",
+      "peso": "descriptiva",
+      "consulta": "comprobada",
+      "estado": "Comprobada",
+      "enlace": null
+    },
+    {
+      "clave": "EGEO",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "Goenaga, P. (2023). *Euskal Gramatika: Egiturak eta Osagaiak* (EGEO), ed. de B. Fernández. UPV/EHU, publicada en línea el 27 de abril de 2023. [Noticia de la UPV/EHU](https://www.ehu.eus/es/web/campusa/-/la-upv-ehu-publica-en-internet-egeo-euskal-gramatika-egiturak-eta-osagaiak-).",
+      "para": "Gramática universitaria de la oración simple",
+      "peso": "descriptiva",
+      "consulta": "comprobada",
+      "estado": "Comprobada",
+      "enlace": "https://www.ehu.eus/es/web/campusa/-/la-upv-ehu-publica-en-internet-egeo-euskal-gramatika-egiturak-eta-osagaiak-"
+    },
+    {
+      "clave": "SEG",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "Salaburu, P., Goenaga, P. y Sarasola, I. (eds.). *Sareko Euskal Gramatika* (SEG). Instituto de Euskera, UPV/EHU.",
+      "para": "Gramática en línea",
+      "peso": "descriptiva",
+      "consulta": "comprobada",
+      "estado": "Comprobada (existencia y editores)",
+      "enlace": null
+    },
+    {
+      "clave": "Laka1996",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "Laka, I. *A Brief Grammar of Euskara, the Basque Language*. UPV/EHU. [Repositorio ADDI](https://addi.ehu.eus/handle/10810/14282).",
+      "para": "Introducción breve y libre, en inglés",
+      "peso": "descriptiva",
+      "consulta": "comprobada",
+      "estado": "Comprobada (existencia); año, de memoria",
+      "enlace": "https://addi.ehu.eus/handle/10810/14282"
+    },
+    {
+      "clave": "Hualde1991",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "Hualde, J. I. (1991). *Basque Phonology*. Londres: Routledge.",
+      "para": "Fonología",
+      "peso": "descriptiva",
+      "consulta": "memoria",
+      "estado": "De memoria",
+      "enlace": null
+    },
+    {
+      "clave": "Trask1997",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "Trask, R. L. (1997). *The History of Basque*. Londres: Routledge.",
+      "para": "Historia de la lengua",
+      "peso": "descriptiva",
+      "consulta": "memoria",
+      "estado": "De memoria",
+      "enlace": null
+    },
+    {
+      "clave": "Zubiri1995",
+      "seccion": "Gramáticas y manuales didácticos",
+      "referencia": "Zubiri, I. (1995). *Gramática didáctica del euskera*. Bilbao: Didaktiker. Hay citas de una edición anterior (HABE, 1991).",
+      "para": "La gramática didáctica más usada en castellano, por temas y con ejercicios",
+      "peso": "didactica",
+      "consulta": "comprobada",
+      "estado": "Comprobada (dos fechas en circulación)",
+      "enlace": null
+    },
+    {
+      "clave": "ZubiriOsoa",
+      "seccion": "Gramáticas y manuales didácticos",
+      "referencia": "Zubiri, I. y Zubiri, E. (1995). *Euskal Gramatika Osoa*. Bilbao: Didaktiker.",
+      "para": "Gramática completa en euskera, con tablas de conjugación",
+      "peso": "didactica",
+      "consulta": "comprobada",
+      "estado": "Comprobada. El PDF de la usuaria es una imagen escaneada, sin texto buscable; su edición, por comprobar",
+      "enlace": null,
+      "pdf": {
+        "archivo": "euskal-gramatika-osoa.pdf (nombre largo en Descargas)",
+        "texto": "sin-texto",
+        "edicion": "por comprobar"
+      }
+    },
+    {
+      "clave": "King1994",
+      "seccion": "Gramáticas y manuales didácticos",
+      "referencia": "King, A. R. (1994). *The Basque Language: A Practical Introduction*. Reno: University of Nevada Press.",
+      "para": "Curso y gramática para principiantes, en inglés",
+      "peso": "didactica",
+      "consulta": "memoria",
+      "estado": "De memoria",
+      "enlace": null
+    },
+    {
+      "clave": "Adizkitegia",
+      "seccion": "Gramáticas y manuales didácticos",
+      "referencia": "Instituto de Euskera, UPV/EHU. *Adizkitegia*. [ehu.eus/en/web/eins/adizkitegia](https://www.ehu.eus/en/web/eins/adizkitegia).",
+      "para": "Conjugador en línea",
+      "peso": "didactica",
+      "consulta": "comprobada",
+      "estado": "Comprobada (existencia)",
+      "enlace": "https://www.ehu.eus/en/web/eins/adizkitegia"
+    },
+    {
+      "clave": "EIMA",
+      "seccion": "Estilo y corrección",
+      "referencia": "Gobierno Vasco, Departamento de Educación. *EIMA estilo-liburua* (libro de estilo para materiales escolares), varios volúmenes, en línea. [Página de EIMA](https://www.euskadi.eus/eima-euskal-ikasmaterialen-kalitatea/web01-a3eima/eu/).",
+      "para": "Criterios de ortotipografía, puntuación, morfosintaxis, léxico y calcos",
+      "peso": "referencia",
+      "consulta": "comprobada",
+      "estado": "Comprobada (colección)",
+      "enlace": "https://www.euskadi.eus/eima-euskal-ikasmaterialen-kalitatea/web01-a3eima/eu/"
+    },
+    {
+      "clave": "EIMA-Orto",
+      "seccion": "Estilo y corrección",
+      "referencia": "Zubimendi, J. R. (2004). *Ortotipografia*. EIMA estilo-liburua, vol. 1. Vitoria-Gasteiz: Eusko Jaurlaritza. Revisado por Euskaltzaindia. [PDF](https://www.euskadi.eus/contenidos/informacion/eima_estilo_liburu/es_def/adjuntos/ortotipografia.pdf).",
+      "para": "Mayúsculas, signos, cifras, abreviaturas",
+      "peso": "referencia",
+      "consulta": "comprobada",
+      "estado": "Comprobada",
+      "enlace": "https://www.euskadi.eus/contenidos/informacion/eima_estilo_liburu/es_def/adjuntos/ortotipografia.pdf"
+    },
+    {
+      "clave": "EIMA-Morfo",
+      "seccion": "Estilo y corrección",
+      "referencia": "Petrirena, P. (2011). *Morfosintaxiaren inguruko zalantzak eta argibideak*. EIMA estilo-liburua. Vitoria-Gasteiz: Eusko Jaurlaritza.",
+      "para": "Dudas frecuentes de morfosintaxis",
+      "peso": "referencia",
+      "consulta": "comprobada",
+      "estado": "Comprobada",
+      "enlace": null
+    },
+    {
+      "clave": "EIMA-Punt",
+      "seccion": "Estilo y corrección",
+      "referencia": "*Puntuazioa*. EIMA estilo-liburua, vol. 8.",
+      "para": "Puntuación",
+      "peso": "referencia",
+      "consulta": "comprobada",
+      "estado": "Comprobada (existencia); autor y año, por comprobar",
+      "enlace": null
+    },
+    {
+      "clave": "EIMA-Kalko",
+      "seccion": "Estilo y corrección",
+      "referencia": "Garzia, J. *Kalko okerrak*. EIMA estilo-liburua.",
+      "para": "Calcos erróneos",
+      "peso": "referencia",
+      "consulta": "memoria",
+      "estado": "De memoria",
+      "enlace": null
+    },
+    {
+      "clave": "Zubimendi-Esnal",
+      "seccion": "Estilo y corrección",
+      "referencia": "Zubimendi, J. R. y Esnal, P. *Idazkera-liburua*. Vitoria-Gasteiz: Eusko Jaurlaritza.",
+      "para": "Manual de redacción",
+      "peso": "referencia",
+      "consulta": "memoria",
+      "estado": "De memoria",
+      "enlace": null
+    },
+    {
+      "clave": "HEOC",
+      "seccion": "Currículo y niveles",
+      "referencia": "HABE. *Helduen Euskalduntzearen Oinarrizko Curriculuma* (HEOC). Orden de 22 de julio de 2015; BOPV n.º 144, de 31 de julio de 2015. [Página oficial](https://www.euskadi.eus/curriculo-basico-de-ensenanza-de-euskera-a-personas-adultas-heoc/web01-ejeduki/es/).",
+      "para": "Currículo de euskera para adultos, de A1 a C2",
+      "peso": "referencia",
+      "consulta": "comprobada",
+      "estado": "Comprobada",
+      "enlace": "https://www.euskadi.eus/curriculo-basico-de-ensenanza-de-euskera-a-personas-adultas-heoc/web01-ejeduki/es/"
+    },
+    {
+      "clave": "MCER",
+      "seccion": "Currículo y niveles",
+      "referencia": "Consejo de Europa. *Marco Común Europeo de Referencia para las Lenguas* (2001) y volumen complementario (2020).",
+      "para": "Escala de niveles y descriptores",
+      "peso": "referencia",
+      "consulta": "memoria",
+      "estado": "De memoria",
+      "enlace": null
+    },
+    {
+      "clave": "Elhuyar",
+      "seccion": "Diccionarios bilingües",
+      "referencia": "*Elhuyar Hiztegia*, en línea: [hiztegiak.elhuyar.eus](https://hiztegiak.elhuyar.eus/). Euskera con castellano, inglés y francés.",
+      "para": null,
+      "peso": "referencia",
+      "consulta": "comprobada",
+      "estado": "Comprobada la dirección (17-11-2026)",
+      "enlace": "https://hiztegiak.elhuyar.eus/"
+    },
+    {
+      "clave": "EAB1979",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia (1979). *Euskal Aditz Batua*. Tablas preparadas por Txillardegi. Donostia: Euskaltzaindia. ISBN 84-85479-05-X.",
+      "para": "Las formas unificadas del verbo (auxiliar y verbos sintéticos) que fijó Euskaltzaindia",
+      "peso": "euskaltzaindia-consulta",
+      "nota": "Recoge decisiones de unificación del verbo. Falta comprobar si alguna parte tiene rango de araua numerada; hasta entonces cuenta como obra de consulta.",
+      "pdf": {
+        "archivo": "6833.pdf",
+        "texto": "buscable"
+      },
+      "consulta": "comprobada",
+      "estado": "Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar",
+      "enlace": null
+    },
+    {
+      "clave": "TestuAnt2008",
+      "seccion": "Norma y referencia académica",
+      "referencia": "Euskaltzaindia, Jagon saila, Corpus Batzordea (2008). *Testu-antolatzaileak. Erabilera estrategikoa*. Jagon bilduma, 7. Bilbao: Euskaltzaindia.",
+      "para": "Uso de los conectores y organizadores del texto",
+      "peso": "euskaltzaindia-consulta",
+      "pdf": {
+        "archivo": "71105.pdf",
+        "texto": "buscable"
+      },
+      "consulta": "comprobada",
+      "estado": "Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar",
+      "enlace": null
+    },
+    {
+      "clave": "Azkue1923",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "Azkue, R. M. de. *Morfología vasca*. Bilbao: Academia de la Lengua Vasca (Euskaltzaindia). Primera edición, 1923-1925 (de memoria); la edición del PDF, por comprobar.",
+      "para": "Morfología descriptiva clásica, anterior al batua. Sirve para la historia de las formas, no como referencia del batua",
+      "peso": "descriptiva",
+      "pdf": {
+        "archivo": "2679.pdf",
+        "texto": "parcial"
+      },
+      "consulta": "comprobada",
+      "estado": "Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar",
+      "enlace": null
+    },
+    {
+      "clave": "Etxebarne2015",
+      "seccion": "Gramáticas descriptivas",
+      "referencia": "Etxebarne Karrikaberri, J. (2015). *Gramatika emendakinak Zuberoako euskaraz* (edizio zuzendua). Jagon bilduma, 12. Bilbao: Euskaltzaindia.",
+      "para": "Gramática del suletino. Dialectal: no describe el batua",
+      "peso": "descriptiva",
+      "pdf": {
+        "archivo": "80458.pdf",
+        "texto": "buscable"
+      },
+      "consulta": "comprobada",
+      "estado": "Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar",
+      "enlace": null
+    },
+    {
+      "clave": "ZubiriErraza2012",
+      "seccion": "Gramáticas y manuales didácticos",
+      "referencia": "Zubiri, I. y Zubiri, E. (2012). *Euskal Gramatika Erraza* (eskola-gramatika). Bilbao: ikasBook.",
+      "para": "Gramática escolar en euskera",
+      "peso": "didactica",
+      "pdf": {
+        "archivo": "611984186-Euskal-Gramatika-Erraza-OCR.pdf",
+        "texto": "buscable",
+        "nota": "Texto obtenido por OCR: puede tener errores de lectura"
+      },
+      "consulta": "comprobada",
+      "estado": "Comprobada con la portada del PDF de la usuaria (23-11-2026). Contenido sin consultar",
+      "enlace": null
+    }
+  ]
+}
