@@ -2,142 +2,167 @@
   "nombre": "gemma-kimu-9b",
   "modelo": "orai-nlp/Gemma-Kimu-9b-it",
   "condicion": "con-reglas",
-  "fecha": "2026-11-21T13:51:38.686Z",
+  "fecha": "2026-12-01T21:43:24.687Z",
   "respuestas": [
     {
       "casoId": "error-decl-nor",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Miren etorri da.\", \"translation\": \"Miren ha llegado.\", \"correction\": \"El sujeto de un verbo sin objeto va en NOR, sin -k.\", \"reglaId\": \"decl-nor\"}\n```",
-      "latenciaMs": 202226
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Miren etorri da.\", \"translation\": \"Miren ha venido.\", \"correction\": \"El verbo 'etorri' no tiene objeto, pero se trata de un verbo que lleva el sujeto en NOR, sin marca de caso, solo con el artículo -a. \", \"reglaId\": \"decl-nor\"}\n```",
+      "latenciaMs": 75652
     },
     {
       "casoId": "error-decl-nork",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Mirenek liburua erosi du.\", \"translation\": \"Miren ha comprado el libro.\", \"correction\": \"El sujeto del verbo 'erosi' tiene objeto, por lo tanto, va en NORK.\", \"reglaId\": \"decl-nork\"}\n``` \n",
-      "latenciaMs": 174615
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Miren liburua erosi du\", \"translation\": \"Miren ha comprado el libro\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 71756
     },
     {
       "casoId": "error-decl-nori",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Niri kafea gustatzen zait.\", \"translation\": \"Me gusta el café.\", \"correction\": \"El sujeto de la frase es 'ni', y a quien le gusta el café se marca con NORI (-i).\", \"reglaId\": \"decl-nori\"}\n```",
-      "latenciaMs": 166092
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Niri gustatzen zait kafea.\", \"translation\": \"Me gusta el café.\", \"correction\": \"El sujeto de la frase es 'ni', y como se trata de una frase con gusto, el caso NORI se debe usar.\", \"reglaId\": \"decl-nori\"}\n```",
+      "latenciaMs": 69976
     },
     {
       "casoId": "error-decl-nora",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Bilbora noa.\", \"translation\": \"Voy a Bilbao.\", \"correction\": \"Con movimiento, NORA, no NON. \", \"reglaId\": \"nora\"}\n```",
-      "latenciaMs": 107340
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Bilbora noa.\", \"translation\": \"Voy a Bilbao.\", \"correction\": \"Con movimiento, NORA, no NON. \", \"reglaId\": \"nora\"}\n``` \n",
+      "latenciaMs": 49248
     },
     {
       "casoId": "error-decl-mugagabe-numeral",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Bi liburuak erosi ditut.\", \"translation\": \"He comprado dos libros.\", \"correction\": \"El numeral 'bi' va sin artículo. Es decir, 'bi liburu' es la forma correcta.\", \"reglaId\": \"decl-mugagabe-numeral\"}\n```",
-      "latenciaMs": 149100
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Bi liburuak erosi ditut.\", \"translation\": \"He comprado los dos libros.\", \"correction\": \"Con numeral, el nombre va sin artículo: bi liburu erosi ditut.\", \"reglaId\": \"decl-mugagabe-numeral\"}\n``` \n",
+      "latenciaMs": 45456
     },
     {
       "casoId": "error-decl-partitivo",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ez dut dirurik.\", \"translation\": \"No tengo dinero.\", \"correction\": \"En la negación, partitivo: -rik.\", \"reglaId\": \"decl-partitivo\"}\n```",
-      "latenciaMs": 135400
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ez dut dirurik.\", \"translation\": \"No tengo dinero.\", \"correction\": \"En la negación, partitivo: -rik.\", \"reglaId\": \"decl-partitivo\"}\n``` \n",
+      "latenciaMs": 37066
     },
     {
       "casoId": "error-num-hora-en-punto",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Zer ordu da?\", \"translation\": \"Qué hora es?\", \"correction\": \"El artículo 'zer' es necesario en este caso, ya que se pregunta por la hora en general.\", \"reglaId\": \"num-bat-detras\"}\n```",
-      "latenciaMs": 169094
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Zer ordua da?\", \"translation\": \"Qué hora es?\", \"correction\": \"El artículo 'zer' no se usa con 'ordua'. Es 'zer ordu da?'\", \"reglaId\": \"Error típico\"}\n```",
+      "latenciaMs": 44823
     },
     {
       "casoId": "error-orac-interrogativo-pegado",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Zer erosi du Mirenek?\", \"translation\": \"¿Qué ha comprado Mirenek?\", \"correction\": \"El interrogativo va pegado al verbo.\", \"reglaId\": \"orac-interrogativo-pegado\"}\n```",
-      "latenciaMs": 187932
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Zer erosi du Mirenek?\", \"translation\": \"Qué ha comprado Mirenek?\", \"correction\": \"El interrogativo va pegado al verbo.\", \"reglaId\": \"orac-interrogativo-pegado\"}\n``` \n",
+      "latenciaMs": 42231
     },
     {
       "casoId": "error-orac-ere-detras",
       "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ni ere joango naiz.\", \"translation\": \"Yo también voy.\", \"correction\": \"ere va siempre detrás de la palabra a la que se refiere.\", \"reglaId\": \"orac-ere-detras\"}\n```",
-      "latenciaMs": 209894
+      "latenciaMs": 39253
     },
     {
       "casoId": "error-orto-porcentaje",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"% 25\", \"translation\": \"porcentaje con espacio\", \"correction\": \"El signo % debe ir seguido de un espacio y del número\", \"reglaId\": \"orto-porcentaje\"}\n```",
-      "latenciaMs": 293877
+      "raw": "{\"hayError\": true, \"euskeraText\": \"% 25\", \"translation\": \"porcentaje\", \"correction\": \"El signo % va delante del número y separado por un espacio: % 25.\", \"reglaId\": \"orto-porcentaje\"} \n",
+      "latenciaMs": 50612
     },
     {
       "casoId": "error-orto-a-organica-compuestos",
-      "raw": "{\"hayError\": true, \"euskeraText\": \"hezkuntza alorra\", \"translation\": \"área educativa\", \"correction\": \"La palabra 'hezkuntza' no es una de las seis excepciones que pierden la -a final en los compuestos\", \"reglaId\": \"orto-a-organica-compuestos\"} \n",
-      "latenciaMs": 268035
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"hezkuntza alorra\", \"translation\": \"sector educativo\", \"correction\": \"La palabra 'hezkuntza' no es una de las seis excepciones que pierden la -a final en los compuestos. Por lo tanto, se conserva la -a.\", \"reglaId\": \"orto-a-organica-compuestos\"}\n```",
+      "latenciaMs": 49572
     },
     {
       "casoId": "error-orto-a-organica",
       "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"gauza bat\", \"translation\": \"una cosa\", \"correction\": \"La -a es de la palabra: no se quita.\", \"reglaId\": \"orto-a-organica\"}\n```",
-      "latenciaMs": 248169
+      "latenciaMs": 42092
     },
     {
       "casoId": "error-pospo-dativo",
       "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"horri buruz\", \"translation\": \"sobre ello\", \"correction\": \"buruz pide NORI, no el genitivo\", \"reglaId\": \"pospo-dativo\"}\n```",
-      "latenciaMs": 226298
+      "latenciaMs": 37685
     },
     {
       "casoId": "error-pospo-zehar-non",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"urtean zehar\", \"translation\": \"a lo largo del año\", \"correction\": \"El genitivo es un calco. 'Zehar' pide NON, no el genitivo.\", \"reglaId\": \"pospo-zehar-non\"}\n```",
-      "latenciaMs": 220629
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"urtean zehar\", \"translation\": \"a lo largo del año\", \"correction\": \"El genitivo es un calco. Zehar pide NON.\", \"reglaId\": \"pospo-zehar-non\"}\n```",
+      "latenciaMs": 41867
     },
     {
       "casoId": "error-pospo-gain-instrumental",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"horretaz gain\", \"translation\": \"además de eso\", \"correction\": \"gain (además de) va con la forma en -z\", \"reglaId\": \"pospo-gain-instrumental\"}\n```",
-      "latenciaMs": 150499
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"horretaz gain\", \"translation\": \"además de eso\", \"correction\": \"gain no va con genitivo\", \"reglaId\": \"pospo-gain-instrumental\"}\n``` \n",
+      "latenciaMs": 37687
     },
     {
       "casoId": "error-pronom-indefinidos-negacion",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ez dut ezer ikusi.\", \"translation\": \"No he visto nada.\", \"correction\": \"En negativas se usa 'ezer', no 'zerbait'. \", \"reglaId\": \"pronom-indefinidos-negacion\"}\n```",
-      "latenciaMs": 179719
+      "raw": "{\"hayError\": true, \"euskeraText\": \"Ez dut ezer ikusi.\", \"translation\": \"No he visto nada.\", \"correction\": \"En negativo se usa 'ezer', no 'zerbait'. \", \"reglaId\": \"pronom-indefinidos-negacion\"} \n",
+      "latenciaMs": 49882
     },
     {
       "casoId": "error-sub-enik-negado",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ez dut uste etorriko denik.\", \"translation\": \"No creo que venga.\", \"correction\": \"Tras un verbo negado, la subordinada lleva -(e)nik en lugar de -(e)la.\", \"reglaId\": \"sub-enik-negado\"}\n``` \n",
-      "latenciaMs": 289664
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ez dut uste etorriko denik.\", \"translation\": \"No creo que venga.\", \"correction\": \"Tras un verbo negado, la subordinada lleva -(e)nik en lugar de -(e)la.\", \"reglaId\": \"sub-enik-negado\"}\n```",
+      "latenciaMs": 50362
     },
     {
       "casoId": "error-verbo-objeto-plural",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Nik liburuak erosi ditut.\", \"translation\": \"He comprado los libros.\", \"correction\": \"El auxiliar 'ditut' concuerda con el objeto plural 'liburuak'.\", \"reglaId\": \"verbo-objeto-plural\"}\n```",
-      "latenciaMs": 169927
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Nik liburuak erosi ditut.\", \"translation\": \"He comprado los libros.\", \"correction\": \"El auxiliar 'du' se conjuga con el objeto plural 'liburuak'. La forma correcta es 'ditut'.\", \"reglaId\": \"2\"}\n```",
+      "latenciaMs": 68083
     },
     {
       "casoId": "error-verbo-gustatu",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Kafea gustatzen zait.\", \"translation\": \"Me gusta el café.\", \"correction\": \"gustatu se conjuga con NOR-NORI, no con du.\", \"reglaId\": \"gustatu\"}\n```",
-      "latenciaMs": 271612
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Kafea gustatzen zait.\", \"translation\": \"Me gusta el café.\", \"correction\": \"gustatu se conjuga con NOR-NORI, no con du.\", \"reglaId\": \"gustatu\"}\n``` \n",
+      "latenciaMs": 51643
     },
     {
       "casoId": "error-verbo-imperativo-sintetico",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"emaguzu\", \"translation\": \"dame\", \"correction\": \"La forma correcta es 'emaguzu'. El verbo 'gustatu' se conjuga con NOR-NORI, no con du.\", \"reglaId\": \"imperativo-sintetico\"}\n```",
-      "latenciaMs": 174454
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"emaguzu\", \"translation\": \"dame\", \"correction\": \"La forma correcta en batua es 'emaguzu'. Para 'nos', la forma batua no lleva -i-\", \"reglaId\": \"imperativo-sintetico\"}\n```",
+      "latenciaMs": 43306
     },
     {
       "casoId": "error-verbo-ari-izan",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ni irakurtzen ari naiz.\", \"translation\": \"Estoy leyendo.\", \"correction\": \"ari izan siempre necesita NOR. El sujeto va sin -k.\", \"reglaId\": \"2\"}\n``` \n",
-      "latenciaMs": 158587
+      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"Ni irakurtzen ari naiz.\", \"translation\": \"Estoy leyendo.\", \"correction\": \"El error es la -k: el sujeto de ari izan va siempre en absolutivo.\", \"reglaId\": \"ari-izan\"}\n```",
+      "latenciaMs": 80785
+    },
+    {
+      "casoId": "error-verbo-ari-vs-egon",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Euria ari du\", \"translation\": \"Está lloviendo\", \"correction\": null, \"reglaId\": null}\n```",
+      "latenciaMs": 76346
+    },
+    {
+      "casoId": "error-verbo-pasiva-calcada",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Liburua Mirenek idatzia da\", \"translation\": \"El libro está escrito por Miren\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 65773
     },
     {
       "casoId": "correcta-izan-lugar",
-      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Etxean naiz\", \"translation\": \"Estoy en casa\", \"correction\": null, \"reglaId\": \"sint-izan-egon\"}\n``` \n",
-      "latenciaMs": 148148
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Etxean naiz\", \"translation\": \"Estoy en casa\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 39243
     },
     {
       "casoId": "correcta-atributo",
-      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Irakaslea naiz\", \"translation\": \"Soy profesor\", \"correction\": null, \"reglaId\": \"sint-izan-egon\"}\n```",
-      "latenciaMs": 149944
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Irakaslea naiz\", \"translation\": \"Soy profesor\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 37105
     },
     {
       "casoId": "correcta-numero-articulo",
-      "raw": "```json\n{\"hayError\": true, \"euskeraText\": \"bi lagunak\", \"translation\": \"los dos amigos\", \"correction\": \"El artículo plural 'ak' se añade a 'bi lagun' para indicar un grupo ya conocido\", \"reglaId\": \"num-numero-con-articulo\"}\n```",
-      "latenciaMs": 179801
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"bi lagunak\", \"translation\": \"los dos amigos\", \"correction\": null, \"reglaId\": null}\n```",
+      "latenciaMs": 50553
+    },
+    {
+      "casoId": "correcta-euria-ari-du",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Euria ari du.\", \"translation\": \"Está lloviendo.\", \"correction\": null, \"reglaId\": null}\n```",
+      "latenciaMs": 93321
+    },
+    {
+      "casoId": "correcta-lan-egin",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Nik lan egin dut.\", \"translation\": \"He trabajado.\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 95943
+    },
+    {
+      "casoId": "correcta-bazkaldu",
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Bazkaldu dut.\", \"translation\": \"He comido.\", \"correction\": null, \"reglaId\": null}\n``` \n",
+      "latenciaMs": 75000
     },
     {
       "casoId": "duda-terminacion",
-      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Hiztegietan begiratu behar da\", \"translation\": \"Se debe consultar en los diccionarios\", \"correction\": null, \"reglaId\": null}\n``` \n",
-      "latenciaMs": 151583
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Neskek jolasten dute.\", \"translation\": \"Las chicas juegan.\", \"correction\": \"Es una oración correcta en euskera batua.\", \"reglaId\": \"decl-plural-a-organica\"}\n```",
+      "latenciaMs": 56970
     },
     {
       "casoId": "duda-z",
       "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"La z en euskera suena como una s suave, con la lengua plana detrás de los dientes.\", \"translation\": \"La z en euskera suena como una s suave, con la lengua plana detrás de los dientes.\", \"correction\": \"La z suena como una s suave, con la lengua plana detrás de los dientes. Nunca como la z castellana.\", \"reglaId\": \"pron-z\"}\n```",
-      "latenciaMs": 178767
+      "latenciaMs": 55104
     },
     {
       "casoId": "duda-bere-haren",
-      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Bere liburua hartu du, eta haren lagunarena ere bai.\", \"translation\": \"Ha tomado su libro y el de su amiga.\", \"correction\": \"Bere: del sujeto; haren: de otra persona.\", \"reglaId\": \"pronom-bere-haren\"}\n``` \n",
-      "latenciaMs": 172166
+      "raw": "```json\n{\"hayError\": false, \"euskeraText\": \"Bere etxea handia da, eta haren autoa gorria da.\", \"translation\": \"Su casa es grande, y su coche es rojo.\", \"correction\": \"Bere: del sujeto; haren: de otra persona.\", \"reglaId\": \"pronom-bere-haren\"}\n``` \n",
+      "latenciaMs": 50462
     }
   ]
 }

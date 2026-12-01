@@ -416,3 +416,12 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
   - `~/llama.cpp` y `~/modelos` movidos del Escritorio a `~/`, donde los buscan los guiones. llama.cpp recompilado para este procesador en el mismo commit (`10152bc`), sin la interfaz web (`-DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_UI=OFF`: su descarga ya no cuadra con ese commit). Los dos modelos finalistas, con el SHA-256 de Hugging Face.
   - Prueba rápida con latxa-qwen-4b (6 hilos): lee a 39 tokens/s y escribe a 7,6 tokens/s; en el Mac de 2012 eran unos 4 y 3 con el 8B. Corrige bien *Ane ura edan du* → *Anek ura edan du*. Servidor parado.
   - La prueba de los finalistas quedó a medias en el Mac viejo: latxa-qwen-4b, 30 de 32 casos; gemma-kimu-9b, sin empezar.
+  - **Prueba de los finalistas repetida entera en el Mac nuevo** (con reglas, 32 casos, 6 hilos, sin `--continuar`), de 22:00 a 22:43. Guion `~/modelos/prueba-finalistas-mac-nuevo.sh`; registro `~/modelos/prueba-finalistas-mac-nuevo.log`. Los 30 casos del Mac viejo, apartados en `~/modelos/latxa-qwen-4b__con-reglas__mac-viejo-30-casos.json`.
+    - latxa-qwen-4b: **87 %**; mediana de 23 s por respuesta (máx. 43 s).
+    - gemma-kimu-9b: **81 %**; mediana de 50 s (máx. 96 s).
+    - Los dos aceptan las 6 frases correctas: la sobrecorrección del 23-11 ha desaparecido.
+    - **Los dos fallan `error-decl-nork`** (*Miren liburua erosi du* → *Mirenek*): dicen que no hay error. Es justo el tipo de error del hito (*Ane ura edan du*). Posible efecto de las instrucciones contra la sobrecorrección; hay que mirarlo antes del hito.
+    - gemma-kimu-9b falla además, entero o casi, `error-num-hora-en-punto`, `error-decl-mugagabe-numeral` y `error-verbo-pasiva-calcada`; latxa-qwen-4b, `error-num-hora-en-punto`. El resto de fallos de los dos son de «cita la regla».
+    - Según el criterio de «Siguiente paso propuesto», latxa-qwen-4b queda por delante en nota, latencia, tamaño y licencia. Falta la revisión manual (`revision_humana.csv`) y la decisión 1 (06-12-2026), que toma la usuaria.
+    - Desbloqueado: aplicar las 5 reglas de la Unidad 1 (aprobadas el 29-11).
+
