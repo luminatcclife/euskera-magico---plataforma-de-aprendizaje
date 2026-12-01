@@ -21,3 +21,6 @@ __pycache__/
 *.pyc
 .venv/
 venv*/
+
+# Dependencias: el proyecto usa bun.lock
+package-lock.json
