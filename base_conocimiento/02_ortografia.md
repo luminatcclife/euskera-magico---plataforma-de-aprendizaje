@@ -30,8 +30,8 @@ prerrequisitos: [kb-01-fonetica]
 
 **Lo que cambia respecto al castellano:**
 
-- No hay tildes.
-- Los signos de interrogación y exclamación solo se ponen al final: *Zer moduz?* · *Kaixo!*
+- No hay tildes en las palabras vascas, y la *ñ* es una letra aparte. La *ü* se usa en palabras suletinas, y los préstamos sin adaptar y los nombres de otras lenguas conservan sus tildes; los adaptados las pierden: *canapé → kanape* ([Arauak], norma 202, §3.4 y §3.5).
+- Los signos de interrogación y exclamación son simples: solo el de cierre, pegado a la última palabra: *Zer moduz?* · *Kaixo!* ([Arauak], norma 202, §1.15 y §1.15.1).
 - Días, meses, lenguas y gentilicios van en minúscula: *astelehena* (lunes), *urtarrila* (enero), *euskara*, *bilbotarra*.
 
 ## Capa 2 · La norma
@@ -75,6 +75,8 @@ Entre vocales se distingue: *ere* / *erre*. A final de palabra se escribe siempr
 | *paper* | *papera* | suave |
 
 Casi todas son fuertes. Las suaves son pocas: *ur, zur, paper, plater* y algunas más.
+
+Dos casos aparte: las siglas no duplican la *r* (*ELKARek*), y los apellidos extranjeros se tratan como cualquier nombre, con guion o sin él (*Pasteurrek* / *Pasteur-ek*). Fuentes: [EBE], «r letra (ere/erre)» y «-r letraren hitz-bukaerak sortzen dituen zalantzak»; [Arauak], norma 200, siglas y nombres en mayúscula. Ninguna otra obra consultada trata la regla general: *Anderrek* se explica, pero *Anderek* no se marca como error.
 
 ### La *-a* orgánica
 

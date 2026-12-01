@@ -300,13 +300,17 @@
       "capa": "esencial",
       "prerrequisitos": [],
       "etiquetas": ["casos", "sufijos", "e epentetica"],
-      "regla": "Si la palabra acaba en consonante y la terminación empieza por consonante, se añade una -e-: Miren + k → Mirenek.",
+      "regla": "Si la palabra acaba en consonante y la terminación empieza por consonante, se añade una -e-: Miren + k → Mirenek. No con -tik ni -ko en los nombres de lugar: Gasteiztik, Eibarko.",
       "ejemplos": [
         { "eu": "Mirenek", "es": "Miren (quien actúa)" },
         { "eu": "lanean", "es": "en el trabajo" }
       ],
       "fuentes": [
-        { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        {
+          "documento": "kb-05-declinacion",
+          "seccion": "Capa 1 · Lo esencial",
+          "norma": "[EGLB] §8.2.1, pág. 191, y §21.2.1, pág. 467; [EGLU] I §4.2.1.1, pág. 409, §4.2.3.1, págs. 429-430, §1.4.2.2.1, pág. 239, y §4.2.1.3, pág. 412"
+        },
         { "documento": "kb-01-fonetica", "seccion": "Sonidos que se añaden al unir un sufijo" }
       ],
       "estado": "pendiente-especialista"

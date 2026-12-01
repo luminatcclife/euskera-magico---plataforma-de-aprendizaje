@@ -11,12 +11,18 @@
       "capa": "esencial",
       "prerrequisitos": [],
       "etiquetas": ["articulo", "plural", "genero"],
-      "regla": "El artículo va pegado al final de la palabra: -a en singular, -ak en plural. No hay género.",
+      "regla": "El artículo va pegado al final del grupo nominal: -a en singular, -ak en plural (etxea, etxeak; con adjetivo, etxe handia). No hay género.",
       "ejemplos": [
         { "eu": "etxea", "es": "la casa" },
         { "eu": "etxeak", "es": "las casas" }
       ],
-      "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" }],
+      "fuentes": [
+        {
+          "documento": "kb-04-sintagma-nominal",
+          "seccion": "Capa 1 · Lo esencial",
+          "norma": "[EGLU] I, pág. 81, y §4.1, pág. 405; [EGLB] §4.1.1, págs. 80-81, §4.1.2, pág. 82, y §2.3, pág. 51"
+        }
+      ],
       "estado": "pendiente-especialista"
     },
     {

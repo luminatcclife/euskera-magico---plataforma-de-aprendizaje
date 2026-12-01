@@ -98,13 +98,19 @@
       "capa": "esencial",
       "prerrequisitos": [],
       "etiquetas": ["signos", "interrogacion", "exclamacion", "tildes"],
-      "regla": "En euskera no hay tildes, y los signos de interrogación y exclamación solo se ponen al final.",
-      "porque": "No existe el signo de apertura: se escribe Zer moduz?, no ¿Zer moduz?.",
+      "regla": "Los signos de interrogación y exclamación son simples: solo el de cierre, pegado a la última palabra. Las palabras vascas no llevan tilde; la ñ es una letra aparte.",
+      "porque": "No existe el signo de apertura: se escribe Zer moduz?, no ¿Zer moduz?. En cuanto a las tildes, la ü se usa en palabras suletinas, y los préstamos sin adaptar y los nombres de otras lenguas conservan las suyas; los adaptados las pierden (canapé → kanape).",
       "ejemplos": [
         { "eu": "Zer moduz?", "es": "¿Qué tal?" },
         { "eu": "Kaixo!", "es": "¡Hola!" }
       ],
-      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "Capa 1 · Lo esencial" }],
+      "fuentes": [
+        {
+          "documento": "kb-02-ortografia",
+          "seccion": "Capa 1 · Lo esencial",
+          "norma": "[Arauak] norma 202, §1.15 y §1.15.1; §3.4 y §3.5"
+        }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -238,7 +244,13 @@
         { "eu": "ura", "es": "el agua" },
         { "eu": "papera", "es": "el papel" }
       ],
-      "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "r y rr" }],
+      "fuentes": [
+        {
+          "documento": "kb-02-ortografia",
+          "seccion": "r y rr",
+          "norma": "[EBE] «r letra (ere/erre)» y «-r letraren hitz-bukaerak sortzen dituen zalantzak»; [Arauak] norma 200, siglas y nombres en mayúscula"
+        }
+      ],
       "estado": "pendiente-especialista"
     },
     {

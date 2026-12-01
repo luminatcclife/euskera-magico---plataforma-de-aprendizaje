@@ -30,7 +30,7 @@ Los diez casos con los que se empieza, en singular:
 Tres ideas para empezar:
 
 1. **NOR y NORK.** El sujeto de un verbo con objeto lleva *-k*: *Mirenek liburua erosi du*. El sujeto de un verbo sin objeto, y el objeto, van en NOR, sin marca: *Miren etorri da*. Hay excepciones: algunos verbos llevan *-k* aunque no tengan objeto (*Nik lan egin dut*, *Urak irakin du*). Ver el [capítulo 08](08_el_verbo.md), «Verbos con sujeto en NORK y sin objeto».
-2. **Tras consonante se añade una *-e-*:** *Miren + k → Mirenek*; *lan + n → lanean*.
+2. **Tras consonante se añade una *-e-*:** *Miren + k → Mirenek*; *lan + n → lanean* ([EGLB] §8.2.1, pág. 191; [EGLU] I §4.2.1.1, pág. 409). No se añade con *-tik* ni *-ko* en los nombres de lugar: *Gasteiztik*, *Eibarko* ([EGLU] I §4.2.1.3, pág. 412; ver el [capítulo 02](02_ortografia.md), «Topónimos: cómo se declinan»).
 3. **El caso va una vez, al final:** *nire lagun onarekin* (con mi buen amigo).
 
 ## Capa 2 · La norma

@@ -16,12 +16,12 @@ Saber gramática no basta: hay que saber qué decir a quién, y cómo escribir p
 
 | Euskera | Castellano | Cuándo |
 | :--- | :--- | :--- |
-| *Kaixo!* | ¡Hola! | Siempre |
+| *Kaixo!* | ¡Hola! | Entre conocidos (coloquial) [EH] |
 | *Aupa!* · *Epa!* | ¡Hola! (informal) | Entre conocidos |
-| *Egun on!* | Buenos días | Por la mañana |
-| *Arratsalde on!* | Buenas tardes | Por la tarde |
-| *Gabon!* | Buenas noches | Por la noche |
-| *Agur!* | Adiós | Siempre |
+| *Egun on!* | Buenos días | Por la mañana [EH] |
+| *Arratsalde on!* | Buenas tardes | Por la tarde [EH] |
+| *Gabon!* · *Gau on!* | Buenas noches | Por la noche; *gabon* es del sur [EH] |
+| *Agur!* | Adiós | Para despedirse; también para saludar [EH] |
 | *Gero arte!* | Hasta luego | |
 | *Bihar arte!* | Hasta mañana | |
 | *Ondo izan!* | Que vaya bien | |

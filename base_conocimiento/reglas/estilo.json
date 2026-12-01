@@ -11,16 +11,28 @@
       "capa": "esencial",
       "prerrequisitos": [],
       "etiquetas": ["saludos", "despedidas", "cortesia"],
-      "regla": "Egun on por la mañana, Arratsalde on por la tarde y Gabon por la noche. Kaixo (hola) vale a cualquier hora; Agur (adiós) tampoco depende de la hora.",
-      "comprobar": "⚠ comprobar: es una regla de uso, no gramatical. Las gramáticas de Euskaltzaindia que he revisado solo clasifican kaixo como interjección propia y agur como palabra usada como interjección (EGLU I, pág. 349; Laburra, pág. 529); no tratan la hora ni el registro. Falta confirmar en el diccionario (EH) egun on, arratsalde on, gabon, kaixo y agur. El registro de aupa y epa va aparte, en estilo-saludos-informales.",
-      "porque": "Al saludo se suele responder con el mismo saludo o con Baita zuri ere (igualmente).",
+      "regla": "Egun on por la mañana, Arratsalde on por la tarde y Gabon (o Gau on) por la noche. Kaixo es coloquial, para alguien de confianza. Agur sirve para saludar y, sobre todo, para despedirse.",
+      "porque": "Al saludo se suele responder con el mismo saludo o con Baita zuri ere (igualmente). Es una regla de uso: las gramáticas de Euskaltzaindia solo clasifican kaixo y agur como interjecciones (EGLU I, pág. 349; Laburra, pág. 529); la hora y el registro salen del EH.",
       "ejemplos": [
         { "eu": "Egun on!", "es": "¡Buenos días!" },
         { "eu": "Arratsalde on!", "es": "¡Buenas tardes!" },
         { "eu": "Gabon!", "es": "¡Buenas noches!" },
         { "eu": "Agur!", "es": "¡Adiós!" }
       ],
-      "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Saludar y despedirse" }],
+      "variantes": [
+        {
+          "forma": "Gau on!",
+          "nota": "Otra forma de Gabon!, que el EH marca como del sur (Heg.).",
+          "fuente": "[EH] «gabon»"
+        }
+      ],
+      "fuentes": [
+        {
+          "documento": "kb-13-estilo",
+          "seccion": "Saludar y despedirse",
+          "norma": "[EH] «egun on» (por la mañana), «arratsalde on» (por la tarde), «gabon» (Heg.; por la noche; ik. gau on), «kaixo» (Heg. lgart.; acta del 19-12-1997: de confianza) y «agur» (sin marca de registro ni de hora)"
+        }
+      ],
       "estado": "pendiente-especialista"
     },
     {

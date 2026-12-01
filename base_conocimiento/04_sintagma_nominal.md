@@ -8,7 +8,7 @@ prerrequisitos: [kb-02-ortografia]
 
 # 04 · El sintagma nominal
 
-El sintagma nominal es el grupo de palabras que se forma alrededor de un nombre: *nire etxe handia* (mi casa grande). En euskera tiene un orden fijo, y el artículo y el caso se ponen **una sola vez, al final del grupo**.
+El sintagma nominal es el grupo de palabras que se forma alrededor de un nombre: *nire etxe handia* (mi casa grande). En euskera tiene un orden fijo, y el artículo y el caso se ponen **una sola vez, al final del grupo** ([EGLU] I, pág. 81, y §4.1, pág. 405; [EGLB] §4.1.1, págs. 80-81, y §4.1.2, pág. 82). El euskera no tiene género gramatical ([EGLB] §2.3, pág. 51).
 
 ## Capa 1 · Lo esencial
 
