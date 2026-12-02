@@ -1,7 +1,8 @@
 /**
  * Puntúa las respuestas de resultados/ y genera:
  * - informe.md: tabla comparativa y casos fallados.
- * - revision_humana.csv: una fila por respuesta, con columnas para revisar a mano.
+ * - revision_humana.csv: una fila por respuesta, con columnas para revisar a mano. Con reglas, solo las del
+ *   orden de siempre (la regla buena en medio): las de los otros órdenes se puntúan, pero no se revisan a mano.
  *   Lo rellenado a mano se conserva al volver a puntuar, mientras la respuesta del modelo sea la misma.
  *   Si la respuesta cambió, esa revisión se guarda en revision_humana_descartada.csv en lugar de perderse.
  * Uso: node evaluacion/tutor/puntuar.ts
@@ -11,12 +12,15 @@ import { fileURLToPath } from 'node:url';
 import {
   CHECK_LABELS,
   CHECKS,
+  DEFAULT_POSITION,
   MAX_EXPLANATION,
   REVIEW_COLUMNS,
   carryManualReview,
   median,
   parseCsv,
   parseReply,
+  ruleOrders,
+  sameAcrossOrders,
   scoreReply,
   toCsv,
   type CheckName,
@@ -30,8 +34,11 @@ interface RunFile {
   nombre: string;
   modelo: string;
   condicion: Condition;
+  /** Con reglas: 'todos' si cada caso se pasó en los tres órdenes. Sin el campo (antes del 02-12-2026), 'uno'. */
+  ordenes?: 'todos' | 'uno';
   fecha: string;
-  respuestas: { casoId: string; raw: string; latenciaMs: number; error?: string }[];
+  /** posicion: dónde iba la regla buena. Sin el campo, el orden de siempre (DEFAULT_POSITION). */
+  respuestas: { casoId: string; posicion?: number; raw: string; latenciaMs: number; error?: string }[];
 }
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -72,38 +79,64 @@ const summaryRows: string[] = [];
 const failureSections: string[] = [];
 const reviewRows: ReviewRow[] = [];
 
+const ordinal = (n: number) => `${n}.ª`;
+
 for (const run of runs) {
-  const scored: { score: Score; latency: number; failed: boolean }[] = run.respuestas.map((r) => {
+  const withRules = run.condicion === 'con-reglas';
+  const allOrders = withRules && run.ordenes === 'todos';
+  const scored: { score: Score; latency: number; failed: boolean; posicion: number | null }[] = run.respuestas.map((r) => {
     const testCase = caseById.get(r.casoId);
     if (!testCase) throw new Error(`${run.nombre}: caso desconocido ${r.casoId}`);
-    return { score: scoreReply(testCase, r.raw, run.condicion), latency: r.latenciaMs, failed: Boolean(r.error) };
+    return {
+      score: scoreReply(testCase, r.raw, run.condicion),
+      latency: r.latenciaMs,
+      failed: Boolean(r.error),
+      posicion: withRules ? (r.posicion ?? DEFAULT_POSITION) : null,
+    };
   });
 
   const rate = (name: CheckName) => {
     const applicable = scored.map((s) => s.score.checks[name]).filter((v) => v !== null);
     return applicable.length ? pct(applicable.filter(Boolean).length / applicable.length) : '—';
   };
-  const mean = scored.reduce((sum, s) => sum + s.score.puntuacion, 0) / scored.length;
+  const meanOf = (list: typeof scored) => list.reduce((sum, s) => sum + s.score.puntuacion, 0) / list.length;
+  // Puntuación según dónde iba la regla buena, y casos que salen igual en todos sus órdenes.
+  const positions = [...new Set(scored.map((s) => s.posicion).filter((p) => p !== null))].sort();
+  const byPosition =
+    positions.length > 1 ? positions.map((p) => pct(meanOf(scored.filter((s) => s.posicion === p)))).join(' · ') : '—';
+  const byCase = [...Map.groupBy(scored, (s) => s.score.casoId).values()].filter((group) => group.length > 1);
+  const stable = byCase.length
+    ? pct(byCase.filter((group) => sameAcrossOrders(group.map((s) => s.score))).length / byCase.length)
+    : '—';
   summaryRows.push(
-    `| ${run.nombre} | ${run.condicion} | **${pct(mean)}** | ${CHECKS.map(rate).join(' | ')} | ${median(scored.map((s) => s.latency))} ms | ${scored.filter((s) => s.failed).length} |`
+    `| ${run.nombre} | ${run.condicion} | **${pct(meanOf(scored))}** | ${byPosition} | ${stable} | ${CHECKS.map(rate).join(' | ')} | ${median(scored.map((s) => s.latency))} ms | ${scored.filter((s) => s.failed).length} |`
   );
 
   const failures = scored
     .filter((s) => s.score.puntuacion < 1)
     .map((s) => {
       const failed = CHECKS.filter((name) => s.score.checks[name] === false).map((name) => CHECK_LABELS[name].toLowerCase());
-      return `- \`${s.score.casoId}\`: ${failed.join(', ')}`;
+      const where = positions.length > 1 ? ` (regla buena ${ordinal(s.posicion!)})` : '';
+      return `- \`${s.score.casoId}\`${where}: ${failed.join(', ')}`;
     });
-  const missing = cases.filter((c) => !run.respuestas.some((r) => r.casoId === c.id)).map((c) => `\`${c.id}\``);
+  // Lo que falta: casos sin respuesta o, si se pasaron todos los órdenes, órdenes sin respuesta.
+  const missing = cases.flatMap((c) => {
+    const expected = allOrders ? ruleOrders(c).map((o) => o.posicion) : [withRules ? DEFAULT_POSITION : null];
+    const absent = expected.filter((p) => !scored.some((s) => s.score.casoId === c.id && s.posicion === p));
+    if (!absent.length) return [];
+    return [`\`${c.id}\`${allOrders && absent.length < expected.length ? ` (${absent.map((p) => ordinal(p!)).join(', ')})` : ''}`];
+  });
   const missingNote = missing.length
     ? `\n\nSin respuesta en ${missing.length} ${missing.length === 1 ? 'caso' : 'casos'} (la puntuación no los cuenta; si el mensaje al modelo cambió desde esta ejecución, repite la prueba entera en lugar de usar \`--continuar\`): ${missing.join(', ')}.`
     : '';
   failureSections.push(`### ${run.nombre} · ${run.condicion}\n\n${failures.length ? failures.join('\n') : 'Ninguno.'}${missingNote}`);
 
-  for (const r of run.respuestas) {
+  // A la hoja de revisión manual solo va el orden de siempre.
+  run.respuestas.forEach((r, i) => {
+    const { score, posicion } = scored[i];
+    if (posicion !== null && posicion !== DEFAULT_POSITION) return;
     const testCase = caseById.get(r.casoId)!;
     const { json } = parseReply(r.raw);
-    const score = scored.find((s) => s.score.casoId === r.casoId)!.score;
     reviewRows.push({
       modelo: run.nombre,
       condicion: run.condicion,
@@ -115,7 +148,7 @@ for (const run of runs) {
       regla_citada: text(json?.reglaId),
       puntuacion_auto: pct(score.puntuacion),
     });
-  }
+  });
 }
 
 const count = (tipo: string) => cases.filter((c) => c.tipo === tipo).length;
@@ -123,12 +156,14 @@ const report = `# Prueba comparativa del tutor · resultados
 
 Generado el ${new Date().toISOString().slice(0, 10)} con \`puntuar.ts\`. Casos: ${cases.length} (${count('error')} errores, ${count('correcta')} frases correctas, ${count('duda')} dudas).
 
-| Modelo | Condición | Puntuación | ${CHECKS.map((c) => CHECK_LABELS[c]).join(' | ')} | Latencia mediana | Fallos de conexión |
-| :--- | :--- | :--- | ${CHECKS.map(() => ':---').join(' | ')} | :--- | :--- |
+| Modelo | Condición | Puntuación | Regla buena 1.ª · 2.ª · 3.ª | Igual en todos los órdenes | ${CHECKS.map((c) => CHECK_LABELS[c]).join(' | ')} | Latencia mediana | Fallos de conexión |
+| :--- | :--- | :--- | :--- | :--- | ${CHECKS.map(() => ':---').join(' | ')} | :--- | :--- |
 ${summaryRows.join('\n')}
 
 **Qué mide cada columna:**
-- **Puntuación:** media de las comprobaciones de contenido (detecta, corrige, no acepta el error, cita la regla). Una respuesta que no es JSON cuenta 0. Formato, brevedad y emojis van en sus columnas y no suben la nota.
+- **Puntuación:** media de las comprobaciones de contenido (detecta, corrige, no acepta el error, cita la regla). Una respuesta que no es JSON cuenta 0. Formato, brevedad y emojis van en sus columnas y no suben la nota. Con reglas, cada caso se pasa en tres órdenes (la regla buena 1.ª, 2.ª y 3.ª) y la puntuación es la media de todos; las ejecuciones de antes del 02-12-2026 solo tienen el orden de siempre (la buena, 2.ª).
+- **Regla buena 1.ª · 2.ª · 3.ª:** la puntuación según dónde iba la regla buena entre las tres. «—» si solo hay un orden.
+- **Igual en todos los órdenes:** casos en los que el modelo acierta y falla lo mismo sea cual sea el orden. Si es baja, el modelo depende del orden de las reglas.
 - **Formato:** la respuesta es el JSON pedido.
 - **Detecta:** dice que hay error cuando lo hay, y que no lo hay en las frases correctas.
 - **Corrige:** la forma correcta aparece en su respuesta.

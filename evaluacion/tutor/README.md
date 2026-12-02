@@ -14,6 +14,8 @@ Sirve para elegir el modelo abierto que sustituirá a Gemini en el tutor. Todos 
 
 A cada modelo se le pasa la regla buena entre dos reglas vecinas, para ver si elige bien. Con `--condicion=sin-reglas` se le pregunta sin reglas: mide cuánto euskera sabe por sí solo.
 
+**Tres órdenes por caso (desde el 02-12-2026).** Con reglas, cada caso se pasa tres veces, girando las tres reglas para que la buena vaya 1.ª, 2.ª y 3.ª. El orden de siempre es el de la buena en medio. Motivo: el 01-12-2026, latxa-qwen-4b fallaba *Miren liburua erosi du* con `decl-nor` delante y lo acertaba con `decl-nork` primero, en las tres repeticiones. La prueba triplica las respuestas con reglas y tarda el triple; `--un-orden` pasa solo el de siempre. El informe da la media de los tres órdenes, la puntuación según la posición de la regla buena y cuántos casos salen igual en todos los órdenes. Las ejecuciones anteriores solo tienen el orden de siempre y se siguen puntuando como antes.
+
 **Cambios del 27-11-2026, contra la sobrecorrección** (la comparativa del 23-11 vio que, con reglas, todos los modelos respetaban peor las frases correctas):
 - **El modelo ve `noCorregir` y `variantes`** de cada regla: «Son correctas, no las corrijas» y «Variantes descritas, no son error».
 - **En las frases correctas no se exige citar una regla,** y el formato pide `reglaId: null` cuando la frase es correcta.
@@ -63,7 +65,7 @@ En un equipo sin GPU, cada respuesta puede tardar varios minutos. Añade `--time
 
 Salen dos archivos:
 - **`informe.md`:** la tabla comparativa y los casos fallados.
-- **`revision_humana.csv`:** una fila por respuesta. Rellena a mano `correcta_s_n`, `inventa_s_n`, `tono_1a3` y, si quieres, `notas`. Es lo que la máquina no puede juzgar.
+- **`revision_humana.csv`:** una fila por respuesta del orden de siempre (los otros dos órdenes se puntúan solos, pero no van a la hoja, para no triplicar la revisión). Rellena a mano `correcta_s_n`, `inventa_s_n`, `tono_1a3` y, si quieres, `notas`. Es lo que la máquina no puede juzgar.
 
 **Volver a puntuar no borra la revisión manual.** `puntuar.ts` la pasa a la hoja nueva en cada fila cuya respuesta sigue siendo la misma (modelo, condición, caso, respuesta, explicación y regla citada). No importa que cambie la puntuación automática.
 - **Si la respuesta ha cambiado** (por ejemplo, al repetir un caso), la revisión vieja ya no vale para esa fila. No se pierde: se añade al final de `revision_humana_descartada.csv`, con la fecha.

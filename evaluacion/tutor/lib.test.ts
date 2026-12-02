@@ -14,6 +14,9 @@ import {
   parseCsv,
   parseReply,
   REVIEW_COLUMNS,
+  DEFAULT_POSITION,
+  ruleOrders,
+  sameAcrossOrders,
   scoreReply,
   simulateReply,
   toCsv,
@@ -45,6 +48,45 @@ test('cada caso pasa la regla buena entre dos vecinas que existen', () => {
     assert.equal(c.reglasContexto[1], c.reglaId, `${c.id}: la buena va en medio`);
     for (const id of c.reglasContexto) assert.ok(rulesById.has(id), `${c.id}: contexto ${id}`);
   }
+});
+
+test('cada caso tiene un orden por posición de la regla buena, y el de siempre la lleva en medio', () => {
+  for (const c of cases) {
+    const orders = ruleOrders(c);
+    assert.deepEqual(
+      orders.map((o) => o.posicion),
+      [1, 2, 3],
+      `${c.id}: posiciones`
+    );
+    for (const o of orders) {
+      assert.equal(o.reglas[o.posicion - 1], c.reglaId, `${c.id}: la buena en la posición ${o.posicion}`);
+      assert.deepEqual([...o.reglas].sort(), [...c.reglasContexto].sort(), `${c.id}: las mismas reglas`);
+    }
+    assert.deepEqual(orders.find((o) => o.posicion === DEFAULT_POSITION)!.reglas, c.reglasContexto, `${c.id}: el de siempre`);
+  }
+});
+
+test('el mensaje lleva las reglas en el orden pedido', () => {
+  const c = cases.find((x) => x.id === 'error-decl-nork')!;
+  for (const { reglas } of ruleOrders(c)) {
+    const content = buildMessages(c, rulesById, 'con-reglas', reglas)[1].content;
+    const where = reglas.map((id) => content.indexOf(`[${id}]`));
+    assert.ok(where.every((w, i) => w !== -1 && (i === 0 || w > where[i - 1])), `orden ${reglas.join(', ')}`);
+  }
+  // Sin orden, el de reglasContexto, como antes.
+  assert.equal(buildMessages(c, rulesById, 'con-reglas')[1].content, buildMessages(c, rulesById, 'con-reglas', c.reglasContexto)[1].content);
+});
+
+test('un caso es estable si acierta y falla lo mismo en todos los órdenes', () => {
+  const c = cases.find((x) => x.id === 'error-decl-nork')!;
+  const good = scoreReply(c, simulateReply(c, 'perfecto', 'con-reglas'), 'con-reglas');
+  const bad = scoreReply(c, simulateReply(c, 'malo', 'con-reglas'), 'con-reglas');
+  assert.equal(sameAcrossOrders([good, good, good]), true);
+  assert.equal(sameAcrossOrders([bad, bad, bad]), true);
+  assert.equal(sameAcrossOrders([good, bad, bad]), false);
+  // Cambia solo lo que no cuenta (la brevedad): sigue siendo estable.
+  const long = scoreReply(c, JSON.stringify({ ...JSON.parse(simulateReply(c, 'perfecto', 'con-reglas')), correction: 'x'.repeat(400) }), 'con-reglas');
+  assert.equal(sameAcrossOrders([good, long]), true);
 });
 
 test('las frases correctas escogidas aparecen como correctas en la base', () => {

@@ -2,7 +2,8 @@
  * Prueba comparativa de modelos para el tutor.
  *
  * - Casos: salen de las reglas de la base (base_conocimiento/reglas/), no se inventan.
- * - Mensajes: lo que recibiría el modelo, con la regla buena mezclada con dos vecinas.
+ * - Mensajes: lo que recibiría el modelo, con la regla buena mezclada con dos vecinas. Con reglas,
+ *   cada caso se pasa en varios órdenes (la buena 1.ª, 2.ª y 3.ª), para ver si el modelo depende del orden.
  * - Puntuación: comprobaciones automáticas. Lo que no se puede medir así (si la explicación es
  *   correcta, si inventa) va a una hoja de revisión manual.
  *
@@ -100,6 +101,28 @@ export function contextFor(files: RuleFile[], ruleId: string): string[] {
   throw new Error(`La regla ${ruleId} no existe`);
 }
 
+/** Un orden de las reglas de contexto y la posición (1, 2, 3…) en que queda la regla buena. */
+export interface RuleOrder {
+  posicion: number;
+  reglas: string[];
+}
+
+/** Posición de la regla buena en el orden de siempre (reglasContexto: anterior, buena, siguiente). */
+export const DEFAULT_POSITION = 2;
+
+/**
+ * Las rotaciones de las reglas de contexto, una por posición de la regla buena, ordenadas por posición.
+ * Sirven para medir si el modelo depende del orden: el 01-12-2026, latxa-qwen-4b fallaba error-decl-nork
+ * con decl-nor delante y lo acertaba con decl-nork primero. Rotar conserva qué regla va junto a cuál.
+ */
+export function ruleOrders(testCase: TestCase): RuleOrder[] {
+  const ids = testCase.reglasContexto;
+  return ids
+    .map((_, shift) => ids.map((__, i) => ids[(i + shift) % ids.length]))
+    .map((reglas) => ({ posicion: reglas.indexOf(testCase.reglaId) + 1, reglas }))
+    .sort((a, b) => a.posicion - b.posicion);
+}
+
 /**
  * Ajustes de casos generados de un error típico, cuando lo que dice la base cambió después
  * de escribir el error típico. Se aplican al generar casos.json.
@@ -174,7 +197,13 @@ const REVIEW_SHAPE =
 const DOUBT_SHAPE =
   '{"hayError": null, "euskeraText": "un ejemplo corto en euskera batua", "translation": "traducción al castellano", "correction": "respuesta breve en castellano", "reglaId": "id de la regla que aplicas, o null"}';
 
-export function buildMessages(testCase: TestCase, rulesById: Map<string, Rule>, condition: Condition): ChatMessage[] {
+/** `order`: las reglas de contexto en otro orden (ver ruleOrders); por defecto, el de reglasContexto. */
+export function buildMessages(
+  testCase: TestCase,
+  rulesById: Map<string, Rule>,
+  condition: Condition,
+  order: string[] = testCase.reglasContexto
+): ChatMessage[] {
   const system = [SYSTEM_INTRO, 'Normas:', SYSTEM_RULES[condition], ...SYSTEM_STYLE].join('\n');
   const intro =
     testCase.tipo === 'duda'
@@ -182,7 +211,7 @@ export function buildMessages(testCase: TestCase, rulesById: Map<string, Rule>, 
       : `Revisión al final de la clase. El estudiante escribió: «${testCase.entrada}»`;
   const rules =
     condition === 'con-reglas'
-      ? `\n\nREGLAS DE LA BASE:\n\n${testCase.reglasContexto
+      ? `\n\nREGLAS DE LA BASE:\n\n${order
           .map((id) => {
             const rule = rulesById.get(id);
             if (!rule) throw new Error(`Falta la regla ${id}`);
@@ -313,6 +342,15 @@ export function scoreReply(testCase: TestCase, raw: string, condition: Condition
   const passed = content.filter((v) => v === true).length;
   const puntuacion = !json ? 0 : content.length ? passed / content.length : 1;
   return { casoId: testCase.id, tipo: testCase.tipo, formato, checks, puntuacion };
+}
+
+/**
+ * true si las respuestas de un mismo caso en distintos órdenes de las reglas aciertan y fallan
+ * lo mismo en las comprobaciones de contenido (y todas son JSON o ninguna).
+ */
+export function sameAcrossOrders(scores: Score[]): boolean {
+  const key = (s: Score) => [s.formato === 'invalido', ...CONTENT_CHECKS.map((name) => s.checks[name])].join('|');
+  return scores.every((s) => key(s) === key(scores[0]));
 }
 
 /** Respuestas de prueba para comprobar la prueba misma, sin ningún modelo. */
