@@ -25,6 +25,12 @@ A cada modelo se le pasa la regla buena entre dos reglas vecinas, para ver si el
   - *Bilbon noa*: basta con dar *Bilbora noa*, sin exigir que lo marque como error, porque ninguna obra lo dice expresamente (decisión 4).
 - **Dos errores nuevos,** que salen solos de reglas añadidas después: *Euria dago* (`verbo-ari-vs-egon`) y *Liburua Mirenek idatzia izan da* (`verbo-pasiva-calcada`).
 
+**Dos formas aceptables más (02-12-2026),** también en `AJUSTES`, porque gemma-kimu-9b daba correcciones buenas que la prueba no contaba:
+- *Ni kafea gustatzen zait*: también vale *Niri gustatzen zait kafea*, porque el orden de las palabras no es rígido (cap. 10);
+- *Liburua Mirenek idatzia izan da*: también vale *Liburua Mirenek idatzia da*, que la regla y el cap. 08 dan cuando importa el resultado.
+
+El mensaje al modelo no cambia, así que basta con volver a puntuar.
+
 **Para comparar los finalistas, repite la prueba entera** (sin `--continuar`): el mensaje al modelo ha cambiado, y mezclar respuestas viejas y nuevas no sería justo.
 
 ## Cómo lanzarla

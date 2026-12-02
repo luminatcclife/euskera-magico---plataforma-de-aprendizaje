@@ -453,4 +453,25 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
       - En latxa-qwen, casi todo lo que cambia con el orden es solo «cita la regla». En gemma cambian también la corrección (`error-decl-nor` 50·75·25, `error-num-hora-en-punto` 0·25·25, `error-verbo-pasiva-calcada` 25·25·75) y rechaza una frase correcta (`correcta-numero-articulo`, con la buena 3.ª).
       - **Parte de la inestabilidad es azar, no orden:** con temperatura 0,2, el mismo orden (la buena 2.ª) da notas distintas del 01-12 en 1 caso de latxa-qwen y 2 de gemma. Para separar ruido y orden habría que repetir cada orden.
       - **`error-decl-nork` (*Miren liburua erosi du*) falla en los tres órdenes en los dos modelos:** dicen que es correcta. Para latxa-qwen no basta con poner `decl-nork` primero: con el orden `decl-nork, decl-nori, decl-nor` falla, aunque en el diagnóstico del 01-12 acertó 3 de 3 con `decl-nork, decl-nor, decl-nori`. Parece importar también qué regla va detrás de la buena, no solo cuál va primera (con una sola respuesta del orden de hoy, sin confirmar).
+  - **Por qué gemma-kimu-9b cambia la corrección según el orden** (a petición de la usuaria). Se repitieron con gemma 5 casos en los tres órdenes, dos veces con el mensaje de siempre y dos con `euskeraText` descrito como «la frase del estudiante corregida… (la misma frase si es correcta)». Fueron 60 respuestas, con temperatura 0,2. Script y datos en el scratchpad de la sesión (`rep-gemma.ts`, `rep-gemma.tsv`).
+    - **Es el orden, no el azar:** con el mensaje de siempre, 13 de las 15 combinaciones de caso y orden dan la misma nota en las dos repeticiones, y coinciden con la tanda de las 01:12.
+    - **Gemma copia en `euskeraText` formas que lee en las reglas, y cuál copia depende de lo que tiene cerca:**
+      - `error-verbo-pasiva-calcada`: solo da *Liburua Mirenek idatzi du* cuando la regla buena va la última, con su «Error típico» justo antes de la pregunta (dos de dos). En los otros dos órdenes dice que no hay error y escribe *Liburua Mirenek idatzia da*, la forma que la propia regla da como natural «si importa el resultado» (cuatro de cuatro).
+      - `error-decl-nor` (*Mirenek etorri da*): con `decl-nork` delante, aplica la regla de NORK y da por buena la *-ek* («termina en consonante»). La regla vecina `decl-pregunta-terminacion` también trae *Mirenek* como ejemplo. Con `decl-nor` delante explica bien el error, pero deja la frase sin corregir. Solo con `decl-nor` en medio da a veces *Miren etorri da*, y a veces copia el ejemplo *Mirenek liburua erosi du* de `decl-nork`.
+      - `correcta-numero-articulo` (*bi lagunak*): con la regla buena la última, dice «hay error» y a la vez explica que la frase está bien (dos de dos).
+    - **Dos fallos de «corrige» son de la prueba, no del modelo:**
+      - En `error-decl-nori`, gemma da *Niri gustatzen zait kafea*, que es correcta pero con otro orden de palabras que *Niri kafea gustatzen zait*. Es igual en los tres órdenes.
+      - En `error-verbo-pasiva-calcada`, la regla misma presenta *idatzia da* como alternativa natural, y el caso no la acepta.
+    - **Aclarar `euskeraText` no lo arregla:** la media baja del 62 % al 58 %. Arregla la contradicción de *bi lagunak*, pero no la copia de formas, y en `error-verbo-ari-izan` deja más veces *Nik… ari naiz* a medio corregir. No se cambia el mensaje.
+    - **`reglaId`:** gemma escribe a menudo nombres que no son el id, como «NORI», «ari izan», «pasiva-calcada» o «reglaId: [verbo-pasiva-calcada]». Por eso falla tanto «cita la regla».
+  - **Dos formas aceptables más en la prueba del tutor** (aprobadas por la usuaria), en `AJUSTES` de `lib.ts`:
+    - *Niri gustatzen zait kafea* para `error-decl-nori`: el orden de las palabras no es rígido (cap. 10).
+    - *Liburua Mirenek idatzia da* para `error-verbo-pasiva-calcada`: la regla y el cap. 08 la dan si importa el resultado.
+    - `casos.json` se ha regenerado y los resultados se han vuelto a puntuar. El mensaje al modelo no cambia, así que no hace falta repetir la prueba.
+    - **Nuevas notas:**
+      - latxa-qwen-4b: 86 % (88 · 87 · 84 %); «corrige» sube del 90 al 93 %.
+      - gemma-kimu-9b: 82 % (84 · 83 · 80 %); «corrige» sube del 79 al 85 %.
+      - El resto de ejecuciones no cambia.
+    - Las dos formas siguen sin contar como «detecta» cuando el modelo dice que no hay error.
+    - Tests: `lib.test.ts` 19/19; los de la app, 123/123.
 

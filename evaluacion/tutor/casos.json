@@ -1,6 +1,6 @@
 {
   "descripcion": "Casos de la prueba comparativa del tutor. Se generan con preparar.ts a partir de base_conocimiento/reglas/; no se editan a mano.",
-  "generado": "2026-11-27",
+  "generado": "2026-12-02",
   "casos": [
     {
       "id": "error-decl-nor",
@@ -39,7 +39,11 @@
         "decl-nork",
         "decl-nori",
         "decl-noren"
-      ]
+      ],
+      "aceptables": [
+        "Niri gustatzen zait kafea."
+      ],
+      "nota": "El error es el caso de «ni». El orden de las palabras no es rígido (cap. 10, «Orden básico»): con «kafea» detrás del verbo también es una corrección buena (02-12-2026)."
     },
     {
       "id": "error-decl-nora",
@@ -305,7 +309,11 @@
         "verbo-futuro-conjetura",
         "verbo-pasiva-calcada",
         "verbo-da-du"
-      ]
+      ],
+      "aceptables": [
+        "Liburua Mirenek idatzia da."
+      ],
+      "nota": "La regla y el cap. 08 dan también, si importa el resultado, el participio con artículo e izan: también cuenta como corrección buena (02-12-2026)."
     },
     {
       "id": "correcta-izan-lugar",

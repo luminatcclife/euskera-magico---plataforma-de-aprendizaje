@@ -136,6 +136,14 @@ export const AJUSTES: Record<string, Pick<TestCase, 'aceptables' | 'detectaOpcio
     detectaOpcional: true,
     nota: 'Ninguna obra dice expresamente que «Bilbon noa» sea error (decisión 4, 23-11-2026): basta con dar la forma habitual, «Bilbora noa», sin exigir que lo marque como error.',
   },
+  'error-decl-nori': {
+    aceptables: ['Niri gustatzen zait kafea.'],
+    nota: 'El error es el caso de «ni». El orden de las palabras no es rígido (cap. 10, «Orden básico»): con «kafea» detrás del verbo también es una corrección buena (02-12-2026).',
+  },
+  'error-verbo-pasiva-calcada': {
+    aceptables: ['Liburua Mirenek idatzia da.'],
+    nota: 'La regla y el cap. 08 dan también, si importa el resultado, el participio con artículo e izan: también cuenta como corrección buena (02-12-2026).',
+  },
 };
 
 export function buildCases(files: RuleFile[]): TestCase[] {
