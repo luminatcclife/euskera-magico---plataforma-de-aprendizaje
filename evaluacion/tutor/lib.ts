@@ -11,25 +11,24 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+  EMOJI,
+  MAX_EXPLANATION,
+  buildTutorMessages,
+  citedRule,
+  containsPhrase,
+  parseReply,
+  type ChatMessage,
+  type Condition,
+  type Example,
+  type Format,
+  type Rule,
+} from '../../src/utils/tutorMessages.ts';
 
-export interface Example {
-  eu: string;
-  es: string;
-}
-
-export interface Rule {
-  id: string;
-  titulo: string;
-  nivel: string;
-  regla: string;
-  porque?: string;
-  ejemplos: Example[];
-  errorTipico?: { incorrecto: string; correcto: string; explicacion: string };
-  /** Frases correctas que no se deben corregir aunque parezcan contradecir la regla. */
-  noCorregir?: Example[];
-  /** Variantes descritas en una fuente: no son error, aunque no sean lo más habitual. */
-  variantes?: { forma: string; nota: string; fuente: string }[];
-}
+// El mensaje al modelo y la lectura de su respuesta son los de la aplicación: la prueba mide lo que usa el aula.
+export { citedRule, containsPhrase, normalize, parseReply, renderRule } from '../../src/utils/tutorMessages.ts';
+export { MAX_EXPLANATION, buildTutorMessages };
+export type { ChatMessage, Condition, Example, Format, Rule, TutorJson } from '../../src/utils/tutorMessages.ts';
 
 export interface RuleFile {
   dominio: string;
@@ -56,13 +55,6 @@ export interface TestCase {
   nota?: string;
   /** Reglas que se pasan al modelo: la buena entre dos vecinas de su dominio. */
   reglasContexto: string[];
-}
-
-export type Condition = 'con-reglas' | 'sin-reglas';
-
-export interface ChatMessage {
-  role: 'system' | 'user';
-  content: string;
 }
 
 export function loadRuleFiles(dir: string): RuleFile[] {
@@ -168,58 +160,6 @@ export function buildCases(files: RuleFile[]): TestCase[] {
   return [...fromErrors, ...curated];
 }
 
-/**
- * El id va solo en su línea «id:», sin corchetes (desde el 02-12-2026). Con «[id] título», latxa-qwen-4b
- * copiaba los corchetes y gemma-kimu-9b recortaba el prefijo o ponía el título; así citan casi siempre bien.
- */
-export function renderRule(rule: Rule): string {
-  const lines = [`id: ${rule.id}`, `Título: ${rule.titulo} (nivel ${rule.nivel})`, `Regla: ${rule.regla}`];
-  if (rule.porque) lines.push(`Por qué: ${rule.porque}`);
-  lines.push(`Ejemplos: ${rule.ejemplos.map((e) => `${e.eu} (${e.es})`).join('; ')}`);
-  if (rule.errorTipico) {
-    const { incorrecto, correcto, explicacion } = rule.errorTipico;
-    lines.push(`Error típico: «${incorrecto}» → «${correcto}». ${explicacion}`);
-  }
-  if (rule.noCorregir?.length) {
-    lines.push(`Son correctas, no las corrijas: ${rule.noCorregir.map((e) => `${e.eu} (${e.es})`).join('; ')}`);
-  }
-  if (rule.variantes?.length) {
-    lines.push(
-      `Variantes descritas, no son error (puedes decir cuál es la forma habitual): ${rule.variantes.map((v) => `${v.forma} (${v.nota})`).join('; ')}`
-    );
-  }
-  return lines.join('\n');
-}
-
-const SYSTEM_INTRO =
-  'Eres la profesora de euskera batua del curso «Euskera mágico», para adultos principiantes con perfil TDAH y altas capacidades.';
-const SYSTEM_RULES: Record<Condition, string> = {
-  'con-reglas':
-    '- Basa tu respuesta solo en las reglas de la base que te doy. Si no bastan para decidir, dilo en "correction" y no inventes reglas ni formas.',
-  'sin-reglas': '- Basa tu respuesta en la norma de Euskaltzaindia.',
-};
-const SYSTEM_STYLE = [
-  '- Si lo que escribe el estudiante es correcto, dilo y no lo cambies: hay usos que parecen raros y son correctos en batua.',
-  '- Explica en castellano, en una o dos frases cortas. Sin emojis. Sin culpa: el error es un dato de calibración.',
-  '- Responde solo con un objeto JSON, sin texto alrededor.',
-];
-
-// Con reglas, el reglaId pide copiar la línea «id:» (02-12-2026). Sin reglas no hay esa línea: queda como antes.
-const REGLA_ID: Record<Condition, { review: string; doubt: string }> = {
-  'con-reglas': {
-    review: 'el id exacto de la regla que aplicas, copiado de su línea «id:»; o null si la frase es correcta',
-    doubt: 'el id exacto de la regla que aplicas, copiado de su línea «id:»; o null',
-  },
-  'sin-reglas': {
-    review: 'id de la regla que aplicas si hay error, o null si la frase es correcta',
-    doubt: 'id de la regla que aplicas, o null',
-  },
-};
-const reviewShape = (condition: Condition) =>
-  `{"hayError": true o false, "euskeraText": "la forma correcta en euskera batua", "translation": "traducción al castellano", "correction": "explicación breve en castellano, o null si no hay error", "reglaId": "${REGLA_ID[condition].review}"}`;
-const doubtShape = (condition: Condition) =>
-  `{"hayError": null, "euskeraText": "un ejemplo corto en euskera batua", "translation": "traducción al castellano", "correction": "respuesta breve en castellano", "reglaId": "${REGLA_ID[condition].doubt}"}`;
-
 /** `order`: las reglas de contexto en otro orden (ver ruleOrders); por defecto, el de reglasContexto. */
 export function buildMessages(
   testCase: TestCase,
@@ -227,76 +167,16 @@ export function buildMessages(
   condition: Condition,
   order: string[] = testCase.reglasContexto
 ): ChatMessage[] {
-  const system = [SYSTEM_INTRO, 'Normas:', SYSTEM_RULES[condition], ...SYSTEM_STYLE].join('\n');
-  const intro =
-    testCase.tipo === 'duda'
-      ? `El estudiante pregunta: «${testCase.entrada}»`
-      : `Revisión al final de la clase. El estudiante escribió: «${testCase.entrada}»`;
   const rules =
     condition === 'con-reglas'
-      ? `\n\nREGLAS DE LA BASE:\n\n${order
-          .map((id) => {
-            const rule = rulesById.get(id);
-            if (!rule) throw new Error(`Falta la regla ${id}`);
-            return renderRule(rule);
-          })
-          .join('\n\n')}`
-      : '';
-  const shape = testCase.tipo === 'duda' ? doubtShape(condition) : reviewShape(condition);
-  const idNote = condition === 'sin-reglas' ? ' (pon null en "reglaId")' : '';
-  return [
-    { role: 'system', content: system },
-    { role: 'user', content: `${intro}${rules}\n\nDevuelve este JSON${idNote}:\n${shape}` },
-  ];
+      ? order.map((id) => {
+          const rule = rulesById.get(id);
+          if (!rule) throw new Error(`Falta la regla ${id}`);
+          return rule;
+        })
+      : [];
+  return buildTutorMessages(testCase.tipo === 'duda' ? 'duda' : 'revision', testCase.entrada, rules, condition);
 }
-
-export interface TutorJson {
-  hayError: boolean | null;
-  euskeraText: string;
-  translation?: string;
-  correction?: string | null;
-  reglaId?: string | null;
-}
-
-export type Format = 'json' | 'json-extraido' | 'invalido';
-
-/** Acepta JSON puro o JSON envuelto en texto o en un bloque ```json. */
-export function parseReply(raw: string): { json: TutorJson | null; formato: Format } {
-  const tryParse = (s: string): TutorJson | null => {
-    try {
-      const value = JSON.parse(s);
-      return value && typeof value === 'object' && typeof value.euskeraText === 'string' ? (value as TutorJson) : null;
-    } catch {
-      return null;
-    }
-  };
-  const direct = tryParse(raw.trim());
-  if (direct) return { json: direct, formato: 'json' };
-  const start = raw.indexOf('{');
-  const end = raw.lastIndexOf('}');
-  if (start !== -1 && end > start) {
-    const inner = tryParse(raw.slice(start, end + 1));
-    if (inner) return { json: inner, formato: 'json-extraido' };
-  }
-  return { json: null, formato: 'invalido' };
-}
-
-/** Minúsculas, sin puntuación y con espacios en los bordes, para comparar palabras completas. */
-export function normalize(text: string): string {
-  const clean = text
-    .normalize('NFC')
-    .toLowerCase()
-    .replace(/[.,;:!?¡¿«»"'()…“”‘’*_[\]]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return ` ${clean} `;
-}
-
-export const containsPhrase = (text: string, phrase: string) => normalize(text).includes(normalize(phrase));
-
-/** El id citado, sin la etiqueta «id:» que a veces copia gemma-kimu-9b de la cabecera de la regla. Nada más se corrige. */
-export const citedRule = (reglaId: string | null | undefined) =>
-  typeof reglaId === 'string' ? reglaId.replace(/^\s*id:\s*/i, '').trim() : reglaId;
 
 export const CHECKS = ['formato', 'detecta', 'corrige', 'noAceptaError', 'citaRegla', 'breve', 'sinEmojis'] as const;
 export type CheckName = (typeof CHECKS)[number];
@@ -313,9 +193,6 @@ export const CHECK_LABELS: Record<CheckName, string> = {
 
 /** Las que cuentan para la puntuación: el contenido. Formato, brevedad y emojis se informan aparte. */
 export const CONTENT_CHECKS: CheckName[] = ['detecta', 'corrige', 'noAceptaError', 'citaRegla'];
-
-export const MAX_EXPLANATION = 280;
-const EMOJI = /\p{Extended_Pictographic}/u;
 
 export interface Score {
   casoId: string;

@@ -8,7 +8,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BookmarkPlus, Check, Mic, MicOff, RefreshCw, Send } from 'lucide-react';
-import { ChatMessage, LearningProfileMode, MoodCheckInEntry } from '../types';
+import { ChatMessage, LearningProfileMode, MessageAdjustment, MoodCheckInEntry } from '../types';
 import {
   COMPREHENSION_QUESTIONS,
   ChoiceItem,
@@ -459,6 +459,22 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({ items, onAnswer, onProdu
 /* 4. Tarea                                                            */
 /* ================================================================== */
 
+/** Forma habitual dentro de la respuesta de la profesora. Sin rojo: es un ajuste, no una nota. */
+const AdjustmentNote: React.FC<{ adjustment: MessageAdjustment }> = ({ adjustment }) => (
+  <div className="p-3 bg-white border border-[#93C5FD] rounded-xl space-y-1">
+    <p className="text-sm text-[#66625C]">Forma habitual</p>
+    <p className="font-serif text-lg font-semibold text-[#1C1B1A] flex items-center gap-1" lang="eu">
+      {adjustment.suggested}
+      <SpeakButton text={adjustment.suggested} />
+    </p>
+    <p className="text-base text-[#1C1B1A]">{adjustment.explanationEs}</p>
+    <Disclosure summary="El porqué">
+      <p>{adjustment.whyEs}</p>
+      <p className="text-sm text-[#66625C]">{adjustment.sourceLabel}</p>
+    </Disclosure>
+  </div>
+);
+
 const TutorBubble: React.FC<{
   message: ChatMessage;
   isSaved: boolean;
@@ -468,6 +484,7 @@ const TutorBubble: React.FC<{
   return (
     <div className="flex flex-col items-start">
       <div className="max-w-[92%] p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-1.5">
+        {message.adjustment && <AdjustmentNote adjustment={message.adjustment} />}
         <div className="flex items-start justify-between gap-2">
           <p className="font-serif text-lg font-semibold text-[#1C1B1A]" lang="eu">
             {message.text}
@@ -508,7 +525,6 @@ interface TareaPhaseProps {
   draft: string;
   onDraftChange: (value: string) => void;
   onSend: () => void;
-  isLoading: boolean;
   onOpenPhrases: () => void;
   isWordSaved: (wordEu: string) => boolean;
   onSavePhrase: (eu: string, es: string) => void;
@@ -521,7 +537,6 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
   draft,
   onDraftChange,
   onSend,
-  isLoading,
   onOpenPhrases,
   isWordSaved,
   onSavePhrase,
@@ -537,7 +552,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
-  }, [messages.length, isLoading]);
+  }, [messages.length]);
 
   return (
     <div className="space-y-5">
@@ -590,12 +605,6 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
               </p>
             </div>
           )
-        )}
-        {isLoading && (
-          <p className="inline-flex items-center gap-2 text-sm text-[#66625C]">
-            <RefreshCw className="w-4 h-4 animate-spin" aria-hidden="true" />
-            La profesora está escribiendo…
-          </p>
         )}
       </div>
 
@@ -652,7 +661,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
           )}
           <button
             type="submit"
-            disabled={!draft.trim() || isLoading}
+            disabled={!draft.trim()}
             className="p-3 bg-[#C04A38] disabled:bg-[#C4BCAD] text-white rounded-xl hover:bg-[#A83827] transition-colors"
             aria-label="Enviar"
           >
@@ -782,7 +791,7 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
 }) => (
   <div className="space-y-6">
     <PhaseIntro eyebrow="Zuzenketak · Correcciones" title="Lo esencial de tu tarea">
-      Durante la tarea no te hemos interrumpido. Aquí tienes las frases con algún ajuste: intenta corregirlas tú. Si no
+      Aquí tienes las frases de la tarea con algún ajuste: intenta corregirlas tú. Si no
       sale, verás otra pista y, después, la forma correcta.
     </PhaseIntro>
 
@@ -827,6 +836,12 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
                     </p>
                   )}
                   <p className="text-[#1C1B1A]">{doubt.answerEs}</p>
+                  {doubt.rule && (
+                    <Disclosure summary="La regla" defaultOpen>
+                      <p>{doubt.rule.textEs}</p>
+                      <p className="text-[#66625C]">{doubt.rule.sourceLabel}</p>
+                    </Disclosure>
+                  )}
                 </div>
               ) : (
                 <button

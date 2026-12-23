@@ -13,7 +13,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Clock, HelpCircle, Pause, Play, X } from 'lucide-react';
 import { DayLessonPlan } from '../utils/classSchedule';
 import { ChatMessage, MoodCheckInEntry, PersonalGlossaryEntry, StudentProfile } from '../types';
-import { askEuskeraTutor } from '../services/geminiTutor';
+import { answerDoubt } from '../services/tutor';
 import { speakBasque } from '../utils/speechSynthesis';
 import { inferGlossaryTags } from '../utils/personalGlossary';
 import { readStoredJson, readStoredText, writeStoredJson, writeStoredText } from '../utils/profileStorage';
@@ -40,6 +40,7 @@ import {
   evaluateChoice,
   evaluateProduction,
   evaluateReformulation,
+  findLiveAdjustment,
   getAdjacentPhaseId,
   getPhase,
   hasSessionProgress,
@@ -125,7 +126,6 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   const [openToolId, setOpenToolId] = useState<ClassToolId | null>(null);
   const [helpLevel, setHelpLevel] = useState(0);
   const [draft, setDraft] = useState('');
-  const [isTutorLoading, setIsTutorLoading] = useState(false);
   const [askingDoubtId, setAskingDoubtId] = useState<string | null>(null);
   const [localSavedWords, setLocalSavedWords] = useState<string[]>([]);
   const activityRef = useRef<HTMLElement>(null);
@@ -259,9 +259,9 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   };
   const taskMessages = session.taskMessages.length > 0 ? session.taskMessages : [openingMessage];
 
-  const handleSendTask = async () => {
+  const handleSendTask = () => {
     const text = draft.trim();
-    if (!text || isTutorLoading) return;
+    if (!text) return;
     const studentMessage: ChatMessage = {
       id: `task-student-${Date.now()}`,
       sender: 'student',
@@ -272,35 +272,23 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     const studentTurns = history.filter((m) => m.sender === 'student').length;
     const turn = buildTaskTutorTurn(text, session.taskGoalIds, studentTurns - 1);
     const correctionPrefix = `corr-${Date.now()}`;
+    // La respuesta y el ajuste salen de la base, sin esperar al modelo, que solo contesta dudas.
+    const tutorMessage: ChatMessage = {
+      id: `task-tutor-${Date.now()}`,
+      sender: 'tutor',
+      text: turn.eu,
+      translation: turn.es,
+      adjustment: findLiveAdjustment(text, taskMessages) ?? undefined,
+      timestamp: timestamp(),
+    };
     setSession((s) => ({
       ...s,
-      taskMessages: history,
+      taskMessages: [...history, tutorMessage],
       taskGoalIds: turn.coveredGoalIds,
       corrections: collectCorrections(s.corrections, text, (i) => `${correctionPrefix}-${i}`),
     }));
     setDraft('');
-    setIsTutorLoading(true);
-    try {
-      const reply = await askEuskeraTutor(
-        text,
-        LESSON_TOPIC,
-        history.map((m) => ({ sender: m.sender, text: m.text })),
-        profile.learningProfile,
-        latestMood,
-        { mode: 'tarea', scriptedReply: { eu: turn.eu, es: turn.es } }
-      );
-      const tutorMessage: ChatMessage = {
-        id: `task-tutor-${Date.now()}`,
-        sender: 'tutor',
-        text: reply.euskeraText || turn.eu,
-        translation: reply.translation || turn.es,
-        timestamp: timestamp(),
-      };
-      setSession((s) => ({ ...s, taskMessages: [...s.taskMessages, tutorMessage] }));
-      if (turn.speakSlowly) speakBasque(tutorMessage.text, undefined, { slow: true });
-    } finally {
-      setIsTutorLoading(false);
-    }
+    if (turn.speakSlowly) speakBasque(turn.eu, undefined, { slow: true });
   };
 
   const handleInsertPhrase = (text: string) => {
@@ -326,13 +314,13 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     if (!doubt || askingDoubtId) return;
     setAskingDoubtId(id);
     try {
-      const reply = await askEuskeraTutor(doubt.text, LESSON_TOPIC, [], profile.learningProfile, latestMood, {
-        mode: 'consulta',
-      });
+      const reply = await answerDoubt(doubt.text);
       setSession((s) => ({
         ...s,
         doubts: s.doubts.map((d) =>
-          d.id === id ? { ...d, answerEu: reply.euskeraText || undefined, answerEs: reply.translation } : d
+          d.id === id
+            ? { ...d, answerEu: reply.eu || undefined, answerEs: reply.es, rule: reply.rule }
+            : d
         ),
       }));
     } finally {
@@ -417,7 +405,6 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
             draft={draft}
             onDraftChange={setDraft}
             onSend={handleSendTask}
-            isLoading={isTutorLoading}
             onOpenPhrases={() => openTool('frases')}
             isWordSaved={isWordSaved}
             onSavePhrase={(eu, es) => handleSaveWord({ wordEu: eu, translationEs: es, exampleEu: eu })}

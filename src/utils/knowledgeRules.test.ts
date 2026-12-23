@@ -305,7 +305,7 @@ test('por nivel 2 no se marca error con menos de dos obras, sin una que lo diga 
 
 test('las reglas que pueden marcar error por nivel 2 son las revisadas', () => {
   // Si esta lista cambia, el tutor pasa a corregir algo nuevo (o deja de hacerlo): revísalo antes de tocarla.
-  // decl-nork (hito) está porque EG2021 da la -k sin excepciones para los verbos con objeto (decisión del 23-12-2026).
+  // decl-nork (hito) está porque EG2021 y EGLU II dan la -k sin excepciones con objeto (decisión del 23-12-2026).
   // decl-nor no está: EG2021 avisa de que la regla no vale para todos los verbos sin objeto.
   // decl-nora no está por la decisión 4 del alcance: Bilbon noa se explica, no se marca.
   assert.deepEqual(rules.filter(puedeMarcarErrorPorNivel2).map((r) => r.id).sort(), ['decl-nork', 'verbo-ari-izan', 'verbo-ari-vs-egon']);
