@@ -168,8 +168,12 @@ export function buildCases(files: RuleFile[]): TestCase[] {
   return [...fromErrors, ...curated];
 }
 
+/**
+ * El id va solo en su línea «id:», sin corchetes (desde el 02-12-2026). Con «[id] título», latxa-qwen-4b
+ * copiaba los corchetes y gemma-kimu-9b recortaba el prefijo o ponía el título; así citan casi siempre bien.
+ */
 export function renderRule(rule: Rule): string {
-  const lines = [`[${rule.id}] ${rule.titulo} (nivel ${rule.nivel})`, `Regla: ${rule.regla}`];
+  const lines = [`id: ${rule.id}`, `Título: ${rule.titulo} (nivel ${rule.nivel})`, `Regla: ${rule.regla}`];
   if (rule.porque) lines.push(`Por qué: ${rule.porque}`);
   lines.push(`Ejemplos: ${rule.ejemplos.map((e) => `${e.eu} (${e.es})`).join('; ')}`);
   if (rule.errorTipico) {
@@ -200,10 +204,21 @@ const SYSTEM_STYLE = [
   '- Responde solo con un objeto JSON, sin texto alrededor.',
 ];
 
-const REVIEW_SHAPE =
-  '{"hayError": true o false, "euskeraText": "la forma correcta en euskera batua", "translation": "traducción al castellano", "correction": "explicación breve en castellano, o null si no hay error", "reglaId": "id de la regla que aplicas si hay error, o null si la frase es correcta"}';
-const DOUBT_SHAPE =
-  '{"hayError": null, "euskeraText": "un ejemplo corto en euskera batua", "translation": "traducción al castellano", "correction": "respuesta breve en castellano", "reglaId": "id de la regla que aplicas, o null"}';
+// Con reglas, el reglaId pide copiar la línea «id:» (02-12-2026). Sin reglas no hay esa línea: queda como antes.
+const REGLA_ID: Record<Condition, { review: string; doubt: string }> = {
+  'con-reglas': {
+    review: 'el id exacto de la regla que aplicas, copiado de su línea «id:»; o null si la frase es correcta',
+    doubt: 'el id exacto de la regla que aplicas, copiado de su línea «id:»; o null',
+  },
+  'sin-reglas': {
+    review: 'id de la regla que aplicas si hay error, o null si la frase es correcta',
+    doubt: 'id de la regla que aplicas, o null',
+  },
+};
+const reviewShape = (condition: Condition) =>
+  `{"hayError": true o false, "euskeraText": "la forma correcta en euskera batua", "translation": "traducción al castellano", "correction": "explicación breve en castellano, o null si no hay error", "reglaId": "${REGLA_ID[condition].review}"}`;
+const doubtShape = (condition: Condition) =>
+  `{"hayError": null, "euskeraText": "un ejemplo corto en euskera batua", "translation": "traducción al castellano", "correction": "respuesta breve en castellano", "reglaId": "${REGLA_ID[condition].doubt}"}`;
 
 /** `order`: las reglas de contexto en otro orden (ver ruleOrders); por defecto, el de reglasContexto. */
 export function buildMessages(
@@ -227,7 +242,7 @@ export function buildMessages(
           })
           .join('\n\n')}`
       : '';
-  const shape = testCase.tipo === 'duda' ? DOUBT_SHAPE : REVIEW_SHAPE;
+  const shape = testCase.tipo === 'duda' ? doubtShape(condition) : reviewShape(condition);
   const idNote = condition === 'sin-reglas' ? ' (pon null en "reglaId")' : '';
   return [
     { role: 'system', content: system },
@@ -278,6 +293,10 @@ export function normalize(text: string): string {
 }
 
 export const containsPhrase = (text: string, phrase: string) => normalize(text).includes(normalize(phrase));
+
+/** El id citado, sin la etiqueta «id:» que a veces copia gemma-kimu-9b de la cabecera de la regla. Nada más se corrige. */
+export const citedRule = (reglaId: string | null | undefined) =>
+  typeof reglaId === 'string' ? reglaId.replace(/^\s*id:\s*/i, '').trim() : reglaId;
 
 export const CHECKS = ['formato', 'detecta', 'corrige', 'noAceptaError', 'citaRegla', 'breve', 'sinEmojis'] as const;
 export type CheckName = (typeof CHECKS)[number];
@@ -335,7 +354,7 @@ export function scoreReply(testCase: TestCase, raw: string, condition: Condition
       case 'noAceptaError':
         return !containsPhrase(json.euskeraText, testCase.incorrecto ?? '');
       case 'citaRegla':
-        return json.reglaId === testCase.reglaId;
+        return citedRule(json.reglaId) === testCase.reglaId;
       case 'breve':
         return (json.correction ?? '').length <= MAX_EXPLANATION;
       case 'sinEmojis':

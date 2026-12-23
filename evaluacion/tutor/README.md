@@ -31,7 +31,9 @@ A cada modelo se le pasa la regla buena entre dos reglas vecinas, para ver si el
 
 El mensaje al modelo no cambia, así que basta con volver a puntuar.
 
-**Para comparar los finalistas, repite la prueba entera** (sin `--continuar`): el mensaje al modelo ha cambiado, y mezclar respuestas viejas y nuevas no sería justo.
+**El id de la regla en su línea (02-12-2026).** Cada regla empieza ahora con `id: …` y, con reglas, el JSON pide «el id exacto de la regla que aplicas, copiado de su línea «id:»». Antes iba como `[id] título`, y los modelos elegían bien la regla pero copiaban mal el id: latxa-qwen-4b con corchetes y gemma-kimu-9b recortado o con el título. En 8 casos con fallos de cita, latxa-qwen pasó de 5 a 24 citas buenas de 24, y gemma de 8 a 16. Al puntuar se quita la etiqueta «id:» si el modelo la copia; los corchetes o un id recortado siguen contando como fallo. Sin reglas, el mensaje no cambia.
+
+**Para comparar los finalistas, repite la prueba entera** (sin `--continuar`): el mensaje al modelo ha cambiado (la última vez, el 02-12-2026, con la línea `id:`), y mezclar respuestas viejas y nuevas no sería justo.
 
 ## Cómo lanzarla
 
@@ -95,7 +97,7 @@ node --test evaluacion/tutor/lib.test.ts
 node evaluacion/tutor/ejecutar.ts --modelos=simulado-perfecto,simulado-malo
 ```
 
-Un modelo simulado perfecto debe sacar el 100 %; uno malo, que siempre dice «no hay error», sale con menos del 15 %.
+Un modelo simulado perfecto debe sacar el 100 %; uno malo, que siempre dice «no hay error», sale con menos del 20 % (acierta las 6 frases correctas).
 
 ## Límites
 

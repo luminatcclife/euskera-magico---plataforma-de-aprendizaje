@@ -70,7 +70,7 @@ test('el mensaje lleva las reglas en el orden pedido', () => {
   const c = cases.find((x) => x.id === 'error-decl-nork')!;
   for (const { reglas } of ruleOrders(c)) {
     const content = buildMessages(c, rulesById, 'con-reglas', reglas)[1].content;
-    const where = reglas.map((id) => content.indexOf(`[${id}]`));
+    const where = reglas.map((id) => content.indexOf(`id: ${id}\n`));
     assert.ok(where.every((w, i) => w !== -1 && (i === 0 || w > where[i - 1])), `orden ${reglas.join(', ')}`);
   }
   // Sin orden, el de reglasContexto, como antes.
@@ -99,8 +99,21 @@ test('el mensaje lleva las reglas solo en la condición con reglas', () => {
   const c = cases[0];
   const withRules = buildMessages(c, rulesById, 'con-reglas')[1].content;
   const without = buildMessages(c, rulesById, 'sin-reglas')[1].content;
-  assert.ok(withRules.includes('REGLAS DE LA BASE') && withRules.includes(`[${c.reglaId}]`));
-  assert.ok(!without.includes('REGLAS DE LA BASE') && !without.includes(`[${c.reglaId}]`));
+  assert.ok(withRules.includes('REGLAS DE LA BASE') && withRules.includes(`id: ${c.reglaId}\n`));
+  assert.ok(!without.includes('REGLAS DE LA BASE') && !without.includes(`id: ${c.reglaId}`));
+  // Con reglas se pide copiar la línea «id:»; sin reglas no hay esa línea y la petición queda como antes.
+  assert.ok(withRules.includes('copiado de su línea «id:»') && !withRules.includes(`[${c.reglaId}]`));
+  assert.ok(!without.includes('«id:»') && without.includes('"reglaId": "id de la regla que aplicas si hay error, o null si la frase es correcta"'));
+});
+
+test('la cita vale con la etiqueta «id:» copiada, pero no con corchetes ni recortada', () => {
+  const c = cases.find((x) => x.id === 'error-decl-nork')!;
+  const reply = (reglaId: string) => JSON.stringify({ hayError: true, euskeraText: 'Mirenek liburua erosi du.', correction: 'Con -k.', reglaId });
+  assert.equal(scoreReply(c, reply('decl-nork'), 'con-reglas').checks.citaRegla, true);
+  assert.equal(scoreReply(c, reply('id: decl-nork'), 'con-reglas').checks.citaRegla, true);
+  assert.equal(scoreReply(c, reply('ID:decl-nork'), 'con-reglas').checks.citaRegla, true);
+  assert.equal(scoreReply(c, reply('[decl-nork]'), 'con-reglas').checks.citaRegla, false);
+  assert.equal(scoreReply(c, reply('nork'), 'con-reglas').checks.citaRegla, false);
 });
 
 test('se compara por palabras completas, sin mayúsculas ni puntuación', () => {

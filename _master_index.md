@@ -474,4 +474,48 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
       - El resto de ejecuciones no cambia.
     - Las dos formas siguen sin contar como «detecta» cuando el modelo dice que no hay error.
     - Tests: `lib.test.ts` 19/19; los de la app, 123/123.
+  - **Por qué gemma escribe mal el `reglaId`** (a petición de la usuaria). La app aún no usa `reglaId`; solo lo usa la prueba.
+    - **Cómo fallan, en la tanda con tres órdenes:**
+      - gemma-kimu-9b tiene 26 fallos de cita: 8 recortan el prefijo (`nora`, `gustatu`, `ari-izan`); 7 ponen otra cosa (el caso «NORI», el título «ari izan», la posición «2», «Error típico», «Euria ari du»); 6 son null porque dice que no hay error; 4 citan una regla vecina; 1 lleva adornos («reglaId: [verbo-pasiva-calcada]»).
+      - latxa-qwen-4b tiene 34 fallos: 23 son el id bueno entre corchetes (`[decl-nori]`).
+      - Es decir, casi siempre eligen bien la regla y fallan al copiar el id. En el mensaje cada regla empieza con `[id] título`, y la forma del JSON pide «id de la regla que aplicas» sin decir dónde está ni que se copie tal cual.
+    - **Prueba de dos cambios** (8 casos con fallos de cita × 3 órdenes, por modelo; scratchpad `rep-id.ts`, `rep-id-*.tsv`):
+      - B: la forma del JSON explica que el id es lo que va entre corchetes, sin ellos.
+      - C: cada regla empieza con una línea `id: …` sin corchetes, y la forma del JSON pide copiar el id de esa línea.
+
+      | Modelo | Ahora | B | C |
+      | :--- | :--- | :--- | :--- |
+      | latxa-qwen-4b, cita | 5/24 | 14/24 | **24/24** |
+      | latxa-qwen-4b, media | 80 % | 86 % | **100 %** |
+      | gemma-kimu-9b, cita | 8/24 | 11/24 | **16/24** |
+      | gemma-kimu-9b, media | 74 % | 77 % | **83 %** |
+
+      Los 8 casos se eligieron por fallar en la cita, así que «ahora» sale algo más bajo que la media real.
+    - Con C, gemma elige la regla buena en 22 de 24 respuestas, pero en 6 copia también la etiqueta (`id: verbo-gustatu`). Los otros fallos son 1 regla vecina y 1 null (dijo que no había error).
+    - Conclusión: el fallo está sobre todo en el mensaje, no en el conocimiento del modelo. C lo arregla en latxa-qwen. En gemma lo arregla si además se quita la etiqueta `id:` al leer la cita. Adoptarlo cambia el mensaje al modelo: habría que repetir la prueba de los dos finalistas.
+  - **Variante C adoptada en la prueba del tutor** (aprobada por la usuaria):
+    - `renderRule` abre cada regla con `id: …` y `Título: …`. Con reglas, la forma del JSON pide copiar el id de la línea «id:»; sin reglas, el mensaje no cambia.
+    - `citedRule` quita la etiqueta «id:» al puntuar. Los corchetes y los ids recortados siguen contando como fallo.
+    - Puntuar de nuevo los resultados viejos da las mismas notas.
+    - De paso:
+      - `puntuar.ts` ya no usa `Map.groupBy`, que rompía `npm run lint` desde el cambio de los tres órdenes;
+      - el README decía «menos del 15 %» para el simulado malo: saca el 19 % desde el 27-11.
+    - Tests: `lib.test.ts` 20/20 (1 nuevo). Los simulados sacan 100 % y 19 %.
+    - **Prueba de los dos finalistas repetida con la línea `id:`** (02-12, de 17:02 a 19:09; mismo guion). Las respuestas con corchetes quedan en git y en `~/modelos/*__con-reglas__tres-ordenes-corchetes-02-12.json`.
+      - Una respuesta de gemma (`error-pospo-gain-instrumental`, la buena 3.ª) agotó los 15 min, porque el equipo se ralentizó (0,8 tokens/s en el registro del servidor). Se repitió sola con `--continuar` (`~/modelos/repetir-fallo-gemma.sh`), que es justo porque el mensaje no había cambiado: 40 s y bien.
+
+      | Modelo | Media | Regla buena 1.ª · 2.ª · 3.ª | Igual en todos los órdenes | Cita la regla | Frases correctas respetadas | Latencia mediana |
+      | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+      | latxa-qwen-4b | **93 %** (antes 86) | 93 · 94 · 94 % | 91 % (29 de 32; antes 22) | 91 % (antes 56) | 18/18 | 20 s |
+      | gemma-kimu-9b | **88 %** (antes 82) | 88 · 88 · 89 % | 78 % (25 de 32; antes 21) | 88 % (antes 67) | 16/18 | 42 s |
+
+      - **La subida es casi toda de «cita la regla».** Detecta, corrige y no acepta el error quedan casi igual: en latxa-qwen, idénticos (93 · 93 · 91 %); en gemma, 93 · 86 · 86 % (antes 92 · 85 · 84).
+      - **Ya no se nota la posición de la regla buena:** antes los dos bajaban con la buena al final; ahora no.
+      - **Lo que cambia según el orden:**
+        - latxa-qwen: solo 3 casos. `error-decl-nork` lo acierta ahora con la buena 1.ª (100 · 0 · 0); `error-orto-a-organica-compuestos` lo falla con la buena 1.ª, y antes no; `error-verbo-ari-vs-egon` cita una vecina con la buena 1.ª.
+        - gemma: 7 casos. Siguen los que se vieron por la mañana (`error-decl-nor`, `error-num-hora-en-punto`, `error-verbo-pasiva-calcada`, `correcta-numero-articulo`), más `error-decl-nork` (como latxa-qwen), `error-verbo-ari-izan` y `duda-terminacion` (cita una vecina).
+      - **Citas que aún fallan:** latxa-qwen, 7, casi todas null porque dice que no hay error; ninguna con corchetes. gemma, 9: 4 null o sin `reglaId`, 4 una regla vecina y 1 «id: …» de una vecina.
+      - **gemma rechaza *bi lagunak* en 2 de 3 órdenes** (con la buena 2.ª y 3.ª): latxa-qwen respeta las 18 frases correctas.
+      - Conclusión: con el mensaje arreglado, latxa-qwen-4b queda 5 puntos por delante, más estable y el doble de rápida.
+      - La revisión manual de `revision_humana.csv` estaba vacía: no se pierde nada.
 

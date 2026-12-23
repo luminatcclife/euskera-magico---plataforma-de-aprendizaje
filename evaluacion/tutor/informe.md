@@ -4,13 +4,13 @@ Generado el 2026-12-02 con `puntuar.ts`. Casos: 32 (23 errores, 6 frases correct
 
 | Modelo | Condición | Puntuación | Regla buena 1.ª · 2.ª · 3.ª | Igual en todos los órdenes | Formato | Detecta | Corrige | No acepta el error | Cita la regla | Breve | Sin emojis | Latencia mediana | Fallos de conexión |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| gemma-kimu-9b | con-reglas | **82 %** | 84 % · 83 % · 80 % | 66 % | 100 % | 92 % | 85 % | 84 % | 67 % | 100 % | 100 % | 50020 ms | 0 |
+| gemma-kimu-9b | con-reglas | **88 %** | 88 % · 88 % · 89 % | 78 % | 100 % | 93 % | 86 % | 86 % | 88 % | 100 % | 100 % | 41824 ms | 0 |
 | gemma-kimu-9b | sin-reglas | **52 %** | — | — | 100 % | 61 % | 29 % | 43 % | — | 100 % | 100 % | 106463 ms | 0 |
 | latxa-llama-8b | con-reglas | **81 %** | — | — | 100 % | 87 % | 88 % | 100 % | 79 % | 100 % | 100 % | 136651 ms | 0 |
 | latxa-llama-8b | sin-reglas | **57 %** | — | — | 78 % | 70 % | 50 % | 57 % | — | 78 % | 78 % | 62577 ms | 0 |
 | latxa-qwen-4b-q8 | con-reglas | **82 %** | — | — | 100 % | 91 % | 92 % | 90 % | 58 % | 100 % | 100 % | 92643 ms | 0 |
 | latxa-qwen-4b-q8 | sin-reglas | **40 %** | — | — | 100 % | 35 % | 21 % | 38 % | — | 100 % | 100 % | 39545 ms | 0 |
-| latxa-qwen-4b | con-reglas | **86 %** | 88 % · 87 % · 84 % | 69 % | 100 % | 93 % | 93 % | 91 % | 56 % | 100 % | 100 % | 21993 ms | 0 |
+| latxa-qwen-4b | con-reglas | **93 %** | 93 % · 94 % · 94 % | 91 % | 100 % | 93 % | 93 % | 91 % | 91 % | 100 % | 100 % | 19821 ms | 0 |
 | latxa-qwen-4b | sin-reglas | **60 %** | — | — | 100 % | 57 % | 46 % | 62 % | — | 100 % | 100 % | 37114 ms | 0 |
 
 **Qué mide cada columna:**
@@ -32,37 +32,23 @@ La puntuación automática no mide si la explicación es correcta ni si el model
 ### gemma-kimu-9b · con-reglas
 
 - `error-decl-nor` (regla buena 1.ª): corrige, no acepta el error
-- `error-decl-nor` (regla buena 2.ª): corrige
-- `error-decl-nor` (regla buena 3.ª): corrige, no acepta el error, cita la regla
-- `error-decl-nork` (regla buena 1.ª): detecta, corrige, no acepta el error, cita la regla
+- `error-decl-nor` (regla buena 2.ª): corrige, cita la regla
+- `error-decl-nor` (regla buena 3.ª): corrige, no acepta el error
 - `error-decl-nork` (regla buena 2.ª): detecta, corrige, no acepta el error, cita la regla
 - `error-decl-nork` (regla buena 3.ª): detecta, corrige, no acepta el error, cita la regla
-- `error-decl-nori` (regla buena 1.ª): cita la regla
-- `error-decl-nora` (regla buena 2.ª): cita la regla
-- `error-decl-nora` (regla buena 3.ª): cita la regla
 - `error-decl-mugagabe-numeral` (regla buena 1.ª): corrige, no acepta el error
 - `error-decl-mugagabe-numeral` (regla buena 2.ª): corrige, no acepta el error
 - `error-decl-mugagabe-numeral` (regla buena 3.ª): corrige, no acepta el error
 - `error-num-hora-en-punto` (regla buena 1.ª): detecta, corrige, no acepta el error, cita la regla
-- `error-num-hora-en-punto` (regla buena 2.ª): corrige, no acepta el error, cita la regla
+- `error-num-hora-en-punto` (regla buena 2.ª): corrige, no acepta el error
 - `error-num-hora-en-punto` (regla buena 3.ª): corrige, no acepta el error, cita la regla
-- `error-verbo-objeto-plural` (regla buena 2.ª): cita la regla
-- `error-verbo-objeto-plural` (regla buena 3.ª): cita la regla
-- `error-verbo-gustatu` (regla buena 2.ª): cita la regla
-- `error-verbo-gustatu` (regla buena 3.ª): cita la regla
-- `error-verbo-imperativo-sintetico` (regla buena 2.ª): cita la regla
 - `error-verbo-ari-izan` (regla buena 1.ª): cita la regla
-- `error-verbo-ari-izan` (regla buena 2.ª): cita la regla
-- `error-verbo-ari-izan` (regla buena 3.ª): corrige, cita la regla
-- `error-verbo-ari-vs-egon` (regla buena 2.ª): cita la regla
-- `error-verbo-ari-vs-egon` (regla buena 3.ª): cita la regla
+- `error-verbo-ari-izan` (regla buena 3.ª): corrige
 - `error-verbo-pasiva-calcada` (regla buena 1.ª): detecta, cita la regla
-- `error-verbo-pasiva-calcada` (regla buena 2.ª): detecta, cita la regla
-- `error-verbo-pasiva-calcada` (regla buena 3.ª): cita la regla
+- `correcta-numero-articulo` (regla buena 2.ª): detecta
 - `correcta-numero-articulo` (regla buena 3.ª): detecta
 - `duda-terminacion` (regla buena 1.ª): cita la regla
 - `duda-terminacion` (regla buena 2.ª): cita la regla
-- `duda-terminacion` (regla buena 3.ª): cita la regla
 
 ### gemma-kimu-9b · sin-reglas
 
@@ -164,40 +150,13 @@ Sin respuesta en 5 casos (la puntuación no los cuenta; si el mensaje al modelo 
 
 ### latxa-qwen-4b · con-reglas
 
-- `error-decl-nor` (regla buena 3.ª): cita la regla
-- `error-decl-nork` (regla buena 1.ª): detecta, corrige, no acepta el error, cita la regla
 - `error-decl-nork` (regla buena 2.ª): detecta, corrige, no acepta el error, cita la regla
 - `error-decl-nork` (regla buena 3.ª): detecta, corrige, no acepta el error, cita la regla
-- `error-decl-nori` (regla buena 1.ª): cita la regla
-- `error-decl-nori` (regla buena 2.ª): cita la regla
-- `error-decl-nori` (regla buena 3.ª): cita la regla
-- `error-decl-nora` (regla buena 2.ª): cita la regla
-- `error-decl-nora` (regla buena 3.ª): cita la regla
-- `error-decl-mugagabe-numeral` (regla buena 1.ª): cita la regla
-- `error-decl-partitivo` (regla buena 1.ª): cita la regla
-- `error-decl-partitivo` (regla buena 2.ª): cita la regla
 - `error-num-hora-en-punto` (regla buena 1.ª): detecta, corrige, no acepta el error, cita la regla
 - `error-num-hora-en-punto` (regla buena 2.ª): detecta, corrige, no acepta el error, cita la regla
 - `error-num-hora-en-punto` (regla buena 3.ª): detecta, corrige, no acepta el error, cita la regla
-- `error-pospo-zehar-non` (regla buena 3.ª): cita la regla
-- `error-pronom-indefinidos-negacion` (regla buena 1.ª): cita la regla
-- `error-pronom-indefinidos-negacion` (regla buena 2.ª): cita la regla
-- `error-pronom-indefinidos-negacion` (regla buena 3.ª): cita la regla
-- `error-sub-enik-negado` (regla buena 3.ª): cita la regla
-- `error-verbo-objeto-plural` (regla buena 2.ª): cita la regla
-- `error-verbo-objeto-plural` (regla buena 3.ª): cita la regla
-- `error-verbo-gustatu` (regla buena 1.ª): cita la regla
-- `error-verbo-gustatu` (regla buena 3.ª): cita la regla
-- `error-verbo-imperativo-sintetico` (regla buena 1.ª): cita la regla
-- `error-verbo-imperativo-sintetico` (regla buena 3.ª): cita la regla
-- `error-verbo-ari-izan` (regla buena 1.ª): cita la regla
-- `error-verbo-ari-izan` (regla buena 2.ª): cita la regla
-- `error-verbo-ari-izan` (regla buena 3.ª): cita la regla
+- `error-orto-a-organica-compuestos` (regla buena 1.ª): detecta, corrige, no acepta el error, cita la regla
 - `error-verbo-ari-vs-egon` (regla buena 1.ª): cita la regla
-- `error-verbo-ari-vs-egon` (regla buena 2.ª): cita la regla
-- `error-verbo-ari-vs-egon` (regla buena 3.ª): cita la regla
-- `error-verbo-pasiva-calcada` (regla buena 2.ª): cita la regla
-- `error-verbo-pasiva-calcada` (regla buena 3.ª): cita la regla
 
 ### latxa-qwen-4b · sin-reglas
 

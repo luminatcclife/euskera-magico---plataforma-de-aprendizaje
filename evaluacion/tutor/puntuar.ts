@@ -104,7 +104,9 @@ for (const run of runs) {
   const positions = [...new Set(scored.map((s) => s.posicion).filter((p) => p !== null))].sort();
   const byPosition =
     positions.length > 1 ? positions.map((p) => pct(meanOf(scored.filter((s) => s.posicion === p)))).join(' · ') : '—';
-  const byCase = [...Map.groupBy(scored, (s) => s.score.casoId).values()].filter((group) => group.length > 1);
+  const groups = new Map<string, typeof scored>();
+  for (const s of scored) groups.set(s.score.casoId, [...(groups.get(s.score.casoId) ?? []), s]);
+  const byCase = [...groups.values()].filter((group) => group.length > 1);
   const stable = byCase.length
     ? pct(byCase.filter((group) => sameAcrossOrders(group.map((s) => s.score))).length / byCase.length)
     : '—';
