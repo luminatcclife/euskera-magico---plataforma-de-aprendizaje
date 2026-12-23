@@ -6,7 +6,7 @@ Actualizado: 22-11-2026
 
 > Base de conocimientos de euskera batua, de A1 a B2, en `base_conocimiento/`: 21 capítulos por capas, `indice.json`, 164 reglas en JSON (`reglas/`, 12 dominios; 23 verificadas, por clasificar entre norma y descripción, y 4 con «⚠ comprobar»), y un diccionario en red de 24 familias y 117 palabras con transcripción AFI y fuente (lo que la base no recoge, contrastado en [EH], Elhuyar, OEH y EBE); 5 piezas llevan «⚠ comprobar». Tienen test propio. El audio del diccionario está generado (117 archivos, voz Maider de Pocket TTS, CC BY 4.0), pero falta escucharlo.
 > La aplicación todavía no consulta las reglas. Wireframes hechos de Hoy, Aula y Deberes (escritorio; falta el móvil de Deberes); el resto de áreas, en pausa. Ver «Matriz de pantallas», «Aula virtual», «Hoy» y «Código de colores», en `especificaciones/proyecto/` (copia del Project, 23-11-2026).
-> Tutor: terminada la prueba automática de los tres modelos abiertos. Con reglas: Gemma-Kimu-9B 87 %, Latxa-Qwen3.5-4B (Q4_K_M) 84 % y Latxa-Llama-8B 82 % (cada caso vale unos 4 puntos). Faltan la revisión manual y la elección. Ojo: «Aula virtual (definición)» ya dice «modelo elegido: Latxa-Llama-3.1-8B»; hay que aclarar cuál vale.
+> Tutor: **modelo elegido, latxa-qwen-4b** (Latxa-Qwen3.5-4B, Q4_K_M), decisión 1, anotada el 23-12-2026. Con reglas saca un 93 %, frente al 88 % de gemma-kimu-9b (02-12-2026). Falta conectarlo: la aplicación sigue con Gemini. Ojo: todavía deja pasar *Miren liburua erosi du* si `decl-nork` no va la primera de las reglas, y ese es el tipo de error del hito.
 
 > Alcance v2.0, aprobado el 23-11-2026 (sustituye al v1.2): la v1 es Hoy, Aula, Deberes y la Unidad 1; el hito es que el tutor corrija *Ane ura edan du* con `decl-nork`. Decisiones abiertas, con quién y cuándo, en su §11 ([alcance v2.0](especificaciones/2026-11-22_documento_de_alcance_v2.md)).
 
@@ -27,35 +27,27 @@ Actualizado: 22-11-2026
 
 No toca: el quinto lote de reglas (aplazado hasta el hito) ni las decisiones de diseño del 13-12.
 
-**Elegir el modelo del tutor.** La prueba automática de los tres candidatos está terminada (21-11-2026). Tabla completa en [informe.md](evaluacion/tutor/informe.md).
+**Modelo del tutor: elegido, latxa-qwen-4b** (23-12-2026). Queda conectarlo (paso 4). Tabla completa en [informe.md](evaluacion/tutor/informe.md).
 
-1. **Revisión manual** en `evaluacion/tutor/revision_humana.csv`: rellenar `correcta_s_n`, `inventa_s_n` y `tono_1a3`.
+1. **Revisión manual, sin hacer:** el modelo se eligió con la prueba automática, que no mide si las explicaciones son correctas ni si inventa. Conviene revisar al menos las filas de latxa-qwen-4b en `evaluacion/tutor/revision_humana.csv`: rellenar `correcta_s_n`, `inventa_s_n` y `tono_1a3`.
    - Se puede volver a puntuar sin perder lo rellenado. Si una respuesta cambia, su revisión vieja pasa a `revision_humana_descartada.csv`.
    - Con una hoja de cálculo, guardar como «CSV UTF-8» y sin tocar la fila de cabecera.
-2. **Elegir entre los dos finalistas, gemma-kimu-9b y latxa-qwen-4b** (decisión 1, 06-12-2026). latxa-llama-8b y la Q8 quedaron descartados el 23-11-2026 (ver también `evaluacion/tutor/comparativa_2026-11-23.md`). Lo que hay que sopesar:
+2. **Hecho (23-12-2026): elegir entre los dos finalistas** (decisión 1). latxa-llama-8b y la Q8 quedaron descartados el 23-11-2026. Resultados del 02-12-2026 en el Mac nuevo, con tres órdenes de reglas:
 
-   | | Gemma-Kimu-9B | Latxa-Qwen3.5-4B (Q4) | Latxa-Llama-8B |
-   | :--- | :--- | :--- | :--- |
-   | Con reglas | **87 %** | 84 % | 82 % |
-   | Sin reglas | 53 % | 60 % | 57 % |
-   | Frases correctas aceptadas | 2 de 3 (*bi lagunak*: dice que hay error, pero no la cambia) | **3 de 3** | 0 de 3 |
-   | Errores que no corrige | 1 (*Bi liburuak*: lo explica bien, pero no cambia la frase) | 2 | 2 |
-   | Explicaciones inventadas (vistas sin revisión manual) | 2 (`hora-en-punto`; en `imperativo-sintetico` mezcla *gustatu*) | por revisar | 3 |
-   | Respuesta mediana en el Mac de 2012 | 175 s | **75 s** | 137 s |
-   | Tamaño | 5,76 GB | **2,71 GB** | 4,92 GB |
-   | Licencia | Gemma (con restricciones de uso) | **Apache-2.0** | Llama 3.1 Community |
+   | | **Latxa-Qwen3.5-4B (Q4), elegido** | Gemma-Kimu-9B |
+   | :--- | :--- | :--- |
+   | Con reglas | **93 %** | 88 % |
+   | Sin reglas (Mac viejo) | **60 %** | 52 % |
+   | Frases correctas respetadas | **18 de 18** | 16 de 18 |
+   | Casos iguales en los tres órdenes | **29 de 32** | 25 de 32 |
+   | Respuesta mediana | **20 s** | 42 s |
+   | Tamaño | **2,71 GB** | 5,76 GB |
+   | Licencia | **Apache-2.0** | Gemma (con restricciones de uso) |
 
-   - La diferencia entre 87 % y 84 % es menos de un caso: no decide por sí sola.
-   - 4 de los fallos de Gemma en «cita la regla» son la regla buena mal escrita (`nora` por `decl-nora`, `gustatu`, `imperativo-sintetico`, `2`). Es el mismo problema que los corchetes de Latxa-Qwen.
-3. **Mejorar las instrucciones y la puntuación:**
-   - quitar los corchetes del id de la regla y aceptar el id abreviado (`nora` por `decl-nora`);
-   - no exigir que cite una regla en las frases correctas;
+3. **Mejorar las instrucciones y la puntuación.** Hecho: el id de la regla en su línea, no exigir cita en las frases correctas, `noCorregir` y `variantes` en el mensaje, y *Euria ari du.* como frase correcta. Queda, si hace falta:
    - pedirle que compare la frase con el «error típico» de cada regla;
-   - añadir dos ejemplos resueltos y casos nuevos;
-   - meter *Euria ari du.* como frase correcta en la próxima ronda, y que el mensaje al modelo muestre también el campo `noCorregir` (hoy `renderRule` no lo enseña).
-
-   Después, repetir la prueba con los dos finalistas, a ser posible en el Mac nuevo, y elegir con esos resultados. Si latxa-qwen-4b queda a menos de unos 5 puntos de gemma-kimu-9b, la latencia y la licencia pesan a su favor.
-4. **Conectar el tutor a las reglas:** texto, y voz con Pocket TTS y Whisper/XLS-R.
+   - añadir dos ejemplos resueltos y casos nuevos.
+4. **Conectar el tutor a las reglas:** texto, y voz con Pocket TTS y Whisper/XLS-R. Poner primero la regla más pertinente: con `decl-nork` delante, latxa-qwen-4b corrige *Miren liburua erosi du*; con ella 2.ª o 3.ª, no.
 
 **Cuando llegue el Mac nuevo:** recompilar llama.cpp para su procesador y volver a descargar el modelo elegido (pedir permiso; comprobar su SHA-256 con la API de Hugging Face).
 
@@ -92,7 +84,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
 | 7 | Contenidos B1–C2 y exámenes propios | Enlazados los de Ikasbil; propios pendientes | cap. 18, tabla de Ikasbil |
 | 10 | Instalar dependencias para poder ejecutar `npm test` | **Hecho** (01-12-2026, Mac nuevo): Node 24 y `npm install`. `npm test`, 123/123; `node --test evaluacion/tutor/lib.test.ts`, 16/16. `npm install` crea `package-lock.json` (el proyecto traía `bun.lock`) | — |
 | 12 | Contrastes sin par mínimo en la base: *tz / tx* y *s / x*. Hacen falta pares para que el evaluador los distinga | Pendiente | `reglas/pronunciacion.json` |
-| 13 | Sustituir por modelos abiertos el texto del tutor (Gemini) y su voz (la del navegador, que sin voz vasca lee con voz castellana). Texto: Latxa-Llama-3.1-8B-Instruct, Latxa-Qwen3.5-4B o salamandra-7b-instruct-2606. Voz: Pocket TTS de itzune; Whisper y XLS-R para escuchar | Por decidir. **Latxa 8B probado** (18-11-2026): 82 % con reglas, 57 % sin reglas. Pero da por erróneas las 3 frases correctas y a veces inventa formas. Detalle en `evaluacion/tutor/informe.md`. **Latxa-Qwen 4B (Q4_K_M), candidato principal** (19-11-2026): 84 % con reglas y 60 % sin ellas, la mitad de rápido. Acepta las 3 frases correctas, pero deja pasar 2 errores y escribe el id de la regla entre corchetes. La Q8_0 no mejora: 79 % y 41 %. **Gemma-Kimu-9B terminado** (21-11-2026): 87 % con reglas y 53 % sin ellas. Es la mejor nota con reglas, pero tarda más del doble que Latxa-Qwen 4B, ocupa el doble y tiene licencia Gemma. Rechaza 1 de las 3 frases correctas. Pendiente: revisión manual y elegir. **Contradicción a resolver:** «Aula virtual (definición)» dice «Modelo elegido: Latxa-Llama-3.1-8B», que aquí da 82 % con reglas y acepta 0 de 3 frases correctas. Salamandra, descartada por ahora: no publica resultados en euskera. La conexión del tutor con las reglas espera a esta decisión. **Comparativa de la usuaria (23-11-2026,** `evaluacion/tutor/comparativa_2026-11-23.md`, puntuación conservadora): con reglas, gemma-kimu-9b 83 %, latxa-qwen-4b 79 %, latxa-llama-8b 77 % y q8 73 %. Frases correctas respetadas: 55 %, 33 %, 11 % y 33 %. Las reglas provocan sobrecorrección en todos los modelos. Fechas propuestas: revisión manual, 29-11-2026; elección, 06-12-2026, con el umbral de la prueba y el tiempo de respuesta (alcance v2, decisiones 1, 13 y 14) | [Comparativa](especificaciones/2026-11-17_modelos_abiertos_para_el_tutor.md) · [Prueba](evaluacion/tutor/README.md) |
+| 13 | Sustituir por modelos abiertos el texto del tutor (Gemini) y su voz (la del navegador, que sin voz vasca lee con voz castellana). Texto: Latxa-Llama-3.1-8B-Instruct, Latxa-Qwen3.5-4B o salamandra-7b-instruct-2606. Voz: Pocket TTS de itzune; Whisper y XLS-R para escuchar | **Texto, decidido (23-12-2026): latxa-qwen-4b** (Q4_K_M), con 93 % frente al 88 % de gemma-kimu-9b (02-12-2026). Falta conectarlo; la voz, después. Lo anterior a la elección: **Latxa 8B probado** (18-11-2026): 82 % con reglas, 57 % sin reglas. Pero da por erróneas las 3 frases correctas y a veces inventa formas. Detalle en `evaluacion/tutor/informe.md`. **Latxa-Qwen 4B (Q4_K_M), candidato principal** (19-11-2026): 84 % con reglas y 60 % sin ellas, la mitad de rápido. Acepta las 3 frases correctas, pero deja pasar 2 errores y escribe el id de la regla entre corchetes. La Q8_0 no mejora: 79 % y 41 %. **Gemma-Kimu-9B terminado** (21-11-2026): 87 % con reglas y 53 % sin ellas. Es la mejor nota con reglas, pero tarda más del doble que Latxa-Qwen 4B, ocupa el doble y tiene licencia Gemma. Rechaza 1 de las 3 frases correctas. Pendiente: revisión manual. Salamandra, descartada por ahora: no publica resultados en euskera. **Comparativa de la usuaria (23-11-2026,** `evaluacion/tutor/comparativa_2026-11-23.md`, puntuación conservadora): con reglas, gemma-kimu-9b 83 %, latxa-qwen-4b 79 %, latxa-llama-8b 77 % y q8 73 %. Frases correctas respetadas: 55 %, 33 %, 11 % y 33 %. Las reglas provocan sobrecorrección en todos los modelos. Fechas propuestas: revisión manual, 29-11-2026; elección, 06-12-2026, con el umbral de la prueba y el tiempo de respuesta (alcance v2, decisiones 1, 13 y 14) | [Comparativa](especificaciones/2026-11-17_modelos_abiertos_para_el_tutor.md) · [Prueba](evaluacion/tutor/README.md) |
 | 16 | Bibliografía y rigor de las reglas: meter la base bibliográfica de la usuaria como datos (`bibliografia.json`, unida al cap. 17), clasificar el peso de cada fuente (norma, descriptiva, didáctica), poner en cada regla citas con su ubicación («II, §15.1.1, p. 437») y un test que solo deje «verificada» una regla con cita de norma consultada directamente | **En curso.** Paso 2 hecho (23-11-2026): `base_conocimiento/bibliografia.json`, con las 33 fuentes del cap. 17 (5 nuevas: EAB1979, TestuAnt2008, Azkue1923, Etxebarne2015, ZubiriErraza2012), peso, tipo de consulta y PDF de la usuaria cuando lo hay (EGLU I–VII, la Laburra y otras). Test `src/utils/bibliography.test.ts`: claves del cap. 17 y del archivo coinciden, y las reglas solo citan claves que existen. Faltan: pasar las citas de las reglas a citas estructuradas (paso 3), el test de niveles y el campo `consultadas` (tarea 20) | [Especificación](especificaciones/2026-11-22_bibliografia_y_rigor_de_las_reglas.md) |
 | 18 | **Quinto lote de reglas**, con las capas 2–3 que faltan: subordinadas (tiempo, concesión, modo, estilo indirecto, consecutivas y correlativas); oración (negación completa, respuestas, exclamaciones, *ere / behintzat / bakarrik*); pronombres (declinación completa, intensivos, reflexivo y recíproco); sintagma, formación de palabras, adverbios y conectores | **Aplazado** hasta cumplir el hito de la v1 (alcance v2, §3.4) | `reglas/` |
 | 19 | Unidades A1 de la v1 (decisión 1b del borrador del alcance v2.0) | Propuesta hecha (22-11-2026); la decide la usuaria. Ya decidido: el tutor marca error como dice la tarea 16, y el borrador v2 está alineado. Elegida la opción A: la v1 es la Unidad 1, y la Unidad 6 va justo después. El punto 5.2 (decisión 4 del alcance) está decidido el 23-11-2026. Queda el 5.4 (reglas de A2 que piden las unidades de A1), que el alcance no recoge | [especificación](especificaciones/2026-11-22_unidades_a1_de_la_v1.md) |
@@ -119,7 +111,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
 - **Recursos externos:** se enlazan, no se copian.
 - **Norma:** euskera batua según Euskaltzaindia. Las dudas se marcan «⚠ comprobar» hasta verificarlas con la fuente.
 - **Perfil:** adultos con TDAH y altas capacidades. Baja carga cognitiva y «el porqué» a mano.
-- **Tutor:** dejará de usar Gemini (decidido el 17-11-2026). El modelo abierto que lo sustituya está por elegir. No se toca `geminiTutor.ts` hasta entonces.
+- **Tutor:** dejará de usar Gemini (decidido el 17-11-2026). Lo sustituye latxa-qwen-4b (ver «Modelo del tutor», más abajo). `geminiTutor.ts` sigue sin tocar.
 - **Aula (18-11-2026):** chat de burbujas con una sola activa; las seis fases son estructura, no navegación.
 - **Color (18-11-2026):** lo pone Biok; los roles NORK/NORI/NOR, con subrayado y etiqueta. El color nunca es la única señal.
 - **Perfil (18-11-2026):** ajustes por dimensión, sin perfiles fijos (falta aplicarlo a Ajustes de Hoy).
@@ -130,8 +122,9 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
 - **Unidades de la v1 (22-11-2026):** solo la Unidad 1, *Lehen urratsak*, con una segunda clase de saludos y números. Esa clase no sirve para el hito: el hito exige que el tutor corrija *Ane ura edan du* con `decl-nork` (alcance v2, §3.4). Justo después de la v1, la Unidad 6, *Zer ordu da?*, adelantada. La v1 sirve para comprobar la plataforma, no el curso entero.
 - **Alcance v2.0 aprobado (23-11-2026):** sustituye al v1.2 (`.aistudio/artifacts/brain/…/documento_alcance.md`), que queda como histórico. Se aprueba con sus 14 decisiones abiertas (§11): se cierran en este índice, con las fechas que propone el alcance. La cabecera del documento sigue diciendo «candidato a aprobación» porque el alcance no se toca; vale lo que dice aquí.
 - **Finalistas del tutor (23-11-2026):** gemma-kimu-9b y latxa-qwen-4b (Q4_K_M). Quedan descartados latxa-llama-8b, que solo respeta el 11 % de las frases correctas, y la Q8 de latxa-qwen-4b, que es peor que la Q4 en todo. La elección entre las dos sigue siendo la decisión 1 del alcance (06-12-2026).
+- **Modelo del tutor (decisión 1 del alcance, 23-12-2026):** latxa-qwen-4b (Latxa-Qwen3.5-4B-Instruct, Q4_K_M), elegido por la usuaria. Queda descartado gemma-kimu-9b. Se eligió con la prueba automática, sin revisión manual. Siguen abiertas las decisiones 13 (umbral de la prueba) y 14 (tiempo de respuesta), que iban con esta. El alcance no se toca: vale lo que dice aquí.
 - **Arquitectura de la v1 (decisión 2 del alcance, 23-11-2026):** Vite + React + TypeScript, datos en `localStorage` y un servidor local para el modelo. Sin sincronización móvil–escritorio en la v1. La arquitectura completa (tarea 4) se decide después de la v1.
-- **Documentos de diseño (decisión 12 del alcance, 23-11-2026):** «Decisiones 19-11» está integrado en «Aula virtual», «Hoy» y «Matriz de pantallas». Los cinco documentos del Project están en `especificaciones/proyecto/`, versionados; la copia buena es la del repositorio. En «Aula virtual» ya no figura «modelo elegido: Latxa-Llama-3.1-8B»: el modelo está por decidir.
+- **Documentos de diseño (decisión 12 del alcance, 23-11-2026):** «Decisiones 19-11» está integrado en «Aula virtual», «Hoy» y «Matriz de pantallas». Los cinco documentos del Project están en `especificaciones/proyecto/`, versionados; la copia buena es la del repositorio. En «Aula virtual» ya no figura «modelo elegido: Latxa-Llama-3.1-8B»; dice «por decidir», y desde el 23-12-2026 es latxa-qwen-4b (falta ponerlo en ese documento).
 - **Millares (decisión 11 del alcance, 23-11-2026):** con espacio (*12 500*), como recomienda la norma 203, §3.2.1.1.
 - **Reglas de los textos de la Unidad 1 (decisión 4 del alcance, 23-11-2026):** cuentan, es decir, bloquean la unidad. `decl-non`, `decl-nora` y `num-bat-detras` se verifican con dos obras (EGLB y EG2021); *Mirenen eguna* pasa a *Gaur*; *nik* queda en `decl-nork`. El tutor puede explicar *Bilbon noa*, pero no marcarlo como error. Detalle en `especificaciones/2026-11-23_decision_4_reglas_de_los_textos.md`.
 - **Se trabaja según este índice (22-11-2026):** el documento de alcance v2.0 no se toca. Las decisiones nuevas, las fechas, las cifras y los avances se anotan aquí. Si algo deja de coincidir con el alcance, se apunta aquí y se avisa a la usuaria.
@@ -525,3 +518,5 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
     - La carpeta `Latxa-3-122B-A10B/` (repositorio del modelo, solo punteros) está ahora en `.gitignore`; nunca estuvo en un commit.
     - **A partir de ahora, lo que se suba a `main` es público,** también este índice.
     - Pendiente: el `README.md` sigue siendo el genérico de AI Studio, y el repositorio no tiene licencia.
+  - **Decisión 1 tomada por la usuaria: el modelo del tutor es latxa-qwen-4b.** Al día «Estado actual», «Siguiente paso propuesto» (solo lo del modelo), la tarea 13 y «Decisiones tomadas». La tabla comparativa del 21-11 se sustituye por la del 02-12; la vieja está en git.
+    - Siguen abiertas las decisiones 13 (umbral de la prueba) y 14 (tiempo de respuesta del tutor; en este Mac la mediana es de 20 s).
