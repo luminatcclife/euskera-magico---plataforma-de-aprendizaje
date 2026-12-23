@@ -24,3 +24,6 @@ venv*/
 
 # Dependencias: el proyecto usa bun.lock
 package-lock.json
+
+# Repositorio del modelo Latxa 3 122B, clonado aparte (solo punteros, sin los pesos)
+/Latxa-3-122B-A10B/
