@@ -97,7 +97,7 @@ Hay un archivo por dominio, y cada id empieza por el prefijo de su dominio:
 | `subordinacion.json` | `sub-` |
 | `estilo.json` | `estilo-` (registros, cortesía y estilo del [capítulo 13](13_estilo_y_adecuacion.md)) |
 
-Son 164 reglas: 23 contrastadas con la norma, 4 con «⚠ comprobar» (`estilo-saludos-informales`, `orto-a-organica`, `verbo-ari-izan` y `verbo-ari-vs-egon`), 5 con `noCorregir` y 7 con `variantes`.
+Son 164 reglas: 23 contrastadas con la norma, 4 con «⚠ comprobar» (`estilo-saludos-informales`, `orto-a-organica`, `verbo-ari-izan` y `verbo-ari-vs-egon`), 5 con `noCorregir`, 7 con `variantes` y 18 con `consultadas`.
 
 Cada regla tiene estos campos:
 
@@ -116,8 +116,11 @@ Cada regla tiene estos campos:
 | `anclaVisual` | Color del código (`NORK`, `NORI`, `NOR`, `verbo`), esquema y truco para recordar (opcional) |
 | `pronunciacion` | Solo en pronunciación: grafema, fonema en AFI, con qué se confunde, pares mínimos, variantes válidas, asimilaciones y consejo articulatorio |
 | `fuentes` | Documento y sección de la base de donde sale; `norma`, si se contrastó con una norma oficial |
+| `consultadas` | Obras de consulta de Euskaltzaindia que se miraron (opcional; obligatorio si `norma` cita una). Una entrada por obra, leída directamente: `clave` (la de `bibliografia.json`), `ubicacion` (apartado y página), `dice` (resumen con nuestras palabras) y `postura` sobre el error típico: `incorrecto` (lo da expresamente por incorrecto), `sin-excepciones` (no comenta el error, pero da sin excepciones la regla que incumple), `describe` (respalda la regla, con excepciones o sin decirlo de forma categórica) o `variante` (lo describe como uso real) |
 | `estado` | `verificado` (contrastada con la norma que cita) o `pendiente-especialista` |
 | `comprobar` | «⚠ comprobar: …», lo que la base no aclara o no se ha podido contrastar (opcional). Una regla con aviso no puede estar `verificado` |
+
+**Cuándo se puede marcar error con obras de consulta** (nivel 2): con al menos dos obras en `consultadas`, una con postura `incorrecto` o `sin-excepciones` y ninguna con `variante`. Lo calcula `src/utils/ruleBacking.ts`; hoy lo cumplen `decl-nork`, `verbo-ari-izan` y `verbo-ari-vs-egon`. Si no se cumple, el tutor explica la regla, pero no marca error.
 
 Para añadir una regla: cópiala de un capítulo y no la inventes. Los ejemplos y errores deben aparecer tal cual en las fuentes citadas. Si el error solo cambia mayúsculas o signos (*¿Zer moduz?*), explícalo en `porque` y no en `errorTipico`: la prueba del tutor compara las frases sin mayúsculas ni signos y no los distinguiría. Después ejecuta el test, que comprueba ids, prerrequisitos, secciones, ejemplos, colores y fonemas (`src/utils/knowledgeRules.test.ts`; se puede lanzar sin dependencias con `node --test src/utils/knowledgeRules.test.ts`).
 

@@ -68,6 +68,10 @@
         { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" },
         { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }
       ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§1.2.2, págs. 8-13", "dice": "El sujeto de la oración intransitiva y el objeto de la transitiva van en el mismo caso, el absolutivo. No comenta el sujeto con -k y da.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§18.3.1a, §18.3.2a, §23.2.2.4a y d", "dice": "El sujeto intransitivo y el objeto van sin marca, pero avisa de que no vale para todos los verbos: algunos intransitivos llevan ergativo, con du, no con da.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -104,6 +108,10 @@
         { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
         { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" },
         { "documento": "kb-08-verbo", "seccion": "El auxiliar depende de si hay objeto" }
+      ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§1.2.2, págs. 8-12, y §8.2, págs. 191-194", "dice": "El ergativo (-k) marca siempre un sujeto (pág. 192), y según el criterio habitual la oración con *edun lo lleva (pág. 8), aunque la obra ve circular ese criterio. No comenta la oración sin -k, ni describe variación.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§18.3.1a, §23.2.2.1c, §23.2.1.3.1i", "dice": "El sujeto transitivo lleva -k y el objeto va sin marca. Lo da sin excepciones para los verbos con sujeto y objeto; las excepciones son de verbos sin objeto. No comenta la oración sin -k, ni describe variación.", "postura": "sin-excepciones" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -210,6 +218,10 @@
         },
         { "documento": "kb-15-esquemas", "seccion": "Esquema 2 · La pregunta te da la terminación" }
       ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§21.2.1, pág. 467, y §21.2.2, págs. 468-472", "dice": "La marca del inesivo es -n; sirve para lugar, tiempo y modo.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§20.1.1, §20.1.2a y g, §20.1.4.1a", "dice": "Caso básico de lugar y tiempo, con la marca -n.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -254,6 +266,10 @@
         },
         { "documento": "kb-05-declinacion", "seccion": "Detalles de forma" },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+      ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§21.3.1, pág. 473, §21.3.2, pág. 474, y pág. 425", "dice": "Verbos como joan piden adlativo. No dice de forma expresa que el inesivo (Bilbon noa) sea un error. Describe -rat y los topónimos con solo -a.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§20.2.1.1c-e, §20.3, §20.3.1.1, §20.3.2a", "dice": "El adlativo va sobre todo con verbos de movimiento. No dice de forma expresa que el inesivo (Bilbon noa) sea un error. Describe -rat y los topónimos con solo -a.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -312,6 +328,10 @@
           "norma": "[EGLB] §8.2.1, pág. 191, y §21.2.1, pág. 467; [EGLU] I §4.2.1.1, pág. 409, §4.2.3.1, págs. 429-430, §1.4.2.2.1, pág. 239, y §4.2.1.3, pág. 412"
         },
         { "documento": "kb-01-fonetica", "seccion": "Sonidos que se añaden al unir un sufijo" }
+      ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§8.2.1, pág. 191, y §21.2.1, pág. 467", "dice": "La -k toma una -e- de unión cuando la palabra acaba en consonante.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, §1.4.2.2.1, pág. 239, §4.2.1.1, pág. 409, §4.2.1.3, pág. 412, y §4.2.3.1, págs. 429-430", "dice": "Tras consonante se añade -e-, salvo con -tik y -ko en los nombres de lugar.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },

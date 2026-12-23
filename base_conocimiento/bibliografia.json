@@ -27,7 +27,7 @@
       "para": "La gramática académica más reciente. Descriptiva, no prescriptiva",
       "peso": "euskaltzaindia-consulta",
       "consulta": "directa",
-      "estado": "Comprobada. Consultada directamente en línea del 22 al 23-11-2026: §1.8, §16.2.2, §16.2.5, §18.3, §20.1, §20.2.1.1, §20.3, §23.2.1.3, §23.2.2.1 y §23.2.2.4",
+      "estado": "Comprobada. Consultada directamente en línea del 22 al 23-11 y el 23-12-2026: §1.5, §1.8, §16.2.2, §16.2.5, §18.3, §20.1, §20.2.1.1, §20.3, §23.2.1.3, §23.2.2.1 y §23.2.2.4",
       "enlace": "https://www.euskaltzaindia.eus/index.php?Itemid=1765&lang=eu&maila=1&option=com_liburuak&task=gramatika"
     },
     {
@@ -37,7 +37,7 @@
       "para": "La serie anterior, base de [EG2021]: sintagma nominal, verbo, conectores, subordinación",
       "peso": "euskaltzaindia-consulta",
       "consulta": "directa",
-      "estado": "Volumen II consultado directamente: reimpresión de 1997 (1.ª ed., 1987), PDF de Euskaltzaindia, 21 y 22-11-2026 (§8.2.2 y §15.1.1; págs. 158, 161 y 437-440). Los demás volúmenes (I, I eraskina, III, IV, V, VI, VII y el índice temático de 1988), comprobados con la portada del PDF de la usuaria el 23-11-2026; su contenido, sin consultar",
+      "estado": "Volumen II consultado directamente: reimpresión de 1997 (1.ª ed., 1987), PDF de Euskaltzaindia, 21 y 22-11-2026 (§8.2.2 y §15.1.1; págs. 158, 161 y 437-440). Volumen I consultado directamente por apartados, 29-11 y 23-12-2026 (págs. 81, 239, 342, 405, 409, 412 y 427-430). Los demás volúmenes (I eraskina, III, IV, V, VI, VII y el índice temático de 1988), comprobados con la portada del PDF de la usuaria el 23-11-2026; su contenido, sin consultar",
       "enlace": null,
       "volumenes": [
         {
@@ -45,7 +45,7 @@
           "titulo": "Euskal Gramatika. Lehen Urratsak-I",
           "anio": 1985,
           "edicionPdf": "1991, con el anexo y el índice temático",
-          "consulta": "comprobada",
+          "consulta": "directa",
           "pdf": {
             "archivo": "6844.pdf",
             "texto": "buscable"
@@ -141,7 +141,7 @@
       "para": "Gramática breve de la oración simple",
       "peso": "euskaltzaindia-consulta",
       "consulta": "directa",
-      "estado": "Consultada directamente: 2.ª ed. (2002), PDF de Euskaltzaindia, 22 y 23-11-2026 (§1.2.2, §4.2.1, §9.1.2, §9.2.1, §21.2 y §21.3). Se cita por página impresa",
+      "estado": "Consultada directamente: 2.ª ed. (2002), PDF de Euskaltzaindia, 22 y 23-11, 29-11 y 23-12-2026 (§1.2.2, §2.3, §4.1, §4.2.1, §8.2, §9.1.2, §9.2.1, §18.1, §21.2, §21.3 y §22.12). Se cita por página impresa",
       "enlace": null,
       "pdf": {
         "archivo": "67697.pdf",

@@ -89,6 +89,10 @@
         { "documento": "kb-02-ortografia", "seccion": "La -a orgánica", "norma": "[EGLU] I, págs. 426-428 (modelo de declinación de alaba); Euskal Gramatika Laburra (1993), pág. 516" },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
       ],
+      "consultadas": [
+        { "clave": "EGLU", "ubicacion": "I, págs. 427-428", "dice": "Modelo de alaba: la -a se conserva en toda la declinación. No comenta la forma sin -a.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§22.12, pág. 519", "dice": "Incluye gauza entre las palabras acabadas en -a, con eliza como modelo: la -a se conserva también en el indefinido. No comenta la forma sin -a.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -170,6 +174,9 @@
         { "eu": "oinarri", "es": "base (en el compuesto pierde la h)" }
       ],
       "fuentes": [{ "documento": "kb-02-ortografia", "seccion": "La h", "norma": "[EBE] «h letra (hatxe)»; Euskera XXIV (1979), págs. 659-695; arau 184 y 87; 202. araua, §2.1.1.1.5" }],
+      "consultadas": [
+        { "clave": "EBE", "ubicacion": "«h letra (hatxe)»", "dice": "Da criterios para la h, pero ninguna regla general.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -250,6 +257,9 @@
           "seccion": "r y rr",
           "norma": "[EBE] «r letra (ere/erre)» y «-r letraren hitz-bukaerak sortzen dituen zalantzak»; [Arauak] norma 200, siglas y nombres en mayúscula"
         }
+      ],
+      "consultadas": [
+        { "clave": "EBE", "ubicacion": "«r letra (ere/erre)» y «-r letraren hitz-bukaerak sortzen dituen zalantzak»", "dice": "A final de palabra se escribe una sola r; la fuerte se duplica ante vocal.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },

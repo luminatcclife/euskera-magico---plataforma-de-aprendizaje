@@ -6,13 +6,14 @@
  * literalmente en esas fuentes, colores del código oficial y fonemas que usa el conversor
  * src/utils/euskeraPhonetics.ts.
  *
- * Solo importa módulos de Node, así que también se puede ejecutar con `node --test` sin dependencias.
+ * Solo importa módulos de Node y ruleBacking.ts, así que también se puede ejecutar con `node --test` sin dependencias.
  * No comprueba que el contenido lingüístico sea correcto: eso requiere revisión de un especialista.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { POSTURAS, puedeMarcarErrorPorNivel2, type ObraConsultada } from './ruleBacking.ts';
 
 const KB_DIR = fileURLToPath(new URL('../../base_conocimiento/', import.meta.url));
 const PHONETICS = readFileSync(fileURLToPath(new URL('./euskeraPhonetics.ts', import.meta.url)), 'utf8');
@@ -54,6 +55,8 @@ interface Rule {
     consejo?: string;
   };
   fuentes: Source[];
+  /** Obras de consulta de Euskaltzaindia que se miraron para esta regla (ver ruleBacking.ts). */
+  consultadas?: ObraConsultada[];
   /** «⚠ comprobar: …»: lo que la base no aclara o no se ha podido contrastar con la norma. */
   comprobar?: string;
   estado: 'verificado' | 'pendiente-especialista';
@@ -251,4 +254,59 @@ test('las reglas de pronunciación usan los fonemas del conversor y tienen pares
       assert.ok(a.oral.length > 0, `${rule.id}: asimilación sin pronunciación`);
     }
   }
+});
+
+const bibliography = JSON.parse(read('bibliografia.json')) as { fuentes: { clave: string; peso: string; consulta: string }[] };
+const reference = new Map(bibliography.fuentes.filter((f) => f.peso === 'euskaltzaindia-consulta').map((f) => [f.clave, f]));
+
+test('«consultadas» cita obras de consulta de Euskaltzaindia leídas directamente, con su ubicación', () => {
+  for (const rule of rules.filter((r) => r.consultadas !== undefined)) {
+    const works = rule.consultadas!;
+    assert.ok(works.length > 0, `${rule.id}: consultadas vacío`);
+    assert.equal(new Set(works.map((w) => w.clave)).size, works.length, `${rule.id}: una entrada por obra, sin repetir`);
+    for (const w of works) {
+      assert.ok(reference.has(w.clave), `${rule.id}: ${w.clave} no es una obra de consulta de Euskaltzaindia`);
+      assert.equal(reference.get(w.clave)!.consulta, 'directa', `${rule.id}: ${w.clave} no se ha consultado directamente`);
+      assert.match(w.ubicacion, /§\s?\d|págs?\. \d|«[^»]+»/, `${rule.id}: ${w.clave} sin apartado, página ni entrada`);
+      assert.ok(w.dice?.trim(), `${rule.id}: ${w.clave} sin resumen de lo que dice`);
+      assert.ok(POSTURAS.includes(w.postura), `${rule.id}: postura desconocida «${w.postura}»`);
+      if (!rule.errorTipico) assert.equal(w.postura, 'describe', `${rule.id}: sin error típico, la postura es «describe»`);
+    }
+  }
+});
+
+test('las reglas que citan una obra de consulta llevan «consultadas»', () => {
+  for (const rule of rules) {
+    const cited = rule.fuentes.map((s) => s.norma ?? '').join(' ');
+    if ([...reference.keys()].some((key) => cited.includes(`[${key}]`))) {
+      assert.ok(rule.consultadas, `${rule.id}: cita una obra de consulta, pero no tiene «consultadas»`);
+    }
+  }
+});
+
+test('por nivel 2 no se marca error con menos de dos obras, sin una que lo diga o dé la regla sin excepciones, o si hay variación', () => {
+  const work = (clave: string, postura: ObraConsultada['postura']): ObraConsultada => ({ clave, ubicacion: '§1', dice: 'x', postura });
+  const can = (...consultadas: ObraConsultada[]) => puedeMarcarErrorPorNivel2({ errorTipico: {}, consultadas });
+  assert.equal(can(work('EGLB', 'incorrecto'), work('EG2021', 'describe')), true);
+  assert.equal(can(work('EGLB', 'describe'), work('EG2021', 'sin-excepciones')), true, 'una da la regla sin excepciones');
+  assert.equal(puedeMarcarErrorPorNivel2({ errorTipico: {} }), false, 'sin consultadas');
+  assert.equal(can(work('EG2021', 'sin-excepciones')), false, 'una sola obra, aunque dé la regla sin excepciones');
+  assert.equal(can(work('EG2021', 'sin-excepciones'), work('EGLB', 'variante')), false, 'sin excepciones en una, variación en otra');
+  assert.equal(can(work('EGLB', 'incorrecto')), false, 'una sola obra');
+  assert.equal(can(work('EGLU', 'incorrecto'), work('EGLU', 'describe')), false, 'dos volúmenes de la misma obra son una obra');
+  assert.equal(can(work('EGLB', 'describe'), work('EG2021', 'describe')), false, 'ninguna lo da por incorrecto ni da la regla sin excepciones');
+  assert.equal(can(work('EGLB', 'incorrecto'), work('EG2021', 'variante')), false, 'una describe variación');
+  assert.equal(
+    puedeMarcarErrorPorNivel2({ consultadas: [work('EGLB', 'incorrecto'), work('EG2021', 'describe')] }),
+    false,
+    'sin error típico no hay nada que marcar'
+  );
+});
+
+test('las reglas que pueden marcar error por nivel 2 son las revisadas', () => {
+  // Si esta lista cambia, el tutor pasa a corregir algo nuevo (o deja de hacerlo): revísalo antes de tocarla.
+  // decl-nork (hito) está porque EG2021 da la -k sin excepciones para los verbos con objeto (decisión del 23-12-2026).
+  // decl-nor no está: EG2021 avisa de que la regla no vale para todos los verbos sin objeto.
+  // decl-nora no está por la decisión 4 del alcance: Bilbon noa se explica, no se marca.
+  assert.deepEqual(rules.filter(puedeMarcarErrorPorNivel2).map((r) => r.id).sort(), ['decl-nork', 'verbo-ari-izan', 'verbo-ari-vs-egon']);
 });
