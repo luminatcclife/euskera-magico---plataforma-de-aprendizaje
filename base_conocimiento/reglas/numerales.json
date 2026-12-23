@@ -57,6 +57,10 @@
         },
         { "documento": "kb-07-numerales", "seccion": "Bat, bi y sus particularidades" }
       ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§4.2.1, págs. 86 y 94", "dice": "Los numerales van delante del nombre, salvo bat y, en algunos dialectos, bi.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§16.2.2a y l, §16.2.5b y c", "dice": "bat va siempre detrás. bi va delante o detrás, según el dialecto o el estilo.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {

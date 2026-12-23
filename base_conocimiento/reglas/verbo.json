@@ -59,6 +59,10 @@
         },
         { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" }
       ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§1.2.2, págs. 8-13, y §9.2.1, pág. 207", "dice": "La transitiva lleva *edun y la intransitiva, izan. Algunos verbos llevan du sin objeto, y bazkaldu y gosaldu admiten izan en el este.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§1.8b, §18.3.2a, §23.2.2.1b, §23.2.2.4a y d", "dice": "Por lo general, da con los intransitivos y du con los transitivos. Algunos intransitivos llevan du o alternan los dos.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -134,6 +138,9 @@
           "seccion": "Con objeto (NOR-NORK)",
           "norma": "[EBE] «aditz trinkoak»; Euskal Aditz Batua (1979), según Jagonet"
         }
+      ],
+      "consultadas": [
+        { "clave": "EBE", "ubicacion": "«aditz trinkoak»", "dice": "Da emaiguzu, emaidazu y esaidak entre los usos incorrectos; lo correcto es emaguzu, emadazu y esadak.", "postura": "incorrecto" }
       ],
       "estado": "verificado"
     },
@@ -228,6 +235,11 @@
         },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
       ],
+      "consultadas": [
+        { "clave": "EGLU", "ubicacion": "II, §8.2.2, pág. 161, y §15.1.1, págs. 437-440", "dice": "El sujeto de ari izan va siempre en absolutivo (pág. 438), sin marcar ninguna forma como incorrecta. Admite ari du. La misma página cita a Orixe con un sujeto con -k y ari du.", "postura": "sin-excepciones" },
+        { "clave": "EGLB", "ubicacion": "§18.1, págs. 411-412", "dice": "El sujeto de ari izan y el objeto del verbo van los dos en absolutivo. Describe ari du en el este, con el tiempo atmosférico y en Orixe y Lizardi. No comenta el sujeto con -k.", "postura": "describe" },
+        { "clave": "EBE", "ubicacion": "«ari izan ≠ egon»", "dice": "El auxiliar normal de ari izan es izan; con el tiempo atmosférico, ari du. No comenta el sujeto con -k.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -263,6 +275,10 @@
           "seccion": "Ari izan: la acción en curso",
           "norma": "[EBE] «ari izan ≠ egon»; [EGLU] VII, §7.3.1.1.h (págs. 483-484); Euskal Gramatika Laburra (1993), págs. 412-413; [EGLU] II, págs. 437-440"
         }
+      ],
+      "consultadas": [
+        { "clave": "EBE", "ubicacion": "«ari izan ≠ egon»", "dice": "Con el tiempo atmosférico, lo correcto es ari du, no egon: da Euria dago por incorrecto.", "postura": "incorrecto" },
+        { "clave": "EGLB", "ubicacion": "§18.1, págs. 412-413", "dice": "Con el tiempo atmosférico, ari du. Describe egon + -tzen, sobre todo en vizcaíno, pero con otros verbos, no con euria.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -323,6 +339,10 @@
           "seccion": "Verbos con sujeto en NORK y sin objeto",
           "norma": "[EGLB] §9.2.1 «Nor eta nor-nork», pág. 207; §1.2.2 «Perpaus iragankorrak eta perpaus iragangaitzak», págs. 10-15; §9.1.2 «Aditz elkartuak», págs. 203-204 (2.ª ed., 2002); [EG2021] §23.2.1.3.1i: Jonek bi orduan lan egin du; §23.2.2.4a y d: bazkaldu, afaldu, irakin, iraun… piden sujeto en ergativo"
         }
+      ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§1.2.2, págs. 10-15, §9.1.2, págs. 203-204, y §9.2.1, pág. 207", "dice": "Verbos como afaldu, irakin o lo egin llevan ergativo sin objeto. En el este, bazkaldu puede llevar izan.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§23.2.1.3.1i, §23.2.2.4a y d", "dice": "lan egin, bazkaldu, afaldu, irakin o iraun piden el sujeto en ergativo.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -643,6 +663,9 @@
           "norma": "[EBE] «ari izan ≠ egon» y «elurra (ari) izan»"
         },
         { "documento": "kb-08-verbo", "seccion": "Ari izan: la acción en curso" }
+      ],
+      "consultadas": [
+        { "clave": "EBE", "ubicacion": "«ari izan ≠ egon» y «elurra (ari) izan»", "dice": "Con euria, elurra o haizea, lo correcto es ari du, no egon.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },

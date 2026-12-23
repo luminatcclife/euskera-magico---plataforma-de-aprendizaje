@@ -33,6 +33,9 @@
           "norma": "[EH] «egun on» (por la mañana), «arratsalde on» (por la tarde), «gabon» (Heg.; por la noche; ik. gau on), «kaixo» (Heg. lgart.; acta del 19-12-1997: de confianza) y «agur» (sin marca de registro ni de hora)"
         }
       ],
+      "consultadas": [
+        { "clave": "EH", "ubicacion": "«egun on», «arratsalde on», «gabon», «kaixo» y «agur»", "dice": "Da la hora y el uso de cada saludo: kaixo es coloquial y gabon, del sur.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {

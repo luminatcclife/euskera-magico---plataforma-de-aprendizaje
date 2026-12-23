@@ -354,7 +354,7 @@ test('hito: «Ane ura edan du» se ajusta con decl-nork, su porqué y su fuente,
   assert.equal(adjustment?.suggested, 'Anek ura edan du');
   assert.equal(adjustment?.explanationEs, 'Si el verbo tiene objeto, el sujeto va en NORK.');
   assert.match(adjustment!.whyEs, /-k/);
-  assert.match(adjustment!.sourceLabel, /EGLB/);
+  assert.match(adjustment!.sourceLabel, /EG2021 §18\.3\.1a/);
 
   const session = {
     ...createClassSession(new Date(2026, 11, 23)),
@@ -372,12 +372,12 @@ test('en la conversación: un ajuste por mensaje, dos veces como mucho y nada si
   const shown = { id: 't', sender: 'tutor' as const, text: '', timestamp: '', adjustment: two! };
   assert.ok(findLiveAdjustment('Ni ogia jan dut', [shown]));
   assert.equal(findLiveAdjustment('Ni ogia jan dut', [shown, shown]), null);
-  // decl-nor no tiene obras anotadas: no se ajusta en vivo, solo se recoge para el final.
+  // decl-nor no cumple el criterio (ruleBacking.ts): no se ajusta en vivo, solo se recoge para el final.
   assert.equal(findLiveAdjustment('Anek etxera joan da', []), null);
 });
 
 test('las frases correctas y las variantes descritas no se ajustan', () => {
-  for (const ok of ['Etxean naiz.', 'Euria ari du.', 'Nik lan egin dut.', 'Bazkaldu dut.', 'Urak irakin du.', 'Euria egin du.', 'Umeak ura edan dute.', 'Mikel irten du.', 'Miren afaldu da.', 'Bilbon noa.']) {
+  for (const ok of ['Etxean naiz.', 'Euria ari du.', 'Nik lan egin dut.', 'Bazkaldu dut.', 'Urak irakin du.', 'Euria egin du.', 'Umeak ura edan dute.', 'Mikel irten du.', 'Miren afaldu da.', 'Bilbon noa.', 'Ni liburua irakurtzen ari naiz.', 'Ni liburua irakurtzen ari dut.', 'Ane ura edaten ari da.', 'Ane ura edaten ari du.']) {
     assert.equal(findLiveAdjustment(ok, []), null, ok);
   }
 });

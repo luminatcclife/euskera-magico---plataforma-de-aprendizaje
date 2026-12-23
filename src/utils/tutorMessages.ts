@@ -7,28 +7,11 @@
  * Sin dependencias: también se ejecuta con Node 24 directamente.
  */
 
+import type { ObraConsultada } from './ruleBacking.ts';
+
 export interface Example {
   eu: string;
   es: string;
-}
-
-/** Lo que dice una obra de consulta sobre el error típico de una regla. */
-export interface Consulted {
-  /** Clave de bibliografia.json. */
-  clave: string;
-  ubicacion: string;
-  /** AAAA-MM-DD en que se leyó. */
-  fecha: string;
-  /** Resumen con nuestras palabras. */
-  dice: string;
-  /**
-   * `incorrecto`: da expresamente por incorrecta la forma del error típico.
-   * `forma-obligatoria`: dice que la forma correcta es obligatoria, sin mostrar la otra como incorrecta.
-   * `no-se-pronuncia`: ninguna de las dos cosas.
-   */
-  veredicto: 'incorrecto' | 'forma-obligatoria' | 'no-se-pronuncia';
-  /** true si describe la forma del error típico como variante en uso. */
-  describeVariacion: boolean;
 }
 
 export interface Rule {
@@ -43,8 +26,8 @@ export interface Rule {
   noCorregir?: Example[];
   /** Variantes descritas en una fuente: no son error, aunque no sean lo más habitual. */
   variantes?: { forma: string; nota: string; fuente: string }[];
-  /** Obras miradas para decidir si el tutor puede marcar el error típico (ver gramatikaRepository.ts). */
-  consultadas?: Consulted[];
+  /** Obras miradas para decidir si el tutor puede marcar el error típico (ver ruleBacking.ts). */
+  consultadas?: ObraConsultada[];
   fuentes?: { documento: string; seccion: string; norma?: string }[];
 }
 

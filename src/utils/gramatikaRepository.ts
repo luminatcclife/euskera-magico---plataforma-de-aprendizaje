@@ -74,27 +74,12 @@ export function respaldo(rule: Rule): Backing {
 export function etiquetaRespaldo(rule: Rule): string {
   const level = respaldo(rule);
   if (level === 'sin-verificar') return 'Sin verificar';
-  const consulted = rule.consultadas?.[0];
-  if (consulted) return `${level === 'norma' ? 'Norma' : 'Descrito en'} ${consulted.clave} ${consulted.ubicacion}${level === 'norma' ? '' : ' · no es norma'}`;
-  const weight = level === 'norma' ? 'norma' : 'euskaltzaindia-consulta';
-  const key = citedKeys(rule).find((k) => fuente(k)?.peso === weight);
-  return level === 'norma' ? `Norma de Euskaltzaindia (${key})` : `Descrito en ${key} · no es norma`;
-}
-
-/**
- * ¿Puede el tutor marcar como error el error típico de esta regla? («Cuándo marca error el tutor», índice maestro)
- * - Sí, si una araua numerada lo da por incorrecto.
- * - Sí, si se han consultado al menos dos obras de Euskaltzaindia, alguna lo da por incorrecto o dice que
- *   la otra forma es obligatoria, y ninguna describe variación.
- * - Sin el campo `consultadas` no se puede comprobar: no.
- */
-export function puedeMarcarError(rule: Rule): boolean {
-  const consulted = (rule.consultadas ?? []).filter((c) =>
-    ['norma', 'euskaltzaindia-consulta'].includes(fuente(c.clave)?.peso ?? '')
-  );
-  if (!rule.errorTipico || consulted.some((c) => c.describeVariacion)) return false;
-  if (consulted.some((c) => fuente(c.clave)?.peso === 'norma' && c.veredicto === 'incorrecto')) return true;
-  return new Set(consulted.map((c) => c.clave)).size >= 2 && consulted.some((c) => c.veredicto !== 'no-se-pronuncia');
+  if (level === 'norma') return `Norma de Euskaltzaindia (${citedKeys(rule).find((key) => fuente(key)?.peso === 'norma')})`;
+  // Primero, la obra en que se apoya la corrección.
+  const works = rule.consultadas ?? [];
+  const work = works.find((w) => w.postura === 'incorrecto' || w.postura === 'sin-excepciones') ?? works[0];
+  if (work) return `Descrito en ${work.clave} ${work.ubicacion} · no es norma`;
+  return `Descrito en ${citedKeys(rule).find((key) => fuente(key)?.peso === 'euskaltzaindia-consulta')} · no es norma`;
 }
 
 const STOPWORDS = new Set(

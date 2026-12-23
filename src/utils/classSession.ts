@@ -18,7 +18,8 @@
 
 import { ChatMessage, MessageAdjustment } from '../types';
 import { analyzeSentence, ErgativeIssue, SentenceAnalysis } from './euskeraGrammar';
-import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla } from './gramatikaRepository';
+import { etiquetaRespaldo, paraAlumno, regla } from './gramatikaRepository';
+import { puedeMarcarErrorPorNivel2 } from './ruleBacking';
 import { reframeErrorNeutrally } from './neuroAdaptive';
 import { isValidDateKey, toDateKey } from './spacedReview';
 
@@ -691,14 +692,14 @@ export const MAX_LIVE_ADJUSTMENTS_PER_RULE = 2;
 
 /**
  * El ajuste que se enseña dentro de la respuesta de la profesora: uno por mensaje como máximo, y solo
- * si su regla tiene respaldo para marcar error (puedeMarcarError). La explicación es la de la base.
+ * si su regla tiene respaldo para marcar error (ruleBacking.ts). La explicación es la de la base.
  */
 export function findLiveAdjustment(message: string, previous: ChatMessage[]): MessageAdjustment | null {
   for (const sentence of splitSentences(message)) {
     const { isCorrect, issue, suggestedCorrection } = analyzeSentence(sentence);
     if (isCorrect || !issue || !suggestedCorrection) continue;
     const rule = regla(ISSUE_RULES[issue]);
-    if (!rule?.errorTipico || !puedeMarcarError(rule)) continue;
+    if (!rule?.errorTipico || !puedeMarcarErrorPorNivel2(rule)) continue;
     const shown = previous.filter((m) => m.adjustment?.ruleId === rule.id).length;
     if (shown >= MAX_LIVE_ADJUSTMENTS_PER_RULE) continue;
     return {

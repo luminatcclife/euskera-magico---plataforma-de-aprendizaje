@@ -102,6 +102,9 @@
         { "documento": "kb-10-oracion-simple", "seccion": "Bai, ez, ere", "norma": "[EGLU] III, pág. 35 (ere va siempre pegado al elemento de su izquierda); [EGLU] I, págs. 341-342" },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
       ],
+      "consultadas": [
+        { "clave": "EGLU", "ubicacion": "I, §2.2.3.3, pág. 342", "dice": "ere se coloca junto al elemento al que se refiere, detrás (Ni ere joango naiz). Solo da por incorrecto ponerlo tras el auxiliar en algunos dialectos; no comenta ere delante.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
