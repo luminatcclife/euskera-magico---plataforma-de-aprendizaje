@@ -53,6 +53,14 @@ interface Rule {
     asimilaciones?: { escrito: string; oral: string[] }[];
     consejo?: string;
   };
+  consultadas?: {
+    clave: string;
+    ubicacion: string;
+    fecha: string;
+    dice: string;
+    veredicto: string;
+    describeVariacion: boolean;
+  }[];
   fuentes: Source[];
   /** «⚠ comprobar: …»: lo que la base no aclara o no se ha podido contrastar con la norma. */
   comprobar?: string;
@@ -212,6 +220,24 @@ test('los ejemplos y errores aparecen literalmente en las fuentes citadas', () =
     ];
     for (const form of forms) {
       assert.ok(cited.includes(form), `${rule.id}: «${form}» no aparece en sus fuentes`);
+    }
+  }
+});
+
+test('las obras consultadas existen en la bibliografía, son de Euskaltzaindia y dicen dónde se miró', () => {
+  const sources = JSON.parse(read('bibliografia.json')).fuentes as { clave: string; peso: string }[];
+  const weight = new Map(sources.map((s) => [s.clave, s.peso]));
+  for (const rule of rules.filter((r) => r.consultadas)) {
+    assert.ok(rule.errorTipico, `${rule.id}: «consultadas» decide sobre el error típico, y no tiene`);
+    const keys = rule.consultadas!.map((c) => c.clave);
+    assert.equal(new Set(keys).size, keys.length, `${rule.id}: obra repetida`);
+    for (const c of rule.consultadas!) {
+      const where = `${rule.id}, ${c.clave}`;
+      assert.ok(['norma', 'euskaltzaindia-consulta'].includes(weight.get(c.clave) ?? ''), `${where}: no es obra de consulta`);
+      assert.ok(c.ubicacion && c.dice, `${where}: falta la ubicación o lo que dice`);
+      assert.match(c.fecha, /^\d{4}-\d{2}-\d{2}$/, `${where}: fecha`);
+      assert.ok(['incorrecto', 'forma-obligatoria', 'no-se-pronuncia'].includes(c.veredicto), `${where}: veredicto`);
+      assert.equal(typeof c.describeVariacion, 'boolean', `${where}: describeVariacion`);
     }
   }
 });

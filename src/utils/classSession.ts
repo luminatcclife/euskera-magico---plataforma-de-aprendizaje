@@ -8,15 +8,17 @@
  *   correcciones y cierre. Las duraciones son orientativas; no hay cuenta atrás.
  * - En la práctica controlada la corrección es inmediata y primero pide reformular: una pista,
  *   después otra más concreta y, al final, la solución.
- * - En la tarea comunicativa no se interrumpe cada error: se recoge y se revisa en la fase de
+ * - En la tarea comunicativa la corrección es ligera: un ajuste por mensaje como máximo, dentro de la
+ *   respuesta de la profesora y solo con una regla que lo respalde. Todos se recogen para la fase de
  *   correcciones, donde el alumno reformula su propia frase.
  *
  * El contenido es el de la unidad 1 (quién hace la acción: NORK con -k y NOR sin -k). Todas las
  * frases en euskera se comprueban con el analizador en classSession.test.ts.
  */
 
-import { ChatMessage } from '../types';
+import { ChatMessage, MessageAdjustment } from '../types';
 import { analyzeSentence, ErgativeIssue, SentenceAnalysis } from './euskeraGrammar';
+import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla } from './gramatikaRepository';
 import { reframeErrorNeutrally } from './neuroAdaptive';
 import { isValidDateKey, toDateKey } from './spacedReview';
 
@@ -479,7 +481,7 @@ export interface TaskGoal {
 export const TASK_INFO = {
   titleEs: 'Cuéntale a la profesora qué has hecho hoy',
   instructionsEs:
-    'Escribe frases cortas en euskera. La profesora te irá preguntando. Ahora no te corregirá: lo esencial lo verás después, en «Correcciones».',
+    'Escribe frases cortas en euskera. La profesora te irá preguntando. Si hay algún ajuste, te enseñará la forma habitual y seguiréis; lo repasas después, en «Correcciones».',
   opening: { eu: 'Kaixo! Zer egin duzu gaur?', es: '¡Hola! ¿Qué has hecho hoy?' },
   closing: { eu: 'Eskerrik asko! Zure eguna kontatu duzu.', es: '¡Muchas gracias! Has contado tu día.' },
 };
@@ -560,7 +562,7 @@ export function getNextTaskQuestion(coveredGoalIds: string[]): { eu: string; es:
 }
 
 /**
- * Respuesta del tutor local durante la tarea: responde al contenido, no corrige y lleva la
+ * Respuesta preparada durante la tarea: responde al contenido, no corrige y lleva la
  * conversación hacia los puntos que faltan. Entiende «Eta zuk?», «Errepikatu», «Poliki» y
  * «Ez dakit nola esan».
  */
@@ -675,6 +677,40 @@ export function collectCorrections(
   });
   if (added.length === 0) return list;
   return [...list, ...added].slice(-MAX_SESSION_CORRECTIONS);
+}
+
+/** Regla de la base que cubre cada ajuste que detecta el analizador. */
+const ISSUE_RULES: Record<ErgativeIssue, string> = {
+  'missing-ergative': 'decl-nork',
+  'unexpected-ergative': 'decl-nor',
+  'double-r-spelling': 'orto-r-final',
+};
+
+/** Veces que se muestra el mismo ajuste en la conversación; el resto queda para «Correcciones». */
+export const MAX_LIVE_ADJUSTMENTS_PER_RULE = 2;
+
+/**
+ * El ajuste que se enseña dentro de la respuesta de la profesora: uno por mensaje como máximo, y solo
+ * si su regla tiene respaldo para marcar error (puedeMarcarError). La explicación es la de la base.
+ */
+export function findLiveAdjustment(message: string, previous: ChatMessage[]): MessageAdjustment | null {
+  for (const sentence of splitSentences(message)) {
+    const { isCorrect, issue, suggestedCorrection } = analyzeSentence(sentence);
+    if (isCorrect || !issue || !suggestedCorrection) continue;
+    const rule = regla(ISSUE_RULES[issue]);
+    if (!rule?.errorTipico || !puedeMarcarError(rule)) continue;
+    const shown = previous.filter((m) => m.adjustment?.ruleId === rule.id).length;
+    if (shown >= MAX_LIVE_ADJUSTMENTS_PER_RULE) continue;
+    return {
+      ruleId: rule.id,
+      original: sentence,
+      suggested: suggestedCorrection,
+      explanationEs: rule.errorTipico.explicacion,
+      whyEs: paraAlumno(rule.porque ?? rule.regla),
+      sourceLabel: etiquetaRespaldo(rule),
+    };
+  }
+  return null;
 }
 
 export type AttemptOutcome = 'correcta' | 'pista' | 'solucion';
@@ -896,6 +932,8 @@ export interface ClassDoubt {
   text: string;
   answerEu?: string;
   answerEs?: string;
+  /** Regla de la base en que se apoya la respuesta, con su texto exacto. */
+  rule?: { textEs: string; sourceLabel: string };
 }
 
 export interface ClassSessionState {
@@ -957,6 +995,13 @@ function normalizeAttempt(raw: unknown): ItemAttemptState | null {
   };
 }
 
+const ADJUSTMENT_FIELDS = ['ruleId', 'original', 'suggested', 'explanationEs', 'whyEs', 'sourceLabel'] as const;
+
+function normalizeAdjustment(raw: unknown): MessageAdjustment | undefined {
+  if (!isRecord(raw) || !ADJUSTMENT_FIELDS.every((field) => isString(raw[field]))) return undefined;
+  return Object.fromEntries(ADJUSTMENT_FIELDS.map((field) => [field, raw[field]])) as unknown as MessageAdjustment;
+}
+
 function normalizeMessage(raw: unknown): ChatMessage | null {
   if (!isRecord(raw) || !isString(raw.id) || !isString(raw.text)) return null;
   if (raw.sender !== 'tutor' && raw.sender !== 'student') return null;
@@ -966,6 +1011,7 @@ function normalizeMessage(raw: unknown): ChatMessage | null {
     text: raw.text,
     translation: isString(raw.translation) ? raw.translation : undefined,
     pronunciation: isString(raw.pronunciation) ? raw.pronunciation : undefined,
+    adjustment: normalizeAdjustment(raw.adjustment),
     timestamp: isString(raw.timestamp) ? raw.timestamp : '',
   };
 }
@@ -992,6 +1038,10 @@ function normalizeDoubt(raw: unknown): ClassDoubt | null {
     text: raw.text,
     answerEu: isString(raw.answerEu) ? raw.answerEu : undefined,
     answerEs: isString(raw.answerEs) ? raw.answerEs : undefined,
+    rule:
+      isRecord(raw.rule) && isString(raw.rule.textEs) && isString(raw.rule.sourceLabel)
+        ? { textEs: raw.rule.textEs, sourceLabel: raw.rule.sourceLabel }
+        : undefined,
   };
 }
 

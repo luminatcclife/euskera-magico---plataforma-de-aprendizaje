@@ -113,6 +113,7 @@ Cada regla tiene estos campos:
 | `errorTipico` | Forma incorrecta, forma correcta y explicación (opcional) |
 | `noCorregir` | Frases correctas que el tutor nunca debe marcar como error, aunque lo parezcan (opcional). Como los ejemplos, deben aparecer tal cual en las fuentes |
 | `variantes` | Variantes descritas en una fuente: `forma`, `nota` y `fuente` (opcional). No son error, pero el tutor puede proponer la forma habitual. La forma debe aparecer tal cual en las fuentes |
+| `consultadas` | Obras de Euskaltzaindia miradas para saber si `errorTipico` se puede marcar como error (opcional): `clave`, `ubicacion`, `fecha`, `dice` (resumen propio), `veredicto` (`incorrecto`, `forma-obligatoria` o `no-se-pronuncia`) y `describeVariacion`. Sin este campo, el tutor no marca error. Lo decide `puedeMarcarError`, en `src/utils/gramatikaRepository.ts` |
 | `anclaVisual` | Color del código (`NORK`, `NORI`, `NOR`, `verbo`), esquema y truco para recordar (opcional) |
 | `pronunciacion` | Solo en pronunciación: grafema, fonema en AFI, con qué se confunde, pares mínimos, variantes válidas, asimilaciones y consejo articulatorio |
 | `fuentes` | Documento y sección de la base de donde sale; `norma`, si se contrastó con una norma oficial |

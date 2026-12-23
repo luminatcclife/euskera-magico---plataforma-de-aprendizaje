@@ -89,6 +89,32 @@
         "correcto": "Mirenek liburua erosi du.",
         "explicacion": "Si el verbo tiene objeto, el sujeto va en NORK."
       },
+      "consultadas": [
+        {
+          "clave": "EGLB",
+          "ubicacion": "§1.2.2, pág. 8",
+          "fecha": "2026-12-23",
+          "dice": "Si el auxiliar es *edun o *ezan (du, dut…), la oración es transitiva y lleva ergativo, a la vista o sobrentendido.",
+          "veredicto": "forma-obligatoria",
+          "describeVariacion": false
+        },
+        {
+          "clave": "EG2021",
+          "ubicacion": "§1.5a y §18.3.1a",
+          "fecha": "2026-12-23",
+          "dice": "El sujeto de un verbo transitivo va en ergativo, con la marca -k: Jonek Miren agurtu du.",
+          "veredicto": "forma-obligatoria",
+          "describeVariacion": false
+        },
+        {
+          "clave": "EGLU",
+          "ubicacion": "II, §6.4, págs. 121-124",
+          "fecha": "2026-12-23",
+          "dice": "Izan y *edin van sin ergativo; *edun y *ezan son los auxiliares de las oraciones que necesitan ergativo.",
+          "veredicto": "forma-obligatoria",
+          "describeVariacion": false
+        }
+      ],
       "anclaVisual": {
         "color": "NORK",
         "esquema": "Esquema 1 · Cada participante aparece dos veces",

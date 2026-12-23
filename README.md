@@ -1,20 +1,34 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Euskera mágico
 
-# Run and deploy your AI Studio app
+Plataforma para aprender euskera batua, pensada para adultos con TDAH y altas capacidades. Es un prototipo en desarrollo; el estado y los pendientes están en [_master_index.md](_master_index.md).
 
-This contains everything you need to run your app locally.
+## Arrancar en local
 
-View your app in AI Studio: https://ai.studio/apps/d9d6b643-06d0-4d40-ba73-bd0cb1375703
+Hace falta Node.js 24.
 
-## Run Locally
+```bash
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+## El tutor
 
+El tutor usa [Latxa-Qwen3.5-4B](https://huggingface.co/HiTZ/Latxa-Qwen3.5-4B) en este mismo equipo, sin enviar nada fuera. En otra terminal:
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+~/llama.cpp/build/bin/llama-server -m ~/modelos/HiTZ-Latxa-Qwen3.5-4B-Instruct-Q4_K_M.gguf --port 8081 -c 4096 -np 1 --jinja --reasoning off
+```
+
+- **Los ajustes de tus frases** los detecta la aplicación con las reglas de `base_conocimiento/`. Funcionan aunque el modelo esté apagado.
+- **Las dudas** las contesta el modelo, que tiene que citar una de las reglas que recibe. Si no lo hace o está apagado, la aplicación enseña la regla tal como está en la base. Si no hay regla comprobada, lo dice.
+
+Cómo compilar llama.cpp y descargar el modelo: [_master_index.md](_master_index.md), «Cuando llegue el Mac nuevo».
+
+## Comprobar
+
+```bash
+npm test
+npm run lint
+npm run build
+node --test evaluacion/tutor/lib.test.ts
+```

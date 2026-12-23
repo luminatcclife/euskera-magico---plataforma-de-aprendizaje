@@ -37,6 +37,16 @@ export interface ClassNote {
   content: string;
 }
 
+/** Ajuste que la profesora enseña dentro de su respuesta, con la regla de la base que lo respalda. */
+export interface MessageAdjustment {
+  ruleId: string;
+  original: string;
+  suggested: string;
+  explanationEs: string;
+  whyEs: string;
+  sourceLabel: string;
+}
+
 export interface ChatMessage {
   id: string;
   sender: 'tutor' | 'student';
@@ -47,6 +57,7 @@ export interface ChatMessage {
   calibrationNote?: string; // Reencuadre neutro del error (cero culpa)
   selfInstructionTip?: string; // Pista de lenguaje interno / autoinstrucción
   suggestedPhrases?: string[];
+  adjustment?: MessageAdjustment;
   timestamp: string;
 }
 
