@@ -3,7 +3,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type ActiveTab = 'dashboard' | 'clase' | 'cuaderno' | 'gramatica' | 'tareas' | 'juegos';
+export type ActiveTab =
+  | 'dashboard'
+  | 'clase'
+  | 'cuaderno'
+  | 'gramatica'
+  | 'tareas'
+  | 'juegos'
+  | 'fonetica'
+  | 'trucos'
+  | 'progreso'
+  | 'ajustes';
 
 export type LearningProfileMode = 'estandar' | 'tdah_ejecutivo' | 'tdah_altas_capacidades';
 
@@ -117,15 +127,5 @@ export interface LessonMilestone {
     bgHex: string;
     accentHex: string;
   };
-}
-
-export interface StudyReminderStatus {
-  shouldShow: boolean;
-  elapsedHours: number;
-  elapsedLabelEs: string;
-  pendingDayIndex: number;
-  pendingDayNameEs: string;
-  pendingTopic: string;
-  encouragementEs: string;
 }
 

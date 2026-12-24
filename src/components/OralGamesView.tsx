@@ -5,6 +5,7 @@
 
 import React, { useRef, useState } from 'react';
 import { numberToEuskera } from '../utils/euskeraGrammar';
+import { PracticeGame } from '../utils/today';
 import { speakBasque, isSpeechSupported } from '../utils/speechSynthesis';
 import { 
   Gamepad2, 
@@ -18,12 +19,14 @@ import {
 } from 'lucide-react';
 
 interface OralGamesViewProps {
+  /** Juego con el que se abre. */
+  initialGame?: PracticeGame;
   /** Primer intento de cada ronda: cuenta como evidencia para los objetivos. */
   onGameAnswer?: (gameKey: string, isCorrect: boolean) => void;
 }
 
-export const OralGamesView: React.FC<OralGamesViewProps> = ({ onGameAnswer }) => {
-  const [activeGame, setActiveGame] = useState<'vigesimal' | 'ergatibo' | 'sibilantes'>('vigesimal');
+export const OralGamesView: React.FC<OralGamesViewProps> = ({ initialGame = 'vigesimal', onGameAnswer }) => {
+  const [activeGame, setActiveGame] = useState<PracticeGame>(initialGame);
   // Rondas ya registradas: solo cuenta el primer intento de cada una
   const [vigesimalRound, setVigesimalRound] = useState(0);
   const [ergRound, setErgRound] = useState(0);

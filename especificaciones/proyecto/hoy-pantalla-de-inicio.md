@@ -1,10 +1,10 @@
 # Hoy · pantalla de inicio de Euskera mágico
 
-**Fecha:** 18-11-2026 · **Estado:** definido y con wireframes hechos (móvil y escritorio, en el lienzo «Hoy · wireframes»). Pendientes de revisar por Sol.
+**Fecha:** 18-11-2026 · **Estado:** wireframes validados por Sol el 24-12-2026 ([lienzo](https://claude.ai/artifact/HH12ahCyH4svcYwM2w4aQB), página «24-12 · Hoy corregido») y pantalla programada (`src/components/TodayView.tsx`; la lógica, en `src/utils/today.ts`).
 **Sustituye a:** «Mis clases» (el panel actual). Se parte de cero; la app actual solo sirve de referencia.
 **Decisiones de Sol (18-11-2026):** ritmo libre con sugerencia · «Tengo poco tiempo» como control opcional · progreso en una vista aparte · objetivos «Puedo…» como único indicador de avance · **la mascota aparece en Hoy** (más adelante tendrá otras funciones).
 
-> **Integrado el 23-11-2026** con «Decisiones 19-11»: Hoy es el recibidor, con barra de áreas; «Empezar clase» con tutor a elegir; tarjeta de Deberes; «Esta semana» como conteo que suma; «visibilidad sin castigo» en lugar de «sin culpa». Los móviles 2, 3 y 4 del lienzo son del diseño anterior y se rehacen. Las decisiones posteriores viven en `_master_index.md`.
+> **Integrado el 23-11-2026** con «Decisiones 19-11»: Hoy es el recibidor, con barra de áreas; «Empezar clase» con tutor a elegir; tarjeta de Deberes; «Esta semana» como conteo que suma; «visibilidad sin castigo» en lugar de «sin culpa». Los móviles 2, 3 y 4 se rehicieron el 19-11 y se corrigieron el 24-12. Las decisiones posteriores viven en `_master_index.md`.
 
 ## 1. Para qué sirve
 
@@ -49,9 +49,9 @@ Según el sistema «Euskera mágico — Plataforma»:
 - **Máximo una por pantalla** y nunca encima de la tarjeta principal ni de sus botones.
 - **No se pone triste ni decepcionada** ante nada; en Hoy no hay errores que marcar.
 - **No explica reglas:** eso lo hace la profesora (el tutor), en el Aula. La mascota anima.
-- **Pendiente:** qué «dice» la mascota en Hoy, si algo (un saludo breve, o nada). Por ahora, sin burbuja de texto, para no sumar lectura.
+- **No habla en Hoy** (24-12-2026): sin burbuja de texto, para no sumar lectura.
 - **Más adelante** tendrá otras funciones (por decidir al definir cada área).
-- Hasta que existan las poses de uso (saluda, piensa, celebra, descansa), el wireframe usa un hueco con borde discontinuo.
+- Hasta que existan las poses de uso (saluda, piensa, celebra, descansa), Hoy usa la imagen base del sistema de diseño.
 
 ### Boceto
 
@@ -100,18 +100,18 @@ Se evalúa en este orden y se muestra **solo la primera** que se cumpla:
 
 Un enlace bajo la tarjeta. Al tocarlo, la tarjeta ofrece tres opciones y propone el camino.
 
-**Duraciones: 3, 5 o 10 min**, como dicen la Matriz (19-11) y el alcance v2. **El camino de cada una está por redefinir.** La propuesta del 18-11, con otras duraciones, queda como referencia:
+**Duraciones y caminos** (validados el 24-12-2026):
 
-| Tiempo (propuesta del 18-11) | Camino |
-| :--- | :--- |
-| 5 min | Repaso de hoy. Si no hay repaso pendiente, una práctica corta |
-| 15 min | Repaso breve + una práctica corta |
-| 45 min | Clase completa (o retomar la que esté a medias) |
+| Tiempo | Camino | Si no hay |
+| :--- | :--- | :--- |
+| 3 min | Repaso de hoy, o una parte si lleva más | Práctica corta: los números |
+| 5 min | Los deberes pendientes (la tarea entera, hasta que estén divididos en pasos) | Práctica corta: ¿con -k o sin -k? |
+| 10 min | Una parte de la clase | — |
 
 - La elección **vale solo para esa visita**; no se recuerda ni se convierte en ajuste.
 - Si el alumno no toca el enlace, la pantalla funciona igual.
 - Las «prácticas cortas» usan lo que exista en cada momento en el Patio de juegos, sin depender de cómo se rediseñe.
-- **Pendiente:** si el enlace aparece también en «Todo al día» (hoy el wireframe no lo muestra, porque no hay nada que acortar).
+- El enlace solo aparece cuando la tarjeta propone una clase; en «Todo al día» no hay nada que acortar (24-12-2026).
 
 ## 6. Lista secundaria
 
@@ -205,13 +205,22 @@ Hoy pasa si:
 | Unidad terminada | Tarjeta de cierre con la siguiente unidad o un repaso general |
 | Sin conexión | Funciona con lo que esté guardado; el tutor avisa cuando lo necesite |
 
-## 14. Pendiente
+## 14. Cómo está programada (24-12-2026)
 
-- **Revisar los wireframes** (móvil 1–4 y escritorio) y ajustar. **Rehacer los móviles 2, 3 y 4**, que son del diseño anterior (decisión 7 del alcance v2, 13-12-2026).
-- **Los caminos de «Tengo poco tiempo» con 3, 5 y 10 min** (§5).
-- **Qué hace o dice la mascota en Hoy** (§3).
-- **Si «Tengo poco tiempo» aparece en «Todo al día»** (§5).
-- Redacción final de los textos de las tarjetas.
-- Cómo se estiman los minutos de «quedan unos X min» (según el ritmo del alumno o fijo).
+Lo que la app todavía no permite cumplir del todo, y qué hace mientras tanto:
+
+- **Una sola clase escrita.** Desde la segunda vez, la tarjeta dice «Repetir la clase», no «Siguiente clase».
+- **Día con clase:** cuenta el día en que se contesta o escribe algo en el Aula, aunque la clase quede a medias. El registro empieza ahora: las clases anteriores no tenían fecha exacta y no se inventan.
+- **Tutor a elegir:** la elección se guarda y se ve en el Aula, pero Basajaun y Markel aún dan la misma clase.
+- **Deberes sin fecha de entrega:** la fila dice cuántos hay, no «de hoy» ni «era del…».
+- **Barra de áreas:** Vocabulario abre el Cuaderno, donde está el glosario; Reglas, las herramientas de gramática. Fonética y Trucos dicen que no están hechas y llevan a la práctica oral y a las reglas.
+- **Ajustes:** nombre, perfil de aprendizaje, gráfico semanal y medallas. Los avisos de tiempo y el sonido no están, porque la app no tiene nada que activar con ellos.
+- **Minutos restantes:** suma fija de las partes que quedan, no según el ritmo del alumno.
+- **Pantallas muy bajas** (unos 600 px de alto o menos): la fila de la semana puede quedar por debajo; el botón principal se ve siempre.
+
+## 15. Pendiente
+
+- Minutos estimados según el ritmo del alumno.
 - Perfil de aprendizaje en Ajustes (decisión 9 de la Matriz y 6 del alcance v2, 13-12-2026).
-- Poses de la mascota para Hoy (hasta entonces, hueco en el wireframe).
+- Poses de la mascota para Hoy.
+- Pantallas propias de Vocabulario, Fonética, Reglas y Trucos.

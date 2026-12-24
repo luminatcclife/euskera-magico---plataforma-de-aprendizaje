@@ -13,7 +13,10 @@ import {
   WeeklyLessonRecord,
 } from './types';
 import { Header } from './components/Header';
-import { DashboardView } from './components/DashboardView';
+import { TodayView } from './components/TodayView';
+import { ProgressView } from './components/ProgressView';
+import { SettingsView } from './components/SettingsView';
+import { PendingAreaView } from './components/PendingAreaView';
 import { ClassroomView } from './components/ClassroomView';
 import { NotebookView } from './components/NotebookView';
 import { GrammarToolsView } from './components/GrammarToolsView';
@@ -22,7 +25,7 @@ import { OralGamesView } from './components/OralGamesView';
 import { PrintableSheetModal } from './components/PrintableSheetModal';
 import { TaskModal } from './components/TaskModal';
 import { SpacedReviewModal } from './components/SpacedReviewModal';
-import { WEEKLY_SCHEDULE, INITIAL_HOMEWORK_LIST, HomeworkTask, DayLessonPlan } from './utils/classSchedule';
+import { WEEKLY_SCHEDULE, INITIAL_HOMEWORK_LIST, HomeworkTask } from './utils/classSchedule';
 import {
   getRecentWeeks,
   getTotalLessons,
@@ -39,7 +42,6 @@ import {
   addVoiceNoteToGlossaryEntries,
   removeVoiceNoteFromGlossaryEntries,
 } from './utils/voiceNotes';
-import { LAST_SESSION_STORAGE_KEY, evaluateStudyInactivity } from './utils/studyReminder';
 import {
   DEFAULT_STUDENT_PROFILE,
   HOMEWORK_TASKS_STORAGE_KEY,
@@ -47,9 +49,7 @@ import {
   normalizeHomeworkTasks,
   normalizeStudentProfile,
   readStoredJson,
-  readStoredText,
   writeStoredJson,
-  writeStoredText,
 } from './utils/profileStorage';
 import {
   REVIEW_SCHEDULE_STORAGE_KEY,
@@ -92,6 +92,25 @@ import {
   objectiveIdsForTask,
 } from './utils/courseObjectives';
 
+import { CLASS_SESSION_STORAGE_KEY, normalizeClassSession } from './utils/classSession';
+import {
+  CLASS_DAYS_STORAGE_KEY,
+  ClassDays,
+  PracticeGame,
+  REWARDS_STORAGE_KEY,
+  TUTORS,
+  TUTOR_STORAGE_KEY,
+  TodayAction,
+  TutorId,
+  VisibleRewards,
+  normalizeClassDays,
+  normalizeTutorId,
+  normalizeVisibleRewards,
+  planToday,
+  recordClassDay,
+  summarizeClassWeek,
+} from './utils/today';
+
 const WEEKLY_LESSONS_STORAGE_KEY = 'euskera_weekly_lessons';
 
 export default function App() {
@@ -132,7 +151,8 @@ export default function App() {
   });
   const latestMood = moodHistory.length > 0 ? moodHistory[moodHistory.length - 1] : null;
 
-  const [currentPlan, setCurrentPlan] = useState<DayLessonPlan>(() => {
+  // Solo decide en qué cuaderno se guardan los apuntes de la clase.
+  const [currentPlan] = useState(() => {
     const dayOfWeek = new Date().getDay() || 1;
     return WEEKLY_SCHEDULE[dayOfWeek] || WEEKLY_SCHEDULE[1];
   });
@@ -198,24 +218,40 @@ export default function App() {
     setObjectiveEvidence(prev => appendEvidence(prev, createEvidence(objectiveIds, result, source, new Date())));
   };
 
-  // Sin sesiones registradas no hay inactividad que avisar: el recordatorio parte de la actividad real.
-  const [lastSessionAt, setLastSessionAt] = useState<string | null>(() =>
-    readStoredText(LAST_SESSION_STORAGE_KEY)
+  // «Hoy»: días con clase, tutor elegido y recompensas que se quieren ver.
+  const [classDays, setClassDays] = useState<ClassDays>(() =>
+    normalizeClassDays(readStoredJson(CLASS_DAYS_STORAGE_KEY))
   );
-  const [isStudyReminderDismissed, setIsStudyReminderDismissed] = useState<boolean>(false);
+  useEffect(() => {
+    writeStoredJson(CLASS_DAYS_STORAGE_KEY, classDays);
+  }, [classDays]);
+  const [tutorId, setTutorId] = useState<TutorId>(() => normalizeTutorId(readStoredJson(TUTOR_STORAGE_KEY)));
+  useEffect(() => {
+    writeStoredJson(TUTOR_STORAGE_KEY, tutorId);
+  }, [tutorId]);
+  const tutor = TUTORS.find(t => t.id === tutorId) ?? TUTORS[0];
+  const [rewards, setRewards] = useState<VisibleRewards>(() =>
+    normalizeVisibleRewards(readStoredJson(REWARDS_STORAGE_KEY))
+  );
+  useEffect(() => {
+    writeStoredJson(REWARDS_STORAGE_KEY, rewards);
+  }, [rewards]);
+  const [practiceGame, setPracticeGame] = useState<PracticeGame>('vigesimal');
 
-  const recordSessionActivity = () => {
-    const nowIso = new Date().toISOString();
-    setLastSessionAt(nowIso);
-    setIsStudyReminderDismissed(false);
-    writeStoredText(LAST_SESSION_STORAGE_KEY, nowIso);
-  };
-
-  const studyReminderStatus = evaluateStudyInactivity({
-    lastSessionAtIso: lastSessionAt,
+  const todayPlan = planToday({
+    today: new Date(),
+    // El Aula guarda la clase a cada paso, así que basta con leerla al pintar Hoy.
+    session: activeTab === 'dashboard' ? normalizeClassSession(readStoredJson(CLASS_SESSION_STORAGE_KEY)) : null,
+    classDays,
     completedLessons: profile.completedLessons,
-    isDismissed: isStudyReminderDismissed,
+    tasks,
+    review: reviewSummary,
+    achievedObjectives: unitProgress.achievedCount,
+    totalObjectives: unitProgress.objectives.length,
+    hasOtherActivity:
+      personalGlossary.length > 0 || objectiveEvidence.length > 0 || tasks.some(t => t.status === 'entregada'),
   });
+  const isFirstUse = activeTab === 'dashboard' && todayPlan.card.kind === 'primer-uso';
 
   const prepareClassSession = () => {
     if (shouldResetSprintsRef.current) {
@@ -231,12 +267,22 @@ export default function App() {
     setActiveTab(tab);
   };
 
-  // Navegar a la clase interactiva con el plan seleccionado
-  const handleOpenClass = (plan: DayLessonPlan) => {
-    recordSessionActivity();
-    prepareClassSession();
-    setCurrentPlan(plan);
-    setActiveTab('clase');
+  const handleTodayAction = (action: TodayAction) => {
+    switch (action.type) {
+      case 'clase':
+        handleSelectTab('clase');
+        break;
+      case 'repaso':
+        handleStartReview();
+        break;
+      case 'tarea':
+        setActiveTaskModal(tasks.find(t => t.id === action.taskId) ?? null);
+        break;
+      case 'practica':
+        setPracticeGame(action.game);
+        handleSelectTab('juegos');
+        break;
+    }
   };
 
   const startReviewSession = (filter?: (card: ReviewCard) => boolean) => {
@@ -251,7 +297,6 @@ export default function App() {
   const handleStartReview = () => startReviewSession();
 
   const handleReviewAnswer = (card: ReviewCard, outcome: ReviewOutcome) => {
-    recordSessionActivity();
     setReviewSchedule(prev => applyReviewOutcome(prev, card, outcome, new Date()));
     // «Casi» cuenta como práctica, no como acierto ni como ajuste
     const result: EvidenceResult = outcome === 'correcta' ? 'correcta' : outcome === 'casi' ? 'practicada' : 'incorrecta';
@@ -267,7 +312,6 @@ export default function App() {
   };
 
   const handleGameAnswer = (gameKey: string, isCorrect: boolean) => {
-    recordSessionActivity();
     recordObjectiveEvidence(objectiveIdsForGame(gameKey), isCorrect ? 'correcta' : 'incorrecta', 'juego');
   };
 
@@ -287,16 +331,15 @@ export default function App() {
     if (!action) return;
     if (action.target === 'repaso') {
       startReviewSession(card => objectiveIdsForReviewCard(card, personalGlossary).includes(objectiveId));
-    } else if (action.target === 'clase') {
-      handleOpenClass(currentPlan);
     } else {
+      if (action.target === 'juegos') setPracticeGame('vigesimal');
       handleSelectTab(action.target);
     }
   };
 
   const handleFinishClass = (moodEntry?: MoodCheckInEntry | null) => {
-    recordSessionActivity();
     shouldResetSprintsRef.current = true;
+    setClassDays(prev => recordClassDay(prev, new Date(), true));
     // Las estructuras y expresiones de la unidad entran en el repaso y vuelven al día siguiente.
     setReviewSchedule(prev => introduceUnitReviewCards(prev, new Date()));
     setProfile(prev => ({ ...prev, completedLessons: prev.completedLessons + 1 }));
@@ -416,41 +459,72 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF9F4] text-[#1C1B1A] flex flex-col font-sans selection:bg-[#E4DFD5]">
+    <div className="min-h-dvh bg-plat-surface text-[#1C1B1A] flex flex-col font-sans selection:bg-[#E4DFD5]">
       {/* Cabecera general de navegación */}
-      <Header
-        activeTab={activeTab}
-        setActiveTab={handleSelectTab}
-        profile={profile}
-        setProfile={setProfile}
-      />
+      {!isFirstUse && (
+        <Header activeTab={activeTab} onSelectTab={handleSelectTab} studentName={profile.name} />
+      )}
 
       {/* Contenido principal por pestañas */}
       <main
-        className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 ${
-          printableSheetId ? 'no-print' : ''
-        }`}
+        className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 ${
+          activeTab === 'dashboard' ? 'flex flex-col' : 'pt-8'
+        } ${printableSheetId ? 'no-print' : ''}`}
       >
         {activeTab === 'dashboard' && (
-          <DashboardView
-            profile={profile}
-            setProfile={setProfile}
-            setActiveTab={handleSelectTab}
-            tasks={tasks}
-            completedSprintIds={completedSprintIds}
-            latestMood={latestMood}
-            weeklyLessons={getRecentWeeks(weeklyLessons)}
-            studyReminderStatus={studyReminderStatus}
-            onDismissStudyReminder={() => setIsStudyReminderDismissed(true)}
-            reviewSummary={reviewSummary}
+          <TodayView
+            studentName={profile.name}
+            plan={todayPlan}
+            week={summarizeClassWeek(classDays, new Date())}
+            review={reviewSummary}
+            achievedObjectives={unitProgress.achievedCount}
+            totalObjectives={unitProgress.objectives.length}
+            tutorId={tutorId}
+            onSelectTutor={setTutorId}
+            onAction={handleTodayAction}
+            onOpenHomework={() => handleSelectTab('tareas')}
             onStartReview={handleStartReview}
+            onOpenProgress={() => handleSelectTab('progreso')}
+          />
+        )}
+
+        {activeTab === 'progreso' && (
+          <ProgressView
+            profile={profile}
+            savedWords={personalGlossary.length}
+            weeklyLessons={getRecentWeeks(weeklyLessons)}
+            rewards={rewards}
             unitProgress={unitProgress}
             objectiveActions={objectiveActions}
             onPracticeObjective={handlePracticeObjective}
             onSelfAssessObjective={handleSelfAssess}
-            onOpenClass={handleOpenClass}
-            onOpenTaskModal={(t) => setActiveTaskModal(t)}
-            onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
+            onBack={() => handleSelectTab('dashboard')}
+          />
+        )}
+
+        {activeTab === 'ajustes' && (
+          <SettingsView
+            profile={profile}
+            setProfile={setProfile}
+            rewards={rewards}
+            onChangeRewards={setRewards}
+            onBack={() => handleSelectTab('dashboard')}
+          />
+        )}
+
+        {activeTab === 'fonetica' && (
+          <PendingAreaView
+            title="Fonética"
+            meanwhileLabel="Ir a la práctica oral"
+            onMeanwhile={() => handleSelectTab('juegos')}
+          />
+        )}
+
+        {activeTab === 'trucos' && (
+          <PendingAreaView
+            title="Trucos"
+            meanwhileLabel="Ir a las reglas"
+            onMeanwhile={() => handleSelectTab('gramatica')}
           />
         )}
 
@@ -468,6 +542,8 @@ export default function App() {
             onResetSprints={handleResetSprints}
             onSprintAnswer={handleSprintAnswer}
             onClassItemAnswer={handleClassItemAnswer}
+            onStudied={() => setClassDays(prev => recordClassDay(prev, new Date(), false))}
+            tutorName={tutor.name}
             onSelfAssess={handleSelfAssess}
             onBackToDashboard={() => setActiveTab('dashboard')}
             onFinishClass={handleFinishClass}
@@ -503,24 +579,26 @@ export default function App() {
         )}
 
         {activeTab === 'juegos' && (
-          <OralGamesView onGameAnswer={handleGameAnswer} />
+          <OralGamesView initialGame={practiceGame} onGameAnswer={handleGameAnswer} />
         )}
       </main>
 
-      {/* Pie de página tranquilo y respetuoso con la estética del curso */}
-      <footer className="border-t border-[#E4DFD5] bg-[#FBF9F4] py-8 text-center text-xs text-[#66625C] no-print">
-        <div className="max-w-7xl mx-auto px-4 space-y-1">
-          <div className="font-display text-sm font-semibold text-[#1C1B1A]">
-            Euskera mágico
+      {/* Pie de página; en Hoy no aparece, para que todo quepa sin desplazarse */}
+      {activeTab !== 'dashboard' && (
+        <footer className="border-t border-[#E4DFD5] py-8 text-center text-xs text-[#66625C] no-print">
+          <div className="max-w-7xl mx-auto px-4 space-y-1">
+            <div className="font-display text-sm font-semibold text-[#1C1B1A]">
+              Euskera mágico
+            </div>
+            <p>
+              Sistema pedagógico para el aprendizaje del euskera desde cero · Euskera batua eta metodologia aktiboa
+            </p>
+            <p className="text-[11px] text-[#ADA493] pt-2">
+              Material descargable e imprimible adaptado a norma A4 · Papel crema y tinta oscura
+            </p>
           </div>
-          <p>
-            Sistema pedagógico para el aprendizaje del euskera desde cero · Euskera batua eta metodologia aktiboa
-          </p>
-          <p className="text-[11px] text-[#ADA493] pt-2">
-            Material descargable e imprimible adaptado a norma A4 · Papel crema y tinta oscura
-          </p>
-        </div>
-      </footer>
+        </footer>
+      )}
 
       {/* Modal de impresión A4 */}
       <PrintableSheetModal
