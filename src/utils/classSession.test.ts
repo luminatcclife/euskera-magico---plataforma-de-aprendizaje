@@ -377,7 +377,7 @@ test('en la conversación: un ajuste por mensaje, dos veces como mucho y nada si
 });
 
 test('las frases correctas y las variantes descritas no se ajustan', () => {
-  for (const ok of ['Etxean naiz.', 'Euria ari du.', 'Nik lan egin dut.', 'Bazkaldu dut.', 'Urak irakin du.', 'Euria egin du.', 'Umeak ura edan dute.', 'Mikel irten du.', 'Miren afaldu da.', 'Bilbon noa.', 'Ni liburua irakurtzen ari naiz.', 'Miren liburua irakurtzen ari da.']) {
+  for (const ok of ['Etxean naiz.', 'Euria ari du.', 'Nik lan egin dut.', 'Bazkaldu dut.', 'Urak irakin du.', 'Euria egin du.', 'Umeak ura edan dute.', 'Mikel irten du.', 'Miren afaldu da.', 'Bilbon noa.', 'Ni liburua irakurtzen ari naiz.', 'Miren liburua irakurtzen ari da.', 'Ni liburua irakurtzen ari dut.', 'Ane ura edaten ari du.']) {
     assert.equal(findLiveAdjustment(ok, []), null, ok);
   }
 });

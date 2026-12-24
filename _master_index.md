@@ -551,3 +551,6 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
     - Probado en este Mac, en el navegador: *Ane ura edan du* se ajusta con `decl-nork` y sigue ahí al recargar; *Ni liburua irakurtzen ari naiz* no se toca; una duda sobre la *z*, contestada por latxa-qwen-4b en 15,5 s citando `pron-z`.
     - **Por decidir:** EGLU II, §6.4 dice sin excepciones que *izan* va sin ergativo, y eso respaldaría marcar *Mirenek etorri da* (`decl-nor`). No se ha cambiado.
     - Tests: `npm test` 138/138; prueba del tutor 20/20; `tsc`, sin errores.
+- **24-12-2026:**
+  - **Corregido en el analizador:** a *Ni liburua irakurtzen ari dut*, variante descrita en `verbo-ari-izan`, le proponía la *-k*. Ahora, con *ari*, *du* no la pide (hay test).
+  - PR 1 fusionado en `main` a petición de la usuaria, que ya había unido y probado el tutor en su Mac. Lo único nuevo es esa corrección.

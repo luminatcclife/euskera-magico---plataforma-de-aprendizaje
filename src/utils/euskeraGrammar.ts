@@ -1124,6 +1124,9 @@ function analyzeIntransitiveClause(tokens: WordToken[], auxIndex: number): Claus
 function analyzeClause(tokens: WordToken[]): ClauseResult | null {
   if (tokens.some((t) => SPANISH_MARKERS.has(t.lower))) return null;
   const transitiveIndex = tokens.findIndex((t) => TRANSITIVE_AUXILIARIES.has(t.lower));
+  // Con ari izan el sujeto va sin -k aunque haya objeto, y ari du es una variante descrita (verbo-ari-izan):
+  // du no pide aquí la -k.
+  if (transitiveIndex >= 0 && tokens.some((t) => t.lower === 'ari')) return null;
   if (transitiveIndex >= 0) return analyzeTransitiveClause(tokens, transitiveIndex);
   const intransitiveIndex = tokens.findIndex((t) => INTRANSITIVE_AUXILIARIES.has(t.lower));
   if (intransitiveIndex >= 0) return analyzeIntransitiveClause(tokens, intransitiveIndex);
