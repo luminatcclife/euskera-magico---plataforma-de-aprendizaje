@@ -111,7 +111,8 @@
       ],
       "consultadas": [
         { "clave": "EGLB", "ubicacion": "§1.2.2, págs. 8-12, y §8.2, págs. 191-194", "dice": "El ergativo (-k) marca siempre un sujeto (pág. 192), y según el criterio habitual la oración con *edun lo lleva (pág. 8), aunque la obra ve circular ese criterio. No comenta la oración sin -k, ni describe variación.", "postura": "describe" },
-        { "clave": "EG2021", "ubicacion": "§18.3.1a, §23.2.2.1c, §23.2.1.3.1i", "dice": "El sujeto transitivo lleva -k y el objeto va sin marca. Lo da sin excepciones para los verbos con sujeto y objeto; las excepciones son de verbos sin objeto. No comenta la oración sin -k, ni describe variación.", "postura": "sin-excepciones" }
+        { "clave": "EG2021", "ubicacion": "§18.3.1a, §23.2.2.1c, §23.2.1.3.1i", "dice": "El sujeto transitivo lleva -k y el objeto va sin marca. Lo da sin excepciones para los verbos con sujeto y objeto; las excepciones son de verbos sin objeto. No comenta la oración sin -k, ni describe variación.", "postura": "sin-excepciones" },
+        { "clave": "EGLU", "ubicacion": "II, §6.4, págs. 121-124", "dice": "*edun y *ezan son los auxiliares de las oraciones que necesitan ergativo; izan y *edin se usan sin él. Lo da sin excepciones (págs. 122 y 124). No comenta la oración sin -k, ni describe variación.", "postura": "sin-excepciones" }
       ],
       "estado": "pendiente-especialista"
     },

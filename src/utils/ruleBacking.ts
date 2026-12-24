@@ -37,12 +37,16 @@ export interface ObraConsultada {
 
 export const MIN_OBRAS_NIVEL_2 = 2;
 
+/** La obra da el error por incorrecto o da sin excepciones la regla que incumple. */
+export const respaldaMarcarError = (o: ObraConsultada): boolean =>
+  o.postura === 'incorrecto' || o.postura === 'sin-excepciones';
+
 export function puedeMarcarErrorPorNivel2(regla: { errorTipico?: unknown; consultadas?: ObraConsultada[] }): boolean {
   const obras = regla.consultadas ?? [];
   return (
     Boolean(regla.errorTipico) &&
     new Set(obras.map((o) => o.clave)).size >= MIN_OBRAS_NIVEL_2 &&
-    obras.some((o) => o.postura === 'incorrecto' || o.postura === 'sin-excepciones') &&
+    obras.some(respaldaMarcarError) &&
     !obras.some((o) => o.postura === 'variante')
   );
 }

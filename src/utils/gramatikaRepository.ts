@@ -20,6 +20,7 @@ import pronunciacion from '../../base_conocimiento/reglas/pronunciacion.json';
 import sintagma from '../../base_conocimiento/reglas/sintagma.json';
 import subordinacion from '../../base_conocimiento/reglas/subordinacion.json';
 import verbo from '../../base_conocimiento/reglas/verbo.json';
+import { puedeMarcarErrorPorNivel2, respaldaMarcarError } from './ruleBacking';
 import type { Rule } from './tutorMessages';
 
 export interface KnowledgeRule extends Rule {
@@ -64,23 +65,37 @@ const citedKeys = (rule: Rule): string[] => [
   ...(rule.fuentes ?? []).flatMap((s) => [...(s.norma ?? '').matchAll(/\[([A-Za-z][A-Za-z0-9-]*)\]/g)].map((m) => m[1])),
 ];
 
+/**
+ * Una regla con `consultadas` es nivel 2 aunque cite además una norma: la norma puede cubrir solo una parte
+ * (orto-r-final: la norma 200 solo trata las siglas). Qué reglas llegan al nivel 1 es parte de la tarea 16.
+ */
 export function respaldo(rule: Rule): Backing {
+  if (rule.consultadas?.length) return 'descrito';
   const weights = citedKeys(rule).map((key) => fuente(key)?.peso);
   if (weights.includes('norma')) return 'norma';
   return weights.includes('euskaltzaindia-consulta') ? 'descrito' : 'sin-verificar';
 }
 
-/** Lo que ve el alumno junto a la explicación: de dónde sale, sin presentar una descripción como norma. */
+/**
+ * Lo que ve el alumno junto a la explicación: de dónde sale, sin presentar una descripción como norma.
+ * Si alguna obra de `consultadas` permite marcar el error, se cita esa.
+ */
 export function etiquetaRespaldo(rule: Rule): string {
   const level = respaldo(rule);
   if (level === 'sin-verificar') return 'Sin verificar';
-  if (level === 'norma') return `Norma de Euskaltzaindia (${citedKeys(rule).find((key) => fuente(key)?.peso === 'norma')})`;
-  // Primero, la obra en que se apoya la corrección.
-  const works = rule.consultadas ?? [];
-  const work = works.find((w) => w.postura === 'incorrecto' || w.postura === 'sin-excepciones') ?? works[0];
-  if (work) return `Descrito en ${work.clave} ${work.ubicacion} · no es norma`;
-  return `Descrito en ${citedKeys(rule).find((key) => fuente(key)?.peso === 'euskaltzaindia-consulta')} · no es norma`;
+  if (level === 'norma') {
+    return `Norma de Euskaltzaindia (${citedKeys(rule).find((k) => fuente(k)?.peso === 'norma')})`;
+  }
+  const work = rule.consultadas?.find(respaldaMarcarError) ?? rule.consultadas?.[0];
+  const cited = work ? `${work.clave} ${work.ubicacion}` : citedKeys(rule).find((k) => fuente(k)?.peso === 'euskaltzaindia-consulta');
+  return `Descrito en ${cited} · no es norma`;
 }
+
+/**
+ * ¿Puede el tutor marcar como error el error típico de esta regla? («Cuándo marca error el tutor», índice maestro)
+ * De momento, solo por nivel 2 (ruleBacking.ts). El nivel 1, una araua numerada, es parte de la tarea 16.
+ */
+export const puedeMarcarError = (rule: Rule): boolean => puedeMarcarErrorPorNivel2(rule);
 
 const STOPWORDS = new Set(
   'a al algo antes así aquí como cómo con cuál cuáles cuando cuándo de del dice digo donde dónde el ella en entre es esa ese eso esta está este esto forma frase hace hacer hay la las le lleva lo los más me mi no nos o para pero poner pone por porque qué que quién se si sí significa sin sobre son su también te tiene un una uno usa usar uso va y ya yo palabra palabras regla diferencia euskera pronuncia escribe'.split(' ')
