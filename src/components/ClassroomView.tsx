@@ -336,7 +336,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       sender: 'tutor',
       text: turn.eu,
       translation: turn.es,
-      adjustment: (lesson.usesErgative && findLiveAdjustment(text, taskMessages)) || undefined,
+      adjustment: findLiveAdjustment(text, taskMessages, lesson.checkSentence) ?? undefined,
       noteEs: turn.noteEs,
       timestamp: timestamp(),
     };

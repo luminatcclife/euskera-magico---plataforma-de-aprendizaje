@@ -8,6 +8,7 @@
  */
 
 import { analyzeSentence } from '../euskeraGrammar';
+import { checkPersonVerb } from '../personAgreement';
 import { tokenize } from './text';
 import type {
   ChoiceItem,
@@ -546,9 +547,9 @@ export const LESSON_12: ClassLesson = {
   },
   phrases: USEFUL_PHRASES,
   usesErgative: true,
-  checkSentence: checkErgative,
+  checkSentence: (sentence) => checkErgative(sentence) ?? checkPersonVerb(sentence),
   noCorrectionsEs:
-    'En tus frases no hemos encontrado ajustes de la marca -k. La revisión automática solo mira eso: si tienes otras dudas, apúntalas en «Duda para luego».',
+    'En tus frases no hemos encontrado ajustes de la marca -k ni de la persona y el verbo (ni – naiz). La revisión automática solo mira eso: si tienes otras dudas, apúntalas en «Duda para luego».',
   help: HELP_STEPS,
   vocabulary: LESSON_VOCABULARY,
   reviewCardIds: [

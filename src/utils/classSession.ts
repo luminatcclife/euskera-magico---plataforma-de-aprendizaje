@@ -18,10 +18,12 @@
 import { ChatMessage, MessageAdjustment } from '../types';
 import { analyzeSentence, ErgativeIssue, SentenceAnalysis } from './euskeraGrammar';
 import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla } from './gramatikaRepository';
+import { PERSONS, PERSON_RULE, findPersonMismatch } from './personAgreement';
 import { reframeErrorNeutrally } from './neuroAdaptive';
 import { isValidDateKey, toDateKey } from './spacedReview';
 import { CLASS_LESSONS, LEGACY_LESSON_ID, getLesson, isLessonId } from './lessons';
 import { checkErgative } from './lessons/lesson12';
+import { removeOpeningSigns } from './lessons/signs';
 import { normalizeAnswer, splitSentences, tokenize } from './lessons/text';
 import {
   CLASS_PHASE_IDS,
@@ -31,7 +33,6 @@ import {
   CorrectionIssue,
   LessonId,
   ProductionItem,
-  SentenceCheck,
 } from './lessons/types';
 
 export { normalizeAnswer, splitSentences };
@@ -72,16 +73,18 @@ export const ISSUE_PROMPTS: Record<CorrectionIssue, string> = {
   'missing-ergative': 'Aquí alguien actúa sobre algo. ¿Lleva su marca quien actúa?',
   'unexpected-ergative': 'Aquí nadie actúa sobre un objeto. ¿Hace falta la marca -k?',
   'double-r-spelling': 'La marca está bien. Revisa cómo se escribe el nombre al añadir -ek.',
-  'person-verb': 'Compárala con la ficha: ¿qué verbo acompaña a esa persona?',
+  'person-verb': 'Mira quién es y el verbo. ¿Qué verbo acompaña a esa persona?',
   'opening-sign': 'Mira los signos. ¿Cuántos usa el euskera?',
 };
+
+type SentenceChecker = ClassLesson['checkSentence'];
 
 /** Añade las correcciones de un mensaje de la tarea, sin duplicar frases ya recogidas. */
 export function collectCorrections(
   list: CollectedCorrection[],
   message: string,
   createId: (index: number) => string,
-  check: (sentence: string) => SentenceCheck | null = checkErgative
+  check: SentenceChecker = checkErgative
 ): CollectedCorrection[] {
   const known = new Set(list.map((c) => normalizeAnswer(c.original)));
   const added: CollectedCorrection[] = [];
@@ -102,11 +105,12 @@ export function collectCorrections(
   return [...list, ...added].slice(-MAX_SESSION_CORRECTIONS);
 }
 
-/** Regla de la base que cubre cada ajuste que detecta el analizador. */
-const ISSUE_RULES: Record<ErgativeIssue, string> = {
+/** Regla de la base que cubre cada ajuste que puede salir en la conversación. Los signos solo van a «Correcciones». */
+const ISSUE_RULES: Partial<Record<CorrectionIssue, string>> = {
   'missing-ergative': 'decl-nork',
   'unexpected-ergative': 'decl-nor',
   'double-r-spelling': 'orto-r-final',
+  'person-verb': PERSON_RULE,
 };
 
 /** Veces que se muestra el mismo ajuste en la conversación; el resto queda para «Correcciones». */
@@ -114,27 +118,31 @@ export const MAX_LIVE_ADJUSTMENTS_PER_RULE = 2;
 
 /**
  * El ajuste de una frase, solo si su regla tiene respaldo para marcar error (puedeMarcarError).
- * La explicación es la de la base.
+ * La explicación es la de la base; con la persona y el verbo, la misma, dicha para las palabras de la frase.
  */
-export function findBackedAdjustment(sentence: string): MessageAdjustment | null {
-  const { isCorrect, issue, suggestedCorrection } = analyzeSentence(sentence);
-  if (isCorrect || !issue || !suggestedCorrection) return null;
-  const rule = regla(ISSUE_RULES[issue]);
-  if (!rule?.errorTipico || !puedeMarcarError(rule)) return null;
+export function findBackedAdjustment(sentence: string, check: SentenceChecker = checkErgative): MessageAdjustment | null {
+  const found = check(sentence);
+  const ruleId = found && ISSUE_RULES[found.issue];
+  const rule = ruleId ? regla(ruleId) : undefined;
+  if (!found || !rule?.errorTipico || !puedeMarcarError(rule)) return null;
   return {
     ruleId: rule.id,
     original: sentence,
-    suggested: suggestedCorrection,
-    explanationEs: rule.errorTipico.explicacion,
+    suggested: found.suggested,
+    explanationEs: found.issue === 'person-verb' ? found.explanation : rule.errorTipico.explicacion,
     whyEs: paraAlumno(rule.porque ?? rule.regla),
     sourceLabel: etiquetaRespaldo(rule),
   };
 }
 
 /** El ajuste que se enseña dentro de la respuesta de la profesora: uno por mensaje como máximo. */
-export function findLiveAdjustment(message: string, previous: ChatMessage[]): MessageAdjustment | null {
+export function findLiveAdjustment(
+  message: string,
+  previous: ChatMessage[],
+  check: SentenceChecker = checkErgative
+): MessageAdjustment | null {
   for (const sentence of splitSentences(message)) {
-    const adjustment = findBackedAdjustment(sentence);
+    const adjustment = findBackedAdjustment(sentence, check);
     if (!adjustment) continue;
     const shown = previous.filter((m) => m.adjustment?.ruleId === adjustment.ruleId).length;
     if (shown < MAX_LIVE_ADJUSTMENTS_PER_RULE) return adjustment;
@@ -152,13 +160,26 @@ export function getCorrectionSecondHint(correction: CollectedCorrection): string
   return reframeErrorNeutrally(correction.issue, analysis.detectedSubject).calibrationMessage;
 }
 
+/**
+ * ¿Casan ya la persona y el verbo? Vale cambiar el verbo o la persona («Zu Ane naiz» → «Ni Ane naiz»), y también
+ * quitar «ni», «zu» o «hura»: el verbo ya dice quién es. El resto del mensaje puede ir o no.
+ */
+function fixesPerson(original: string, attempt: string): boolean {
+  const found = findPersonMismatch(removeOpeningSigns(original));
+  const written = ` ${normalizeAnswer(attempt)} `;
+  return found !== null && [found.suggested, found.alternative].some((form) => {
+    const [person, ...rest] = tokenize(form);
+    const bare = ` ${rest.join(' ')} `;
+    return written.includes(` ${person}${bare}`) || (written.includes(bare) && !PERSONS.some((p) => written.includes(` ${p}${bare}`)));
+  });
+}
+
 /** ¿Dice lo mismo que la forma sugerida? Con los signos, cuentan justo los signos de apertura. */
 function matchesSuggested(correction: CollectedCorrection, attempt: string): boolean {
   const written = normalizeAnswer(attempt);
   const suggested = normalizeAnswer(correction.suggested);
   if (correction.issue === 'opening-sign') return written === suggested && !/[¿¡]/.test(attempt);
-  // Sin «ni», «zu» o «hura» la frase también es correcta: el verbo ya dice la persona
-  if (correction.issue === 'person-verb' && written === suggested.split(' ').slice(1).join(' ')) return true;
+  if (correction.issue === 'person-verb' && fixesPerson(correction.original, attempt)) return true;
   return written === suggested;
 }
 
