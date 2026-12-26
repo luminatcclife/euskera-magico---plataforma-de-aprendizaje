@@ -27,6 +27,31 @@ export function splitSentences(text: string): string[] {
     .filter((s) => s.length > 0);
 }
 
+/**
+ * Palabras de `text` que no están en `other`, en orden: lo que cambia entre lo escrito y la forma corregida.
+ * No cuentan las mayúsculas ni el punto o la coma del final.
+ */
+export function markChangedWords(text: string, other: string): { word: string; isChanged: boolean }[] {
+  const keyOf = (word: string) => word.toLowerCase().replace(/[.,]+$/, '');
+  const words = text.split(/\s+/).filter(Boolean);
+  const a = words.map(keyOf);
+  const b = other.split(/\s+/).filter(Boolean).map(keyOf);
+  // common[i][j]: palabras en común, en el mismo orden, desde a[i] y b[j]
+  const common = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) {
+    for (let j = b.length - 1; j >= 0; j--) {
+      common[i][j] = a[i] === b[j] ? common[i + 1][j + 1] + 1 : Math.max(common[i + 1][j], common[i][j + 1]);
+    }
+  }
+  let j = 0;
+  return words.map((word, i) => {
+    while (j < b.length && a[i] !== b[j] && common[i][j + 1] === common[i][j]) j++;
+    const isChanged = j >= b.length || a[i] !== b[j];
+    if (!isChanged) j++;
+    return { word, isChanged };
+  });
+}
+
 /** Distancia de edición, para reconocer una errata. */
 export function editDistance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);

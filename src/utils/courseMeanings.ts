@@ -66,7 +66,7 @@ const MAX_LISTED = 3;
  * Qué se reconoce de un mensaje que no contesta a `toldEu`. Null si no se reconoce nada: entonces no se puede
  * saber si está bien.
  */
-export function describeMeaning(text: string, toldEu: string): string | null {
+export function describeMeaning(text: string, toldEu: string): { textEs: string; hasUnknown: boolean } | null {
   const known = getMeanings();
   const tokens = keyOf(text).split(' ').filter(Boolean);
   const found: string[] = [];
@@ -84,9 +84,15 @@ export function describeMeaning(text: string, toldEu: string): string | null {
     i += size || 1;
   }
   const listed = found.slice(0, MAX_LISTED).join('; ');
-  if (unknown.length > 0) return listed ? `${listed}. No reconozco «${unknown.join(' ')}».` : null;
-  if (found.length === 0) return hasOtherWords ? `Es euskera, pero no contesta a «${toldEu}».` : null;
-  return found.length === 1 && !hasOtherWords
-    ? `${listed}, pero no contesta a «${toldEu}».`
-    : `Son palabras en euskera, pero no contestan a «${toldEu}»: ${listed}.`;
+  if (unknown.length > 0) {
+    return listed ? { textEs: `${listed}. No reconozco «${unknown.join(' ')}».`, hasUnknown: true } : null;
+  }
+  if (found.length === 0) {
+    return hasOtherWords ? { textEs: `Es euskera, pero no contesta a «${toldEu}».`, hasUnknown: false } : null;
+  }
+  const textEs =
+    found.length === 1 && !hasOtherWords
+      ? `${listed}, pero no contesta a «${toldEu}».`
+      : `Son palabras en euskera, pero no contestan a «${toldEu}»: ${listed}.`;
+  return { textEs, hasUnknown: false };
 }

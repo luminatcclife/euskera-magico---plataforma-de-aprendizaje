@@ -24,7 +24,7 @@ import { LESSON_1, greetingForHour } from './lessons/lesson1';
 import { LESSON_2 } from './lessons/lesson2';
 import { LESSON_12 } from './lessons/lesson12';
 import { checkPersonVerb } from './personAgreement';
-import { tokenize } from './lessons/text';
+import { markChangedWords, tokenize } from './lessons/text';
 import { CLASS_PHASE_IDS, ClassLesson, TaskTutorTurn } from './lessons/types';
 
 const choicesOf = (lesson: ClassLesson) => [
@@ -531,4 +531,45 @@ test('clase 1: «Egun on!» y «Arratsalde on!» valen al despedirse si son de e
   const turn = respondAtGoodbye('Egun on!', 19, 'Arratsalde on!');
   assert.equal(turn.isComplete, false);
   assert.match(turn.noteEs ?? '', /^«Egun on» es «buenos días», y a esta hora no toca\. Se está despidiendo/);
+});
+
+/* Avisos de la conversación */
+
+test('cada respuesta que no vale lleva su clase de aviso, y un comentario suelto no lleva ninguna', () => {
+  const kindOf = (lesson: typeof LESSON_1, answers: string[], hour?: number) => talk(lesson, answers, hour).at(-1)!.noteKind;
+  const cases: [typeof LESSON_1, string[], string | undefined][] = [
+    [LESSON_1, ['Kaixo', 'onda'], 'revisa'],
+    [LESSON_1, ['Kaixo', 'gaur'], 'no-contesta'],
+    [LESSON_1, ['Kaixo', 'Ni Sol naiz'], 'no-contesta'],
+    [LESSON_1, ['buenos días'], 'en-castellano'],
+    [LESSON_1, ['blabla'], 'no-reconocido'],
+    [LESSON_1, ['Kaixo', 'gaur blabla'], 'no-reconocido'],
+    [LESSON_1, ['Kaixo', 'Ondo'], undefined],
+    [LESSON_2, ['Ni Ane naiz, eta zu?', 'Ander naiz'], 'no-contesta'],
+    [LESSON_2, ['Ni Ane naiz, eta zu?', 'Miren da'], 'no-contesta'],
+    [LESSON_2, ['Kaixo!'], 'no-contesta'],
+    [LESSON_2, ['hola'], 'en-castellano'],
+    [LESSON_2, ['blabla blabla blabla'], 'no-reconocido'],
+    [LESSON_2, ['Ni naiz Ane'], undefined],
+    [LESSON_2, ['ez dakit'], undefined],
+  ];
+  for (const [lesson, answers, expected] of cases) assert.equal(kindOf(lesson, answers), expected, answers.join(' / '));
+});
+
+test('la clase de aviso se guarda con la conversación, y una desconocida se descarta', () => {
+  const message = { id: 'm', sender: 'tutor', text: 'Kaixo!', noteEs: 'x', timestamp: '' };
+  const today = new Date(2026, 11, 26);
+  const load = (noteKind: unknown) =>
+    normalizeClassSession({ ...createClassSession(today, 'c1'), taskMessages: [{ ...message, noteKind }] })?.taskMessages[0].noteKind;
+  assert.equal(load('no-contesta'), 'no-contesta');
+  assert.equal(load('otra'), undefined);
+});
+
+test('se señala la palabra que cambia, no el punto ni las mayúsculas', () => {
+  const changed = (text: string, other: string) => markChangedWords(text, other).filter((w) => w.isChanged).map((w) => w.word);
+  assert.deepEqual(changed('Ni Ane naiz.', 'ni Ane da'), ['naiz.']);
+  assert.deepEqual(changed('Ni Ane da', 'Ni Ane naiz.'), ['da']);
+  assert.deepEqual(changed('Anek ura edan du.', 'Ane ura edan du'), ['Anek']);
+  assert.deepEqual(changed('¿Zu Miren zara?', 'Zu Miren zara?'), ['¿Zu']);
+  assert.deepEqual(changed('Ander da', 'Hura Ander da.'), []);
 });

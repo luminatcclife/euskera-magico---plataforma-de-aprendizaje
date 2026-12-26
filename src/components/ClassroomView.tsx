@@ -332,13 +332,16 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     });
     const correctionPrefix = `corr-${Date.now()}`;
     // La respuesta y el ajuste salen de la base, sin esperar al modelo, que solo contesta dudas.
+    const adjustment = findLiveAdjustment(text, taskMessages, lesson.checkSentence) ?? undefined;
     const tutorMessage: ChatMessage = {
       id: `task-tutor-${Date.now()}`,
       sender: 'tutor',
       text: turn.eu,
       translation: turn.es,
-      adjustment: findLiveAdjustment(text, taskMessages, lesson.checkSentence) ?? undefined,
+      adjustment,
       noteEs: turn.noteEs,
+      // Un solo aviso por mensaje: si ya hay un ajuste, el comentario va sin destacar
+      noteKind: adjustment ? undefined : turn.noteKind,
       timestamp: timestamp(),
     };
     setSession((s) => ({

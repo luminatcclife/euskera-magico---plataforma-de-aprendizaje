@@ -60,7 +60,15 @@ Por qué:
 4. **El color se asigna por la función en la frase, nunca por la terminación.** *-ak* es ambiguo (*lagunak* puede ser NORK singular o NOR plural): lo decide el análisis, no el sufijo.
 5. **Una pantalla, una capa.** Auxiliares/marcas en color o roles en vista «Roles», no las dos a la vez en la misma burbuja.
 6. **Los colores del método no se reutilizan** para estados de la interfaz (éxito, aviso, pausa). El verde de la marca de la app `#2D5D46` es más oscuro que el verde de IZAN; hay que mantenerlos separados.
-7. **Los ajustes (correcciones) van en estilo neutro,** sin rojo.
+7. **Los ajustes (correcciones) se resaltan en ocre,** sin rojo. Cambiado el 26-12-2026: antes iban en estilo neutro y la usuaria, al probar las clases, vio que pasaban muy desapercibidos. Los avisos sobre una respuesta usan los colores del sistema «Plataforma», siempre con icono y palabra:
+
+   | Aviso | Fondo y borde | Palabra |
+   | :--- | :--- | :--- |
+   | Hay algo que corregir | Ocre `sun-tint`, borde discontinuo `warning` | «Revisa» |
+   | Está bien, pero no contesta | Azul `ur-tint`, borde continuo `ur` | «Todavía no contesta» |
+   | En castellano, o no reconocido | Neutro `surface-sunken`, borde `line-strong` | «Dilo en euskera», «No lo reconozco» |
+
+   No se confunden con Biok porque son bloques enteros con su título, no color sobre las piezas de la frase. Dentro del aviso, la palabra que cambia lleva fondo `sun`. El ocre queda cerca del naranja de *-tzen* y el azul, del de *-ko*: cuando se coloreen esas marcas, una frase dentro de un aviso no llevará colores de Biok.
 8. **Sobre fondo crema:** tinta oscura sobre relleno suave del color, con borde o subrayado del color pleno.
 
 ## 5. Qué aporta el texto de Sol que se conserva

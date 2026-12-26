@@ -9,7 +9,9 @@
  * habitual con su regla (personAgreement.ts) y la frase vuelve en «Correcciones».
  */
 
-import { checkPersonVerb, readClauses } from '../personAgreement';
+import type { NoteKind } from '../../types';
+import { isKnownProperName } from '../euskeraGrammar';
+import { FILLERS, PERSONS, VERB_OF, checkPersonVerb, readClauses } from '../personAgreement';
 import { SAYS, SPANISH, capitalize, readNameClause, type NameClause } from './names';
 import { checkOpeningSigns, removeOpeningSigns } from './signs';
 import { tokenize } from './text';
@@ -87,7 +89,12 @@ export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInpu
   const covered = new Set(coveredGoalIds);
   const wasPending = GOALS.find((g) => !covered.has(g.id)) ?? GOALS[2];
 
-  const build = (eu: string[], es: string[], notes: (string | false | undefined)[], speakSlowly = false): TaskTutorTurn => {
+  const build = (
+    eu: string[],
+    es: string[],
+    notes: (string | false | undefined)[],
+    { noteKind, speakSlowly = false }: { noteKind?: NoteKind; speakSlowly?: boolean } = {}
+  ): TaskTutorTurn => {
     const ids = GOALS.map((g) => g.id).filter((id) => covered.has(id));
     return {
       eu: eu.join(' '),
@@ -96,13 +103,14 @@ export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInpu
       isComplete: ids.length === GOALS.length,
       speakSlowly,
       noteEs: notes.filter(Boolean).join(' ') || undefined,
+      noteKind,
     };
   };
   const contextNote =
     wasPending.id === 'c2-g2' ? ASK_BACK : wasPending.id === 'c2-g3' ? POINTS_AT_ANDER : undefined;
 
   if (has('errepikatu', 'poliki', 'mantso')) {
-    return build([wasPending.question.eu], [wasPending.question.es], [contextNote], has('poliki', 'mantso'));
+    return build([wasPending.question.eu], [wasPending.question.es], [contextNote], { speakSlowly: has('poliki', 'mantso') });
   }
   if (has('ez dakit')) {
     return build([wasPending.question.eu], [wasPending.question.es], [`Puedes escribir: «${wasPending.exampleEu}»`]);
@@ -132,12 +140,12 @@ export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInpu
   const isOpen = !coveredGoalIds.includes(wasPending.id);
   const otherPerson =
     isOpen && !own && wasPending.id !== 'c2-g2' && commentOtherPerson(clauses, wasPending.id === 'c2-g1' ? 'ni' : 'hura');
-  if (otherPerson && !asksNow) return build([wasPending.question.eu], [wasPending.question.es], [otherPerson]);
+  if (otherPerson && !asksNow) return build([wasPending.question.eu], [wasPending.question.es], [otherPerson], { noteKind: 'no-contesta' });
   // La persona es la que se pregunta, pero el nombre no
   const misnamed = isOpen && isPointing && clauses.find((c) => c.person === 'hura' && c.isClear && !c.isNegative && c.name);
   if (misnamed) {
     const note = `La frase está bien hecha, pero esa persona no es ${misnamed.name}: es Ander.`;
-    return build([wasPending.question.eu], [wasPending.question.es], [note]);
+    return build([wasPending.question.eu], [wasPending.question.es], [note], { noteKind: 'no-contesta' });
   }
 
   if (!own && !asksNow) {
@@ -145,10 +153,14 @@ export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInpu
     const isSpanish = tokenize(text).some((t) => SPANISH.has(t));
     const example =
       wasPending.id === 'c2-g1' && spanishName ? `Ni ${capitalize(spanishName)} naiz.` : wasPending.exampleEu;
+    // Un saludo o una palabra del curso se reconocen, aunque no sean la respuesta
+    const isKnown = tokenize(text).every((t) => FILLERS.has(t) || PERSONS.some((p) => p === t || VERB_OF[p] === t) || isKnownProperName(t));
+    const noteKind = isSpanish ? 'en-castellano' : isKnown ? 'no-contesta' : 'no-reconocido';
     return build(
       [wasPending.question.eu],
       [wasPending.question.es],
-      [isSpanish ? `En euskera sería «${example}»` : `Prueba con «${example}»`, wasPending.id === 'c2-g3' && POINTS_AT_ANDER]
+      [isSpanish ? `En euskera sería «${example}»` : `Prueba con «${example}»`, wasPending.id === 'c2-g3' && POINTS_AT_ANDER],
+      { noteKind: isOpen ? noteKind : undefined }
     );
   }
 

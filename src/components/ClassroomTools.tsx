@@ -41,7 +41,7 @@ import {
   pickSupportedAudioMimeType,
 } from '../utils/voiceNotes';
 import { comparePronunciation, findTrickySounds, toReadingGuide, transcribeText } from '../utils/euskeraPhonetics';
-import { Disclosure, SpeakButton, useBasqueDictation } from './ClassroomShared';
+import { Disclosure, Notice, NoticeChip, SpeakButton, useBasqueDictation } from './ClassroomShared';
 
 export type ClassToolId =
   | 'vocabulario'
@@ -434,8 +434,8 @@ const CheckSentenceTool: React.FC<{ draft: string }> = ({ draft }) => {
               <strong className="text-[#2D5D46]">No veo nada que ajustar.</strong> {result.explanation}
             </p>
           ) : (
-            <>
-              <p className="font-semibold">{ISSUE_PROMPTS[result.issue]}</p>
+            <Notice kind="revisa">
+              <p>{ISSUE_PROMPTS[result.issue]}</p>
               {level >= 1 && (
                 <p>
                   {getCorrectionSecondHint({
@@ -463,7 +463,7 @@ const CheckSentenceTool: React.FC<{ draft: string }> = ({ draft }) => {
                   {level === 0 ? 'Otra pista' : 'Ver la forma correcta'}
                 </button>
               )}
-            </>
+            </Notice>
           )}
           <p className="text-[#66625C]">Es una comprobación automática y parcial: no sustituye la revisión de un docente.</p>
         </div>
@@ -842,6 +842,7 @@ const CorrectionsTool: React.FC<{
               <p className="font-serif" lang="eu">
                 {c.original}
               </p>
+              {c.status === 'pendiente' && <NoticeChip kind="revisa" />}
               <p className="text-[#66625C]">
                 {CORRECTION_STATUS_LABEL[c.status]}
                 {c.status === 'reformulada' && c.lastAttempt && (
@@ -935,7 +936,11 @@ export const ClassroomTools: React.FC<ClassroomToolsProps> = (props) => {
                 <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="flex-1">{tool.label}</span>
                 {badge !== null && (
-                  <span className="min-w-5 px-1.5 py-0.5 text-xs font-semibold text-center bg-[#EFECE4] text-[#1C1B1A] rounded-full tabular-nums">
+                  <span
+                    className={`min-w-6 px-1.5 py-0.5 text-sm font-semibold text-center rounded-full tabular-nums ${
+                      tool.id === 'correcciones' ? 'bg-plat-sun text-plat-ink' : 'bg-[#EFECE4] text-[#1C1B1A]'
+                    }`}
+                  >
                     {badge}
                   </span>
                 )}
