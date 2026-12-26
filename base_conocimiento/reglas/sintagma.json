@@ -43,6 +43,11 @@
         { "eu": "etxe handiak", "es": "las casas grandes" }
       ],
       "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" }],
+      "consultadas": [
+        { "clave": "EGLU", "ubicacion": "I, §4.1.2, págs. 158-160", "dice": "El adjetivo calificativo va detrás del nombre. Hay excepciones: los acabados en -dun, los gentilicios y algunos como gaixo pueden ir delante.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "cap. 5, págs. 116-117", "dice": "Detrás del nombre, con las mismas excepciones. Da por incorrecto anteponer adjetivos como ekonomiko.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§14.3.1a, §15.2.2h", "dice": "El adjetivo va detrás del nombre y el determinante cierra el grupo.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -67,15 +72,28 @@
       "capa": "esencial",
       "prerrequisitos": ["sint-articulo-final"],
       "etiquetas": ["atributo", "articulo", "izan", "profesiones"],
-      "regla": "Con el verbo izan (ser), el atributo lleva artículo y concuerda en número.",
+      "regla": "Con el verbo izan (ser), el atributo normalmente lleva artículo y concuerda en número.",
       "porque": "Por eso las profesiones llevan artículo, al revés que en castellano: Irakaslea naiz (soy profesor).",
       "ejemplos": [
         { "eu": "Miren irakaslea da.", "es": "Miren es profesora." },
         { "eu": "Etxeak handiak dira.", "es": "Las casas son grandes." }
       ],
+      "variantes": [
+        {
+          "forma": "Miren irakasle da.",
+          "nota": "Atributo sin artículo: se usa sobre todo en el norte y el este, y con nombres de profesión. Lo habitual es irakaslea.",
+          "fuente": "[EGLB] §5.2, págs. 125-127; [EGLU] I, §4.2.2.2.2, págs. 169-172"
+        }
+      ],
       "fuentes": [
         { "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" },
-        { "documento": "kb-04-sintagma-nominal", "seccion": "Usos del artículo distintos del castellano" }
+        { "documento": "kb-04-sintagma-nominal", "seccion": "Usos del artículo distintos del castellano" },
+        { "documento": "kb-04-sintagma-nominal", "seccion": "Atributo con y sin artículo" }
+      ],
+      "consultadas": [
+        { "clave": "EGLU", "ubicacion": "I, pág. 80, y §4.2.2.2.2, págs. 169-172", "dice": "El atributo lleva artículo normalmente. Puede ir sin él en el norte y el este, y con nombres generales como irakasle o adjetivos como libre o ados; gose y haserre nunca lo llevan. Avisa de que no hay reglas exactas.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§5.2, págs. 125-127", "dice": "Normalmente con artículo, pero acepta Andoni irakasle(a) da. gose y haserre van sin él.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§15.2.2d, §24.3.3b, §24.3.3.1a, d", "dice": "Describe el atributo con artículo y los casos sin él.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -93,7 +111,20 @@
         { "eu": "Etxean nago.", "es": "Estoy en casa." },
         { "eu": "Nekatuta nago.", "es": "Estoy cansado." }
       ],
+      "variantes": [
+        {
+          "forma": "etxean naiz",
+          "nota": "izan con lugares y estados: propio del norte y el este. El batua acepta los dos usos.",
+          "fuente": "[EG2021] §24.3.2a; [EH] «izan», acepción 4"
+        }
+      ],
       "fuentes": [{ "documento": "kb-04-sintagma-nominal", "seccion": "Izan y egon" }],
+      "consultadas": [
+        { "clave": "EG2021", "ubicacion": "§14.6d, §24.3.2a, §24.3.3.2a, c", "dice": "Con estados, egon en el sur e izan en el norte; el batua acepta los dos.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§5.2, pág. 127", "dice": "Da por equivalentes izan y egon con estados como gose.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, §4.2.2.2.2, pág. 171", "dice": "Da por equivalentes izan y egon con estados como gose.", "postura": "describe" },
+        { "clave": "EH", "ubicacion": "«izan», acepción 4", "dice": "Hallarse en un estado o lugar, sin marca regional (Apaiza elizan da).", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {

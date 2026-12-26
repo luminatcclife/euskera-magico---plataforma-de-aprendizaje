@@ -69,6 +69,10 @@
         { "eu": "Ez dut ulertzen.", "es": "No entiendo." }
       ],
       "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Fórmulas imprescindibles" }],
+      "consultadas": [
+        { "clave": "EH", "ubicacion": "«mesedez», «ez horregatik», «esker», «barkatu»", "dice": "mesedez, para pedir algo con cortesía; eskerrik asko y mila esker, para dar las gracias; ez horregatik, para responder a quien las da. barkatu está solo como verbo (Barka, jauna): no recoge como fórmula el Barkatu suelto.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§23.3, pág. 530", "dice": "Da eskerrik asko como exclamación.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
