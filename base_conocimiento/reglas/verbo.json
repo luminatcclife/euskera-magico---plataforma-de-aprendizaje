@@ -158,6 +158,36 @@
       "estado": "verificado"
     },
     {
+      "id": "verbo-concordancia-persona",
+      "titulo": "ni naiz, zu zara, hura da",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["izan", "concordancia", "persona", "presentarse"],
+      "regla": "El verbo cambia con la persona: ni naiz (yo soy), zu zara (tú eres), hura da (él o ella es).",
+      "porque": "La n- de naiz es la marca de ni, y la z- de zara, la de zu. La tercera persona no lleva marca: la d- de da indica el tiempo. Las mismas marcas vuelven en otros verbos: nago y zaude, noa y zoaz.",
+      "ejemplos": [
+        { "eu": "Ni Ane naiz.", "es": "Yo soy Ane." },
+        { "eu": "Zu Ander zara.", "es": "Tú eres Ander." },
+        { "eu": "Hura Miren da.", "es": "Ella es Miren." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Ni Ane da",
+        "correcto": "Ni Ane naiz",
+        "explicacion": "Con ni, el verbo es naiz. Da es para hura."
+      },
+      "anclaVisual": { "mnemotecnia": "La primera letra coincide: ni – naiz, zu – zara. Da va por libre." },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "El verbo cambia con la persona" }
+      ],
+      "consultadas": [
+        { "clave": "EGLU", "ubicacion": "I, §2.3, págs. 12-13; II, §6.7.3, pág. 142", "dice": "En las oraciones con verbo conjugado, la forma del verbo cambia con el sujeto. La tercera persona no lleva marca.", "postura": "sin-excepciones" },
+        { "clave": "EGLB", "ubicacion": "§11.4, págs. 249-251", "dice": "Marcas de persona al principio del verbo: n- para ni, h- para hi, g- para gu y z- para zu y zuek. La tercera no lleva marca; la d- es de tiempo.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§1.6a, c, e; §26.1.6a, d", "dice": "El verbo concuerda con el sujeto (Zu berandu etorri zara). En pasado, las marcas del sujeto con -k siguen otro patrón; no afecta a naiz, zara y da.", "postura": "describe" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
       "id": "verbo-tres-formas",
       "titulo": "Tres formas del verbo principal",
       "nivel": "A1",

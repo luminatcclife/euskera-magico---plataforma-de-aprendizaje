@@ -37,23 +37,21 @@ Qué dicen las obras de Euskaltzaindia sobre las 34 reglas del plan de A1 que se
 
 ## Qué puede marcar como error el tutor
 
-Con el criterio del 23-12-2026 (dos obras, una que lo diga o dé la regla sin excepciones, y ninguna que describa variación) entran dos reglas más:
+Con el criterio del 23-12-2026 (dos obras, una que lo diga o dé la regla sin excepciones, y ninguna que describa variación) entran tres reglas más: la de concordancia (abajo) y estas dos:
 
 - **`orac-ere-detras`** (*Ere ni joango naiz*): EG2021 §42.19.2 lo da por no adecuado y EGLU III, pág. 35, dice «siempre» detrás.
 - **`verbo-objeto-plural`** (*Nik liburuak erosi dut*): EGLU II, §6.7.4, págs. 143-144. Solo con objeto plural determinado.
 
-Hoy la aplicación no detecta ninguna de las dos, así que lo que corrige no cambia.
+Hoy la aplicación no detecta ninguna de las tres, así que lo que corrige no cambia.
 
-## Propuesta: regla de concordancia (sin añadir)
+## Regla nueva: concordancia de persona
 
-La base no tiene una regla que diga que el verbo cambia con la persona, así que el tutor no puede explicar *\*Ni Ane da*. Propuesta para decidir:
-
-> **`verbo-concordancia-persona` · A1 · esencial.** El verbo cambia con la persona: *ni naiz, zu zara, hura da*. Error típico: *Ni Ane da* → *Ni Ane naiz*.
+La base no tenía una regla que dijera que el verbo cambia con la persona, así que el tutor no podía explicar *\*Ni Ane da*. Se añade `verbo-concordancia-persona` (A1, `pendiente-especialista`), con su sección en el capítulo 08.
 
 | Obra | Dónde | Qué dice |
 | :--- | :--- | :--- |
-| EG2021 | §1.6a, c; §13.3.3a; §26.1.6a, d, e | El verbo concuerda en persona con el sujeto (*Zu berandu etorri zara*) |
+| EGLU | I, §2.3, págs. 12-13; II, §6.7.3, pág. 142 | En las oraciones con verbo conjugado, la forma del verbo cambia con el sujeto |
 | EGLB | §11.4, págs. 249-251 | *n-* para *ni*, *h-* para *hi*, *g-* para *gu*, *z-* para *zu* y *zuek*. La tercera persona no lleva marca: la *d-* es de tiempo |
-| EGLU | I, §2.3, págs. 12-13; II, §6.7, págs. 142-144 | La misma concordancia, en el auxiliar y en los verbos sintéticos |
+| EG2021 | §1.6a, c, e; §26.1.6a, d | El verbo concuerda con el sujeto (*Zu berandu etorri zara*) |
 
-Antes de añadirla hay que incluir el error típico en un capítulo, porque la base exige que cada ejemplo salga de una fuente suya, y decidir la postura de cada obra.
+Ninguna de las tres comenta el error *Ni Ane da*. Puede marcarse porque EGLU I da la regla sin excepciones y ninguna obra describe variación.

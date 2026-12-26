@@ -19,6 +19,16 @@ Las tablas completas están en el [capítulo 09](09_tablas_de_conjugacion.md).
 - *Miren **etorri da**.* · Miren ha venido.
 - *Mirenek liburua **erosi du**.* · Miren ha comprado el libro.
 
+### El verbo cambia con la persona
+
+| Persona | Verbo | Ejemplo |
+| :--- | :--- | :--- |
+| *ni* (yo) | *naiz* | *Ni Ane naiz.* |
+| *zu* (tú) | *zara* | *Zu Ander zara.* |
+| *hura* (él, ella) | *da* | *Hura Miren da.* |
+
+La primera letra ayuda: *ni – naiz*, *zu – zara*. *Da* no lleva marca de persona. No se dice \*_Ni Ane da_ ([EGLU] I, §2.3, págs. 12-13; [EGLB] §11.4, págs. 249-251; [EG2021] §1.6 y §26.1.6).
+
 ### El auxiliar depende de si hay objeto
 
 | Sin objeto: NOR | | Con objeto: NOR-NORK | | |

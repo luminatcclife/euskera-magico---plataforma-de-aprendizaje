@@ -310,12 +310,14 @@ test('las reglas que pueden marcar error por nivel 2 son las revisadas', () => {
   // decl-nora no está por la decisión 4 del alcance: Bilbon noa se explica, no se marca.
   // orac-ere-detras está porque EG2021 da por no adecuado ponerlo delante y EGLU III lo da «siempre» detrás (26-12-2026).
   // verbo-objeto-plural está por EGLU II, §6.7.4; solo vale con objeto determinado (liburuak): «Hiru liburu erosi dut» es variante.
+  // verbo-concordancia-persona está por EGLU I, §2.3: el verbo cambia con el sujeto en toda oración con verbo conjugado.
   // orac-interrogativo-pegado no está: EG2021 (nota 446) recoge ejemplos con el sujeto en medio.
   assert.deepEqual(rules.filter(puedeMarcarErrorPorNivel2).map((r) => r.id).sort(), [
     'decl-nork',
     'orac-ere-detras',
     'verbo-ari-izan',
     'verbo-ari-vs-egon',
+    'verbo-concordancia-persona',
     'verbo-objeto-plural',
   ]);
 });
