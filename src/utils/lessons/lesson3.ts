@@ -93,6 +93,18 @@ const commentForm = (job: JobClause, write: (job: string) => string): string | u
 const unlistedNote = (word: string) =>
   `«${word}» no está entre las profesiones que puedo comprobar. La frase está bien montada.`;
 
+/** Lo que ha escrito en castellano, en euskera y sin cambiarle la persona; si no contesta, además se dice qué se pregunta. */
+function spanishJobNote(profession: Profession, text: string, goalId: GoalId): string {
+  const step = STEPS[goalId];
+  const job = withArticle(profession);
+  const person: Person | null = /\b(?:soy|ni|naiz)\b/i.test(text) ? 'ni' : /\b(?:eres|zu|zara)\b/i.test(text) ? 'zu' : /\b(?:es|da)\b/i.test(text) ? 'hura' : null;
+  if (person !== null && person !== step.asked) {
+    return `Te he entendido: «${professionEs(profession)}» es «${job}». ${person === 'ni' ? `De ti dirías «Ni ${job} naiz.» ` : ''}${step.expected}`;
+  }
+  if (goalId === 'c3-g2' && !isAnderJob(profession)) return `Te he entendido: «${professionEs(profession)}» es «${job}». Pero Ander es médico: «Ander … da.»`;
+  return `Te he entendido. En euskera sería «${step.write(job)}»`;
+}
+
 interface TurnOptions {
   noteKind?: NoteKind;
   speakSlowly?: boolean;
@@ -120,7 +132,7 @@ export function respondLesson3({ text, coveredGoalIds }: TaskTurnInput): TaskTut
   const saysUnlistedJob = pending.id === 'c3-g1' && /\bsoy\b/i.test(text) && !tokenize(text).some(isKnownProperName);
   if (isSpanish || (spanishJob && !tokenize(text).some((t) => findProfession(t)))) {
     return repeat(
-      spanishJob ? `Te he entendido. En euskera sería «${step.write(withArticle(spanishJob))}»` : saysUnlistedJob
+      spanishJob ? spanishJobNote(spanishJob, text, pending.id as GoalId) : saysUnlistedJob
           ? 'Esa profesión no la tengo en la lista, y prefiero no darte una forma sin comprobar. Hoy puedes decir «Ni ikaslea naiz.»'
           : `Prueba en euskera. ${step.expected}`,
       { noteKind: 'en-castellano' }
