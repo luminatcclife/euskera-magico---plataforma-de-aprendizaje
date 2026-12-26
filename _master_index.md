@@ -558,7 +558,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
   - PR 1 fusionado en `main` a petición de la usuaria, que ya había unido y probado el tutor en su Mac. Lo único nuevo es esa corrección.
 - **26-12-2026:**
   - **Plan de A1 y clases 1 y 2** (tarea 24), a petición de la usuaria: la clase actual le parecía muy complicada para ser la primera. Las reglas no se tocan.
-  - **Clases 1 y 2 en la aplicación** (tarea 24): el contenido pasa a un archivo por clase (`src/utils/lessons/`) y `classSession.ts` queda como motor común. «Hoy» propone las clases en orden y no salta huecos: después de la 2 no ofrece la 12, que se abre desde Progreso. Cada clase guarda su punto; una sesión antigua a medias es de la 12. `npm test`: 172/172; recorridas en el navegador, en móvil y escritorio.
+  - **Clases 1 y 2 en la aplicación** (tarea 24): el contenido pasa a un archivo por clase (`src/utils/lessons/`) y `classSession.ts` queda como motor común. «Hoy» propone las clases en orden y no salta huecos: después de la 2 no ofrece la 12, que se abre desde Progreso. Cada clase guarda su punto; una sesión antigua a medias es de la 12. Tras probar la usuaria la clase 1, la fase «Texto» empieza con «Antes de leer»: nada se pregunta sin haberlo enseñado. `npm test`: 174/174; recorridas en el navegador, en móvil y escritorio.
     - El euskera de las dos clases se ha comparado con la base; las frases que no están en ella van listadas en el documento.
     - Citas encontradas en EG2021, EGLB y EGLU I para `orac-verbo-al-final`, `pronom-zu-trato` y `pronom-hura-sin-genero`: nivel 2 para explicar, sin aplicar.
     - El borrador del 29-11 (saludos y números) se reparte entre las clases 1, 4, 7 y 13.

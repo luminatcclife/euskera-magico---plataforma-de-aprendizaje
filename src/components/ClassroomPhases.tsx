@@ -19,7 +19,14 @@ import {
   isItemFinished,
   normalizeAnswer,
 } from '../utils/classSession';
-import { ChoiceItem, ClassLesson, DiscoveryCell, LessonTask, ProductionItem } from '../utils/lessons/types';
+import {
+  ChoiceItem,
+  ClassLesson,
+  DiscoveryCell,
+  KeyExpressionGroup,
+  LessonTask,
+  ProductionItem,
+} from '../utils/lessons/types';
 import {
   ObjectiveProgress,
   SELF_ASSESSMENT_OPTIONS,
@@ -155,6 +162,51 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
 /* 2. Texto modelo                                                     */
 /* ================================================================== */
 
+const KeyExpressionList: React.FC<{ group: KeyExpressionGroup }> = ({ group }) => (
+  <>
+    <ul className="space-y-2">
+      {group.items.map((item) => (
+        <li
+          key={item.eu}
+          className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl flex items-start justify-between gap-2"
+        >
+          <div>
+            <p className="font-serif text-xl text-[#1C1B1A]" lang="eu">
+              {item.eu}
+            </p>
+            <p className="text-base text-[#1C1B1A]">{item.es}</p>
+            {item.useEs && <p className="text-sm text-[#66625C]">{item.useEs}</p>}
+          </div>
+          <SpeakButton text={item.eu} />
+        </li>
+      ))}
+    </ul>
+    {group.noteEs && <p className="text-sm text-[#1C1B1A]">{group.noteEs}</p>}
+  </>
+);
+
+interface KeyExpressionsStepProps {
+  groups: KeyExpressionGroup[];
+  step: number;
+  onSkip: () => void;
+}
+
+/** «Antes de leer»: un grupo de expresiones por pantalla. Se avanza con el botón «Siguiente» del aula. */
+export const KeyExpressionsStep: React.FC<KeyExpressionsStepProps> = ({ groups, step, onSkip }) => {
+  const group = groups[step];
+  return (
+    <div className="space-y-4">
+      <PhaseIntro eyebrow={`Testua · Antes de leer, ${step + 1} de ${groups.length}`} title={group.titleEs}>
+        {group.introEs}
+      </PhaseIntro>
+      <KeyExpressionList group={group} />
+      <button type="button" onClick={onSkip} className="text-sm font-semibold text-[#2B6CB0] hover:underline">
+        Ya las conozco: ir a la conversación
+      </button>
+    </div>
+  );
+};
+
 interface InputPhaseProps {
   lesson: ClassLesson;
   items: Record<string, ItemAttemptState>;
@@ -166,7 +218,7 @@ interface InputPhaseProps {
 const cleanWord = (word: string) => word.replace(/[.,!?¡¿]/g, '');
 
 export const InputPhase: React.FC<InputPhaseProps> = ({ lesson, items, onAnswer, isWordSaved, onSaveWord }) => {
-  const { modelText, comprehension } = lesson;
+  const { modelText, comprehension, keyExpressions } = lesson;
   const [slow, setSlow] = useState(false);
   const [selected, setSelected] = useState<{ sentenceId: string; index: number } | null>(null);
   const [translated, setTranslated] = useState<string[]>([]);
@@ -184,6 +236,19 @@ export const InputPhase: React.FC<InputPhaseProps> = ({ lesson, items, onAnswer,
       <PhaseIntro eyebrow="Testua · Texto" title={`${modelText.titleEu} · ${modelText.titleEs}`}>
         {modelText.introEs}
       </PhaseIntro>
+
+      {keyExpressions.length > 0 && (
+        <Disclosure summary="Ver otra vez las expresiones">
+          <div className="space-y-4">
+            {keyExpressions.map((group) => (
+              <section key={group.titleEs} className="space-y-2">
+                <SectionTitle>{group.titleEs}</SectionTitle>
+                <KeyExpressionList group={group} />
+              </section>
+            ))}
+          </div>
+        </Disclosure>
+      )}
 
       <div className="flex flex-wrap items-center gap-3">
         {isSpeechSupported() && (

@@ -17,6 +17,7 @@ import {
 import { CLASS_LESSONS, addCompletedLesson, getNextLesson, normalizeCompletedLessons } from './lessons';
 import { LESSON_1, greetingForHour } from './lessons/lesson1';
 import { LESSON_2, checkPersonVerb } from './lessons/lesson2';
+import { tokenize } from './lessons/text';
 import { CLASS_PHASE_IDS, ClassLesson, TaskTutorTurn } from './lessons/types';
 
 const choicesOf = (lesson: ClassLesson) => [
@@ -62,6 +63,36 @@ test('cada pregunta tiene una sola respuesta buena y su pista no la da', () => {
       assert.ok(!normalizeAnswer(hint).includes(normalizeAnswer(item.accepted[0])), `${item.id}: ${hint}`);
     }
   }
+});
+
+test('las clases 1 y 2 no preguntan ninguna palabra que no se haya enseñado antes', () => {
+  // Lo que cada pregunta enseña ella misma en su enunciado también cuenta.
+  const basque = (text: string) => [...text.matchAll(/«([^»]+)»/g)].map((m) => m[1]).join(' ');
+  const taught = new Set<string>();
+  const learn = (text: string) => tokenize(text).forEach((word) => taught.add(word));
+  const assertTaught = (id: string, text: string) =>
+    tokenize(text).forEach((word) => assert.ok(taught.has(word), `${id}: «${word}» no se ha enseñado antes`));
+
+  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 2)) {
+    assert.ok(lesson.keyExpressions.length > 0, lesson.id);
+    lesson.keyExpressions.flatMap((g) => g.items).forEach((item) => {
+      learn(item.eu);
+      learn(basque(item.useEs ?? ''));
+    });
+    lesson.modelText.sentences.forEach((s) => learn(s.speaker ?? ''));
+    // El texto solo usa lo que se acaba de enseñar, o lo de clases anteriores
+    lesson.modelText.sentences.forEach((s) => assertTaught(s.id, s.eu));
+    lesson.discovery.table.rows.flat().filter((c) => c.lang === 'eu').forEach((c) => assertTaught(lesson.discovery.id, c.text));
+    lesson.production.forEach((p) => assertTaught(p.id, p.accepted.join(' ')));
+    lesson.task.goals.forEach((g) => assertTaught(g.id, `${g.question.eu} ${g.exampleEu}`.replace('…', '')));
+    lesson.phrases.forEach((p) => assertTaught(p.eu, p.eu.replace('…', '')));
+  }
+});
+
+test('el momento de cada saludo se explica antes de preguntar cuándo ocurre el diálogo', () => {
+  const greetings = LESSON_1.keyExpressions[0].items;
+  const moments = LESSON_1.comprehension[0].options.map((o) => o.label);
+  moments.forEach((moment) => assert.ok(greetings.some((g) => g.useEs?.startsWith(moment)), moment));
 });
 
 test('las glosas cubren cada frase del texto y hay tres ayudas por fase', () => {

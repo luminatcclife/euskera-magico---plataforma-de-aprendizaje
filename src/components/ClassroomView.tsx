@@ -47,7 +47,15 @@ import {
 } from '../utils/lessons/types';
 import { MoodCheckInModal } from './MoodCheckInModal';
 import { ClassToolId, ClassroomTools, SaveWordInput } from './ClassroomTools';
-import { CierrePhase, FormaPhase, InicioPhase, InputPhase, RetroPhase, TareaPhase } from './ClassroomPhases';
+import {
+  CierrePhase,
+  FormaPhase,
+  InicioPhase,
+  InputPhase,
+  KeyExpressionsStep,
+  RetroPhase,
+  TareaPhase,
+} from './ClassroomPhases';
 
 interface ClassroomViewProps {
   lesson: ClassLesson;
@@ -128,6 +136,8 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   const [isMoodOpen, setIsMoodOpen] = useState(false);
   const [openToolId, setOpenToolId] = useState<ClassToolId | null>(null);
   const [helpLevel, setHelpLevel] = useState(0);
+  /** Paso de «Antes de leer»; al llegar al número de grupos se ve la conversación. */
+  const [keyStep, setKeyStep] = useState(0);
   const [draft, setDraft] = useState('');
   const [askingDoubtId, setAskingDoubtId] = useState<string | null>(null);
   const [localSavedWords, setLocalSavedWords] = useState<string[]>([]);
@@ -216,6 +226,20 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   const helpSteps = lesson.help[phaseId];
   const prevPhaseId = getAdjacentPhaseId(phaseId, -1);
   const nextPhaseId = getAdjacentPhaseId(phaseId, 1);
+
+  const keyGroups = lesson.keyExpressions;
+  // Quien ya ha respondido algo del texto, o ha pasado de fase, vuelve directamente a la conversación.
+  const canStepKeys =
+    phaseId === 'input' &&
+    !session.visitedPhaseIds.includes('forma') &&
+    !lesson.comprehension.some((item) => session.items[item.id]);
+  const isReadingKeys = canStepKeys && keyStep < keyGroups.length;
+
+  const goToKeyStep = (step: number) => {
+    setKeyStep(step);
+    setHelpLevel(0);
+    activityRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const goToPhase = (id: ClassPhaseId) => {
     setSession((s) => ({
@@ -358,6 +382,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     setElapsed(0);
     setDraft('');
     setHelpLevel(0);
+    setKeyStep(0);
     setShowResumeNotice(false);
     setSessionKey((k) => k + 1);
   };
@@ -402,6 +427,9 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
           />
         );
       case 'input':
+        if (isReadingKeys) {
+          return <KeyExpressionsStep groups={keyGroups} step={keyStep} onSkip={() => goToKeyStep(keyGroups.length)} />;
+        }
         return (
           <InputPhase lesson={lesson} items={session.items} onAnswer={handleChoice} isWordSaved={isWordSaved} onSaveWord={handleSaveWord} />
         );
@@ -634,7 +662,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                 {prevPhaseId && (
                   <button
                     type="button"
-                    onClick={() => goToPhase(prevPhaseId)}
+                    onClick={() => (canStepKeys && keyStep > 0 ? goToKeyStep(keyStep - 1) : goToPhase(prevPhaseId))}
                     className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A]"
                   >
                     Anterior
@@ -643,10 +671,13 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                 {nextPhaseId && (
                   <button
                     type="button"
-                    onClick={() => goToPhase(nextPhaseId)}
+                    onClick={() => (isReadingKeys ? goToKeyStep(keyStep + 1) : goToPhase(nextPhaseId))}
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#1C1B1A] hover:bg-[#33312E] text-white rounded-xl"
                   >
-                    Siguiente: {PHASE_NAMES_ES[nextPhaseId]}
+                    Siguiente:{' '}
+                    {isReadingKeys
+                      ? keyGroups[keyStep + 1]?.titleEs ?? 'La conversación'
+                      : PHASE_NAMES_ES[nextPhaseId]}
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 )}

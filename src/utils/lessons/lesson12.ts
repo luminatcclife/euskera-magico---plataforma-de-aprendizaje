@@ -524,6 +524,7 @@ export const LESSON_12: ClassLesson = {
   retrieval: RETRIEVAL_QUESTIONS,
   retrievalOnlyOnRepeat: true,
   modelText: MODEL_TEXT,
+  keyExpressions: [],
   comprehension: COMPREHENSION_QUESTIONS,
   formTitleEs: '¿Cuándo lleva -k quien hace la acción?',
   discovery: DISCOVERY_ITEM,

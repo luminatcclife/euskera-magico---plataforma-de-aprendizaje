@@ -151,16 +151,46 @@ export const LESSON_1: ClassLesson = {
   number: 1,
   titleEu: 'Kaixo!',
   titleEs: 'Saludar y despedirse',
-  minutes: { inicio: '2 min', input: '5 min', forma: '8 min', tarea: '6 min', retro: '2 min', cierre: '2 min' },
+  minutes: { inicio: '2 min', input: '6 min', forma: '8 min', tarea: '6 min', retro: '2 min', cierre: '2 min' },
   introEs:
     'Hoy vas a tener tu primera conversación en euskera. Es corta: saludar, preguntar qué tal y despedirte. No necesitas saber nada.',
   objectiveIds: ['obj-agurrak'],
   retrieval: [],
   retrievalOnlyOnRepeat: false,
+  keyExpressions: [
+    {
+      titleEs: 'Saludar',
+      introEs: 'En euskera, como en castellano, el saludo cambia con el momento del día.',
+      items: [
+        { eu: 'Egun on!', es: 'Buenos días', useEs: 'Por la mañana' },
+        { eu: 'Arratsalde on!', es: 'Buenas tardes', useEs: 'Por la tarde' },
+        { eu: 'Gabon!', es: 'Buenas noches', useEs: 'Por la noche. También se dice «Gau on!»' },
+        { eu: 'Kaixo!', es: 'Hola', useEs: 'A cualquier hora, con confianza' },
+      ],
+      noteEs: 'Al escribir, los signos ? y ! van solo al final.',
+    },
+    {
+      titleEs: 'Preguntar qué tal',
+      introEs: 'Después del saludo se suele preguntar qué tal. Con estas tres piezas preguntas y respondes.',
+      items: [
+        { eu: 'Zer moduz?', es: '¿Qué tal?' },
+        { eu: 'Ondo', es: 'Bien' },
+        { eu: 'Eta zu?', es: '¿Y tú?', useEs: 'Para devolver la pregunta' },
+      ],
+    },
+    {
+      titleEs: 'Despedirse',
+      introEs: 'Dos maneras de decir adiós. Con esto ya puedes seguir una conversación entera.',
+      items: [
+        { eu: 'Agur!', es: 'Adiós' },
+        { eu: 'Gero arte!', es: 'Hasta luego' },
+      ],
+    },
+  ],
   modelText: {
     titleEu: 'Kaixo!',
     titleEs: 'Un saludo',
-    introEs: 'Miren y Ane se encuentran. Escúchalo y léelo. Toca una expresión para ver qué significa.',
+    introEs: 'Miren y Ane se encuentran. Vas a reconocer lo que acabas de ver. Si dudas, toca una palabra.',
     sentences: [
       {
         id: 'c1-t1',
@@ -217,7 +247,7 @@ export const LESSON_1: ClassLesson = {
         { id: 'b', label: 'Por la tarde', isCorrect: false },
         { id: 'c', label: 'Por la noche', isCorrect: false },
       ],
-      hintEs: 'Mira la primera palabra que se dicen: «egun».',
+      hintEs: 'Mira cómo se saludan. ¿Cuándo se usa ese saludo?',
       explanationEs: '«Egun on!» se dice por la mañana.',
     },
     {
@@ -243,37 +273,37 @@ export const LESSON_1: ClassLesson = {
       explanationEs: '«Agur!» es «adiós».',
     },
   ],
-  formTitleEs: '¿Qué hace la pieza «on»?',
+  formTitleEs: '¿Qué significa «on»?',
   discovery: {
     id: 'c1-descubrir',
-    promptEs: 'Compara estos tres saludos. ¿Qué hace la pieza «on»?',
+    promptEs: '«Egun» es «día», «arratsalde» es «tarde» y «gau» es «noche». Entonces, ¿qué significa «on» y dónde va?',
     table: {
-      captionEs: 'Saludos según el momento del día',
-      headersEs: ['Cuándo', 'Euskera'],
+      captionEs: 'Saludos y su traducción',
+      headersEs: ['Euskera', 'Castellano'],
       rows: [
         [
-          { text: 'Por la mañana', lang: 'es' },
           { text: 'Egun on!', lang: 'eu', strong: 'on' },
+          { text: 'Buenos días', lang: 'es' },
         ],
         [
-          { text: 'Por la tarde', lang: 'es' },
           { text: 'Arratsalde on!', lang: 'eu', strong: 'on' },
+          { text: 'Buenas tardes', lang: 'es' },
         ],
         [
-          { text: 'Por la noche', lang: 'es' },
           { text: 'Gau on!', lang: 'eu', strong: 'on' },
+          { text: 'Buenas noches', lang: 'es' },
         ],
       ],
     },
     options: [
-      { id: 'a', label: 'Significa «bueno» y va detrás', isCorrect: true },
-      { id: 'b', label: 'Significa «hola» y va detrás', isCorrect: false },
-      { id: 'c', label: 'Cambia según la hora', isCorrect: false },
+      { id: 'a', label: '«Bueno», y va detrás', isCorrect: true },
+      { id: 'b', label: '«Bueno», y va delante', isCorrect: false },
+      { id: 'c', label: '«Hola», y va detrás', isCorrect: false },
     ],
-    hintEs: 'Lo que cambia de un saludo a otro es la primera palabra. ¿Qué queda igual?',
+    hintEs: 'Si «egun» es «día», ¿qué parte de «buenos días» queda para «on»? Mira también qué palabra va primero.',
     explanationEs:
-      '«Egun», «arratsalde» y «gau» son «día», «tarde» y «noche». «On» es «bueno». En euskera, «bueno» va detrás: literalmente, «día bueno».',
-    noticeEs: 'Responder es fácil: repite el mismo saludo.',
+      'En euskera, «bueno» va detrás. «Egun on!» es, palabra por palabra, «día bueno».',
+    noticeEs: 'Responder es fácil: repite el mismo saludo. Al escribir, el signo va solo al final.',
   },
   ruleCard: {
     titleEs: 'Saludar según el momento',
@@ -334,7 +364,7 @@ export const LESSON_1: ClassLesson = {
         { id: 'a', label: '¡Egun on!', isCorrect: false },
         { id: 'b', label: 'Egun on!', isCorrect: true },
       ],
-      hintEs: '¿Cuántos signos lleva?',
+      hintEs: 'En euskera, ¿hay signo al principio?',
       explanationEs: 'El euskera solo usa el signo del final.',
     },
     {
@@ -378,6 +408,7 @@ export const LESSON_1: ClassLesson = {
     { eu: 'Egun on!', es: '¡Buenos días!', insert: 'Egun on!' },
     { eu: 'Arratsalde on!', es: '¡Buenas tardes!', insert: 'Arratsalde on!' },
     { eu: 'Gabon!', es: '¡Buenas noches!', insert: 'Gabon!' },
+    { eu: 'Zer moduz?', es: '¿Qué tal?', insert: 'Zer moduz?' },
     { eu: 'Ondo', es: 'Bien', insert: 'Ondo' },
     { eu: 'eta zu?', es: '¿y tú?', insert: 'eta zu?' },
     { eu: 'Agur!', es: '¡Adiós!', insert: 'Agur!' },
@@ -394,8 +425,8 @@ export const LESSON_1: ClassLesson = {
       'Pulsa «Siguiente» para ver una conversación muy corta. No hay que saber nada antes.',
     ],
     input: [
-      'Toca cualquier palabra para ver qué significa.',
-      'Pulsa «Traducir» debajo de una frase para verla en castellano.',
+      'Ve de una en una: lee la expresión en euskera y su significado. No hay que memorizar nada.',
+      'En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
       'En castellano: Miren y Ane se dan los buenos días, se preguntan qué tal y se despiden.',
     ],
     forma: [

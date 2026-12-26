@@ -225,7 +225,7 @@ export const LESSON_2: ClassLesson = {
   number: 2,
   titleEu: 'Ni Miren naiz',
   titleEs: 'Decir quién soy',
-  minutes: { inicio: '4 min', input: '7 min', forma: '10 min', tarea: '8 min', retro: '3 min', cierre: '3 min' },
+  minutes: { inicio: '4 min', input: '8 min', forma: '10 min', tarea: '8 min', retro: '3 min', cierre: '3 min' },
   introEs: 'Hoy vas a decir quién eres, preguntar a otra persona cómo se llama y decir quién es alguien.',
   objectiveIds: ['obj-aurkezpena'],
   retrieval: [
@@ -253,6 +253,27 @@ export const LESSON_2: ClassLesson = {
     },
   ],
   retrievalOnlyOnRepeat: false,
+  keyExpressions: [
+    {
+      titleEs: 'Decir quién eres',
+      introEs: 'Para presentarte te basta con una pregunta y su respuesta.',
+      items: [
+        { eu: 'Nola duzu izena?', es: '¿Cómo te llamas?', useEs: 'Se aprende entero' },
+        { eu: 'Ni Ane naiz.', es: 'Yo soy Ane.', useEs: 'Para responder' },
+        { eu: 'Zu Ander zara?', es: '¿Tú eres Ander?', useEs: 'Para comprobar quién es' },
+      ],
+      noteEs: 'Ane, Miren y Ander son nombres de persona.',
+    },
+    {
+      titleEs: 'Hablar de otra persona',
+      introEs: 'Con esto preguntas por alguien que está lejos.',
+      items: [
+        { eu: 'Nor da hura?', es: '¿Quién es esa persona de allí?' },
+        { eu: 'Hura Ander da.', es: 'Es Ander.', useEs: '«Hura» es «él» y también «ella»' },
+        { eu: 'Bai', es: 'Sí' },
+      ],
+    },
+  ],
   modelText: {
     titleEu: 'Nor da hura?',
     titleEs: '¿Quién es?',
@@ -527,8 +548,8 @@ export const LESSON_2: ClassLesson = {
       'En castellano: hoy aprendes a decir «soy», «eres» y «es».',
     ],
     input: [
-      'Toca cualquier palabra para ver qué significa.',
-      'Pulsa «Traducir» debajo de una frase para verla en castellano.',
+      'Ve de una en una: lee la expresión en euskera y su significado. No hay que memorizar nada.',
+      'En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
       'En castellano: Miren y Ane se dicen cómo se llaman. Después llega Ander.',
     ],
     forma: [

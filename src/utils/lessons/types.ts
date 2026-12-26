@@ -47,6 +47,21 @@ export interface ChoiceItem {
   explanationEs: string;
 }
 
+/** Expresión que se enseña antes de leer el texto: qué significa y, si hace falta, cuándo se usa. */
+export interface KeyExpression {
+  eu: string;
+  es: string;
+  useEs?: string;
+}
+
+/** Un paso de «Antes de leer». Cada grupo se ve solo en la pantalla. */
+export interface KeyExpressionGroup {
+  titleEs: string;
+  introEs: string;
+  items: KeyExpression[];
+  noteEs?: string;
+}
+
 export interface GlossedWord {
   eu: string;
   es: string;
@@ -175,6 +190,11 @@ export interface ClassLesson {
   retrieval: ChoiceItem[];
   /** Si preguntan por la propia clase, solo tienen sentido al repetirla. */
   retrievalOnlyOnRepeat: boolean;
+  /**
+   * Lo que hay que saber para entender el texto. Va antes de la conversación, para que ninguna pregunta
+   * pida algo que no se haya enseñado. Vacío si la clase da por conocidas las expresiones.
+   */
+  keyExpressions: KeyExpressionGroup[];
   modelText: { titleEu: string; titleEs: string; introEs: string; sentences: ModelSentence[] };
   comprehension: ChoiceItem[];
   formTitleEs: string;
