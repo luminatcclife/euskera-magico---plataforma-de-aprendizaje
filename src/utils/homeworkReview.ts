@@ -17,7 +17,7 @@ import { analyzeSentence } from './euskeraGrammar';
 import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla, respaldo } from './gramatikaRepository';
 import { findBackedAdjustment } from './classSession';
 import { DONE_ANSWER, HomeworkField, HomeworkTask, getFields, isAnswered, shortTaskTitle } from './homework';
-import { FILLERS, VERB_OF } from './lessons/lesson2';
+import { FILLERS, PERSON_RULE, VERB_OF, type Person } from './personAgreement';
 import { removeOpeningSigns } from './lessons/signs';
 import { normalizeAnswer, splitSentences, tokenize } from './lessons/text';
 import type { LessonId } from './lessons/types';
@@ -144,10 +144,7 @@ function reviewExpression(answer: string, expected: Expected): ContentReview {
 /* Decir quién es alguien                                              */
 /* ------------------------------------------------------------------ */
 
-type Person = 'ni' | 'zu' | 'hura';
-
 const MEANS: Record<Person, string> = { ni: 'yo soy', zu: 'tú eres', hura: 'él o ella es' };
-const PERSON_RULE = 'verbo-concordancia-persona';
 
 const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 

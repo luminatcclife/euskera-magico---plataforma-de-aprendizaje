@@ -9,6 +9,7 @@ import {
   createClassSession,
   evaluateProduction,
   evaluateReformulation,
+  findLiveAdjustment,
   getPreviousKeyStep,
   getSessionInProgress,
   goToKeyStep,
@@ -20,7 +21,9 @@ import {
 } from './classSession';
 import { CLASS_LESSONS, addCompletedLesson, getNextLesson, normalizeCompletedLessons } from './lessons';
 import { LESSON_1, greetingForHour } from './lessons/lesson1';
-import { LESSON_2, checkPersonVerb } from './lessons/lesson2';
+import { LESSON_2 } from './lessons/lesson2';
+import { LESSON_12 } from './lessons/lesson12';
+import { checkPersonVerb } from './personAgreement';
 import { tokenize } from './lessons/text';
 import { CLASS_PHASE_IDS, ClassLesson, TaskTutorTurn } from './lessons/types';
 
@@ -306,4 +309,69 @@ test('clase 2: el orden marcado se acepta con un comentario, y una mezcla no se 
   const mixed = evaluateProduction(ane, undefined, 'Ni Ane da', false)!;
   assert.equal(mixed.outcome, 'pista');
   assert.equal(mixed.next.feedbackEs, ane.hintsEs[0]);
+});
+
+test('en la conversación: persona y verbo cruzados se ajustan al momento, con su regla y su fuente', () => {
+  const live = findLiveAdjustment('Kaixo! Ni Ane da.', [], LESSON_2.checkSentence);
+  assert.equal(live?.ruleId, 'verbo-concordancia-persona');
+  assert.equal(live?.original, 'Ni Ane da.');
+  assert.equal(live?.suggested, 'Ni Ane naiz.');
+  assert.equal(live?.explanationEs, 'Con «ni», el verbo es «naiz». «Da» es para «hura».');
+  assert.match(live!.whyEs, /n-/);
+  assert.match(live!.sourceLabel, /EGLU/);
+  // También en la clase 12, sin perder la -k. En la 1 aún no se ha enseñado
+  assert.equal(findLiveAdjustment('Ni Ane da', [], LESSON_12.checkSentence)?.suggested, 'Ni Ane naiz.');
+  assert.equal(findLiveAdjustment('Ane ura edan du', [], LESSON_12.checkSentence)?.ruleId, 'decl-nork');
+  assert.equal(findLiveAdjustment('Ni Ane da', [], LESSON_1.checkSentence), null);
+  // Los signos se siguen dejando para «Correcciones»
+  assert.equal(findLiveAdjustment('¡Kaixo!', [], LESSON_2.checkSentence), null);
+  // A la tercera ya no se repite en vivo: queda para «Correcciones»
+  const shown = { id: 't', sender: 'tutor' as const, text: '', timestamp: '', adjustment: live! };
+  assert.equal(findLiveAdjustment('Zu Miren da', [shown, shown], LESSON_2.checkSentence), null);
+});
+
+test('persona y verbo: todas las parejas cruzadas, en varios órdenes', () => {
+  const cases: [string, string][] = [
+    ['Ni Ane da', 'Ni Ane naiz.'],
+    ['Ni Ane zara', 'Ni Ane naiz.'],
+    ['Zu Ane naiz', 'Zu Ane zara.'],
+    ['Zu Ane da?', 'Zu Ane zara?'],
+    ['Hura Ane naiz', 'Hura Ane da.'],
+    ['Hura Ane zara', 'Hura Ane da.'],
+    ['ni ane da', 'Ni ane naiz.'],
+    ['Ni Zorione Etxebarria da', 'Ni Zorione Etxebarria naiz.'],
+    ['Ni Bilbokoa da', 'Ni Bilbokoa naiz.'],
+    ['Ni da Ane', 'Ni naiz Ane.'],
+    ['Ni ez da Ane', 'Ni ez naiz Ane.'],
+    ['Kaixo, ni Ane da, eta zu?', 'Ni Ane naiz.'],
+    ['Ni Ane da eta zu?', 'Ni Ane naiz.'],
+    ['Ni Ane naiz eta hura Ander naiz', 'Hura Ander da.'],
+  ];
+  for (const [said, suggested] of cases) assert.equal(checkPersonVerb(said)?.suggested, suggested, said);
+});
+
+test('persona y verbo: lo correcto y lo dudoso no se toca', () => {
+  const untouched = [
+    // «ni», «zu» o «hura» no son el sujeto de naiz, zara o da
+    'Nire izena Ane da', 'Hau Ane da', 'Ane da', 'Ni eta Ane lagunak gara', 'Ni ez naiz Ane', 'Hura ni naiz', 'Ane ni naiz',
+    'Ni baino altuagoa da', 'Zu bezalakoa da', 'Ni gabe joan da', 'Zu ikustera etorri da', 'Zu ikusten ari da',
+    'Hura irakurtzen ari naiz', 'Ni etortzea ona da', 'Ni Ane izatea zaila da', 'Ni maite nauena Ane da', 'Gizon hura naiz',
+    // Dos oraciones
+    'Ni Ane naiz eta hura Ander da', 'Kaixo, Ane naiz, eta zu Miren zara?', 'Ni ez, Ane da', 'Ni Ane naiz, hau Ander da',
+    'Ane naiz baina hura Ander da', 'Zu Miren zara? Ez, ni Ane naiz.',
+    // Dudoso: falta una coma, no se reconoce el nombre o se cita la frase
+    'Ni ez Ane da', 'Ni, Ane da', 'Ni eta Ane da', 'Hura naiz Ane', 'Ni laguna da', 'Zu maite naiz', 'Ni Bilbon da', 'Ni Anek da',
+    'NI BAINO ALTUAGOA DA', 'Zer da «Ni Ane da»?', 'Ni … da',
+  ];
+  for (const text of untouched) assert.equal(checkPersonVerb(text), null, text);
+});
+
+test('persona y verbo: al reformular vale cambiar el verbo o la persona', () => {
+  const [correction] = collectCorrections([], 'Kaixo, zu Ane naiz, eta zu?', String, LESSON_2.checkSentence);
+  for (const ok of ['Zu Ane zara', 'Ane zara', 'Ni Ane naiz', 'Ane naiz', 'Kaixo, ni Ane naiz, eta zu?']) {
+    assert.equal(evaluateReformulation(correction, ok).outcome, 'correcta', ok);
+  }
+  for (const no of ['Zu Ane naiz', 'Ni Ane zara', 'Zu Ane da', 'Ni Miren naiz']) {
+    assert.equal(evaluateReformulation(correction, no).outcome, 'pista', no);
+  }
 });

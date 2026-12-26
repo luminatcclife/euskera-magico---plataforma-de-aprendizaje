@@ -5,19 +5,16 @@
  * Clase 2 · Ni Miren naiz · Decir quién soy.
  * Contenido: especificaciones/2026-12-26_clases_1_y_2.md
  *
- * La base no tiene todavía una regla de concordancia (ni – naiz, zu – zara, hura – da). Por eso, si se
- * mezclan la persona y el verbo, la conversación sigue con la forma buena sin marcar error, y la frase
- * se compara después con la ficha en «Correcciones».
+ * Si se mezclan la persona y el verbo («Ni Ane da»), la conversación sigue: la profesora enseña la forma
+ * habitual con su regla (personAgreement.ts) y la frase vuelve en «Correcciones».
  */
 
+import { FILLERS, VERB_OF, checkPersonVerb } from '../personAgreement';
 import { checkOpeningSigns, removeOpeningSigns } from './signs';
 import { splitSentences, tokenize } from './text';
-import type { ClassLesson, SentenceCheck, TaskTurnInput, TaskTutorTurn } from './types';
+import type { ClassLesson, TaskTurnInput, TaskTutorTurn } from './types';
 
-export const VERB_OF: Record<string, string> = { ni: 'naiz', zu: 'zara', hura: 'da' };
 const VERBS = Object.values(VERB_OF);
-/** Palabras que pueden acompañar a la frase sin formar parte del nombre. */
-export const FILLERS = new Set('kaixo egun on arratsalde gabon gau bai ez eta agur gero arte ondo zer moduz'.split(' '));
 const SPANISH = new Set(
   'hola soy es eres yo tu él ella usted me llamo llamas llama cómo como mi nombre buenos días buenas tardes noches adiós sí no sé quién quien que qué'.split(
     ' '
@@ -49,18 +46,6 @@ export function parseNameSentence(sentence: string): NameSentence | null {
     verb: tokens[verbIndex],
     name: nameTokens.length > 0 ? nameTokens.map(capitalize).join(' ') : null,
     isMarkedOrder: nameTokens.length > 0 && verbIndex < tokens.lastIndexOf(nameTokens[nameTokens.length - 1]),
-  };
-}
-
-export function checkPersonVerb(sentence: string): SentenceCheck | null {
-  const parsed = parseNameSentence(sentence);
-  if (!parsed?.pronoun || !parsed.name || parsed.verb === VERB_OF[parsed.pronoun]) return null;
-  const verb = VERB_OF[parsed.pronoun];
-  const end = /\?\s*$/.test(sentence) ? '?' : '.';
-  return {
-    issue: 'person-verb',
-    suggested: `${capitalize(parsed.pronoun)} ${parsed.name} ${verb}${end}`,
-    explanation: `En la ficha, «${parsed.pronoun}» va con «${verb}».`,
   };
 }
 
