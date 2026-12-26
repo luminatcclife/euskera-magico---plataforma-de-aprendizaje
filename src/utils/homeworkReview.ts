@@ -19,7 +19,7 @@ import { findBackedAdjustment } from './classSession';
 import { DONE_ANSWER, HomeworkField, HomeworkTask, getFields, isAnswered, shortTaskTitle } from './homework';
 import { FILLERS, PERSON_RULE, VERB_OF, type Person } from './personAgreement';
 import { removeOpeningSigns } from './lessons/signs';
-import { normalizeAnswer, splitSentences, tokenize } from './lessons/text';
+import { editDistance, normalizeAnswer, splitSentences, tokenize } from './lessons/text';
 import type { LessonId } from './lessons/types';
 
 export type Verdict = 'bien' | 'ajuste' | 'matiz' | 'en-parte' | 'sin-comprobar' | 'hecho' | 'vacia';
@@ -82,19 +82,6 @@ interface Expected {
 }
 
 const CHAT = ['Kaixo', 'Zer moduz', 'Ondo', 'Eta zu'];
-
-/** Distancia de edición, para reconocer una errata. */
-function editDistance(a: string, b: string): number {
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) {
-      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    }
-    row = next;
-  }
-  return row[b.length];
-}
 
 const MAX_TYPO_DISTANCE = 2;
 

@@ -118,6 +118,8 @@ export interface TaskTurnInput {
   coveredGoalIds: string[];
   /** Cuántas veces ha escrito antes el alumno. */
   turnIndex: number;
+  /** Con qué ha abierto el tutor la conversación: puede ser de hace rato. */
+  openingEu?: string;
   /** Hora local, de 0 a 23: los saludos dependen de ella. */
   hour: number;
   tutorName: string;

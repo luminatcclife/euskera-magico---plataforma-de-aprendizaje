@@ -590,7 +590,7 @@ function tokenizeSentence(sentence: string): WordToken[] {
   return tokens;
 }
 
-function isAuxiliary(lower: string): boolean {
+export function isAuxiliary(lower: string): boolean {
   return TRANSITIVE_AUXILIARIES.has(lower) || INTRANSITIVE_AUXILIARIES.has(lower);
 }
 

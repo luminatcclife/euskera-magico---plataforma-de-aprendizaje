@@ -6,8 +6,12 @@
  * Contenido: especificaciones/2026-12-26_clases_1_y_2.md
  */
 
+import { describeMeaning, isCourseWord } from '../courseMeanings';
+import { isCommonWord, isKnownProperName } from '../euskeraGrammar';
+import { readClauses } from '../personAgreement';
 import { checkOpeningSigns } from './signs';
-import { tokenize } from './text';
+import { editDistance, normalizeAnswer, tokenize } from './text';
+import { SAYS, readNameClause } from './names';
 import type { ClassLesson, TaskTurnInput, TaskTutorTurn } from './types';
 
 interface Greeting {
@@ -61,10 +65,85 @@ const FROM_SPANISH: [es: string, eu: string][] = [
 
 const withoutAccents = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '');
 
-export function respondLesson1({ text, coveredGoalIds, hour }: TaskTurnInput): TaskTutorTurn {
-  const said = ` ${tokenize(text).join(' ')} `;
-  const has = (...phrases: string[]) => phrases.some((p) => said.includes(` ${p} `));
-  const usual = greetingForHour(hour);
+/* Lo que contesta a cada paso. Incluye formas correctas que la clase no enseña. */
+const HELLO = ['kaixo', 'aupa', 'epa', 'baita zuri ere', 'zuri ere bai'];
+const HOW_ARE_YOU = ['ondo', 'ongi', 'gaizki', 'txarto', 'primeran', 'ederki', 'bikain', 'pozik', 'nekatuta', 'nago'];
+const GOODBYE = ['agur', 'gero arte', 'bihar arte', 'laster arte', 'ikusi arte'];
+const ASK_BACK = ['eta zu', 'ta zu', 'zer moduz'];
+const TIMED: [form: string, greeting: Greeting][] = [
+  ['egun on', EGUN_ON],
+  ['arratsalde on', ARRATSALDE_ON],
+  ['gabon', GABON],
+  ['gau on', GABON],
+];
+const KNOWN_FORMS = [...HELLO, ...HOW_ARE_YOU, ...GOODBYE, ...ASK_BACK, ...TIMED.map(([form]) => form)]
+  .map((form) => form.split(' '))
+  .sort((a, b) => b.length - a.length);
+
+/** Las expresiones que enseña la clase, para reconocerlas aunque tengan una errata. */
+const TAUGHT = ['Kaixo!', 'Egun on!', 'Arratsalde on!', 'Gabon!', 'Gau on!', 'Zer moduz?', 'Ondo', 'Eta zu?', 'Agur!', 'Gero arte!'];
+
+/** Trozos seguidos del mensaje que no son ninguna expresión conocida. */
+function findUnknownRuns(tokens: string[]): string[][] {
+  const runs: string[][] = [[]];
+  for (let i = 0; i < tokens.length; ) {
+    const form = KNOWN_FORMS.find((f) => f.every((word, n) => tokens[i + n] === word));
+    if (form) runs.push([]);
+    else runs[runs.length - 1].push(tokens[i]);
+    i += form?.length ?? 1;
+  }
+  return runs.filter((run) => run.length > 0);
+}
+
+/** Una expresión de la clase mal escrita, con lo que cambia; o null si no se parece a ninguna. */
+function findMisspelling(tokens: string[]): { distance: number; taught: string; note: string } | null {
+  let best: ReturnType<typeof findMisspelling> = null;
+  for (const run of findUnknownRuns(tokens)) {
+    for (let from = 0; from < run.length; from++) {
+      for (let to = from + 1; to <= Math.min(run.length, from + 3); to++) {
+        const words = run.slice(from, to);
+        // «gaur» o «etorri» son otras palabras, no una errata. «Egun», si va solo, es media expresión
+        if (words.length === 1 && isRealWord(words[0]) && !(HALF_EXPRESSIONS.has(words[0]) && run.length === 1)) continue;
+        const written = words.join(' ');
+        for (const taught of TAUGHT) {
+          const target = tokenize(taught);
+          const joined = target.join('');
+          const isSwapped = words.length > 1 && [...words].reverse().join(' ') === target.join(' ');
+          const distance = isSwapped ? 0 : editDistance(words.join(''), joined);
+          // «Egun bat» son dos palabras del curso; «eta su» también, pero se queda a una letra de «eta zu»
+          const limit = joined.length <= 4 || words.every((w) => isCourseWord(w)) ? 1 : 2;
+          if (distance > (HALF_EXPRESSIONS.has(written) ? 2 : limit) || (best && best.distance <= distance)) continue;
+          const reason = isSwapped
+            ? 'Las palabras son esas, pero en el otro orden'
+            : distance > 0
+              ? 'Casi'
+              : target.length > 1
+                ? 'Las letras son esas, pero va separado'
+                : 'Las letras son esas, pero va todo junto';
+          const note = HALF_EXPRESSIONS.has(written)
+            ? `A «${written}» le falta una palabra: «${taught}»`
+            : `«${written}» no está bien escrito. ${reason}: «${taught}»`;
+          best = { distance, taught, note };
+        }
+      }
+    }
+  }
+  return best;
+}
+
+const HALF_EXPRESSIONS = new Set(['egun', 'gau', 'arratsalde']);
+const isRealWord = (word: string) => isCommonWord(word) || isKnownProperName(word) || isCourseWord(word);
+
+const quote = (form: string) => `«${form.charAt(0).toUpperCase()}${form.slice(1)}»`;
+
+export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTurnInput): TaskTutorTurn {
+  // «Gabón» es lo que pone el corrector del móvil: las tildes no cuentan
+  const tokens = tokenize(withoutAccents(text));
+  const said = ` ${tokens.join(' ')} `;
+  const find = (forms: string[]) => forms.find((p) => said.includes(` ${p} `));
+  const has = (...forms: string[]) => find(forms) !== undefined;
+  // El saludo que se devuelve es el que ha dicho la profesora, aunque desde entonces haya cambiado la hora
+  const usual = [EGUN_ON, ARRATSALDE_ON, GABON].find((g) => g.eu === openingEu) ?? greetingForHour(hour);
   const turn = (reply: Greeting, covered: string[], noteEs?: string, speakSlowly = false): TaskTutorTurn => ({
     ...reply,
     coveredGoalIds: covered,
@@ -83,43 +162,88 @@ export function respondLesson1({ text, coveredGoalIds, hour }: TaskTurnInput): T
   }
 
   const covered = new Set(coveredGoalIds);
-  const timed = has('egun on') ? EGUN_ON : has('arratsalde on') ? ARRATSALDE_ON : has('gabon', 'gau on') ? GABON : null;
-  const isGoodbye = has('agur', 'gero arte');
+  const [timedForm, timed] = TIMED.find(([form]) => has(form)) ?? [];
+  const isOffHour = timed !== undefined && timed !== usual;
+  const goodbye = find(GOODBYE);
+  const feeling = find(HOW_ARE_YOU);
   // «Agur!» también puede ser un saludo: si es lo primero que se dice, vale como tal.
-  const isGreeting = timed !== null || has('kaixo') || (has('agur') && !covered.has('c1-g1'));
-  if (isGreeting) covered.add('c1-g1');
-  const asksBack = has('eta zu', 'zer moduz');
-  if (has('ondo')) covered.add('c1-g2');
-  if (isGoodbye && covered.has('c1-g2')) covered.add('c1-g3');
+  if ((timed && !isOffHour) || has(...HELLO) || (has('agur') && !covered.has('c1-g1'))) covered.add('c1-g1');
+  const asksBack = has(...ASK_BACK);
+  if (feeling && covered.has('c1-g1')) covered.add('c1-g2');
+  // «Gabon!» también despide por la noche, si ya se había contestado a «Zer moduz?»
+  const isNightGoodbye = timed === GABON && !isOffHour && coveredGoalIds.includes('c1-g2');
+  if ((goodbye && covered.has('c1-g2')) || isNightGoodbye) covered.add('c1-g3');
 
   const next = GOALS.find((g) => !covered.has(g.id));
   const coveredIds = GOALS.map((g) => g.id).filter((id) => covered.has(id));
   const isNew = coveredIds.length > coveredGoalIds.length;
+  const misspelling = findMisspelling(tokens);
 
-  if (!isNew && !asksBack) {
-    const plain = withoutAccents(said);
-    const known = FROM_SPANISH.find(([es]) => plain.includes(` ${es} `));
-    return turn(
-      questionBefore,
-      coveredGoalIds,
-      known
-        ? `Te he entendido. En euskera sería «${known[1]}»`
-        : 'No he reconocido la expresión. En «Frases útiles» tienes todas las de hoy.'
-    );
+  const step = pendingBefore?.id ?? 'c1-g3';
+  const plain = (greeting: Greeting) => `«${greeting.es.replace(/[¡!]/g, '').toLowerCase()}»`;
+  const { said: toldEu, expected, answers } = {
+    'c1-g1': {
+      said: usual.eu,
+      expected: `Te ha dicho «${usual.eu}», ${plain(usual)}: devuélvele «${usual.eu}» o «Kaixo!»`,
+      answers: ['kaixo', ...TIMED.filter(([, g]) => g === usual).map(([form]) => form)],
+    },
+    'c1-g2': {
+      said: 'Zer moduz?',
+      expected: 'Te pregunta qué tal estás. «Ondo, eta zu?» es «bien, ¿y tú?».',
+      answers: ['ondo', 'eta zu'],
+    },
+    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte'] },
+  }[step]!;
+
+  /** Una expresión correcta que no contesta a lo que ha dicho la profesora: qué significa. */
+  const describeOffTopic = (): string | null => {
+    const doesNotAnswer = (form: string, why: string) => `${quote(form)} no contesta a «${toldEu}»: ${why}.`;
+    // Lo de otras clases se reconoce: «Ni Sol naiz» está bien, pero dice quién eres
+    const clauses = readClauses(text).map(readNameClause);
+    const identity = clauses.find((c) => c.name && c.person);
+    if (identity) {
+      return identity.isClear && !identity.isNegative
+        ? `La frase está bien hecha, pero no contesta a «${toldEu}»: dice ${SAYS[identity.person!](identity.name!)}.`
+        : `Eso no contesta a «${toldEu}»: habla de quién es alguien, y se ve en la clase 2.`;
+    }
+    if (timed) return doesNotAnswer(timedForm!, `es ${plain(timed)}`);
+    if (goodbye && step !== 'c1-g3') return doesNotAnswer(goodbye, 'sirve para despedirse');
+    const hello = find(HELLO);
+    if (hello && step !== 'c1-g1') return doesNotAnswer(hello, 'es un saludo');
+    if (feeling && step !== 'c1-g2') return doesNotAnswer(feeling, 'sirve para decir cómo estás');
+    return asksBack ? 'Preguntar qué tal viene después.' : null;
+  };
+
+  if (!isNew && (!asksBack || step === 'c1-g1')) {
+    const known = FROM_SPANISH.filter(([es]) => said.includes(` ${es} `)).sort(([a], [b]) => said.indexOf(` ${a} `) - said.indexOf(` ${b} `));
+    // Si la forma buena tampoco contesta, se dice de una vez
+    const unlessAnswers = (forms: string[]) => (forms.some((f) => answers.includes(normalizeAnswer(f))) ? '' : `. ${expected}`);
+    const offTopic = describeOffTopic();
+    let note: string;
+    if (known.length > 0) {
+      const forms = known.map(([, eu]) => eu);
+      note = `Te he entendido. En euskera sería ${forms.map((eu) => `«${eu}»`).join(' y ')}${unlessAnswers(forms)}`;
+    } else if (misspelling && !offTopic) {
+      note = `${misspelling.note}${unlessAnswers([misspelling.taught])}`;
+    } else {
+      const unknown = `No reconozco «${text.trim()}»: no está en el curso, así que no puedo decirte si está bien.`;
+      note = `${offTopic ?? describeMeaning(text, toldEu) ?? unknown} ${expected}`;
+    }
+    return turn(questionBefore, coveredGoalIds, note);
   }
 
-  const offHour =
-    timed && timed !== usual ? `A esta hora lo habitual es «${usual.eu}»` : undefined;
-  if (!next) return turn({ eu: 'Gero arte!', es: '¡Hasta luego!' }, coveredIds, offHour);
+  const offHour = isOffHour ? `${quote(timedForm!)} es para otra hora: ahora toca «${usual.eu}»` : undefined;
+  const comment = misspelling?.note ?? offHour;
+  if (!next) return turn({ eu: 'Gero arte!', es: '¡Hasta luego!' }, coveredIds, comment);
   if (next.id === 'c1-g3') {
     return asksBack
-      ? turn(next.question, coveredIds, offHour)
-      : turn({ eu: 'Agur!', es: '¡Adiós!' }, coveredIds, offHour ?? '¿Quieres devolver la pregunta? «Eta zu?»');
+      ? turn(next.question, coveredIds, comment)
+      : turn({ eu: 'Agur!', es: '¡Adiós!' }, coveredIds, comment ?? '¿Quieres devolver la pregunta? «Eta zu?»');
   }
   if (next.id === 'c1-g2' && asksBack) {
-    return turn({ eu: 'Ondo, eta zu?', es: 'Bien, ¿y tú?' }, coveredIds, offHour);
+    return turn({ eu: 'Ondo, eta zu?', es: 'Bien, ¿y tú?' }, coveredIds, comment);
   }
-  return turn(next.id === 'c1-g1' ? usual : next.question, coveredIds, offHour);
+  return turn(next.id === 'c1-g1' ? usual : next.question, coveredIds, comment);
 }
 
 const PRODUCTION: ClassLesson['production'] = [
@@ -417,7 +541,7 @@ export const LESSON_1: ClassLesson = {
   usesErgative: false,
   checkSentence: checkOpeningSigns,
   noCorrectionsEs:
-    'No hay nada que ajustar. Hoy solo se revisa una cosa, los signos ? y !, y los has puesto como se hace en euskera.',
+    'No hay nada que ajustar. Aquí solo se revisan los signos ? y !, y los has puesto como se hace en euskera. Lo demás ya te lo ha comentado en la conversación.',
   help: {
     inicio: [
       'Hoy solo vas a saludar, preguntar qué tal y despedirte.',

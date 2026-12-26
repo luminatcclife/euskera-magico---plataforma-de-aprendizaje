@@ -221,12 +221,23 @@ test('clase 1: la conversación completa', () => {
   assert.equal(inOne[0].isComplete, true);
 });
 
-test('clase 1: un saludo de otra hora se comenta, no se corrige', () => {
-  const [turn] = talk(LESSON_1, ['Egun on!'], 17);
-  assert.deepEqual(turn.coveredGoalIds, ['c1-g1']);
-  assert.match(turn.noteEs!, /Arratsalde on!/);
-  assert.equal(talk(LESSON_1, ['Gau on!'], 22)[0].noteEs, undefined);
-  assert.equal(talk(LESSON_1, ['Kaixo!'], 17)[0].noteEs, undefined);
+test('clase 1: un saludo de otra hora no contesta al de la profesora, y se dice qué significa', () => {
+  const [turn] = talk(LESSON_1, ['gabon'], 17);
+  assert.deepEqual(turn.coveredGoalIds, []);
+  assert.equal(turn.eu, 'Arratsalde on!');
+  assert.equal(
+    turn.noteEs,
+    '«Gabon» no contesta a «Arratsalde on!»: es «buenas noches». Te ha dicho «Arratsalde on!», «buenas tardes»: devuélvele «Arratsalde on!» o «Kaixo!»'
+  );
+  // El corrector del móvil pone la tilde
+  assert.equal(talk(LESSON_1, ['Gabón'], 17)[0].noteEs, turn.noteEs);
+  for (const [text, hour] of [['Gabon!', 22], ['Gau on!', 22], ['Kaixo!', 17], ['Aupa!', 17], ['Baita zuri ere!', 17]] as const) {
+    assert.deepEqual(talk(LESSON_1, [text], hour)[0].coveredGoalIds, ['c1-g1'], text);
+    assert.equal(talk(LESSON_1, [text], hour)[0].noteEs, undefined, text);
+  }
+  // Cuenta lo que ha dicho la profesora, aunque entretanto cambie la hora
+  const late = { text: 'Arratsalde on!', coveredGoalIds: [], turnIndex: 0, hour: 20, openingEu: 'Arratsalde on!', tutorName: 'Markel' };
+  assert.deepEqual(LESSON_1.task.respond(late).coveredGoalIds, ['c1-g1']);
 });
 
 test('clase 1: responder sin devolver la pregunta vale, y se sugiere devolverla', () => {
@@ -240,7 +251,7 @@ test('clase 1: en castellano se entiende y se enseña la expresión; lo desconoc
   const [spanish] = talk(LESSON_1, ['¡Buenos días!']);
   assert.deepEqual(spanish.coveredGoalIds, []);
   assert.match(spanish.noteEs!, /Egun on!/);
-  assert.match(talk(LESSON_1, ['blabla'])[0].noteEs!, /Frases útiles/);
+  assert.match(talk(LESSON_1, ['blabla'])[0].noteEs!, /No reconozco «blabla».*Te ha dicho «Egun on!»/);
 });
 
 test('clase 1: solo se corrigen los signos de apertura', () => {
@@ -438,4 +449,57 @@ test('clase 1: una expresión que no contesta no da por hecho el objetivo', () =
   for (const text of ['Ondo', 'Kaixo!', 'Eta zu?']) {
     assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo, eta zu?', text])[2].isComplete, false, text);
   }
+});
+
+const answerHowAreYou = (text: string) => talk(LESSON_1, ['Kaixo!', text])[1];
+
+test('clase 1: lo mal escrito se dice, con la forma buena', () => {
+  const cases: [string, RegExp][] = [
+    ['on egun', /otro orden: «Egun on!»/],
+    ['egun hon', /no está bien escrito.*«Egun on!»/],
+    ['egunon', /va separado: «Egun on!»/],
+    ['Egun', /le falta una palabra: «Egun on!»/],
+    ['kaiso', /no está bien escrito.*«Kaixo!»/],
+  ];
+  for (const [text, note] of cases) {
+    const [turn] = talk(LESSON_1, [text]);
+    assert.deepEqual(turn.coveredGoalIds, [], text);
+    assert.match(turn.noteEs!, note, text);
+  }
+  assert.match(answerHowAreYou('onda').noteEs!, /«onda» no está bien escrito. Casi: «Ondo»$/);
+  // Bien contestado, con una errata al lado
+  const partly = answerHowAreYou('Ondo, eta su?');
+  assert.ok(partly.coveredGoalIds.includes('c1-g2'));
+  assert.match(partly.noteEs!, /«Eta zu\?»/);
+});
+
+test('clase 1: lo que está bien pero no contesta se reconoce y se dice qué significa', () => {
+  const cases: [string, RegExp][] = [
+    ['Ni sol naiz', /está bien hecha, pero no contesta a «Zer moduz\?»: dice «soy Sol»/],
+    ['Gaur', /«gaur» significa «hoy», pero no contesta a «Zer moduz\?»/i],
+    ['Agur!', /sirve para despedirse/],
+    ['Egun on', /es «buenos días»/],
+    ['Eskerrik asko', /significa «muchas gracias»/],
+    ['Nola duzu izena?', /significa «¿[Cc]ómo te llamas\?»/],
+    ['Nik kafea edan dut', /Son palabras en euskera/],
+    ['egun bat', /Son palabras en euskera/],
+    ['Miren', /es un nombre/],
+  ];
+  for (const [text, note] of cases) {
+    const turn = answerHowAreYou(text);
+    assert.deepEqual(turn.coveredGoalIds, ['c1-g1'], text);
+    assert.match(turn.noteEs!, note, text);
+    assert.match(turn.noteEs!, /Te pregunta qué tal estás/, text);
+    assert.doesNotMatch(turn.noteEs!, /[Nn]o reconozco|no está bien escrito/, text);
+  }
+  assert.match(answerHowAreYou('gaur blabla').noteEs!, /No reconozco «blabla»/);
+  // Otras respuestas válidas que la clase no enseña
+  for (const text of ['Ongi', 'Oso ondo', 'Gaizki', 'Nekatuta nago']) {
+    assert.ok(answerHowAreYou(text).coveredGoalIds.includes('c1-g2'), text);
+  }
+});
+
+test('clase 1: por la noche también se despide con «Gabon!»', () => {
+  assert.equal(talk(LESSON_1, ['Gabon!', 'Ondo, eta zu?', 'Gabon!'], 22)[2].isComplete, true);
+  assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo, eta zu?', 'Gabon!'], 17)[2].isComplete, false);
 });

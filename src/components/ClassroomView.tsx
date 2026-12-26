@@ -327,6 +327,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       coveredGoalIds: session.taskGoalIds,
       turnIndex: studentTurns - 1,
       hour: new Date().getHours(),
+      openingEu: taskMessages[0].text,
       tutorName,
     });
     const correctionPrefix = `corr-${Date.now()}`;
