@@ -72,7 +72,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
 
         <div className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-2 text-xs">
           <strong className="text-[#1C1B1A] block">Argibideak (Instrucciones):</strong>
-          <p className="text-[#66625C] leading-relaxed">
+          <p className="text-[#66625C] leading-relaxed whitespace-pre-line">
             {task.instructions}
           </p>
           <div className="pt-2 text-[11px] text-[#C04A38] font-medium flex items-center gap-1">
@@ -108,7 +108,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
                 onChange={(e) => setAnswer(e.target.value)}
                 rows={4}
                 required
-                placeholder="Idatzi hemen zure erantzuna (ej: 1. Mirenek kafesnea edaten du...)"
+                placeholder={task.placeholder ?? 'Idatzi hemen zure erantzuna (ej: 1. Mirenek kafesnea edaten du...)'}
                 className="w-full p-3 text-xs border border-[#C4BCAD] rounded-xl bg-[#FDFBF7] text-[#1C1B1A] focus:outline-none focus:ring-2 focus:ring-[#2D5D46]"
               />
             </div>

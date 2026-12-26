@@ -910,10 +910,12 @@ test('student profile and homework are restored safely from storage', () => {
     INITIAL_HOMEWORK_LIST
   );
   assert.equal(tasks.length, INITIAL_HOMEWORK_LIST.length);
-  assert.equal(tasks[0].status, 'entregada');
-  assert.equal(tasks[0].submittedAnswer, 'Mirenek liburua irakurri du.');
-  assert.equal(tasks[0].titleEs, INITIAL_HOMEWORK_LIST[0].titleEs);
-  assert.deepEqual(tasks[1], INITIAL_HOMEWORK_LIST[1]);
+  const initial = (id: string) => INITIAL_HOMEWORK_LIST.find((t) => t.id === id)!;
+  const delivered = tasks.find((t) => t.id === 'hw-1')!;
+  assert.equal(delivered.status, 'entregada');
+  assert.equal(delivered.submittedAnswer, 'Mirenek liburua irakurri du.');
+  assert.equal(delivered.titleEs, initial('hw-1').titleEs);
+  assert.deepEqual(tasks.find((t) => t.id === 'hw-2'), initial('hw-2'));
 });
 
 test('a new student starts from zero, with no sample data', () => {

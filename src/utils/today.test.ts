@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { INITIAL_HOMEWORK_LIST } from './classSchedule';
-import { CLASS_SESSION_INFO, createClassSession } from './classSession';
+import { createClassSession } from './classSession';
+import { LESSON_1 } from './lessons/lesson1';
+import { LESSON_2 } from './lessons/lesson2';
+import { LESSON_12 } from './lessons/lesson12';
 import { ReviewSummary } from './spacedReview';
 import {
   TodayInput,
@@ -34,11 +37,12 @@ const input = (overrides: Partial<TodayInput> = {}): TodayInput => ({
   today,
   session: null,
   classDays: NO_DAYS,
-  completedLessons: 1,
+  completedLessons: ['c1'],
+  lessonsToRepeat: [],
   tasks: INITIAL_HOMEWORK_LIST,
   review: review(8),
   achievedObjectives: 1,
-  totalObjectives: 4,
+  totalObjectives: 5,
   hasOtherActivity: true,
   ...overrides,
 });
@@ -47,7 +51,7 @@ const finishedToday = recordClassDay(NO_DAYS, today, true);
 const allDelivered = INITIAL_HOMEWORK_LIST.map((t) => ({ ...t, status: 'entregada' as const }));
 
 test('la tarjeta sigue el orden definido y muestra solo la primera situación que se cumple', () => {
-  const session = { ...createClassSession(today), phaseId: 'forma' as const };
+  const session = { ...createClassSession(today, 'c12'), phaseId: 'forma' as const };
   assert.equal(planToday(input({ session, classDays: finishedToday })).card.kind, 'a-medias');
   assert.equal(planToday(input()).card.kind, 'siguiente');
   assert.equal(planToday(input({ classDays: finishedToday })).card.kind, 'repaso');
@@ -59,19 +63,19 @@ test('la tarjeta sigue el orden definido y muestra solo la primera situación qu
 });
 
 test('una clase a medias dice en qué parte se quedó y cuánto falta', () => {
-  const session = { ...createClassSession(new Date(2026, 11, 1)), phaseId: 'forma' as const };
+  const session = { ...createClassSession(new Date(2026, 11, 1), 'c12'), phaseId: 'forma' as const };
   const { card } = planToday(input({ session }));
-  assert.equal(card.kicker, 'Unidad 1 · La regla, 3 de 6');
+  assert.equal(card.kicker, 'Clase 12 · La regla, 3 de 6');
   assert.equal(card.detail, 'Quedan unos 30 min');
   assert.equal(card.buttonLabel, 'Continuar');
 });
 
 test('una clase abierta sin haber hecho nada no cuenta como clase a medias', () => {
-  assert.equal(planToday(input({ session: createClassSession(today) })).card.kind, 'siguiente');
+  assert.equal(planToday(input({ session: createClassSession(today, 'c12') })).card.kind, 'siguiente');
 });
 
 test('el primer uso solo aparece sin ningún dato', () => {
-  const empty = input({ completedLessons: 0, hasOtherActivity: false, review: review(0), achievedObjectives: 0 });
+  const empty = input({ completedLessons: [], hasOtherActivity: false, review: review(0), achievedObjectives: 0 });
   const plan = planToday(empty);
   assert.equal(plan.card.kind, 'primer-uso');
   assert.deepEqual(plan.shortOptions, []);
@@ -79,15 +83,39 @@ test('el primer uso solo aparece sin ningún dato', () => {
   assert.equal(planToday({ ...empty, classDays: recordClassDay(NO_DAYS, today, false) }).card.kind, 'siguiente');
 });
 
-test('la clase repetida no se presenta como nueva', () => {
-  assert.equal(planToday(input({ completedLessons: 0 })).card.kicker, 'Siguiente clase · unos 45 min');
-  const repeated = planToday(input({ completedLessons: 2 })).card;
-  assert.equal(repeated.kicker, 'Repetir la clase · unos 45 min');
-  assert.equal(repeated.title, CLASS_SESSION_INFO.titleEs);
+test('propone las clases en orden y no salta de la 2 a la 12', () => {
+  const first = planToday(input({ completedLessons: [] })).card;
+  assert.equal(first.kicker, 'Clase 1 · unos 25 min');
+  assert.equal(first.title, LESSON_1.titleEs);
+  const second = planToday(input()).card;
+  assert.equal(second.kicker, 'Clase 2 · unos 35 min');
+  assert.equal(second.title, LESSON_2.titleEs);
+  assert.deepEqual(second.action, { type: 'clase', lessonId: 'c2' });
+
+  const upToDate = input({ completedLessons: ['c1', 'c2'], review: review(0), tasks: allDelivered });
+  assert.equal(planToday(upToDate).card.kind, 'clases-al-dia');
+  // Quien hizo la clase antigua, la 12, empieza ahora por la 1
+  assert.deepEqual(planToday(input({ completedLessons: ['c12'] })).card.action, { type: 'clase', lessonId: 'c1' });
+});
+
+test('sin clase nueva, primero el repaso y los deberes, y después repetir lo que falta por confirmar', () => {
+  const all = input({ completedLessons: ['c1', 'c2'], lessonsToRepeat: ['c2'] });
+  assert.equal(planToday(all).card.kind, 'repaso');
+  assert.equal(planToday({ ...all, review: review(0) }).card.kind, 'deberes');
+  const repeated = planToday({ ...all, review: review(0), tasks: allDelivered });
+  assert.equal(repeated.card.kicker, 'Repetir la clase 2 · unos 35 min');
+  // Todavía no conoce los números ni la marca -k: no se le ofrece esa práctica
+  assert.deepEqual(repeated.shortOptions.map((o) => o.action.type), ['clase']);
+});
+
+test('con la clase de hoy hecha se puede seguir con la siguiente', () => {
+  const { card } = planToday(input({ classDays: finishedToday, review: review(0), tasks: allDelivered }));
+  assert.equal(card.kind, 'todo-hecho');
+  assert.deepEqual(card.action, { type: 'clase', lessonId: 'c2' });
 });
 
 test('con la unidad terminada no se vuelve a proponer la clase', () => {
-  const finished = { achievedObjectives: 4 };
+  const finished: Partial<TodayInput> = { achievedObjectives: 5, completedLessons: ['c1', 'c2', 'c12'] };
   assert.equal(planToday(input(finished)).card.kind, 'repaso');
   assert.equal(
     planToday(input({ ...finished, review: review(0), tasks: allDelivered })).card.kind,
@@ -104,7 +132,9 @@ test('«Tengo poco tiempo» ofrece 3, 5 y 10 min, y tiene alternativa si no hay 
   assert.equal(full[0].label, 'Una parte del repaso de hoy');
   assert.equal(planToday(input({ review: review(6) })).shortOptions[0].label, 'Repaso de hoy, 6 palabras');
 
-  const empty = planToday(input({ review: review(0), tasks: allDelivered })).shortOptions;
+  const empty = planToday(
+    input({ completedLessons: ['c12'], review: review(0), tasks: allDelivered })
+  ).shortOptions;
   assert.deepEqual(empty.map((o) => o.action.type), ['practica', 'practica', 'clase']);
   assert.equal(new Set(empty.map((o) => o.label)).size, 3);
 
@@ -113,7 +143,7 @@ test('«Tengo poco tiempo» ofrece 3, 5 y 10 min, y tiene alternativa si no hay 
 });
 
 test('ningún texto de Hoy culpa ni mete prisa', () => {
-  const session = { ...createClassSession(new Date(2026, 9, 1)), phaseId: 'tarea' as const };
+  const session = { ...createClassSession(new Date(2026, 9, 1), 'c12'), phaseId: 'tarea' as const };
   const late = INITIAL_HOMEWORK_LIST.map((t) => ({ ...t, status: 'fuera_de_plazo' as const }));
   const plans = [
     planToday(input({ session, tasks: late })),
@@ -134,9 +164,9 @@ test('el repaso solo habla de palabras cuando todo son palabras', () => {
 });
 
 test('los minutos salen de las partes de la clase', () => {
-  assert.equal(estimateMinutesFrom('inicio'), 45);
-  assert.equal(estimateMinutesFrom('forma'), 30);
-  assert.equal(estimateMinutesFrom('cierre'), 5);
+  assert.equal(estimateMinutesFrom(LESSON_12, 'inicio'), 45);
+  assert.equal(estimateMinutesFrom(LESSON_12, 'forma'), 30);
+  assert.equal(estimateMinutesFrom(LESSON_12, 'cierre'), 5);
 });
 
 test('la semana suma días, de lunes a domingo, sin contar dos veces el mismo', () => {

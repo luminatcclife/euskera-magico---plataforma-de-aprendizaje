@@ -1,0 +1,200 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Forma de una clase del curso. El contenido de cada una está en su archivo de esta carpeta.
+ */
+
+import type { ErgativeIssue } from '../euskeraGrammar';
+
+/* ------------------------------------------------------------------ */
+/* Fases                                                               */
+/* ------------------------------------------------------------------ */
+
+export type ClassPhaseId = 'inicio' | 'input' | 'forma' | 'tarea' | 'retro' | 'cierre';
+
+export const CLASS_PHASE_IDS: ClassPhaseId[] = ['inicio', 'input', 'forma', 'tarea', 'retro', 'cierre'];
+
+export const PHASE_NAMES_ES: Record<ClassPhaseId, string> = {
+  inicio: 'Inicio',
+  input: 'Texto',
+  forma: 'La regla',
+  tarea: 'Tarea',
+  retro: 'Correcciones',
+  cierre: 'Cierre',
+};
+
+/* ------------------------------------------------------------------ */
+/* Piezas de contenido                                                 */
+/* ------------------------------------------------------------------ */
+
+export interface ChoiceOption {
+  id: string;
+  label: string;
+  isCorrect: boolean;
+}
+
+export interface ChoiceItem {
+  id: string;
+  promptEs: string;
+  /** Frase en euskera que acompaña a la pregunta, si la hay (con audio). */
+  phraseEu?: string;
+  phraseEs?: string;
+  options: ChoiceOption[];
+  /** Pista tras el primer fallo: orienta sin dar la respuesta. */
+  hintEs: string;
+  /** Explicación al acertar o al ver la solución. */
+  explanationEs: string;
+}
+
+export interface GlossedWord {
+  eu: string;
+  es: string;
+}
+
+export interface ModelSentence {
+  id: string;
+  /** Quién habla, si el texto es una conversación. */
+  speaker?: string;
+  eu: string;
+  es: string;
+  words: GlossedWord[];
+}
+
+/** Práctica controlada de opción, sin cuenta atrás. */
+export interface PracticeChoiceItem extends ChoiceItem {
+  /** Sprint con guion «Pensarlo paso a paso», si lo tiene. */
+  sprintId?: string;
+}
+
+/** Práctica controlada de producción: escribir la frase. */
+export interface ProductionItem {
+  id: string;
+  promptEs: string;
+  /** Respuestas aceptadas; la primera es la que se muestra como solución. */
+  accepted: string[];
+  /** Dos pistas graduadas antes de la solución. */
+  hintsEs: [string, string];
+  explanationEs: string;
+  /** Formas que existen pero destacan otra cosa: se dan por buenas y se comenta el matiz. */
+  marked?: { forms: string[]; commentEs: string };
+}
+
+export interface TaskGoal {
+  id: string;
+  labelEs: string;
+  question: { eu: string; es: string };
+  exampleEu: string;
+}
+
+export interface TaskTutorTurn {
+  eu: string;
+  es: string;
+  coveredGoalIds: string[];
+  isComplete: boolean;
+  /** El alumno ha pedido que se hable más despacio. */
+  speakSlowly: boolean;
+  /** Comentario en castellano junto a la respuesta: un matiz o una idea para seguir. No marca error. */
+  noteEs?: string;
+}
+
+export interface TaskTurnInput {
+  text: string;
+  coveredGoalIds: string[];
+  /** Cuántas veces ha escrito antes el alumno. */
+  turnIndex: number;
+  /** Hora local, de 0 a 23: los saludos dependen de ella. */
+  hour: number;
+  tutorName: string;
+}
+
+export interface LessonTask {
+  titleEs: string;
+  instructionsEs: string;
+  goalsTitleEs: string;
+  goals: TaskGoal[];
+  /** Aviso al cubrir todos los puntos. */
+  doneEs: string;
+  placeholder: string;
+  opening: (hour: number) => { eu: string; es: string };
+  respond: (input: TaskTurnInput) => TaskTutorTurn;
+}
+
+/** Celda de la tabla de «Descubre la regla». `strong` es el trozo que se destaca. */
+export interface DiscoveryCell {
+  text: string;
+  lang: 'eu' | 'es';
+  strong?: string;
+}
+
+export type DiscoveryItem = ChoiceItem & {
+  table: { captionEs: string; headersEs: string[]; rows: DiscoveryCell[][] };
+  noticeEs?: string;
+};
+
+export interface RuleCard {
+  titleEs: string;
+  points: { labelEs: string; exampleEu: string; detailEs: string }[];
+  formsCaptionEs: string;
+  forms: { caseEs: string; exampleEu: string }[];
+  extendedEs: string[];
+}
+
+export interface LessonSound {
+  letter: string;
+  howEs: string;
+  words: string[];
+}
+
+export type CorrectionIssue = ErgativeIssue | 'opening-sign' | 'person-verb';
+
+export interface SentenceCheck {
+  issue: CorrectionIssue;
+  suggested: string;
+  explanation: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* La clase                                                            */
+/* ------------------------------------------------------------------ */
+
+export type LessonId = 'c1' | 'c2' | 'c12';
+
+export interface ClassLesson {
+  id: LessonId;
+  /** Lugar en el plan de A1 (especificaciones/2026-12-26_plan_a1_clase_a_clase.md). */
+  number: number;
+  titleEu: string;
+  titleEs: string;
+  /** Duración orientativa de cada fase; no se cronometra. */
+  minutes: Record<ClassPhaseId, string>;
+  introEs: string;
+  /** Objetivos «Puedo…» que trabaja (courseObjectives.ts). */
+  objectiveIds: string[];
+  /** Preguntas para recordar al empezar. */
+  retrieval: ChoiceItem[];
+  /** Si preguntan por la propia clase, solo tienen sentido al repetirla. */
+  retrievalOnlyOnRepeat: boolean;
+  modelText: { titleEu: string; titleEs: string; introEs: string; sentences: ModelSentence[] };
+  comprehension: ChoiceItem[];
+  formTitleEs: string;
+  discovery: DiscoveryItem;
+  ruleCard: RuleCard;
+  sounds: LessonSound[];
+  practice: PracticeChoiceItem[];
+  production: ProductionItem[];
+  extension: PracticeChoiceItem;
+  /** Preguntas y ejercicios cuyo primer intento cuenta para los objetivos (sin contar los sprints). */
+  evidenceItemIds: string[];
+  task: LessonTask;
+  phrases: { eu: string; es: string; insert: string }[];
+  /** Practica la marca -k: activa su analizador, sus tablas y los ajustes durante la conversación. */
+  usesErgative: boolean;
+  /** Ajuste que se recoge de una frase de la tarea para «Correcciones», o null. */
+  checkSentence: (sentence: string) => SentenceCheck | null;
+  noCorrectionsEs: string;
+  help: Record<ClassPhaseId, [string, string, string]>;
+  vocabulary: { eu: string; es: string }[];
+  /** Tarjetas que entran en el repaso al terminarla (spacedReview.ts). */
+  reviewCardIds: string[];
+}

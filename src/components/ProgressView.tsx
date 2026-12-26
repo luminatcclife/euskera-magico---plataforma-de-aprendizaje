@@ -2,14 +2,16 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Progreso: vista aparte a la que se llega desde Hoy. Primero los objetivos; el gráfico semanal
- * y las medallas solo aparecen si se activan en Ajustes.
+ * Progreso: vista aparte a la que se llega desde Hoy. Primero los objetivos, después las clases; el gráfico
+ * semanal y las medallas solo aparecen si se activan en Ajustes.
  */
 
 import React from 'react';
 import { StudentProfile, WeeklyLessonRecord } from '../types';
 import { ObjectiveAction, SelfAssessmentRating, UnitProgress } from '../utils/courseObjectives';
 import { VisibleRewards } from '../utils/today';
+import { LessonId } from '../utils/lessons/types';
+import { LessonsPanel } from './LessonsPanel';
 import { MilestoneMedalCard } from './MilestoneMedalCard';
 import { ObjectivesPanel } from './ObjectivesPanel';
 import { WeeklyProgressChart } from './WeeklyProgressChart';
@@ -21,6 +23,9 @@ interface ProgressViewProps {
   rewards: VisibleRewards;
   unitProgress: UnitProgress;
   objectiveActions: Record<string, ObjectiveAction>;
+  completedLessons: LessonId[];
+  lessonsInProgress: LessonId[];
+  onOpenLesson: (id: LessonId) => void;
   onPracticeObjective: (objectiveId: string) => void;
   onSelfAssessObjective: (objectiveId: string, rating: SelfAssessmentRating) => void;
   onBack: () => void;
@@ -33,6 +38,9 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   rewards,
   unitProgress,
   objectiveActions,
+  completedLessons,
+  lessonsInProgress,
+  onOpenLesson,
   onPracticeObjective,
   onSelfAssessObjective,
   onBack,
@@ -54,6 +62,12 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       actions={objectiveActions}
       onPractice={onPracticeObjective}
       onSelfAssess={onSelfAssessObjective}
+    />
+
+    <LessonsPanel
+      completedLessons={completedLessons}
+      lessonsInProgress={lessonsInProgress}
+      onOpenLesson={onOpenLesson}
     />
 
     {rewards.weeklyChart && <WeeklyProgressChart weeklyLessons={weeklyLessons} />}

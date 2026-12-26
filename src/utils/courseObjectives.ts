@@ -16,6 +16,7 @@
  */
 
 import { PersonalGlossaryEntry } from '../types';
+import type { LessonId } from './lessons/types';
 import { ReviewCard, isValidDateKey, toDateKey } from './spacedReview';
 
 export const OBJECTIVE_EVIDENCE_STORAGE_KEY = 'euskera_objective_evidence';
@@ -49,7 +50,7 @@ export interface CanDoObjective {
     gameKeys?: string[];
   };
   /** Dónde practicarlo cuando no hay repasos pendientes. */
-  practice: { target: PracticeTarget; label: string };
+  practice: ObjectiveAction;
   /** Qué ocurre si aún no hay ninguna evidencia. */
   howToStart: string;
 }
@@ -64,6 +65,7 @@ export interface CourseUnit {
 
 export const OBJECTIVE_IDS = {
   agurrak: 'obj-agurrak',
+  aurkezpena: 'obj-aurkezpena',
   nork: 'obj-nork',
   nor: 'obj-nor',
   zenbakiak: 'obj-zenbakiak',
@@ -86,19 +88,44 @@ export const COURSE_UNITS: CourseUnit[] = [
         exampleEs: 'Buenos días · Buenas tardes · Buenas noches · Adiós',
         cefrReference: 'Adecuación sociolingüística · A1',
         evidence: {
+          classItemIds: ['c1-p1', 'c1-p2', 'c1-prod-1', 'c1-prod-2', 'c1-prod-3', 'c2-rec-1', 'c2-rec-2'],
           reviewCardIds: [
             'expresion:kaixo',
             'expresion:egun-on',
             'expresion:arratsalde-on',
             'expresion:gabon',
+            'expresion:zer-moduz',
+            'expresion:ondo-eta-zu',
             'expresion:agur',
             'expresion:gero-arte',
           ],
           glossaryTags: ['agurrak'],
-          taskIds: ['hw-3'],
+          taskIds: ['c1-deber'],
         },
-        practice: { target: 'tareas', label: 'Ver la tarea de saludos' },
-        howToStart: 'Los saludos entran en tu repaso al terminar tu primera clase.',
+        practice: { target: 'clase', label: 'Ir a la clase 1', lessonId: 'c1' },
+        howToStart: 'Se practica en la clase 1 y sigue en tu repaso.',
+      },
+      {
+        id: OBJECTIVE_IDS.aurkezpena,
+        unitId: UNIT_1_ID,
+        canDoEs: 'Puedo decir quién soy, preguntar el nombre y decir quién es otra persona.',
+        exampleEu: 'Ni Miren naiz. · Nor da hura?',
+        exampleEs: 'Yo soy Miren · ¿Quién es?',
+        cefrReference: 'Presentarse y presentar a otra persona · A1',
+        evidence: {
+          classItemIds: ['c2-p1', 'c2-p2', 'c2-p3', 'c2-prod-1', 'c2-prod-2', 'c2-prod-3'],
+          reviewCardIds: [
+            'expresion:nola-duzu-izena',
+            'expresion:nor-da',
+            'expresion:bai',
+            'estructura:ni-naiz',
+            'estructura:zu-zara',
+            'estructura:hura-da',
+          ],
+          taskIds: ['c2-deber'],
+        },
+        practice: { target: 'clase', label: 'Ir a la clase 2', lessonId: 'c2' },
+        howToStart: 'Se practica en la clase 2 y sigue en tu repaso.',
       },
       {
         id: OBJECTIVE_IDS.nork,
@@ -120,8 +147,8 @@ export const COURSE_UNITS: CourseUnit[] = [
           taskIds: ['hw-1'],
           gameKeys: ['ergatibo:0', 'ergatibo:2'],
         },
-        practice: { target: 'clase', label: 'Ir a la clase' },
-        howToStart: 'Se practica en la fase «La regla» de la clase.',
+        practice: { target: 'clase', label: 'Ir a la clase 12', lessonId: 'c12' },
+        howToStart: 'Se practica en la fase «La regla» de la clase 12.',
       },
       {
         id: OBJECTIVE_IDS.nor,
@@ -136,8 +163,8 @@ export const COURSE_UNITS: CourseUnit[] = [
           reviewCardIds: ['estructura:ane-donostiara', 'estructura:gizona-etorri'],
           gameKeys: ['ergatibo:1'],
         },
-        practice: { target: 'clase', label: 'Ir a la clase' },
-        howToStart: 'Se practica en la fase «La regla» de la clase.',
+        practice: { target: 'clase', label: 'Ir a la clase 12', lessonId: 'c12' },
+        howToStart: 'Se practica en la fase «La regla» de la clase 12.',
       },
       {
         id: OBJECTIVE_IDS.zenbakiak,
@@ -360,14 +387,11 @@ export function computeUnitProgress(
   return { unit, objectives, achievedCount: objectives.filter((o) => o.status === 'logrado').length };
 }
 
-/** Objetivos que trabaja la clase en vivo (los ligados a sus sprints). */
-export function getClassObjectiveIds(): string[] {
-  return ALL_OBJECTIVES.filter((o) => (o.evidence.sprintIds?.length ?? 0) > 0).map((o) => o.id);
-}
-
 export interface ObjectiveAction {
   target: PracticeTarget;
   label: string;
+  /** Clase que se abre cuando el destino es el Aula. */
+  lessonId?: LessonId;
 }
 
 /** Acción siguiente: repasar si hay tarjetas pendientes del objetivo; si no, su práctica habitual. */

@@ -10,28 +10,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BookmarkPlus, Check, Mic, MicOff, RefreshCw, Send } from 'lucide-react';
 import { ChatMessage, LearningProfileMode, MessageAdjustment, MoodCheckInEntry } from '../types';
 import {
-  COMPREHENSION_QUESTIONS,
-  ChoiceItem,
   ClassDoubt,
   CollectedCorrection,
-  DISCOVERY_ITEM,
-  EXTENSION_CHOICE,
-  FORM_PRACTICE_CHOICES,
   ISSUE_PROMPTS,
   ItemAttemptState,
-  LESSON_VOCABULARY,
-  MODEL_TEXT,
-  PRODUCTION_ITEMS,
-  ProductionItem,
-  RETRIEVAL_QUESTIONS,
-  RULE_CARD,
   SessionSummary,
-  TASK_GOALS,
-  TASK_INFO,
   getCorrectionSecondHint,
   isItemFinished,
   normalizeAnswer,
 } from '../utils/classSession';
+import { ChoiceItem, ClassLesson, DiscoveryCell, LessonTask, ProductionItem } from '../utils/lessons/types';
 import {
   ObjectiveProgress,
   SELF_ASSESSMENT_OPTIONS,
@@ -78,8 +66,9 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 /* ================================================================== */
 
 interface InicioPhaseProps {
+  lesson: ClassLesson;
   studentName: string;
-  isFirstClass: boolean;
+  isRepeat: boolean;
   sessionObjectives: ObjectiveProgress[];
   latestMood: MoodCheckInEntry | null;
   items: Record<string, ItemAttemptState>;
@@ -87,23 +76,25 @@ interface InicioPhaseProps {
 }
 
 export const InicioPhase: React.FC<InicioPhaseProps> = ({
+  lesson,
   studentName,
-  isFirstClass,
+  isRepeat,
   sessionObjectives,
   latestMood,
   items,
   onAnswer,
 }) => {
+  const questions = lesson.retrievalOnlyOnRepeat && !isRepeat ? [] : lesson.retrieval;
   const visible = countVisible(
-    RETRIEVAL_QUESTIONS.map((q) => q.id),
+    questions.map((q) => q.id),
     items
   );
-  const finishedAll = RETRIEVAL_QUESTIONS.every((q) => isItemFinished(items[q.id]));
+  const finishedAll = questions.every((q) => isItemFinished(items[q.id]));
   const needsCalm = latestMood?.moodId === 'cansado' || latestMood?.moodId === 'saturado';
   return (
     <div className="space-y-6">
       <PhaseIntro eyebrow="Hasiera · Inicio" title={studentName ? `Kaixo, ${studentName}!` : 'Kaixo!'}>
-        Hoy vas a contar qué has hecho durante el día. Para eso necesitas saber quién hace cada acción.
+        {lesson.introEs}
       </PhaseIntro>
 
       {sessionObjectives.length > 0 && (
@@ -132,18 +123,19 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
         </p>
       )}
 
-      {isFirstClass ? (
+      {lesson.number === 1 && (
         <p className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl text-sm text-[#1C1B1A]">
           Es tu primera clase: todavía no hay nada que recordar. En las próximas, aquí empezarás con dos o tres preguntas
           sobre la clase anterior.
         </p>
-      ) : (
+      )}
+      {questions.length > 0 && (
         <section aria-label="Recuerda la clase anterior" className="space-y-3">
-          <SectionTitle>Recuerda la clase anterior</SectionTitle>
+          <SectionTitle>{lesson.retrievalOnlyOnRepeat ? 'Recuerda esta clase' : 'Recuerda la clase anterior'}</SectionTitle>
           <p className="text-sm text-[#66625C]">
             Intenta responder de memoria, sin mirar las herramientas: recordar es lo que más ayuda a retener.
           </p>
-          {RETRIEVAL_QUESTIONS.slice(0, visible).map((q, index) => (
+          {questions.slice(0, visible).map((q, index) => (
             <ChoiceQuestionCard
               key={q.id}
               item={q}
@@ -164,6 +156,7 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
 /* ================================================================== */
 
 interface InputPhaseProps {
+  lesson: ClassLesson;
   items: Record<string, ItemAttemptState>;
   onAnswer: (item: ChoiceItem, optionId: string) => void;
   isWordSaved: (wordEu: string) => boolean;
@@ -172,13 +165,14 @@ interface InputPhaseProps {
 
 const cleanWord = (word: string) => word.replace(/[.,!?¡¿]/g, '');
 
-export const InputPhase: React.FC<InputPhaseProps> = ({ items, onAnswer, isWordSaved, onSaveWord }) => {
+export const InputPhase: React.FC<InputPhaseProps> = ({ lesson, items, onAnswer, isWordSaved, onSaveWord }) => {
+  const { modelText, comprehension } = lesson;
   const [slow, setSlow] = useState(false);
   const [selected, setSelected] = useState<{ sentenceId: string; index: number } | null>(null);
   const [translated, setTranslated] = useState<string[]>([]);
   const [voiceNote] = useState(() => isSpeechSupported() && !hasBasqueVoice());
   const visible = countVisible(
-    COMPREHENSION_QUESTIONS.map((q) => q.id),
+    comprehension.map((q) => q.id),
     items
   );
 
@@ -187,8 +181,8 @@ export const InputPhase: React.FC<InputPhaseProps> = ({ items, onAnswer, isWordS
 
   return (
     <div className="space-y-6">
-      <PhaseIntro eyebrow="Testua · Texto" title={`${MODEL_TEXT.titleEu} · ${MODEL_TEXT.titleEs}`}>
-        {MODEL_TEXT.introEs}
+      <PhaseIntro eyebrow="Testua · Texto" title={`${modelText.titleEu} · ${modelText.titleEs}`}>
+        {modelText.introEs}
       </PhaseIntro>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -197,7 +191,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({ items, onAnswer, isWordS
             type="button"
             onClick={() =>
               speakBasque(
-                MODEL_TEXT.sentences.map((s) => s.eu).join(' '),
+                modelText.sentences.map((s) => s.eu).join(' '),
                 undefined,
                 { slow }
               )
@@ -219,7 +213,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({ items, onAnswer, isWordS
       )}
 
       <article lang="eu" className="space-y-3">
-        {MODEL_TEXT.sentences.map((sentence) => {
+        {modelText.sentences.map((sentence) => {
           const selectedWord =
             selected?.sentenceId === sentence.id ? sentence.words[selected.index] : null;
           const isTranslated = translated.includes(sentence.id);
@@ -227,6 +221,9 @@ export const InputPhase: React.FC<InputPhaseProps> = ({ items, onAnswer, isWordS
             <div key={sentence.id} className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <p className="font-serif text-xl leading-relaxed text-[#1C1B1A]">
+                  {sentence.speaker && (
+                    <span className="block font-sans text-sm font-semibold text-[#66625C]">{sentence.speaker}</span>
+                  )}
                   {sentence.words.map((word, index) => {
                     const isSelected = selected?.sentenceId === sentence.id && selected.index === index;
                     return (
@@ -301,7 +298,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({ items, onAnswer, isWordS
 
       <section aria-label="Comprensión" className="space-y-3">
         <SectionTitle>¿Lo has entendido?</SectionTitle>
-        {COMPREHENSION_QUESTIONS.slice(0, visible).map((q, index) => (
+        {comprehension.slice(0, visible).map((q, index) => (
           <ChoiceQuestionCard
             key={q.id}
             item={q}
@@ -320,6 +317,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({ items, onAnswer, isWordS
 /* ================================================================== */
 
 interface FormaPhaseProps {
+  lesson: ClassLesson;
   items: Record<string, ItemAttemptState>;
   onAnswer: (item: ChoiceItem, optionId: string) => void;
   onProduce: (item: ProductionItem, answer: string) => void;
@@ -327,25 +325,36 @@ interface FormaPhaseProps {
   onOpenRule: () => void;
 }
 
-const firstWordBold = (sentence: string) => {
-  const [first, ...rest] = sentence.split(' ');
+const DiscoveryText: React.FC<{ cell: DiscoveryCell }> = ({ cell }) => {
+  const start = cell.strong ? cell.text.indexOf(cell.strong) : -1;
+  if (!cell.strong || start === -1) return <>{cell.text}</>;
   return (
     <>
-      <strong className="text-[#2B6CB0]">{first}</strong> {rest.join(' ')}
+      {cell.text.slice(0, start)}
+      <strong className="text-[#2B6CB0]">{cell.strong}</strong>
+      {cell.text.slice(start + cell.strong.length)}
     </>
   );
 };
 
-export const FormaPhase: React.FC<FormaPhaseProps> = ({ items, onAnswer, onProduce, learningProfile, onOpenRule }) => {
-  const discovered = isItemFinished(items[DISCOVERY_ITEM.id]);
-  const practiceIds = [...FORM_PRACTICE_CHOICES.map((c) => c.id), ...PRODUCTION_ITEMS.map((p) => p.id)];
+export const FormaPhase: React.FC<FormaPhaseProps> = ({
+  lesson,
+  items,
+  onAnswer,
+  onProduce,
+  learningProfile,
+  onOpenRule,
+}) => {
+  const { discovery, ruleCard, sounds, practice, production, extension } = lesson;
+  const discovered = isItemFinished(items[discovery.id]);
+  const practiceIds = [...practice, ...production].map((item) => item.id);
   const visible = countVisible(practiceIds, items);
   const practiceDone = practiceIds.every((id) => isItemFinished(items[id]));
   const thinkAloudOpen = learningProfile !== 'estandar';
 
   return (
     <div className="space-y-6">
-      <PhaseIntro eyebrow="Araua · La regla" title="¿Cuándo lleva -k quien hace la acción?">
+      <PhaseIntro eyebrow="Araua · La regla" title={lesson.formTitleEs}>
         Primero descubre la regla en el texto; después practícala. Si fallas, verás una pista antes de la solución.
       </PhaseIntro>
 
@@ -353,37 +362,43 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({ items, onAnswer, onProdu
         <SectionTitle>1. Descubre la regla</SectionTitle>
         <div className="overflow-x-auto">
           <table className="w-full text-left border border-[#E4DFD5] rounded-xl overflow-hidden">
-            <caption className="sr-only">Frases del texto sin -k y con -k</caption>
+            <caption className="sr-only">{discovery.table.captionEs}</caption>
             <thead className="bg-[#FBF9F4] text-sm text-[#66625C]">
               <tr>
-                <th scope="col" className="px-3 py-2 font-semibold">
-                  Sin -k
-                </th>
-                <th scope="col" className="px-3 py-2 font-semibold">
-                  Con -k
-                </th>
+                {discovery.table.headersEs.map((header) => (
+                  <th key={header} scope="col" className="px-3 py-2 font-semibold">
+                    {header}
+                  </th>
+                ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E4DFD5] font-serif text-lg" lang="eu">
-              {DISCOVERY_ITEM.pairs.map((pair) => (
-                <tr key={pair.withK}>
-                  <td className="px-3 py-2">{firstWordBold(pair.withoutK)}</td>
-                  <td className="px-3 py-2">{firstWordBold(pair.withK)}</td>
+            <tbody className="divide-y divide-[#E4DFD5]">
+              {discovery.table.rows.map((row) => (
+                <tr key={row[0].text}>
+                  {row.map((cell) => (
+                    <td
+                      key={cell.text}
+                      lang={cell.lang}
+                      className={`px-3 py-2 ${cell.lang === 'eu' ? 'font-serif text-lg' : 'text-base text-[#66625C]'}`}
+                    >
+                      <DiscoveryText cell={cell} />
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <ChoiceQuestionCard
-          item={DISCOVERY_ITEM}
-          state={items[DISCOVERY_ITEM.id]}
-          onAnswer={(optionId) => onAnswer(DISCOVERY_ITEM, optionId)}
+          item={discovery}
+          state={items[discovery.id]}
+          onAnswer={(optionId) => onAnswer(discovery, optionId)}
         />
         {discovered && (
           <div className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-2">
-            <p className="text-sm text-[#1C1B1A]">{DISCOVERY_ITEM.noticeEs}</p>
+            {discovery.noticeEs && <p className="text-sm text-[#1C1B1A]">{discovery.noticeEs}</p>}
             <ul className="space-y-1">
-              {RULE_CARD.points.map((point) => (
+              {ruleCard.points.map((point) => (
                 <li key={point.labelEs} className="text-base">
                   <strong>{point.labelEs}:</strong>{' '}
                   <span className="font-serif" lang="eu">
@@ -399,11 +414,43 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({ items, onAnswer, onProdu
         )}
       </section>
 
+      {discovered && sounds.length > 0 && (
+        <section aria-label="Los sonidos" className="space-y-3">
+          <SectionTitle>{sounds.length === 1 ? 'Un sonido' : 'Los sonidos'}</SectionTitle>
+          <p className="text-sm text-[#66625C]">
+            Escucha y repite en voz alta. No se puntúa.
+            {isSpeechSupported() &&
+              !hasBasqueVoice() &&
+              ' Este navegador no tiene voz en euskera y la castellana no hace bien estos sonidos: fíate de la descripción.'}
+          </p>
+          <ul className="space-y-2">
+            {sounds.map((sound) => (
+              <li key={sound.letter} className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-1">
+                <p className="text-base text-[#1C1B1A]">
+                  <strong className="font-serif text-lg text-[#2B6CB0]" lang="eu">
+                    {sound.letter}
+                  </strong>{' '}
+                  · {sound.howEs}
+                </p>
+                <p className="flex flex-wrap gap-x-4" lang="eu">
+                  {sound.words.map((word) => (
+                    <span key={word} className="inline-flex items-center gap-1 font-serif text-lg">
+                      {word}
+                      <SpeakButton text={word} />
+                    </span>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {discovered && (
         <section aria-label="Practica" className="space-y-3">
           <SectionTitle>2. Practica</SectionTitle>
-          {FORM_PRACTICE_CHOICES.slice(0, visible).map((item, index) => {
-            const protocol = getInternalSpeechProtocol(item.sprintId);
+          {practice.slice(0, visible).map((item, index) => {
+            const protocol = item.sprintId ? getInternalSpeechProtocol(item.sprintId) : null;
             return (
               <ChoiceQuestionCard
                 key={item.id}
@@ -412,7 +459,7 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({ items, onAnswer, onProdu
                 state={items[item.id]}
                 onAnswer={(optionId) => onAnswer(item, optionId)}
               >
-                {!isItemFinished(items[item.id]) && (
+                {protocol && !isItemFinished(items[item.id]) && (
                   <Disclosure summary="Pensarlo paso a paso" defaultOpen={thinkAloudOpen}>
                     <ol className="space-y-1 list-decimal pl-5">
                       {protocol.steps.map((step) => (
@@ -424,11 +471,11 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({ items, onAnswer, onProdu
               </ChoiceQuestionCard>
             );
           })}
-          {PRODUCTION_ITEMS.slice(0, Math.max(0, visible - FORM_PRACTICE_CHOICES.length)).map((item, index) => (
+          {production.slice(0, Math.max(0, visible - practice.length)).map((item, index) => (
             <ProductionCard
               key={item.id}
               item={item}
-              number={FORM_PRACTICE_CHOICES.length + index + 1}
+              number={practice.length + index + 1}
               state={items[item.id]}
               onSubmit={(answer) => onProduce(item, answer)}
             />
@@ -444,9 +491,9 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({ items, onAnswer, onProdu
             defaultOpen={learningProfile === 'tdah_altas_capacidades'}
           >
             <ChoiceQuestionCard
-              item={EXTENSION_CHOICE}
-              state={items[EXTENSION_CHOICE.id]}
-              onAnswer={(optionId) => onAnswer(EXTENSION_CHOICE, optionId)}
+              item={extension}
+              state={items[extension.id]}
+              onAnswer={(optionId) => onAnswer(extension, optionId)}
             />
           </Disclosure>
         </section>
@@ -514,12 +561,16 @@ const TutorBubble: React.FC<{
             {showEs ? message.translation : 'Traducir'}
           </button>
         )}
+        {message.noteEs && (
+          <p className="pt-1.5 border-t border-[#E4DFD5] text-sm text-[#1C1B1A]">{message.noteEs}</p>
+        )}
       </div>
     </div>
   );
 };
 
 interface TareaPhaseProps {
+  task: LessonTask;
   messages: ChatMessage[];
   coveredGoalIds: string[];
   draft: string;
@@ -532,6 +583,7 @@ interface TareaPhaseProps {
 }
 
 export const TareaPhase: React.FC<TareaPhaseProps> = ({
+  task,
   messages,
   coveredGoalIds,
   draft,
@@ -548,7 +600,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
   const dictation = useBasqueDictation((text) =>
     onDraftChange(draftRef.current ? `${draftRef.current} ${text}` : text)
   );
-  const isComplete = TASK_GOALS.every((g) => coveredGoalIds.includes(g.id));
+  const isComplete = task.goals.every((g) => coveredGoalIds.includes(g.id));
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
@@ -556,14 +608,14 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
 
   return (
     <div className="space-y-5">
-      <PhaseIntro eyebrow="Ataza · Tarea" title={TASK_INFO.titleEs}>
-        {TASK_INFO.instructionsEs}
+      <PhaseIntro eyebrow="Ataza · Tarea" title={task.titleEs}>
+        {task.instructionsEs}
       </PhaseIntro>
 
-      <section aria-label="Qué tienes que contar" className="space-y-2">
-        <SectionTitle>Cuenta al menos:</SectionTitle>
+      <section aria-label="Qué tienes que hacer" className="space-y-2">
+        <SectionTitle>{task.goalsTitleEs}</SectionTitle>
         <ul className="space-y-1">
-          {TASK_GOALS.map((goal) => {
+          {task.goals.map((goal) => {
             const done = coveredGoalIds.includes(goal.id);
             return (
               <li key={goal.id} className="flex items-center gap-2 text-base">
@@ -610,7 +662,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
 
       {isComplete && (
         <div className="p-3 bg-[#F0FDF4] border border-[#86EFAC] rounded-xl flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-[#1C1B1A]">Has contado las tres cosas. Ahora revisa lo esencial de lo que has escrito.</p>
+          <p className="text-sm text-[#1C1B1A]">{task.doneEs}</p>
           <button
             type="button"
             onClick={onGoToRetro}
@@ -639,7 +691,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
             lang="eu"
             value={draft}
             onChange={(e) => onDraftChange(e.target.value)}
-            placeholder="Ej.: Gaur goizean kafea edan dut."
+            placeholder={task.placeholder}
             autoComplete="off"
             spellCheck={false}
             className="flex-1 min-w-0 px-4 py-3 text-base font-serif bg-white border border-[#C4BCAD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
@@ -771,6 +823,7 @@ const CorrectionCard: React.FC<{
 };
 
 interface RetroPhaseProps {
+  noCorrectionsEs: string;
   corrections: CollectedCorrection[];
   onReformulate: (id: string, attempt: string) => void;
   doubts: ClassDoubt[];
@@ -781,6 +834,7 @@ interface RetroPhaseProps {
 }
 
 export const RetroPhase: React.FC<RetroPhaseProps> = ({
+  noCorrectionsEs,
   corrections,
   onReformulate,
   doubts,
@@ -804,8 +858,7 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
       </div>
     ) : corrections.length === 0 ? (
       <p className="p-4 bg-[#F0FDF4] border border-[#86EFAC] rounded-2xl text-base text-[#1C1B1A]">
-        En tus frases no hemos encontrado ajustes de la marca -k. La revisión automática solo mira eso: si tienes otras
-        dudas, apúntalas en «Duda para luego».
+        {noCorrectionsEs}
       </p>
     ) : (
       <section aria-label="Frases para reformular" className="space-y-3">
@@ -866,6 +919,7 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
 /* ================================================================== */
 
 interface CierrePhaseProps {
+  vocabulary: ClassLesson['vocabulary'];
   sessionObjectives: ObjectiveProgress[];
   onSelfAssess?: (objectiveId: string, rating: SelfAssessmentRating) => void;
   summary: SessionSummary;
@@ -879,6 +933,7 @@ interface CierrePhaseProps {
 const countLabel = (n: number, total: number) => `${n} de ${total}`;
 
 export const CierrePhase: React.FC<CierrePhaseProps> = ({
+  vocabulary,
   sessionObjectives,
   onSelfAssess,
   summary,
@@ -888,7 +943,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
   unansweredDoubts,
   onFinish,
 }) => {
-  const unsaved = LESSON_VOCABULARY.filter((w) => !isWordSaved(w.eu));
+  const unsaved = vocabulary.filter((w) => !isWordSaved(w.eu));
   return (
     <div className="space-y-6">
       <PhaseIntro eyebrow="Amaiera · Cierre" title="¿Cómo lo ves?">
@@ -943,7 +998,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
             Práctica de la regla: {countLabel(summary.practiceFirstTry.answered, summary.practiceFirstTry.total)} ejercicios
             {summary.practiceFirstTry.answered > 0 && `, ${summary.practiceFirstTry.correct} a la primera`}.
           </li>
-          <li>Tarea: {countLabel(summary.taskGoals.covered, summary.taskGoals.total)} cosas contadas.</li>
+          <li>Tarea: {countLabel(summary.taskGoals.covered, summary.taskGoals.total)} puntos.</li>
           {summary.corrections.total > 0 && (
             <li>Correcciones: {countLabel(summary.corrections.reformulated, summary.corrections.total)} reformuladas por ti.</li>
           )}
@@ -965,7 +1020,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
         </div>
         <p className="text-sm text-[#66625C]">Las palabras que guardes entran en tu repaso espaciado.</p>
         <div className="flex flex-wrap gap-1.5">
-          {LESSON_VOCABULARY.map((w) => {
+          {vocabulary.map((w) => {
             const saved = isWordSaved(w.eu);
             return (
               <button
@@ -994,7 +1049,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
       <section aria-label="Lo que viene" className="space-y-2">
         <SectionTitle>Lo que viene</SectionTitle>
         <ul className="text-base text-[#1C1B1A] space-y-1 list-disc pl-5">
-          <li>Las estructuras y expresiones de la unidad están en tu repaso espaciado: volverán cuando toque.</li>
+          <li>Lo esencial de esta clase entra en tu repaso espaciado al terminarla: volverá cuando toque.</li>
           {nextHomework && (
             <li>
               Tarea pendiente: {nextHomework.titleEs} ({nextHomework.dueDate.toLowerCase()}).

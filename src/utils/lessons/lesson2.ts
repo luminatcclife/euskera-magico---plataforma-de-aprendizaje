@@ -1,0 +1,570 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Clase 2 · Ni Miren naiz · Decir quién soy.
+ * Contenido: especificaciones/2026-12-26_clases_1_y_2.md
+ *
+ * La base no tiene todavía una regla de concordancia (ni – naiz, zu – zara, hura – da). Por eso, si se
+ * mezclan la persona y el verbo, la conversación sigue con la forma buena sin marcar error, y la frase
+ * se compara después con la ficha en «Correcciones».
+ */
+
+import { checkOpeningSigns, removeOpeningSigns } from './signs';
+import { splitSentences, tokenize } from './text';
+import type { ClassLesson, SentenceCheck, TaskTurnInput, TaskTutorTurn } from './types';
+
+const VERB_OF: Record<string, string> = { ni: 'naiz', zu: 'zara', hura: 'da' };
+const VERBS = Object.values(VERB_OF);
+/** Palabras que pueden acompañar a la frase sin formar parte del nombre. */
+const FILLERS = new Set('kaixo egun on arratsalde gabon gau bai ez eta agur gero arte ondo zer moduz'.split(' '));
+const SPANISH = new Set(
+  'hola soy es eres yo tu él ella usted me llamo llamas llama cómo como mi nombre buenos días buenas tardes noches adiós sí no sé quién quien que qué'.split(
+    ' '
+  )
+);
+const NOT_A_NAME = new Set([...FILLERS, ...SPANISH, 'nor', 'izena', 'dut', 'duzu', 'nola', 'zein', 'nire', 'zure', 'dakit']);
+
+const hasLetters = (token: string) => /\p{L}/u.test(token);
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+interface NameSentence {
+  pronoun: string | null;
+  verb: string | null;
+  name: string | null;
+  /** El verbo va delante del nombre: orden marcado, no un error. */
+  isMarkedOrder: boolean;
+}
+
+/** Lee «Ni Ane naiz», «Ane naiz», «Hura Ander da»… Devuelve null si no hay ningún verbo de la ficha. */
+export function parseNameSentence(sentence: string): NameSentence | null {
+  const tokens = tokenize(sentence.replace(/,?\s*eta zuk?\s*\??\s*$/i, ''));
+  const verbIndex = tokens.findIndex((t) => VERBS.includes(t));
+  if (verbIndex === -1) return null;
+  const pronoun = tokens.find((t) => t in VERB_OF) ?? null;
+  const nameTokens = tokens.filter((t, i) => i !== verbIndex && !(t in VERB_OF) && !NOT_A_NAME.has(t) && hasLetters(t));
+  return {
+    pronoun,
+    verb: tokens[verbIndex],
+    name: nameTokens.length > 0 ? nameTokens.map(capitalize).join(' ') : null,
+    isMarkedOrder: nameTokens.length > 0 && verbIndex < tokens.lastIndexOf(nameTokens[nameTokens.length - 1]),
+  };
+}
+
+export function checkPersonVerb(sentence: string): SentenceCheck | null {
+  const parsed = parseNameSentence(sentence);
+  if (!parsed?.pronoun || !parsed.name || parsed.verb === VERB_OF[parsed.pronoun]) return null;
+  const verb = VERB_OF[parsed.pronoun];
+  const end = /\?\s*$/.test(sentence) ? '?' : '.';
+  return {
+    issue: 'person-verb',
+    suggested: `${capitalize(parsed.pronoun)} ${parsed.name} ${verb}${end}`,
+    explanation: `En la ficha, «${parsed.pronoun}» va con «${verb}».`,
+  };
+}
+
+/** El nombre propio que dice el alumno, de cualquiera de las maneras habituales. */
+function findOwnName(sentence: string): { name: string; isBare: boolean; isMarkedOrder: boolean } | null {
+  const tokens = tokenize(sentence);
+  const named = (list: string[]) =>
+    list.filter((t) => !(t in VERB_OF) && t !== 'nik' && !NOT_A_NAME.has(t) && hasLetters(t)).map(capitalize).join(' ');
+  // «Ane dut izena» y «Nire izena Ane da»
+  if (tokens.includes('izena') && !tokens.includes('zure') && !tokens.includes('duzu')) {
+    const name = named(tokens.filter((t) => !VERBS.includes(t)));
+    return name ? { name, isBare: false, isMarkedOrder: false } : null;
+  }
+  const parsed = parseNameSentence(sentence);
+  if (parsed) {
+    const isAboutMe = parsed.pronoun === 'ni' || (parsed.pronoun === null && parsed.verb === 'naiz');
+    return isAboutMe && parsed.name ? { name: parsed.name, isBare: false, isMarkedOrder: parsed.isMarkedOrder } : null;
+  }
+  const rest = tokenize(sentence.replace(/,?\s*eta zuk?\s*\??\s*$/i, '')).filter((t) => !FILLERS.has(t) && hasLetters(t));
+  const isBareName = rest.length > 0 && rest.length <= 2 && rest.every((t) => !NOT_A_NAME.has(t) && !(t in VERB_OF));
+  return isBareName ? { name: rest.map(capitalize).join(' '), isBare: true, isMarkedOrder: false } : null;
+}
+
+const asksName = (text: string): boolean => {
+  const said = ` ${tokenize(text).join(' ')} `;
+  return [' eta zu ', ' eta zuk ', ' nola duzu izena ', ' zure izena ', ' nor zara '].some((p) => said.includes(p));
+};
+
+const GOALS: ClassLesson['task']['goals'] = [
+  {
+    id: 'c2-g1',
+    labelEs: 'Decir tu nombre',
+    question: { eu: 'Nola duzu izena?', es: '¿Cómo te llamas?' },
+    exampleEu: 'Ni … naiz.',
+  },
+  {
+    id: 'c2-g2',
+    labelEs: 'Preguntarle el suyo',
+    question: { eu: 'Kaixo!', es: '¡Hola!' },
+    exampleEu: 'Eta zu?',
+  },
+  {
+    id: 'c2-g3',
+    labelEs: 'Decir quién es la persona que te señala',
+    question: { eu: 'Nor da hura?', es: '¿Quién es esa persona de allí?' },
+    exampleEu: 'Hura Ander da.',
+  },
+];
+
+const POINTS_AT_ANDER = 'Te señala a alguien que está lejos. Es Ander.';
+const ASK_BACK = '¿Quieres saber cómo se llama? Pregúntaselo: «Eta zu?»';
+
+export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInput): TaskTutorTurn {
+  const said = ` ${tokenize(text).join(' ')} `;
+  const has = (...phrases: string[]) => phrases.some((p) => said.includes(` ${p} `));
+  const covered = new Set(coveredGoalIds);
+  const wasPending = GOALS.find((g) => !covered.has(g.id)) ?? GOALS[2];
+
+  const build = (eu: string[], es: string[], notes: (string | false | undefined)[], speakSlowly = false): TaskTutorTurn => {
+    const ids = GOALS.map((g) => g.id).filter((id) => covered.has(id));
+    return {
+      eu: eu.join(' '),
+      es: es.join(' '),
+      coveredGoalIds: ids,
+      isComplete: ids.length === GOALS.length,
+      speakSlowly,
+      noteEs: notes.filter(Boolean).join(' ') || undefined,
+    };
+  };
+  const contextNote =
+    wasPending.id === 'c2-g2' ? ASK_BACK : wasPending.id === 'c2-g3' ? POINTS_AT_ANDER : undefined;
+
+  if (has('errepikatu', 'poliki', 'mantso')) {
+    return build([wasPending.question.eu], [wasPending.question.es], [contextNote], has('poliki', 'mantso'));
+  }
+  if (has('ez dakit')) {
+    return build([wasPending.question.eu], [wasPending.question.es], [`Puedes escribir: «${wasPending.exampleEu}»`]);
+  }
+
+  const sentences = splitSentences(text);
+  const own = wasPending.id === 'c2-g1' ? sentences.map(findOwnName).find((n) => n !== null) : undefined;
+  if (own) covered.add('c2-g1');
+  const asksNow = asksName(text) && !covered.has('c2-g2');
+  if (asksNow) covered.add('c2-g2');
+  const isPointing = wasPending.id === 'c2-g3';
+  // Si solo dice «Ander», o mezcla la persona y el verbo, se entiende igual.
+  const other = isPointing && has('ander');
+  if (other) covered.add('c2-g3');
+
+  const order =
+    (own?.isMarkedOrder || (other && sentences.some((s) => parseNameSentence(s)?.isMarkedOrder))) &&
+    `Ese orden existe, pero destaca otra cosa. El neutro lleva el verbo al final: «${
+      own ? `Ni ${own.name} naiz.` : 'Hura Ander da.'
+    }»`;
+
+  if (other) {
+    return build(['Bai, hura Ander da.', 'Agur! Gero arte!'], ['Sí, es Ander.', '¡Adiós! ¡Hasta luego!'], [order]);
+  }
+
+  if (!own && !asksNow) {
+    const spanishName = /(?:me llamo|mi nombre es|soy)\s+(\p{L}+)/iu.exec(text)?.[1];
+    const isSpanish = tokenize(text).some((t) => SPANISH.has(t));
+    const example =
+      wasPending.id === 'c2-g1' && spanishName ? `Ni ${capitalize(spanishName)} naiz.` : wasPending.exampleEu;
+    return build(
+      [wasPending.question.eu],
+      [wasPending.question.es],
+      [isSpanish ? `En euskera sería «${example}»` : `Prueba con «${example}»`, wasPending.id === 'c2-g3' && POINTS_AT_ANDER]
+    );
+  }
+
+  const eu: string[] = [];
+  const es: string[] = [];
+  const say = (e: string, c: string) => {
+    eu.push(e);
+    es.push(c);
+  };
+  if (own) say(`Zu ${own.name} zara. Kaixo!`, `Tú eres ${own.name}. ¡Hola!`);
+  if (asksNow) say(`Ni ${tutorName} naiz.`, `Yo soy ${tutorName}.`);
+
+  const next = GOALS.find((g) => !covered.has(g.id)) ?? GOALS[2];
+  if (next.id !== 'c2-g2') say(next.question.eu, next.question.es);
+  return build(eu, es, [
+    order,
+    own?.isBare && `Con la frase entera: «Ni ${own.name} naiz.»`,
+    next.id === 'c2-g2' && ASK_BACK,
+    next.id === 'c2-g3' && POINTS_AT_ANDER,
+  ]);
+}
+
+const markedOrder = (neutral: string) => `Existe, pero destaca otra cosa. El orden neutro es «${neutral}»`;
+
+const PRODUCTION: ClassLesson['production'] = [
+  {
+    id: 'c2-prod-1',
+    promptEs: 'Escribe en euskera: «Yo soy Ane».',
+    accepted: ['Ni Ane naiz', 'Ane naiz'],
+    marked: { forms: ['Ni naiz Ane'], commentEs: markedOrder('Ni Ane naiz.') },
+    hintsEs: ['El verbo va al final.', '«Soy» es «naiz».'],
+    explanationEs: 'Ni Ane naiz. También vale «Ane naiz»: el verbo ya dice que eres tú.',
+  },
+  {
+    id: 'c2-prod-2',
+    promptEs: 'Escribe en euskera: «¿Tú eres Miren?».',
+    accepted: ['Zu Miren zara', 'Miren zara'],
+    marked: { forms: ['Zu zara Miren'], commentEs: markedOrder('Zu Miren zara?') },
+    hintsEs: ['Es el mismo orden que «Yo soy Ane».', '«Tú» y «eres» empiezan por la misma letra: zu – zara.'],
+    explanationEs: 'Zu Miren zara? También vale «Miren zara?».',
+  },
+  {
+    id: 'c2-prod-3',
+    promptEs: 'Escribe en euskera: «Él es Ander».',
+    accepted: ['Hura Ander da', 'Ander da'],
+    marked: { forms: ['Hura da Ander'], commentEs: markedOrder('Hura Ander da.') },
+    hintsEs: ['«Él» y «ella» se dicen igual.', 'La pareja es hura – da.'],
+    explanationEs: 'Hura Ander da. También vale «Ander da».',
+  },
+];
+
+export const LESSON_2: ClassLesson = {
+  id: 'c2',
+  number: 2,
+  titleEu: 'Ni Miren naiz',
+  titleEs: 'Decir quién soy',
+  minutes: { inicio: '4 min', input: '7 min', forma: '10 min', tarea: '8 min', retro: '3 min', cierre: '3 min' },
+  introEs: 'Hoy vas a decir quién eres, preguntar a otra persona cómo se llama y decir quién es alguien.',
+  objectiveIds: ['obj-aurkezpena'],
+  retrieval: [
+    {
+      id: 'c2-rec-1',
+      promptEs: 'Son las 5 de la tarde. ¿Qué dices?',
+      options: [
+        { id: 'a', label: 'Egun on!', isCorrect: false },
+        { id: 'b', label: 'Arratsalde on!', isCorrect: true },
+        { id: 'c', label: 'Gau on!', isCorrect: false },
+      ],
+      hintEs: '«Tarde» es la palabra más larga.',
+      explanationEs: '«Arratsalde on!» se dice por la tarde.',
+    },
+    {
+      id: 'c2-rec-2',
+      promptEs: '¿Cómo devuelves la pregunta «¿y tú?»?',
+      options: [
+        { id: 'a', label: 'Eta zu?', isCorrect: true },
+        { id: 'b', label: 'Zer moduz?', isCorrect: false },
+        { id: 'c', label: 'Gero arte!', isCorrect: false },
+      ],
+      hintEs: '«Y» es «eta».',
+      explanationEs: '«Ondo, eta zu?»: «Bien, ¿y tú?».',
+    },
+  ],
+  retrievalOnlyOnRepeat: false,
+  modelText: {
+    titleEu: 'Nor da hura?',
+    titleEs: '¿Quién es?',
+    introEs: 'Miren y Ane no se conocen. Después llega alguien más. Escúchalo y léelo.',
+    sentences: [
+      {
+        id: 'c2-t1',
+        speaker: 'Miren',
+        eu: 'Kaixo! Nola duzu izena?',
+        es: '¡Hola! ¿Cómo te llamas?',
+        words: [
+          { eu: 'Kaixo!', es: '¡hola!' },
+          { eu: 'Nola duzu izena?', es: '¿cómo te llamas? (se aprende entero)' },
+        ],
+      },
+      {
+        id: 'c2-t2',
+        speaker: 'Ane',
+        eu: 'Ni Ane naiz. Eta zu?',
+        es: 'Yo soy Ane. ¿Y tú?',
+        words: [
+          { eu: 'Ni', es: 'yo' },
+          { eu: 'Ane', es: 'Ane (nombre)' },
+          { eu: 'naiz.', es: 'soy' },
+          { eu: 'Eta', es: 'y' },
+          { eu: 'zu?', es: 'tú' },
+        ],
+      },
+      {
+        id: 'c2-t3',
+        speaker: 'Miren',
+        eu: 'Ni Miren naiz.',
+        es: 'Yo soy Miren.',
+        words: [
+          { eu: 'Ni', es: 'yo' },
+          { eu: 'Miren', es: 'Miren (nombre)' },
+          { eu: 'naiz.', es: 'soy' },
+        ],
+      },
+      {
+        id: 'c2-t4',
+        speaker: 'Ane',
+        eu: 'Nor da hura?',
+        es: '¿Quién es esa persona de allí?',
+        words: [
+          { eu: 'Nor', es: 'quién' },
+          { eu: 'da', es: 'es' },
+          { eu: 'hura?', es: 'él, ella' },
+        ],
+      },
+      {
+        id: 'c2-t5',
+        speaker: 'Miren',
+        eu: 'Hura Ander da.',
+        es: 'Es Ander.',
+        words: [
+          { eu: 'Hura', es: 'él, ella' },
+          { eu: 'Ander', es: 'Ander (nombre)' },
+          { eu: 'da.', es: 'es' },
+        ],
+      },
+      {
+        id: 'c2-t6',
+        speaker: 'Ane',
+        eu: 'Kaixo! Zu Ander zara?',
+        es: '¡Hola! ¿Tú eres Ander?',
+        words: [
+          { eu: 'Kaixo!', es: '¡hola!' },
+          { eu: 'Zu', es: 'tú' },
+          { eu: 'Ander', es: 'Ander (nombre)' },
+          { eu: 'zara?', es: 'eres' },
+        ],
+      },
+      {
+        id: 'c2-t7',
+        speaker: 'Ander',
+        eu: 'Bai, ni Ander naiz.',
+        es: 'Sí, yo soy Ander.',
+        words: [
+          { eu: 'Bai,', es: 'sí' },
+          { eu: 'ni', es: 'yo' },
+          { eu: 'Ander', es: 'Ander (nombre)' },
+          { eu: 'naiz.', es: 'soy' },
+        ],
+      },
+    ],
+  },
+  comprehension: [
+    {
+      id: 'c2-comp-1',
+      promptEs: '¿Qué le pregunta Miren a Ane?',
+      options: [
+        { id: 'a', label: 'Qué tal está', isCorrect: false },
+        { id: 'b', label: 'Cómo se llama', isCorrect: true },
+        { id: 'c', label: 'De dónde es', isCorrect: false },
+      ],
+      hintEs: 'Mira lo que contesta Ane.',
+      explanationEs: '«Nola duzu izena?» es «¿cómo te llamas?».',
+    },
+    {
+      id: 'c2-comp-2',
+      promptEs: '¿Quién es la persona de allí?',
+      options: [
+        { id: 'a', label: 'Miren', isCorrect: false },
+        { id: 'b', label: 'Ane', isCorrect: false },
+        { id: 'c', label: 'Ander', isCorrect: true },
+      ],
+      hintEs: 'Busca la frase que empieza por «Hura».',
+      explanationEs: '«Hura Ander da»: es Ander.',
+    },
+    {
+      id: 'c2-comp-3',
+      promptEs: '¿Qué responde Ander al final?',
+      options: [
+        { id: 'a', label: 'Que sí, que es Ander', isCorrect: true },
+        { id: 'b', label: 'Que no es Ander', isCorrect: false },
+        { id: 'c', label: 'Que no conoce a Ane', isCorrect: false },
+      ],
+      hintEs: 'Empieza por «Bai».',
+      explanationEs: '«Bai» es «sí».',
+    },
+  ],
+  formTitleEs: '¿Dónde va «soy, eres, es»?',
+  discovery: {
+    id: 'c2-descubrir',
+    promptEs: 'Compara estas frases. ¿Dónde está «soy, eres, es»?',
+    table: {
+      captionEs: 'Frases del texto y su traducción',
+      headersEs: ['Euskera', 'Castellano'],
+      rows: [
+        [
+          { text: 'Ni Ane naiz.', lang: 'eu' },
+          { text: 'Yo soy Ane.', lang: 'es' },
+        ],
+        [
+          { text: 'Zu Ander zara?', lang: 'eu' },
+          { text: '¿Tú eres Ander?', lang: 'es' },
+        ],
+        [
+          { text: 'Hura Ander da.', lang: 'eu' },
+          { text: 'Él es Ander.', lang: 'es' },
+        ],
+      ],
+    },
+    options: [
+      { id: 'a', label: 'En medio, como en castellano', isCorrect: false },
+      { id: 'b', label: 'Al final', isCorrect: true },
+      { id: 'c', label: 'Al principio', isCorrect: false },
+    ],
+    hintEs: '«Ane» y «Ander» son los nombres. ¿Qué viene después?',
+    explanationEs: 'En el orden habitual, el verbo cierra la frase: «yo Ane soy».',
+    noticeEs: 'Un truco: la primera letra coincide. Ni – naiz, zu – zara. «Da» va por libre.',
+  },
+  ruleCard: {
+    titleEs: 'Soy, eres, es',
+    points: [
+      { labelEs: 'Yo: ni … naiz', exampleEu: 'Ni Ane naiz.', detailEs: 'La n- coincide: ni – naiz.' },
+      {
+        labelEs: 'Tú, usted: zu … zara',
+        exampleEu: 'Zu Ander zara?',
+        detailEs: 'La z- coincide: zu – zara. Vale para una amiga, un desconocido o tu médica.',
+      },
+      {
+        labelEs: 'Él, ella: hura … da',
+        exampleEu: 'Hura Ander da.',
+        detailEs: 'Es «él» y también «ella»: los pronombres no tienen género.',
+      },
+    ],
+    formsCaptionEs: 'Preguntar quién es',
+    forms: [
+      { caseEs: '¿Cómo te llamas?', exampleEu: 'Nola duzu izena?' },
+      { caseEs: '¿Quién es?', exampleEu: 'Nor da?' },
+      { caseEs: 'Sí', exampleEu: 'Bai' },
+    ],
+    extendedEs: [
+      'El truco no es casualidad: la n- y la z- son marcas de persona y volverán en otros verbos, como «nago» y «zaude», o «noa» y «zoaz».',
+      'El orden se puede mover. «Ni naiz Miren» también existe, pero destaca otra cosa: «soy yo quien es Miren». Para empezar, usa el orden neutro.',
+      'Hay otros tratos: existe «hi», muy familiar, y en zonas del este «zu» suena más respetuoso. El curso usa siempre «zu».',
+      '«Hura» también es «aquel» y «aquella».',
+    ],
+  },
+  sounds: [{ letter: 'h', howEs: 'Muda en el sur; aspirada en el norte. Las dos valen.', words: ['hura'] }],
+  practice: [
+    {
+      id: 'c2-p1',
+      promptEs: 'Completa: «Ni Miren ___.»',
+      options: [
+        { id: 'a', label: 'naiz', isCorrect: true },
+        { id: 'b', label: 'zara', isCorrect: false },
+        { id: 'c', label: 'da', isCorrect: false },
+      ],
+      hintEs: 'Empieza por la misma letra que «ni».',
+      explanationEs: 'Ni – naiz: «Ni Miren naiz.»',
+    },
+    {
+      id: 'c2-p2',
+      promptEs: 'Completa: «Zu Ane ___?»',
+      options: [
+        { id: 'a', label: 'naiz', isCorrect: false },
+        { id: 'b', label: 'zara', isCorrect: true },
+        { id: 'c', label: 'da', isCorrect: false },
+      ],
+      hintEs: 'Empieza por la misma letra que «zu».',
+      explanationEs: 'Zu – zara: «Zu Ane zara?»',
+    },
+    {
+      id: 'c2-p3',
+      promptEs: 'Hablas de Miren, que está lejos: «Ella es Miren».',
+      options: [
+        { id: 'a', label: 'Hura Miren da.', isCorrect: true },
+        { id: 'b', label: 'Zu Miren zara.', isCorrect: false },
+        { id: 'c', label: 'Ni Miren naiz.', isCorrect: false },
+      ],
+      hintEs: '¿Hablas de ti, con ella o de ella?',
+      explanationEs: '«Hura» es «ella» y también «él».',
+    },
+    {
+      id: 'c2-p4',
+      promptEs: 'Hablas con una médica que no conoces. ¿Cómo le dices «usted»?',
+      options: [
+        { id: 'a', label: 'hura', isCorrect: false },
+        { id: 'b', label: 'zu', isCorrect: true },
+        { id: 'c', label: 'ni', isCorrect: false },
+      ],
+      hintEs: 'Se usa la misma palabra que con una amiga.',
+      explanationEs: '«Zu» sirve para cualquier persona.',
+    },
+  ],
+  production: PRODUCTION,
+  extension: {
+    id: 'c2-reto',
+    promptEs:
+      '«Gu» es «nosotros» o «nosotras», y «haiek», «ellos» o «ellas». Las formas que faltan son «dira» y «gara». ¿Cuál va con cada uno?',
+    options: [
+      { id: 'a', label: 'gu – gara · haiek – dira', isCorrect: true },
+      { id: 'b', label: 'gu – dira · haiek – gara', isCorrect: false },
+    ],
+    hintEs: 'Usa el truco de la primera letra.',
+    explanationEs: '«Gu – gara», por la misma letra; «haiek – dira», que empieza como «da».',
+  },
+  evidenceItemIds: ['c2-rec-1', 'c2-rec-2', 'c2-p1', 'c2-p2', 'c2-p3', ...PRODUCTION.map((p) => p.id)],
+  task: {
+    titleEs: 'Preséntate',
+    instructionsEs:
+      'Di cómo te llamas, pregunta el nombre a la otra persona y dile quién es la persona que te señala. Puedes copiar de «Frases útiles».',
+    goalsTitleEs: 'En esta conversación:',
+    goals: GOALS,
+    doneEs: 'Os habéis presentado. Ahora revisa lo esencial de lo que has escrito.',
+    placeholder: 'Ej.: Ni … naiz.',
+    opening: () => ({ eu: 'Kaixo! Nola duzu izena?', es: '¡Hola! ¿Cómo te llamas?' }),
+    respond: respondLesson2,
+  },
+  phrases: [
+    { eu: 'Ni … naiz.', es: 'Yo soy…', insert: 'Ni … naiz.' },
+    { eu: 'Eta zu?', es: '¿Y tú?', insert: 'Eta zu?' },
+    { eu: 'Nola duzu izena?', es: '¿Cómo te llamas?', insert: 'Nola duzu izena?' },
+    { eu: 'Hura … da.', es: 'Él o ella es…', insert: 'Hura … da.' },
+    { eu: 'Bai', es: 'Sí', insert: 'Bai' },
+    { eu: 'Agur!', es: '¡Adiós!', insert: 'Agur!' },
+  ],
+  usesErgative: false,
+  checkSentence: (sentence) => {
+    const mixed = checkPersonVerb(removeOpeningSigns(sentence));
+    return mixed ?? checkOpeningSigns(sentence);
+  },
+  noCorrectionsEs:
+    'No hay nada que ajustar. Hoy solo se revisan dos cosas: que la persona y el verbo vayan juntos (ni – naiz) y los signos ? y !. Si tienes otras dudas, apúntalas en «Duda para luego».',
+  help: {
+    inicio: [
+      'Primero, dos preguntas para recordar los saludos. Fallar aquí también ayuda.',
+      'Ejemplo de lo que dirás hoy: «Ni Miren naiz» (yo soy Miren).',
+      'En castellano: hoy aprendes a decir «soy», «eres» y «es».',
+    ],
+    input: [
+      'Toca cualquier palabra para ver qué significa.',
+      'Pulsa «Traducir» debajo de una frase para verla en castellano.',
+      'En castellano: Miren y Ane se dicen cómo se llaman. Después llega Ander.',
+    ],
+    forma: [
+      'Fíjate solo en la última palabra de cada frase.',
+      'Ejemplo: «Ni Ane naiz». «Naiz» es «soy» y va al final.',
+      'En castellano: primero la persona, después el nombre y al final el verbo. Ni … naiz, zu … zara, hura … da.',
+    ],
+    tarea: [
+      'Responde solo a lo último que te han dicho.',
+      'Copia este modelo y pon tu nombre: «Ni … naiz.»',
+      'En castellano: di tu nombre, pregunta «Eta zu?» y, cuando te señale a alguien, responde «Hura Ander da».',
+    ],
+    retro: [
+      'Mira la primera palabra de tu frase y busca su verbo en la ficha.',
+      'Ejemplo: «ni» va con «naiz».',
+      'En castellano: ni – naiz, zu – zara, hura – da. Al segundo intento verás la forma correcta.',
+    ],
+    cierre: [
+      'Elige cómo te ves con el objetivo. No cambia tu progreso.',
+      'Ejemplo: si has necesitado mirar la ficha, puedes elegir «Casi».',
+      'En castellano: pulsa «Terminar la clase». Las frases de hoy entrarán en tu repaso.',
+    ],
+  },
+  vocabulary: [
+    { eu: 'ni', es: 'yo' },
+    { eu: 'zu', es: 'tú, usted' },
+    { eu: 'hura', es: 'él, ella' },
+    { eu: 'nor', es: 'quién' },
+    { eu: 'izena', es: 'el nombre' },
+  ],
+  reviewCardIds: [
+    'expresion:nola-duzu-izena',
+    'expresion:nor-da',
+    'expresion:bai',
+    'estructura:ni-naiz',
+    'estructura:zu-zara',
+    'estructura:hura-da',
+  ],
+};

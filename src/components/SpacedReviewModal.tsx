@@ -99,7 +99,7 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!card || !input.trim() || answered) return;
-    const check = checkAnswer(input, card.answer);
+    const check = checkAnswer(input, card.answer, card.alsoAccepted);
     // Acertar con pista cuenta como «casi»: conserva el nivel y vuelve mañana para recordarla sin ayuda.
     const outcome: ReviewOutcome = check.outcome === 'correcta' && usedHint ? 'casi' : check.outcome;
     resolve(outcome, check);
