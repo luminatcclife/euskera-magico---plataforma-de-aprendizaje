@@ -17,9 +17,9 @@ import { analyzeSentence } from './euskeraGrammar';
 import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla, respaldo } from './gramatikaRepository';
 import { findBackedAdjustment } from './classSession';
 import { DONE_ANSWER, HomeworkField, HomeworkTask, getFields, isAnswered, shortTaskTitle } from './homework';
-import { FILLERS, VERB_OF } from './lessons/lesson2';
+import { FILLERS, PERSON_RULE, VERB_OF, type Person } from './personAgreement';
 import { removeOpeningSigns } from './lessons/signs';
-import { normalizeAnswer, splitSentences, tokenize } from './lessons/text';
+import { editDistance, normalizeAnswer, splitSentences, tokenize } from './lessons/text';
 import type { LessonId } from './lessons/types';
 
 export type Verdict = 'bien' | 'ajuste' | 'matiz' | 'en-parte' | 'sin-comprobar' | 'hecho' | 'vacia';
@@ -83,19 +83,6 @@ interface Expected {
 
 const CHAT = ['Kaixo', 'Zer moduz', 'Ondo', 'Eta zu'];
 
-/** Distancia de edición, para reconocer una errata. */
-function editDistance(a: string, b: string): number {
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) {
-      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    }
-    row = next;
-  }
-  return row[b.length];
-}
-
 const MAX_TYPO_DISTANCE = 2;
 
 function reviewExpression(answer: string, expected: Expected): ContentReview {
@@ -144,10 +131,7 @@ function reviewExpression(answer: string, expected: Expected): ContentReview {
 /* Decir quién es alguien                                              */
 /* ------------------------------------------------------------------ */
 
-type Person = 'ni' | 'zu' | 'hura';
-
 const MEANS: Record<Person, string> = { ni: 'yo soy', zu: 'tú eres', hura: 'él o ella es' };
-const PERSON_RULE = 'verbo-concordancia-persona';
 
 const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 

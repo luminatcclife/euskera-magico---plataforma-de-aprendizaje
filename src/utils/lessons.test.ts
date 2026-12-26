@@ -9,6 +9,7 @@ import {
   createClassSession,
   evaluateProduction,
   evaluateReformulation,
+  findLiveAdjustment,
   getPreviousKeyStep,
   getSessionInProgress,
   goToKeyStep,
@@ -20,7 +21,9 @@ import {
 } from './classSession';
 import { CLASS_LESSONS, addCompletedLesson, getNextLesson, normalizeCompletedLessons } from './lessons';
 import { LESSON_1, greetingForHour } from './lessons/lesson1';
-import { LESSON_2, checkPersonVerb } from './lessons/lesson2';
+import { LESSON_2 } from './lessons/lesson2';
+import { LESSON_12 } from './lessons/lesson12';
+import { checkPersonVerb } from './personAgreement';
 import { tokenize } from './lessons/text';
 import { CLASS_PHASE_IDS, ClassLesson, TaskTutorTurn } from './lessons/types';
 
@@ -218,12 +221,23 @@ test('clase 1: la conversación completa', () => {
   assert.equal(inOne[0].isComplete, true);
 });
 
-test('clase 1: un saludo de otra hora se comenta, no se corrige', () => {
-  const [turn] = talk(LESSON_1, ['Egun on!'], 17);
-  assert.deepEqual(turn.coveredGoalIds, ['c1-g1']);
-  assert.match(turn.noteEs!, /Arratsalde on!/);
-  assert.equal(talk(LESSON_1, ['Gau on!'], 22)[0].noteEs, undefined);
-  assert.equal(talk(LESSON_1, ['Kaixo!'], 17)[0].noteEs, undefined);
+test('clase 1: un saludo de otra hora no contesta al de la profesora, y se dice qué significa', () => {
+  const [turn] = talk(LESSON_1, ['gabon'], 17);
+  assert.deepEqual(turn.coveredGoalIds, []);
+  assert.equal(turn.eu, 'Arratsalde on!');
+  assert.equal(
+    turn.noteEs,
+    '«Gabon» no contesta a «Arratsalde on!»: es «buenas noches». Te ha dicho «Arratsalde on!», «buenas tardes»: devuélvele «Arratsalde on!» o «Kaixo!»'
+  );
+  // El corrector del móvil pone la tilde
+  assert.equal(talk(LESSON_1, ['Gabón'], 17)[0].noteEs, turn.noteEs);
+  for (const [text, hour] of [['Gabon!', 22], ['Gau on!', 22], ['Kaixo!', 17], ['Aupa!', 17], ['Baita zuri ere!', 17]] as const) {
+    assert.deepEqual(talk(LESSON_1, [text], hour)[0].coveredGoalIds, ['c1-g1'], text);
+    assert.equal(talk(LESSON_1, [text], hour)[0].noteEs, undefined, text);
+  }
+  // Cuenta lo que ha dicho la profesora, aunque entretanto cambie la hora
+  const late = { text: 'Arratsalde on!', coveredGoalIds: [], turnIndex: 0, hour: 20, openingEu: 'Arratsalde on!', tutorName: 'Markel' };
+  assert.deepEqual(LESSON_1.task.respond(late).coveredGoalIds, ['c1-g1']);
 });
 
 test('clase 1: responder sin devolver la pregunta vale, y se sugiere devolverla', () => {
@@ -237,7 +251,7 @@ test('clase 1: en castellano se entiende y se enseña la expresión; lo desconoc
   const [spanish] = talk(LESSON_1, ['¡Buenos días!']);
   assert.deepEqual(spanish.coveredGoalIds, []);
   assert.match(spanish.noteEs!, /Egun on!/);
-  assert.match(talk(LESSON_1, ['blabla'])[0].noteEs!, /Frases útiles/);
+  assert.match(talk(LESSON_1, ['blabla'])[0].noteEs!, /No reconozco «blabla».*Te ha dicho «Egun on!»/);
 });
 
 test('clase 1: solo se corrigen los signos de apertura', () => {
@@ -306,4 +320,215 @@ test('clase 2: el orden marcado se acepta con un comentario, y una mezcla no se 
   const mixed = evaluateProduction(ane, undefined, 'Ni Ane da', false)!;
   assert.equal(mixed.outcome, 'pista');
   assert.equal(mixed.next.feedbackEs, ane.hintsEs[0]);
+});
+
+test('en la conversación: persona y verbo cruzados se ajustan al momento, con su regla y su fuente', () => {
+  const live = findLiveAdjustment('Kaixo! Ni Ane da.', [], LESSON_2.checkSentence);
+  assert.equal(live?.ruleId, 'verbo-concordancia-persona');
+  assert.equal(live?.original, 'Ni Ane da.');
+  assert.equal(live?.suggested, 'Ni Ane naiz.');
+  assert.equal(live?.explanationEs, 'Con «ni», el verbo es «naiz». «Da» es para «hura».');
+  assert.match(live!.whyEs, /n-/);
+  assert.match(live!.sourceLabel, /EGLU/);
+  // También en la clase 12, sin perder la -k. En la 1 aún no se ha enseñado
+  assert.equal(findLiveAdjustment('Ni Ane da', [], LESSON_12.checkSentence)?.suggested, 'Ni Ane naiz.');
+  assert.equal(findLiveAdjustment('Ane ura edan du', [], LESSON_12.checkSentence)?.ruleId, 'decl-nork');
+  assert.equal(findLiveAdjustment('Ni Ane da', [], LESSON_1.checkSentence), null);
+  // Los signos se siguen dejando para «Correcciones»
+  assert.equal(findLiveAdjustment('¡Kaixo!', [], LESSON_2.checkSentence), null);
+  // A la tercera ya no se repite en vivo: queda para «Correcciones»
+  const shown = { id: 't', sender: 'tutor' as const, text: '', timestamp: '', adjustment: live! };
+  assert.equal(findLiveAdjustment('Zu Miren da', [shown, shown], LESSON_2.checkSentence), null);
+});
+
+test('persona y verbo: todas las parejas cruzadas, en varios órdenes', () => {
+  const cases: [string, string][] = [
+    ['Ni Ane da', 'Ni Ane naiz.'],
+    ['Ni Ane zara', 'Ni Ane naiz.'],
+    ['Zu Ane naiz', 'Zu Ane zara.'],
+    ['Zu Ane da?', 'Zu Ane zara?'],
+    ['Hura Ane naiz', 'Hura Ane da.'],
+    ['Hura Ane zara', 'Hura Ane da.'],
+    ['ni ane da', 'Ni ane naiz.'],
+    ['Ni Zorione Etxebarria da', 'Ni Zorione Etxebarria naiz.'],
+    ['Ni Bilbokoa da', 'Ni Bilbokoa naiz.'],
+    ['Ni da Ane', 'Ni naiz Ane.'],
+    ['Ni ez da Ane', 'Ni ez naiz Ane.'],
+    ['Kaixo, ni Ane da, eta zu?', 'Ni Ane naiz.'],
+    ['Ni Ane da eta zu?', 'Ni Ane naiz.'],
+    ['Ni Ane naiz eta hura Ander naiz', 'Hura Ander da.'],
+  ];
+  for (const [said, suggested] of cases) assert.equal(checkPersonVerb(said)?.suggested, suggested, said);
+});
+
+test('persona y verbo: lo correcto y lo dudoso no se toca', () => {
+  const untouched = [
+    // «ni», «zu» o «hura» no son el sujeto de naiz, zara o da
+    'Nire izena Ane da', 'Hau Ane da', 'Ane da', 'Ni eta Ane lagunak gara', 'Ni ez naiz Ane', 'Hura ni naiz', 'Ane ni naiz',
+    'Ni baino altuagoa da', 'Zu bezalakoa da', 'Ni gabe joan da', 'Zu ikustera etorri da', 'Zu ikusten ari da',
+    'Hura irakurtzen ari naiz', 'Ni etortzea ona da', 'Ni Ane izatea zaila da', 'Ni maite nauena Ane da', 'Gizon hura naiz',
+    // Dos oraciones
+    'Ni Ane naiz eta hura Ander da', 'Kaixo, Ane naiz, eta zu Miren zara?', 'Ni ez, Ane da', 'Ni Ane naiz, hau Ander da',
+    'Ane naiz baina hura Ander da', 'Zu Miren zara? Ez, ni Ane naiz.',
+    // Dudoso: falta una coma, no se reconoce el nombre o se cita la frase
+    'Ni ez Ane da', 'Ni, Ane da', 'Ni eta Ane da', 'Hura naiz Ane', 'Ni laguna da', 'Zu maite naiz', 'Ni Bilbon da', 'Ni Anek da',
+    'NI BAINO ALTUAGOA DA', 'Zer da «Ni Ane da»?', 'Ni … da',
+  ];
+  for (const text of untouched) assert.equal(checkPersonVerb(text), null, text);
+});
+
+test('persona y verbo: al reformular vale cambiar el verbo o la persona', () => {
+  const [correction] = collectCorrections([], 'Kaixo, zu Ane naiz, eta zu?', String, LESSON_2.checkSentence);
+  for (const ok of ['Zu Ane zara', 'Ane zara', 'Ni Ane naiz', 'Ane naiz', 'Kaixo, ni Ane naiz, eta zu?']) {
+    assert.equal(evaluateReformulation(correction, ok).outcome, 'correcta', ok);
+  }
+  for (const no of ['Zu Ane naiz', 'Ni Ane zara', 'Zu Ane da', 'Ni Miren naiz']) {
+    assert.equal(evaluateReformulation(correction, no).outcome, 'pista', no);
+  }
+});
+
+/** Lo que pasa al contestar a «Nola duzu izena?» y a «Nor da hura?». */
+const answerName = (text: string) => talk(LESSON_2, [text])[0];
+const answerWho = (text: string) => talk(LESSON_2, ['Ni Ane naiz. Eta zu?', text])[1];
+
+test('clase 2: a «Nor da hura?» no vale hablar de otra persona, y se dice por qué', () => {
+  const wrong = answerWho('Ander naiz');
+  assert.equal(wrong.eu, 'Nor da hura?');
+  assert.equal(wrong.isComplete, false);
+  assert.equal(
+    wrong.noteEs,
+    'La frase está bien hecha, pero dice «soy Ander». Te pregunta por la persona que te señala: con «hura» va «da».'
+  );
+  // No es un error de gramática: ni se ajusta ni va a «Correcciones»
+  assert.equal(findLiveAdjustment('Ander naiz', [], LESSON_2.checkSentence), null);
+  assert.deepEqual(collectCorrections([], 'Ander naiz', String, LESSON_2.checkSentence), []);
+
+  for (const text of ['Ni Ander naiz', 'Ander zara', 'Zu Ander zara?', 'Ni Ander da', 'Nire izena Ander da', 'Ander dut izena', 'Ni Ane naiz']) {
+    const turn = answerWho(text);
+    assert.equal(turn.isComplete, false, text);
+    assert.match(turn.noteEs!, /con «hura» va «da»/, text);
+  }
+  assert.match(answerWho('Zu Ander zara').noteEs!, /«tú eres Ander»/);
+  assert.match(answerWho('Miren da').noteEs!, /no es Miren: es Ander/);
+  for (const text of ['Ez da Ander', 'Hura ez da Ander', 'Nor da Ander?', 'Kaixo, Ander!', 'Agur Ander', 'Ez dakit', 'Nor da hura?']) {
+    assert.equal(answerWho(text).isComplete, false, text);
+  }
+});
+
+test('clase 2: a «Nor da hura?» valen todas las respuestas que contestan', () => {
+  const valid = [
+    'Ander', 'ander da', 'Ander da', 'Hura Ander da.', 'Bai, Ander da', 'Hura da Ander', 'Ander da hura', 'Hura, Ander da', 'Hura Ander naiz',
+    'Haren izena Ander da', 'Hura nire laguna Ander da', 'Ni Ane naiz eta hura Ander da', 'Kaixo! Hura Ander da. Agur!', 'Ez, hura Ander da',
+  ];
+  for (const text of valid) assert.equal(answerWho(text).isComplete, true, text);
+});
+
+test('clase 2: a «Nola duzu izena?» solo vale decir el nombre propio', () => {
+  for (const text of ['Ane da', 'Hura Ane da', 'Zu Ane zara', 'Zu Ane naiz', 'Zure izena Ane da']) {
+    const turn = answerName(text);
+    assert.deepEqual(turn.coveredGoalIds, [], text);
+    assert.match(turn.noteEs!, /con «ni» va «naiz»/, text);
+  }
+  assert.match(answerName('Ane da').noteEs!, /dice «es Ane»/);
+  for (const text of ['Ez naiz Ane', 'Ni ez naiz Ane', 'Etorri naiz', 'Ni irakaslea naiz', 'Bilbokoa naiz', 'Pozik']) {
+    assert.deepEqual(answerName(text).coveredGoalIds, [], text);
+  }
+  for (const text of ['Ni Ane da', 'Ez, Ane naiz', 'Kaixo, Ane', 'Ni Lore naiz', 'Ni Argi naiz', 'Lore naiz', 'ane', 'Ane, eta zu?', 'Ane eta zu?']) {
+    assert.ok(answerName(text).coveredGoalIds.includes('c2-g1'), text);
+  }
+  // Contesta mal y pregunta a la vez: se le responde, y se comenta
+  const both = answerName('Ane da, eta zu?');
+  assert.equal(both.eu, 'Ni Markel naiz. Nola duzu izena?');
+  assert.match(both.noteEs!, /dice «es Ane»/);
+});
+
+test('clase 1: una expresión que no contesta no da por hecho el objetivo', () => {
+  for (const text of ['Kaixo!', 'Zer moduz?', 'Agur!', 'Egun on!']) {
+    assert.deepEqual(talk(LESSON_1, ['Kaixo!', text])[1].coveredGoalIds, ['c1-g1'], text);
+  }
+  for (const text of ['Ondo', 'Kaixo!', 'Eta zu?']) {
+    assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo, eta zu?', text])[2].isComplete, false, text);
+  }
+});
+
+const answerHowAreYou = (text: string) => talk(LESSON_1, ['Kaixo!', text])[1];
+
+test('clase 1: lo mal escrito se dice, con la forma buena', () => {
+  const cases: [string, RegExp][] = [
+    ['on egun', /otro orden: «Egun on!»/],
+    ['egun hon', /no está bien escrito.*«Egun on!»/],
+    ['egunon', /va separado: «Egun on!»/],
+    ['Egun', /le falta una palabra: «Egun on!»/],
+    ['kaiso', /no está bien escrito.*«Kaixo!»/],
+  ];
+  for (const [text, note] of cases) {
+    const [turn] = talk(LESSON_1, [text]);
+    assert.deepEqual(turn.coveredGoalIds, [], text);
+    assert.match(turn.noteEs!, note, text);
+  }
+  assert.match(answerHowAreYou('onda').noteEs!, /«onda» no está bien escrito. Casi: «Ondo»$/);
+  // Bien contestado, con una errata al lado
+  const partly = answerHowAreYou('Ondo, eta su?');
+  assert.ok(partly.coveredGoalIds.includes('c1-g2'));
+  assert.match(partly.noteEs!, /«Eta zu\?»/);
+});
+
+test('clase 1: lo que está bien pero no contesta se reconoce y se dice qué significa', () => {
+  const cases: [string, RegExp][] = [
+    ['Ni sol naiz', /está bien hecha, pero no contesta a «Zer moduz\?»: dice «soy Sol»/],
+    ['Gaur', /«gaur» significa «hoy», pero no contesta a «Zer moduz\?»/i],
+    ['Agur!', /sirve para despedirse/],
+    ['Egun on', /es «buenos días»/],
+    ['Eskerrik asko', /significa «muchas gracias»/],
+    ['Nola duzu izena?', /significa «¿[Cc]ómo te llamas\?»/],
+    ['Nik kafea edan dut', /Son palabras en euskera/],
+    ['egun bat', /Son palabras en euskera/],
+    ['Miren', /es un nombre/],
+  ];
+  for (const [text, note] of cases) {
+    const turn = answerHowAreYou(text);
+    assert.deepEqual(turn.coveredGoalIds, ['c1-g1'], text);
+    assert.match(turn.noteEs!, note, text);
+    assert.match(turn.noteEs!, /Te pregunta qué tal estás/, text);
+    assert.doesNotMatch(turn.noteEs!, /[Nn]o reconozco|no está bien escrito/, text);
+  }
+  assert.match(answerHowAreYou('gaur blabla').noteEs!, /No reconozco «blabla»/);
+  // Otras respuestas válidas que la clase no enseña
+  for (const text of ['Ongi', 'Oso ondo', 'Gaizki', 'Nekatuta nago']) {
+    assert.ok(answerHowAreYou(text).coveredGoalIds.includes('c1-g2'), text);
+  }
+});
+
+const respondAtGoodbye = (text: string, hour: number, openingEu: string) =>
+  LESSON_1.task.respond({ text, coveredGoalIds: ['c1-g1', 'c1-g2'], turnIndex: 2, hour, tutorName: 'Miren', openingEu });
+
+test('clase 1: «Gabon!» y «Gau on!» también despiden, sea cual sea el saludo de apertura', () => {
+  for (const goodbye of ['Gabon!', 'gabon', 'Gabón', 'Gau on!', 'Agur, gabon!', 'Gabon pasa!']) {
+    for (const [hour, openingEu] of [[17, 'Arratsalde on!'], [19, 'Arratsalde on!'], [20, 'Arratsalde on!'], [22, 'Gabon!'], [1, 'Gabon!']] as const) {
+      const turn = respondAtGoodbye(goodbye, hour, openingEu);
+      assert.equal(turn.isComplete, true, `${goodbye} a las ${hour}`);
+      assert.equal(turn.noteEs, undefined, `${goodbye} a las ${hour}`);
+    }
+  }
+  // De día también vale, con un comentario
+  const early = respondAtGoodbye('Gabon!', 10, 'Egun on!');
+  assert.equal(early.isComplete, true);
+  assert.match(early.noteEs ?? '', /es más natural «Agur!»/);
+});
+
+test('clase 1: «Ondo. Gabon!» contesta y se despide', () => {
+  assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo. Gabon!'], 19)[1].isComplete, true);
+  // Pero saludar con «Gabon!» no es despedirse
+  assert.equal(talk(LESSON_1, ['Gabon! Ondo, eta zu?'], 22)[0].isComplete, false);
+});
+
+test('clase 1: «Egun on!» y «Arratsalde on!» valen al despedirse si son de esa hora', () => {
+  for (const [text, hour, openingEu] of [['Egun on!', 10, 'Egun on!'], ['Arratsalde on!', 18, 'Arratsalde on!'], ['Arratsalde on!', 20, 'Arratsalde on!']] as const) {
+    const turn = respondAtGoodbye(text, hour, openingEu);
+    assert.equal(turn.isComplete, true, `${text} a las ${hour}`);
+    assert.match(turn.noteEs ?? '', /sobre todo para saludar/);
+  }
+  const turn = respondAtGoodbye('Egun on!', 19, 'Arratsalde on!');
+  assert.equal(turn.isComplete, false);
+  assert.match(turn.noteEs ?? '', /^«Egun on» es «buenos días», y a esta hora no toca\. Se está despidiendo/);
 });

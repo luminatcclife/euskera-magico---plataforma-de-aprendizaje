@@ -327,6 +327,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       coveredGoalIds: session.taskGoalIds,
       turnIndex: studentTurns - 1,
       hour: new Date().getHours(),
+      openingEu: taskMessages[0].text,
       tutorName,
     });
     const correctionPrefix = `corr-${Date.now()}`;
@@ -336,7 +337,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       sender: 'tutor',
       text: turn.eu,
       translation: turn.es,
-      adjustment: (lesson.usesErgative && findLiveAdjustment(text, taskMessages)) || undefined,
+      adjustment: findLiveAdjustment(text, taskMessages, lesson.checkSentence) ?? undefined,
       noteEs: turn.noteEs,
       timestamp: timestamp(),
     };

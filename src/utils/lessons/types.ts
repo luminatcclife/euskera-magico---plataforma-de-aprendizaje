@@ -118,6 +118,8 @@ export interface TaskTurnInput {
   coveredGoalIds: string[];
   /** Cuántas veces ha escrito antes el alumno. */
   turnIndex: number;
+  /** Con qué ha abierto el tutor la conversación: puede ser de hace rato. */
+  openingEu?: string;
   /** Hora local, de 0 a 23: los saludos dependen de ella. */
   hour: number;
   tutorName: string;
@@ -208,9 +210,12 @@ export interface ClassLesson {
   evidenceItemIds: string[];
   task: LessonTask;
   phrases: { eu: string; es: string; insert: string }[];
-  /** Practica la marca -k: activa su analizador, sus tablas y los ajustes durante la conversación. */
+  /** Practica la marca -k: activa su analizador en los ejercicios y sus tablas. */
   usesErgative: boolean;
-  /** Ajuste que se recoge de una frase de la tarea para «Correcciones», o null. */
+  /**
+   * Ajuste de una frase de la tarea, o null. Se recoge para «Correcciones» y, si su regla tiene respaldo,
+   * se enseña también durante la conversación (findLiveAdjustment).
+   */
   checkSentence: (sentence: string) => SentenceCheck | null;
   noCorrectionsEs: string;
   help: Record<ClassPhaseId, [string, string, string]>;

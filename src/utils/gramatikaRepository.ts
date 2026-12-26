@@ -54,6 +54,9 @@ const SOURCES = new Map((bibliografia.fuentes as BibliographySource[]).map((sour
 export const regla = (id: string): KnowledgeRule | undefined => BY_ID.get(id);
 export const fuente = (clave: string): BibliographySource | undefined => SOURCES.get(clave);
 
+/** Los ejemplos de todas las reglas, con su traducción. */
+export const ejemplosDeReglas = (): { eu: string; es: string }[] => RULES.flatMap((rule) => rule.ejemplos);
+
 /** Texto de una regla para el alumno: sin las remisiones internas «(ver verbo-da-du)». */
 export const paraAlumno = (text: string): string => text.replace(/\s*\(ver [a-z]+(-[a-z0-9]+)+\)/g, '');
 

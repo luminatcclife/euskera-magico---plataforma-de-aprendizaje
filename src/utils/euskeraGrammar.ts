@@ -590,7 +590,7 @@ function tokenizeSentence(sentence: string): WordToken[] {
   return tokens;
 }
 
-function isAuxiliary(lower: string): boolean {
+export function isAuxiliary(lower: string): boolean {
   return TRANSITIVE_AUXILIARIES.has(lower) || INTRANSITIVE_AUXILIARIES.has(lower);
 }
 
@@ -655,6 +655,39 @@ const isKnownCommonNoun = (lower: string): boolean =>
   possibleStems(lower).some((s) => ANIMATE_NOUNS.has(s) || INANIMATE_NOUNS.has(s));
 const isKnownAdjectiveForm = (lower: string): boolean => possibleStems(lower).some((s) => ADJECTIVES.has(s));
 const isKnownName = (lower: string): boolean => KNOWN_PROPER_NAMES.has(lower) || KNOWN_NAME_ERGATIVES.has(lower);
+
+/** Comienzo de los lugares más frecuentes: «Bilbon» no es un nombre de persona, y «Bilbokoa» dice de dónde se es. */
+const PLACE = /^(?:bilbo|donosti|gasteiz|iruñ|irune[nr]|baiona|hendaia|eibar|getxo|gernika|madril|bartzelona)/;
+
+/** Nombre de persona de la lista, sin importar la mayúscula. «Maite» en minúscula es también «querer». */
+export const isKnownProperName = (word: string): boolean =>
+  KNOWN_PROPER_NAMES.has(word.toLowerCase()) && !PRE_AUX_PREDICATES.has(word);
+
+/** ¿Puede ser un nombre propio sin marca de caso? Lo dice la mayúscula, salvo en palabras que no lo son. */
+export function couldBeProperName(word: string): boolean {
+  const lower = word.toLowerCase();
+  return (
+    isCapitalized(word) &&
+    ![FUNCTION_WORDS, STANDALONE_PRONOUNS, DETERMINERS, SPANISH_MARKERS].some((set) => set.has(lower)) &&
+    !/(?:[ae]k|ekin|entzat|gatik)$/.test(lower) &&
+    (!PLACE.test(lower) || /(?:koa?|tarra?)$/.test(lower))
+  );
+}
+
+/**
+ * Palabra corriente que no puede ser el nombre de alguien: «etorri», «pozik», «irakaslea», «Bilbokoa».
+ * Los sustantivos de cosa no cuentan: Lore, Ibai o Haizea son también nombres.
+ */
+export function isCommonWord(word: string): boolean {
+  const lower = word.toLowerCase();
+  if (isKnownProperName(word)) return false;
+  return (
+    [FUNCTION_WORDS, KNOWN_PARTICIPLES, PRE_AUX_PREDICATES, STANDALONE_PRONOUNS, DETERMINERS].some((set) => set.has(lower)) ||
+    isAnimateNoun(lower) ||
+    isKnownAdjectiveForm(lower) ||
+    PLACE.test(lower)
+  );
+}
 
 function isVerbForm(lower: string): boolean {
   return (
