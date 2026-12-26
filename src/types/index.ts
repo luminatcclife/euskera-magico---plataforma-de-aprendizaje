@@ -57,6 +57,13 @@ export interface MessageAdjustment {
   sourceLabel: string;
 }
 
+/**
+ * Qué clase de aviso es el comentario del tutor cuando la respuesta no vale tal cual: hay algo que corregir,
+ * no contesta a lo que se ha dicho, está en castellano o no se reconoce. Cada uno se ve distinto (ver Notice).
+ */
+export const NOTE_KINDS = ['revisa', 'no-contesta', 'en-castellano', 'no-reconocido'] as const;
+export type NoteKind = (typeof NOTE_KINDS)[number];
+
 export interface ChatMessage {
   id: string;
   sender: 'tutor' | 'student';
@@ -68,8 +75,10 @@ export interface ChatMessage {
   selfInstructionTip?: string; // Pista de lenguaje interno / autoinstrucción
   suggestedPhrases?: string[];
   adjustment?: MessageAdjustment;
-  /** Comentario en castellano junto a la respuesta: un matiz o una idea para seguir. No marca error. */
+  /** Comentario en castellano junto a la respuesta. */
   noteEs?: string;
+  /** Si el comentario es un aviso, de qué clase. Sin él, es un matiz o una idea para seguir. */
+  noteKind?: NoteKind;
   timestamp: string;
 }
 

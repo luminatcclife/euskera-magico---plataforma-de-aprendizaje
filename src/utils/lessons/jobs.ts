@@ -25,8 +25,8 @@ export interface JobClause {
   profession: Profession | null;
   /** Parece un oficio, pero no está en la lista: no se puede comprobar. */
   unlisted: string | null;
-  /** Una profesión con una errata. */
-  misspelled: { written: string; profession: Profession } | null;
+  /** Una profesión con una errata, o en plural. */
+  misspelled: { written: string; profession: Profession; isPlural: boolean } | null;
   /** «Irakasle naiz», sin la -a: existe, pero no es lo habitual. */
   lacksArticle: boolean;
   isMarkedOrder: boolean;
@@ -39,6 +39,9 @@ const PERSON_OF_VERB = new Map(PERSONS.map((person) => [VERB_OF[person], person]
 
 function findMisspelled(words: string[]): JobClause['misspelled'] {
   for (const written of words) {
+    // «Ni irakasleak naiz»
+    const plural = written.endsWith('ak') ? findProfession(written.slice(0, -1)) : undefined;
+    if (plural) return { written, profession: plural, isPlural: true };
     if (written.length < 5 || isCommonWord(written) || isKnownProperName(written)) continue;
     const limit = written.length >= 8 ? 2 : 1;
     const [best] = PROFESSIONS.map((profession) => ({
@@ -47,7 +50,7 @@ function findMisspelled(words: string[]): JobClause['misspelled'] {
     }))
       .filter(({ distance }) => distance <= limit)
       .sort((a, b) => a.distance - b.distance);
-    if (best) return { written, profession: best.profession };
+    if (best) return { written, profession: best.profession, isPlural: false };
   }
   return null;
 }

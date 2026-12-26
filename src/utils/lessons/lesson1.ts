@@ -6,6 +6,7 @@
  * Contenido: especificaciones/2026-12-26_clases_1_y_2.md
  */
 
+import type { NoteKind } from '../../types';
 import { describeMeaning, isCourseWord } from '../courseMeanings';
 import { isCommonWord, isKnownProperName } from '../euskeraGrammar';
 import { readClauses } from '../personAgreement';
@@ -172,18 +173,24 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
   const has = (...forms: string[]) => find(forms) !== undefined;
   // El saludo que se devuelve es el que ha dicho la profesora, aunque desde entonces haya cambiado la hora
   const usual = [EGUN_ON, ARRATSALDE_ON, GABON].find((g) => g.eu === openingEu) ?? greetingForHour(hour);
-  const turn = (reply: Greeting, covered: string[], noteEs?: string, speakSlowly = false): TaskTutorTurn => ({
+  const turn = (
+    reply: Greeting,
+    covered: string[],
+    noteEs?: string,
+    { noteKind, speakSlowly = false }: { noteKind?: NoteKind; speakSlowly?: boolean } = {}
+  ): TaskTutorTurn => ({
     ...reply,
     coveredGoalIds: covered,
     isComplete: GOALS.every((g) => covered.includes(g.id)),
     speakSlowly,
     noteEs,
+    noteKind,
   });
 
   const pendingBefore = GOALS.find((g) => !coveredGoalIds.includes(g.id));
   const questionBefore = pendingBefore?.id === 'c1-g1' ? usual : pendingBefore?.question ?? GOALS[2].question;
   if (has('errepikatu', 'poliki', 'mantso')) {
-    return turn(questionBefore, coveredGoalIds, undefined, has('poliki', 'mantso'));
+    return turn(questionBefore, coveredGoalIds, undefined, { speakSlowly: has('poliki', 'mantso') });
   }
   if (has('ez dakit')) {
     return turn(questionBefore, coveredGoalIds, `Puedes escribir: «${pendingBefore?.exampleEu ?? 'Agur!'}»`);
@@ -249,30 +256,36 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
     const unlessAnswers = (forms: string[]) => (forms.some((f) => answers.includes(normalizeAnswer(f))) ? '' : `. ${expected}`);
     const offTopic = describeOffTopic();
     let note: string;
+    let noteKind: NoteKind;
     if (known.length > 0) {
       const forms = known.map(([, eu]) => eu);
+      noteKind = 'en-castellano';
       note = `Te he entendido. En euskera sería ${forms.map((eu) => `«${eu}»`).join(' y ')}${unlessAnswers(forms)}`;
     } else if (misspelling && !offTopic) {
+      noteKind = 'revisa';
       note = `${misspelling.note}${unlessAnswers([misspelling.taught])}`;
     } else {
       const unknown = `No reconozco «${text.trim()}»: no está en el curso, así que no puedo decirte si está bien.`;
-      note = `${offTopic ?? describeMeaning(text, toldEu) ?? unknown} ${expected}`;
+      const meaning = offTopic ? null : describeMeaning(text, toldEu);
+      noteKind = offTopic || (meaning && !meaning.hasUnknown) ? 'no-contesta' : 'no-reconocido';
+      note = `${offTopic ?? meaning?.textEs ?? unknown} ${expected}`;
     }
-    return turn(questionBefore, coveredGoalIds, note);
+    return turn(questionBefore, coveredGoalIds, note, { noteKind });
   }
 
   const offHour = isOffHour && !farewell ? `${quote(timedForm!)} es para otra hora: ahora toca «${usual.eu}»` : undefined;
   const comment = misspelling?.note ?? (goodbye ? undefined : farewell?.noteEs) ?? offHour;
-  if (!next) return turn({ eu: 'Gero arte!', es: '¡Hasta luego!' }, coveredIds, comment);
+  const kind = { noteKind: misspelling ? ('revisa' as const) : undefined };
+  if (!next) return turn({ eu: 'Gero arte!', es: '¡Hasta luego!' }, coveredIds, comment, kind);
   if (next.id === 'c1-g3') {
     return asksBack
-      ? turn(next.question, coveredIds, comment)
-      : turn({ eu: 'Agur!', es: '¡Adiós!' }, coveredIds, comment ?? '¿Quieres devolver la pregunta? «Eta zu?»');
+      ? turn(next.question, coveredIds, comment, kind)
+      : turn({ eu: 'Agur!', es: '¡Adiós!' }, coveredIds, comment ?? '¿Quieres devolver la pregunta? «Eta zu?»', kind);
   }
   if (next.id === 'c1-g2' && asksBack) {
-    return turn({ eu: 'Ondo, eta zu?', es: 'Bien, ¿y tú?' }, coveredIds, comment);
+    return turn({ eu: 'Ondo, eta zu?', es: 'Bien, ¿y tú?' }, coveredIds, comment, kind);
   }
-  return turn(next.id === 'c1-g1' ? usual : next.question, coveredIds, comment);
+  return turn(next.id === 'c1-g1' ? usual : next.question, coveredIds, comment, kind);
 }
 
 const PRODUCTION: ClassLesson['production'] = [

@@ -238,7 +238,9 @@ function reviewJob(answer: string, asked: Person, askedJob?: string): ContentRev
   if (job.misspelled) {
     return {
       verdict: 'sin-comprobar',
-      noteEs: `«${job.misspelled.written}» se parece a «${withArticle(job.misspelled.profession)}», pero no está escrito igual. Compáralo letra por letra.`,
+      noteEs: job.misspelled.isPlural
+        ? `«${job.misspelled.written}» lleva -ak. Para una sola persona, en clase vimos la -a: «${withArticle(job.misspelled.profession)}».`
+        : `«${job.misspelled.written}» se parece a «${withArticle(job.misspelled.profession)}», pero no está escrito igual. Compáralo letra por letra.`,
     };
   }
   if (job.person && job.person !== asked && (job.profession || job.unlisted)) {

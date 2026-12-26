@@ -26,7 +26,7 @@ import { LESSON_3 } from './lessons/lesson3';
 import { LESSON_12 } from './lessons/lesson12';
 import { isKnownProperName } from './euskeraGrammar';
 import { checkPersonVerb } from './personAgreement';
-import { tokenize } from './lessons/text';
+import { markChangedWords, tokenize } from './lessons/text';
 import { CLASS_PHASE_IDS, ClassLesson, TaskTutorTurn } from './lessons/types';
 
 const choicesOf = (lesson: ClassLesson) => [
@@ -613,6 +613,9 @@ test('clase 3: lo que no contesta no cumple el objetivo, y se dice por qué', ()
     ['xyz', [], /No reconozco «xyz»/],
     ['Ni … naiz.', [], /a qué te dedicas/],
     ['ni irakaslia naiz', [], /«irakaslia» no está bien escrito. Casi: «irakaslea»/],
+    ['Ni irakasleak naiz', [], /lleva -ak.*«irakaslea»/],
+    ['Soy marinero', [], /no la tengo/],
+    ['Jon etxea da?', G2, /«[Ee]txea» significa «la casa»/],
     ['Soy fontanera', [], /«Ni iturgina naiz.»/],
     ['Ni fontanera naiz', [], /«Ni iturgina naiz.»/],
     ['Medikua naiz', G1, /dice «soy médico o médica».*con él va «da»/],
@@ -637,8 +640,64 @@ test('clase 3: lo que no contesta no cumple el objetivo, y se dice por qué', ()
     assert.match(turn.noteEs ?? '', note, text);
   }
   // Lo que está en el curso nunca es «no reconozco»
-  for (const text of ['Ni Sol naiz', 'Gaur', 'Eskerrik asko', 'Nola duzu izena?', 'Etorri naiz', 'Ane', 'Altua naiz']) {
+  for (const text of ['Ni Sol naiz', 'Gaur', 'Eskerrik asko', 'Nola duzu izena?', 'Etorri naiz', 'Ane', 'Altua naiz', 'Ni Bilbokoa naiz']) {
     assert.deepEqual(at(text).coveredGoalIds, [], text);
     assert.doesNotMatch(at(text).noteEs!, /No reconozco/, text);
   }
+});
+
+/* Avisos de la conversación */
+
+test('cada respuesta que no vale lleva su clase de aviso, y un comentario suelto no lleva ninguna', () => {
+  const kindOf = (lesson: typeof LESSON_1, answers: string[], hour?: number) => talk(lesson, answers, hour).at(-1)!.noteKind;
+  const cases: [typeof LESSON_1, string[], string | undefined][] = [
+    [LESSON_1, ['Kaixo', 'onda'], 'revisa'],
+    [LESSON_1, ['Kaixo', 'gaur'], 'no-contesta'],
+    [LESSON_1, ['Kaixo', 'Ni Sol naiz'], 'no-contesta'],
+    [LESSON_1, ['buenos días'], 'en-castellano'],
+    [LESSON_1, ['blabla'], 'no-reconocido'],
+    [LESSON_1, ['Kaixo', 'gaur blabla'], 'no-reconocido'],
+    [LESSON_1, ['Kaixo', 'Ondo'], undefined],
+    [LESSON_2, ['Ni Ane naiz, eta zu?', 'Ander naiz'], 'no-contesta'],
+    [LESSON_2, ['Ni Ane naiz, eta zu?', 'Miren da'], 'no-contesta'],
+    [LESSON_2, ['Kaixo!'], 'no-contesta'],
+    [LESSON_2, ['hola'], 'en-castellano'],
+    [LESSON_2, ['blabla blabla blabla'], 'no-reconocido'],
+    [LESSON_2, ['Ni naiz Ane'], undefined],
+    [LESSON_2, ['ez dakit'], undefined],
+  ];
+  for (const [lesson, answers, expected] of cases) assert.equal(kindOf(lesson, answers), expected, answers.join(' / '));
+});
+
+test('la clase de aviso se guarda con la conversación, y una desconocida se descarta', () => {
+  const message = { id: 'm', sender: 'tutor', text: 'Kaixo!', noteEs: 'x', timestamp: '' };
+  const today = new Date(2026, 11, 26);
+  const load = (noteKind: unknown) =>
+    normalizeClassSession({ ...createClassSession(today, 'c1'), taskMessages: [{ ...message, noteKind }] })?.taskMessages[0].noteKind;
+  assert.equal(load('no-contesta'), 'no-contesta');
+  assert.equal(load('otra'), undefined);
+});
+
+test('se señala la palabra que cambia, no el punto ni las mayúsculas', () => {
+  const changed = (text: string, other: string) => markChangedWords(text, other).filter((w) => w.isChanged).map((w) => w.word);
+  assert.deepEqual(changed('Ni Ane naiz.', 'ni Ane da'), ['naiz.']);
+  assert.deepEqual(changed('Ni Ane da', 'Ni Ane naiz.'), ['da']);
+  assert.deepEqual(changed('Anek ura edan du.', 'Ane ura edan du'), ['Anek']);
+  assert.deepEqual(changed('¿Zu Miren zara?', 'Zu Miren zara?'), ['¿Zu']);
+  assert.deepEqual(changed('Ander da', 'Hura Ander da.'), []);
+});
+
+test('clase 3: cada respuesta que no vale lleva su clase de aviso', () => {
+  const cases: [string, string[], string | undefined][] = [
+    ['Ni irakaslia naiz', [], 'revisa'],
+    ['Ni Sol naiz', [], 'no-contesta'],
+    ['Ander ikaslea da', G1, 'no-contesta'],
+    ['Nor da Jon?', G2, 'no-contesta'],
+    ['Soy médica', [], 'en-castellano'],
+    ['Ni blabla naiz', [], 'no-reconocido'],
+    ['xyz', G1, 'no-reconocido'],
+    ['Irakasle naiz', [], undefined],
+    ['Ez dakit', [], undefined],
+  ];
+  for (const [text, covered, kind] of cases) assert.equal(at(text, covered).noteKind, kind, text);
 });

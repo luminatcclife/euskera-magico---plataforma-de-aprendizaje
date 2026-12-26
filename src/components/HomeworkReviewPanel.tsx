@@ -8,10 +8,11 @@
 
 import React, { useState } from 'react';
 import { HomeworkTask, describeLesson } from '../utils/homework';
-import { FieldReview, GroupedAdjustment, VERDICT_LABELS, reviewHomework } from '../utils/homeworkReview';
+import { CircleQuestionMark, Check, LucideIcon, MessageCircleQuestionMark, PencilLine } from 'lucide-react';
+import { FieldReview, GroupedAdjustment, VERDICT_LABELS, Verdict, reviewHomework } from '../utils/homeworkReview';
 import { getLesson } from '../utils/lessons';
 import { RuleTool } from './ClassroomTools';
-import { Disclosure } from './ClassroomShared';
+import { ChangedWords, Disclosure, NoticeChip } from './ClassroomShared';
 
 const EYEBROW = 'text-[13px] leading-[18px] font-bold uppercase tracking-wide text-plat-muted';
 
@@ -28,13 +29,13 @@ const Adjustment: React.FC<{ adjustment: GroupedAdjustment }> = ({ adjustment })
           <p>
             <span className="block text-[15px] text-plat-muted">Escribiste</span>
             <span className="font-serif text-lg break-words" lang="eu">
-              {original}
+              <ChangedWords text={original} comparedTo={suggested} />
             </span>
           </p>
           <p>
             <span className="block text-[15px] text-plat-muted">Mejor así</span>
-            <span className="font-serif text-lg font-semibold text-plat-menta-strong break-words" lang="eu">
-              {suggested}
+            <span className="font-serif text-lg font-semibold break-words" lang="eu">
+              <ChangedWords text={suggested} comparedTo={original} />
             </span>
           </p>
         </li>
@@ -50,15 +51,34 @@ const Adjustment: React.FC<{ adjustment: GroupedAdjustment }> = ({ adjustment })
   </>
 );
 
+/** Los mismos colores e iconos que los avisos de la clase (Notice). */
+const VERDICT_STYLES: Record<Verdict, { chip: string; icon?: LucideIcon }> = {
+  bien: { chip: 'border-plat-line-strong', icon: Check },
+  ajuste: { chip: 'bg-plat-sun border-plat-sun', icon: PencilLine },
+  matiz: { chip: 'bg-plat-ur-tint border-plat-ur', icon: MessageCircleQuestionMark },
+  'en-parte': { chip: 'bg-plat-sunken border-plat-line-strong', icon: CircleQuestionMark },
+  'sin-comprobar': { chip: 'bg-plat-sunken border-plat-line-strong', icon: CircleQuestionMark },
+  hecho: { chip: 'border-plat-line-strong', icon: Check },
+  vacia: { chip: 'border-plat-line-strong' },
+};
+
+const VerdictChip: React.FC<{ verdict: Verdict }> = ({ verdict }) => {
+  const { chip, icon: Icon } = VERDICT_STYLES[verdict];
+  return (
+    <span className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-sm font-bold ${chip}`}>
+      {Icon && <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />}
+      {VERDICT_LABELS[verdict]}
+    </span>
+  );
+};
+
 const FieldRow: React.FC<{ field: FieldReview }> = ({ field }) => (
   <li className="py-3 space-y-1">
     <div className="flex items-start justify-between gap-3">
       <p className="text-[15px] leading-5 text-plat-muted">
         {field.fieldId} · {field.promptEs}
       </p>
-      <span className="shrink-0 px-2.5 py-0.5 rounded-full border border-plat-line-strong text-sm font-bold">
-        {VERDICT_LABELS[field.verdict]}
-      </span>
+      <VerdictChip verdict={field.verdict} />
     </div>
     {field.answer && (
       <p className="font-serif text-lg break-words" lang="eu">
@@ -100,9 +120,11 @@ export const HomeworkReviewPanel: React.FC<HomeworkReviewPanelProps> = ({ task, 
       )}
 
       {adjustment && (
-        <section aria-label="Ajustes" className="p-4 sm:p-5 bg-plat-surface border border-plat-line rounded-2xl space-y-3">
-          <p className={EYEBROW} aria-live="polite">
-            Ajuste {index + 1} de {adjustments.length}
+        <section aria-label="Ajustes" className="p-4 sm:p-5 bg-plat-sun-tint border-2 border-dashed border-plat-warning rounded-2xl space-y-3">
+          <p aria-live="polite">
+            <NoticeChip kind="revisa">
+              Ajuste {index + 1} de {adjustments.length}
+            </NoticeChip>
           </p>
           <Adjustment key={adjustment.ruleId} adjustment={adjustment} />
           {adjustments.length > 1 && (

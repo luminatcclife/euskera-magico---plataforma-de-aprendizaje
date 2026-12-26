@@ -5,6 +5,7 @@
  * Forma de una clase del curso. El contenido de cada una está en su archivo de esta carpeta.
  */
 
+import type { NoteKind } from '../../types';
 import type { ErgativeIssue } from '../euskeraGrammar';
 
 /* ------------------------------------------------------------------ */
@@ -109,8 +110,10 @@ export interface TaskTutorTurn {
   isComplete: boolean;
   /** El alumno ha pedido que se hable más despacio. */
   speakSlowly: boolean;
-  /** Comentario en castellano junto a la respuesta: un matiz o una idea para seguir. No marca error. */
+  /** Comentario en castellano junto a la respuesta. */
   noteEs?: string;
+  /** Si el comentario es un aviso, de qué clase. Sin él, es un matiz o una idea para seguir. */
+  noteKind?: NoteKind;
 }
 
 export interface TaskTurnInput {

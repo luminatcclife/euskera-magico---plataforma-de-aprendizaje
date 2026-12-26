@@ -36,9 +36,11 @@ import { ClassStartHomework, HomeworkTask, getMinutes, shortTaskTitle } from '..
 import { getInternalSpeechProtocol } from '../utils/neuroAdaptive';
 import { hasBasqueVoice, isSpeechSupported, speakBasque } from '../utils/speechSynthesis';
 import {
+  ChangedWords,
   ChoiceQuestionCard,
   Disclosure,
   FeedbackBox,
+  Notice,
   ProductionCard,
   SpeakButton,
   useBasqueDictation,
@@ -689,18 +691,22 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
 
 /** Forma habitual dentro de la respuesta de la profesora. Sin rojo: es un ajuste, no una nota. */
 const AdjustmentNote: React.FC<{ adjustment: MessageAdjustment }> = ({ adjustment }) => (
-  <div className="p-3 bg-white border border-[#93C5FD] rounded-xl space-y-1">
-    <p className="text-sm text-[#66625C]">Forma habitual</p>
-    <p className="font-serif text-lg font-semibold text-[#1C1B1A] flex items-center gap-1" lang="eu">
-      {adjustment.suggested}
-      <SpeakButton text={adjustment.suggested} />
-    </p>
-    <p className="text-base text-[#1C1B1A]">{adjustment.explanationEs}</p>
+  <Notice kind="revisa">
+    <div>
+      <p className="text-sm text-plat-muted">Forma habitual</p>
+      <p className="font-serif text-lg font-semibold flex items-center gap-1" lang="eu">
+        <span>
+          <ChangedWords text={adjustment.suggested} comparedTo={adjustment.original} />
+        </span>
+        <SpeakButton text={adjustment.suggested} />
+      </p>
+    </div>
+    <p>{adjustment.explanationEs}</p>
     <Disclosure summary="El porqué">
       <p>{adjustment.whyEs}</p>
       <p className="text-sm text-[#66625C]">{adjustment.sourceLabel}</p>
     </Disclosure>
-  </div>
+  </Notice>
 );
 
 const TutorBubble: React.FC<{
@@ -713,6 +719,11 @@ const TutorBubble: React.FC<{
     <div className="flex flex-col items-start">
       <div className="max-w-[92%] p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-1.5">
         {message.adjustment && <AdjustmentNote adjustment={message.adjustment} />}
+        {message.noteKind && message.noteEs && (
+          <Notice kind={message.noteKind}>
+            <p>{message.noteEs}</p>
+          </Notice>
+        )}
         <div className="flex items-start justify-between gap-2">
           <p className="font-serif text-lg font-semibold text-[#1C1B1A]" lang="eu">
             {message.text}
@@ -742,7 +753,7 @@ const TutorBubble: React.FC<{
             {showEs ? message.translation : 'Traducir'}
           </button>
         )}
-        {message.noteEs && (
+        {message.noteEs && !message.noteKind && (
           <p className="pt-1.5 border-t border-[#E4DFD5] text-sm text-[#1C1B1A]">{message.noteEs}</p>
         )}
       </div>
@@ -776,6 +787,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
   onGoToRetro,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const lastAnswerRef = useRef<HTMLDivElement>(null);
   const draftRef = useRef(draft);
   draftRef.current = draft;
   const dictation = useBasqueDictation((text) =>
@@ -784,7 +796,14 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
   const isComplete = task.goals.every((g) => coveredGoalIds.includes(g.id));
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+    // Arriba queda lo último que ha escrito el alumno: así se ven juntos su frase y el principio del aviso
+    const box = scrollRef.current;
+    const lastAnswer = lastAnswerRef.current;
+    if (!box) return;
+    const top = lastAnswer
+      ? box.scrollTop + lastAnswer.getBoundingClientRect().top - box.getBoundingClientRect().top - 12
+      : box.scrollHeight;
+    box.scrollTo({ top, behavior: 'smooth' });
   }, [messages.length]);
 
   return (
@@ -832,7 +851,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
               onSave={() => onSavePhrase(message.text, message.translation ?? '')}
             />
           ) : (
-            <div key={message.id} className="flex justify-end">
+            <div key={message.id} ref={lastAnswerRef} className="flex justify-end">
               <p className="max-w-[85%] px-4 py-3 bg-[#1C1B1A] text-white rounded-2xl font-serif text-lg" lang="eu">
                 {message.text}
               </p>
@@ -937,10 +956,11 @@ const CorrectionCard: React.FC<{
 
       {correction.status === 'pendiente' && (
         <>
-          <p className="text-base text-[#1C1B1A]">{ISSUE_PROMPTS[correction.issue]}</p>
-          {correction.attempts > 0 && (
-            <FeedbackBox tone="pista">{getCorrectionSecondHint(correction)}</FeedbackBox>
-          )}
+          <div role="status">
+            <Notice kind="revisa" titleEs={correction.attempts > 0 ? 'Revisa · inténtalo otra vez' : undefined}>
+              <p>{correction.attempts > 0 ? getCorrectionSecondHint(correction) : ISSUE_PROMPTS[correction.issue]}</p>
+            </Notice>
+          </div>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -992,8 +1012,8 @@ const CorrectionCard: React.FC<{
         <FeedbackBox tone="solucion">
           <p>
             Forma correcta:{' '}
-            <strong className="font-serif" lang="eu">
-              {correction.suggested}
+            <strong className="font-serif text-lg" lang="eu">
+              <ChangedWords text={correction.suggested} comparedTo={correction.original} />
             </strong>
           </p>
           <p>{correction.explanation}</p>

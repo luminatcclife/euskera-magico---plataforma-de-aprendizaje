@@ -11,7 +11,7 @@
 
 import type { NoteKind } from '../../types';
 import { describeMeaning, isCourseWord } from '../courseMeanings';
-import { isCommonWord } from '../euskeraGrammar';
+import { isCommonWord, isKnownProperName } from '../euskeraGrammar';
 import { checkPersonVerb, readClauses, type Person } from '../personAgreement';
 import { findProfession, findSpanishProfession, professionEs, withArticle, type Profession } from '../professions';
 import { readJobClause, type JobClause } from './jobs';
@@ -117,9 +117,12 @@ export function respondLesson3({ text, coveredGoalIds }: TaskTurnInput): TaskTut
   // Castellano, también mezclado: «Soy fontanera», «Ni fontanera naiz»
   const spanishJob = findSpanishProfession(text);
   const isSpanish = tokenize(text).some((t) => SPANISH.has(t));
+  const saysUnlistedJob = pending.id === 'c3-g1' && /\bsoy\b/i.test(text) && !tokenize(text).some(isKnownProperName);
   if (isSpanish || (spanishJob && !tokenize(text).some((t) => findProfession(t)))) {
     return repeat(
-      spanishJob ? `Te he entendido. En euskera sería «${step.write(withArticle(spanishJob))}»` : `Prueba en euskera. ${step.expected}`,
+      spanishJob ? `Te he entendido. En euskera sería «${step.write(withArticle(spanishJob))}»` : saysUnlistedJob
+          ? 'Esa profesión no la tengo en la lista, y prefiero no darte una forma sin comprobar. Hoy puedes decir «Ni ikaslea naiz.»'
+          : `Prueba en euskera. ${step.expected}`,
       { noteKind: 'en-castellano' }
     );
   }
@@ -194,28 +197,32 @@ export function respondLesson3({ text, coveredGoalIds }: TaskTurnInput): TaskTut
 
   const misspelled = jobs.find((job) => job.misspelled)?.misspelled;
   if (misspelled) {
-    return repeat(`«${misspelled.written}» no está bien escrito. Casi: «${withArticle(misspelled.profession)}»`, { noteKind: 'revisa' });
+    const good = `«${withArticle(misspelled.profession)}»`;
+    const note = misspelled.isPlural ? 'lleva -ak. Para una sola persona, basta la -a' : 'no está bien escrito. Casi';
+    return repeat(`«${misspelled.written}» ${note}: ${good}`, { noteKind: 'revisa' });
   }
 
   const other = jobs.find((job) => job.profession);
   if (other?.isNegative) return doesNotAnswer(`La frase dice lo que no es. ${step.expected}`);
   if (other) {
     const isWrongSubject = other.subject && other.person === 'hura' && step.asked === 'hura';
+    const isWellFormed = checkPersonVerb(text) === null && !(other.subject && other.person !== 'hura');
     const who = other.person === 'hura' && other.subject ? `${other.subject} es` : other.person ? SAYS_JOB[other.person] : '';
     return doesNotAnswer(
-      `La frase se entiende, pero dice «${`${who} ${professionEs(other.profession!)}`.trim()}». ${isWrongSubject ? step.expected : step.notAsked}`
+      `${isWellFormed ? 'La frase está bien hecha' : 'La frase se entiende'}, pero dice «${`${who} ${professionEs(other.profession!)}`.trim()}». ${isWrongSubject ? step.expected : step.notAsked}`
     );
   }
 
   const identity = clauses.map(readNameClause).find((c) => c.name && c.person && c.isClear && !c.isNegative);
-  const isName = identity && (readJobClause(identity.name!.split(' ')).subject !== null || /\p{L}.*\s\p{Lu}/u.test(text));
+  const isName = identity && !identity.name!.split(' ').some((w) => isCommonWord(w) || isCourseWord(w)) &&
+    (readJobClause(identity.name!.split(' ')).subject !== null || /\p{L}.*\s\p{Lu}/u.test(text));
   if (isName) return doesNotAnswer(`La frase está bien hecha, pero dice ${SAYS[identity.person!](identity.name!)}. ${step.expected}`);
 
   const isUnknown = (w: string) => !isCourseWord(w) && !isCommonWord(w);
   const word = pending.id === 'c3-g1' && jobs.find((job) => job.person === 'ni')?.others.find(isUnknown);
   if (word) {
     return repeat(
-      `No reconozco «${word}», así que no puedo decirte si es una profesión. Escríbela en castellano y te digo cómo es, o sigue con «Ni ikaslea naiz.»`,
+      `No reconozco «${word}», así que no puedo decirte si es una profesión. Prueba a escribirla en castellano, por si la tengo, o sigue con «Ni ikaslea naiz.»`,
       { noteKind: 'no-reconocido' }
     );
   }
@@ -257,9 +264,10 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c3-prod-3',
     promptEs: 'Escribe en euskera: «Ander es médico».',
-    accepted: ['Ander medikua da', 'Ander sendagilea da'],
+    accepted: ['Ander medikua da'],
     marked: [
-      { forms: ['Ander mediku da', 'Ander sendagile da'], commentEs: noArticle('Ander medikua da.') },
+      { forms: ['Ander sendagilea da'], commentEs: '«Sendagile» también es «médico». En la clase usamos «mediku»: «Ander medikua da.»' },
+      { forms: ['Ander mediku da'], commentEs: noArticle('Ander medikua da.') },
       { forms: ['Ander da medikua'], commentEs: markedOrder('Ander medikua da.') },
     ],
     hintsEs: ['La -a va también con un hombre: no es femenino.', '«Médico» es «mediku» más la -a, y el verbo es «da».'],
@@ -303,7 +311,7 @@ export const LESSON_3: ClassLesson = {
   keyExpressions: [
     {
       titleEs: 'Cuatro profesiones',
-      introEs: 'Con estas cuatro basta para hoy. Si falta la tuya, en la conversación escríbela en castellano y te digo cómo es.',
+      introEs: 'Con estas cuatro basta para hoy. Si falta la tuya, en la conversación escríbela en castellano: si la tengo, te digo cómo es.',
       items: [
         { eu: 'irakaslea', es: 'profesor, profesora', useEs: 'En el diccionario, «irakasle»' },
         { eu: 'ikaslea', es: 'estudiante', useEs: 'En el diccionario, «ikasle»' },
@@ -560,7 +568,7 @@ export const LESSON_3: ClassLesson = {
   task: {
     titleEs: '¿A qué se dedica cada uno?',
     instructionsEs:
-      'Di a qué te dedicas y a qué se dedica Ander. Después, adivina la profesión de Jon preguntando. Si no sabes cómo se dice la tuya, escríbela en castellano.',
+      'Di a qué te dedicas y a qué se dedica Ander. Después, adivina la profesión de Jon preguntando. Si no sabes cómo se dice la tuya, escríbela en castellano: si la tengo en la lista, te la digo.',
     goalsTitleEs: 'En esta conversación:',
     goals: GOALS,
     doneEs: 'Ya sabes decir a qué se dedica cada uno. Ahora revisa lo esencial de lo que has escrito.',
