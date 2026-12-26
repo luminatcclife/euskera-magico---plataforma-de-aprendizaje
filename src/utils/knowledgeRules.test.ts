@@ -308,5 +308,14 @@ test('las reglas que pueden marcar error por nivel 2 son las revisadas', () => {
   // decl-nork (hito) está porque EG2021 y EGLU II dan la -k sin excepciones con objeto (decisión del 23-12-2026).
   // decl-nor no está: EG2021 avisa de que la regla no vale para todos los verbos sin objeto.
   // decl-nora no está por la decisión 4 del alcance: Bilbon noa se explica, no se marca.
-  assert.deepEqual(rules.filter(puedeMarcarErrorPorNivel2).map((r) => r.id).sort(), ['decl-nork', 'verbo-ari-izan', 'verbo-ari-vs-egon']);
+  // orac-ere-detras está porque EG2021 da por no adecuado ponerlo delante y EGLU III lo da «siempre» detrás (26-12-2026).
+  // verbo-objeto-plural está por EGLU II, §6.7.4; solo vale con objeto determinado (liburuak): «Hiru liburu erosi dut» es variante.
+  // orac-interrogativo-pegado no está: EG2021 (nota 446) recoge ejemplos con el sujeto en medio.
+  assert.deepEqual(rules.filter(puedeMarcarErrorPorNivel2).map((r) => r.id).sort(), [
+    'decl-nork',
+    'orac-ere-detras',
+    'verbo-ari-izan',
+    'verbo-ari-vs-egon',
+    'verbo-objeto-plural',
+  ]);
 });

@@ -137,7 +137,7 @@ El auxiliar recoge hasta tres participantes: quién (NOR), a quién (NORI) y qui
 | *-n* | *-ten* | *egin → egiten*, *jan → jaten*, *esan → esaten*, *eman → ematen*, *joan → joaten*, *izan → izaten*, *egon → egoten*, *entzun → entzuten* |
 | *-si*, *-zi*, *-tsi*, *-tzi*, *-txi* | *-ten* (la africada pierde la *t*) | *ikasi → ikasten*, *ikusi → ikusten*, *erosi → erosten*, *hasi → hasten*; *idatzi → idazten*, *utzi → uzten*, *irakatsi → irakasten*, *itxi → ixten* |
 
-**Futuro, en *-ko* o *-go*:** *-ko* en general (*etorriko, hartuko, ikusiko, hilko*); *-go* tras *-n* (*egingo, jango, esango, emango, joango, izango, egongo*).
+**Futuro, en *-ko* o *-go*:** *-ko* en general (*etorriko, hartuko, ikusiko, hilko*); *-go* tras *-n* (*egingo, jango, esango, emango, joango, izango, egongo*). En el este, *-en*: *joanen*, *etorriren* [EG2021, §26.3.2.1-26.3.2.3].
 
 **Raíz** (se usa con imperativo, potencial y subjuntivo): se quita *-tu, -du* o *-i*; los verbos en *-n* y los acabados en otra vocal no cambian. *hartu → har*, *saldu → sal*, *etorri → etor*, *ikusi → ikus*, *idatzi → idatz*; *egin, jan, esan, joan*; *bete, jo, igo*.
 

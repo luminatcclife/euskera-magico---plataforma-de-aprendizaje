@@ -97,7 +97,7 @@ Hay un archivo por dominio, y cada id empieza por el prefijo de su dominio:
 | `subordinacion.json` | `sub-` |
 | `estilo.json` | `estilo-` (registros, cortesía y estilo del [capítulo 13](13_estilo_y_adecuacion.md)) |
 
-Son 164 reglas: 23 contrastadas con la norma, 4 con «⚠ comprobar» (`estilo-saludos-informales`, `orto-a-organica`, `verbo-ari-izan` y `verbo-ari-vs-egon`), 5 con `noCorregir`, 7 con `variantes` y 18 con `consultadas`.
+Son 164 reglas: 24 contrastadas con la norma, 4 con «⚠ comprobar» (`estilo-saludos-informales`, `orto-a-organica`, `verbo-ari-izan` y `verbo-ari-vs-egon`), 5 con `noCorregir`, 13 con `variantes` y 37 con `consultadas`.
 
 Cada regla tiene estos campos:
 
@@ -120,7 +120,7 @@ Cada regla tiene estos campos:
 | `estado` | `verificado` (contrastada con la norma que cita) o `pendiente-especialista` |
 | `comprobar` | «⚠ comprobar: …», lo que la base no aclara o no se ha podido contrastar (opcional). Una regla con aviso no puede estar `verificado` |
 
-**Cuándo se puede marcar error con obras de consulta** (nivel 2): con al menos dos obras en `consultadas`, una con postura `incorrecto` o `sin-excepciones` y ninguna con `variante`. Lo calcula `src/utils/ruleBacking.ts`, y la aplicación lo pide con `puedeMarcarError` (`src/utils/gramatikaRepository.ts`); hoy lo cumplen `decl-nork`, `verbo-ari-izan` y `verbo-ari-vs-egon`. Si no se cumple, el tutor explica la regla, pero no marca error.
+**Cuándo se puede marcar error con obras de consulta** (nivel 2): con al menos dos obras en `consultadas`, una con postura `incorrecto` o `sin-excepciones` y ninguna con `variante`. Lo calcula `src/utils/ruleBacking.ts`, y la aplicación lo pide con `puedeMarcarError` (`src/utils/gramatikaRepository.ts`); hoy lo cumplen `decl-nork`, `orac-ere-detras`, `verbo-ari-izan`, `verbo-ari-vs-egon` y `verbo-objeto-plural`. Si no se cumple, el tutor explica la regla, pero no marca error.
 
 Para añadir una regla: cópiala de un capítulo y no la inventes. Los ejemplos y errores deben aparecer tal cual en las fuentes citadas. Si el error solo cambia mayúsculas o signos (*¿Zer moduz?*), explícalo en `porque` y no en `errorTipico`: la prueba del tutor compara las frases sin mayúsculas ni signos y no los distinguiría. Después ejecuta el test, que comprueba ids, prerrequisitos, secciones, ejemplos, colores y fonemas (`src/utils/knowledgeRules.test.ts`; se puede lanzar sin dependencias con `node --test src/utils/knowledgeRules.test.ts`).
 
