@@ -164,7 +164,7 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
 
 const KeyExpressionList: React.FC<{ group: KeyExpressionGroup }> = ({ group }) => (
   <>
-    <ul className="space-y-2">
+    <ul className="grid gap-2 sm:grid-cols-2">
       {group.items.map((item) => (
         <li
           key={item.eu}
@@ -185,24 +185,50 @@ const KeyExpressionList: React.FC<{ group: KeyExpressionGroup }> = ({ group }) =
   </>
 );
 
-interface KeyExpressionsStepProps {
+interface TextStepsNavProps {
   groups: KeyExpressionGroup[];
+  /** Pantalla actual; el número de grupos es la conversación. */
   step: number;
-  onSkip: () => void;
+  onSelect: (step: number) => void;
 }
 
-/** «Antes de leer»: un grupo de expresiones por pantalla. Se avanza con el botón «Siguiente» del aula. */
-export const KeyExpressionsStep: React.FC<KeyExpressionsStepProps> = ({ groups, step, onSkip }) => {
+/** Pasos de la fase del texto, siempre a la vista: se puede ir a cualquiera y volver. */
+const TextStepsNav: React.FC<TextStepsNavProps> = ({ groups, step, onSelect }) => (
+  <nav aria-label="Pasos del texto">
+    <ol className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+      {[...groups.map((group) => group.titleEs), 'La conversación'].map((title, index) => {
+        const isCurrent = index === step;
+        return (
+          <li key={title} className="flex">
+            <button
+              type="button"
+              onClick={() => onSelect(index)}
+              aria-current={isCurrent ? 'step' : undefined}
+              className={`w-full px-3 py-2 text-sm text-left rounded-xl border ${
+                isCurrent
+                  ? 'bg-[#2D5D46] border-[#2D5D46] text-white font-semibold'
+                  : 'bg-white border-[#C4BCAD] text-[#1C1B1A] hover:border-[#2D5D46]'
+              }`}
+            >
+              {index + 1}. {title}
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+);
+
+/** «Antes de leer»: un grupo de expresiones por pantalla. */
+export const KeyExpressionsStep: React.FC<TextStepsNavProps> = ({ groups, step, onSelect }) => {
   const group = groups[step];
   return (
     <div className="space-y-4">
-      <PhaseIntro eyebrow={`Testua · Antes de leer, ${step + 1} de ${groups.length}`} title={group.titleEs}>
+      <TextStepsNav groups={groups} step={step} onSelect={onSelect} />
+      <PhaseIntro eyebrow="Testua · Antes de leer" title={group.titleEs}>
         {group.introEs}
       </PhaseIntro>
       <KeyExpressionList group={group} />
-      <button type="button" onClick={onSkip} className="text-sm font-semibold text-[#2B6CB0] hover:underline">
-        Ya las conozco: ir a la conversación
-      </button>
     </div>
   );
 };
@@ -213,11 +239,20 @@ interface InputPhaseProps {
   onAnswer: (item: ChoiceItem, optionId: string) => void;
   isWordSaved: (wordEu: string) => boolean;
   onSaveWord: (input: SaveWordInput) => void;
+  /** Vuelve a un grupo de «Antes de leer». */
+  onSelectStep: (step: number) => void;
 }
 
 const cleanWord = (word: string) => word.replace(/[.,!?¡¿]/g, '');
 
-export const InputPhase: React.FC<InputPhaseProps> = ({ lesson, items, onAnswer, isWordSaved, onSaveWord }) => {
+export const InputPhase: React.FC<InputPhaseProps> = ({
+  lesson,
+  items,
+  onAnswer,
+  isWordSaved,
+  onSaveWord,
+  onSelectStep,
+}) => {
   const { modelText, comprehension, keyExpressions } = lesson;
   const [slow, setSlow] = useState(false);
   const [selected, setSelected] = useState<{ sentenceId: string; index: number } | null>(null);
@@ -233,22 +268,12 @@ export const InputPhase: React.FC<InputPhaseProps> = ({ lesson, items, onAnswer,
 
   return (
     <div className="space-y-6">
+      {keyExpressions.length > 0 && (
+        <TextStepsNav groups={keyExpressions} step={keyExpressions.length} onSelect={onSelectStep} />
+      )}
       <PhaseIntro eyebrow="Testua · Texto" title={`${modelText.titleEu} · ${modelText.titleEs}`}>
         {modelText.introEs}
       </PhaseIntro>
-
-      {keyExpressions.length > 0 && (
-        <Disclosure summary="Ver otra vez las expresiones">
-          <div className="space-y-4">
-            {keyExpressions.map((group) => (
-              <section key={group.titleEs} className="space-y-2">
-                <SectionTitle>{group.titleEs}</SectionTitle>
-                <KeyExpressionList group={group} />
-              </section>
-            ))}
-          </div>
-        </Disclosure>
-      )}
 
       <div className="flex flex-wrap items-center gap-3">
         {isSpeechSupported() && (

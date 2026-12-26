@@ -8,8 +8,11 @@ import {
   createClassSession,
   evaluateProduction,
   evaluateReformulation,
+  getPreviousKeyStep,
   getSessionInProgress,
+  goToKeyStep,
   normalizeAnswer,
+  normalizeClassSession,
   normalizeClassSessions,
   removeSession,
   saveSession,
@@ -174,6 +177,27 @@ test('cada clase guarda su propio punto y la sesión antigua es de la clase 12',
   // Abrir una clase sin hacer nada no tapa la que está a medias
   assert.equal(getSessionInProgress(saveSession(old, createClassSession(today, 'c2')))?.lessonId, 'c12');
   assert.deepEqual(normalizeClassSessions('corrupto'), { lastLessonId: null, byLesson: {} });
+});
+
+test('desde la conversación se vuelve a la pantalla de la que se salió, también al recargar', () => {
+  const today = new Date(2026, 11, 26);
+  for (const lesson of [LESSON_1, LESSON_2]) {
+    const count = lesson.keyExpressions.length;
+    for (let from = 0; from < count; from++) {
+      const start = { ...createClassSession(today, lesson.id), phaseId: 'input' as const, keyStep: from };
+      const inText = { ...start, ...goToKeyStep(start, count, count) };
+      const reloaded = normalizeClassSession(JSON.parse(JSON.stringify(inText)))!;
+      assert.equal(reloaded.keyStep, count);
+      assert.equal(getPreviousKeyStep(reloaded, count), from, `${lesson.id}, pantalla ${from + 1}`);
+    }
+    assert.equal(getPreviousKeyStep({ keyStep: 1, keyReturnStep: 0 }, count), 0);
+    assert.equal(getPreviousKeyStep({ keyStep: 0, keyReturnStep: 0 }, count), null);
+  }
+  // Una clase sin «Antes de leer» sale de la fase, y una sesión anterior que ya pasó del texto sigue en él
+  assert.equal(getPreviousKeyStep(createClassSession(today, 'c12'), 0), null);
+  const { keyStep: _step, keyReturnStep: _from, ...old } = createClassSession(today, 'c1');
+  assert.equal(normalizeClassSession(old)?.keyStep, 0);
+  assert.equal(normalizeClassSession({ ...old, visitedPhaseIds: ['inicio', 'input', 'forma'] })?.keyStep, 3);
 });
 
 /* Clase 1 */

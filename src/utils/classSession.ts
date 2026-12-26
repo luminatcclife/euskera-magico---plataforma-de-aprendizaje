@@ -327,6 +327,10 @@ export interface ClassSessionState {
   startedOn: string;
   phaseId: ClassPhaseId;
   visitedPhaseIds: ClassPhaseId[];
+  /** Pantalla de «Antes de leer» que se ve en la fase del texto; el número de grupos es la conversación. */
+  keyStep: number;
+  /** Desde qué pantalla se entró en la conversación: «Anterior» vuelve ahí. */
+  keyReturnStep: number;
   items: Record<string, ItemAttemptState>;
   taskMessages: ChatMessage[];
   taskGoalIds: string[];
@@ -343,6 +347,8 @@ export function createClassSession(today: Date, lessonId: LessonId): ClassSessio
     startedOn: toDateKey(today),
     phaseId: 'inicio',
     visitedPhaseIds: ['inicio'],
+    keyStep: 0,
+    keyReturnStep: 0,
     items: {},
     taskMessages: [],
     taskGoalIds: [],
@@ -350,6 +356,36 @@ export function createClassSession(today: Date, lessonId: LessonId): ClassSessio
     doubts: [],
     elapsedSeconds: 0,
     showClock: false,
+  };
+}
+
+type KeyStepState = Pick<ClassSessionState, 'keyStep' | 'keyReturnStep'>;
+
+/** Pasa a otra pantalla de «Antes de leer» o a la conversación, y recuerda desde dónde se entró en ella. */
+export function goToKeyStep(state: KeyStepState, step: number, groupCount: number): KeyStepState {
+  const entersText = step >= groupCount && state.keyStep < groupCount;
+  return { keyStep: Math.min(step, groupCount), keyReturnStep: entersText ? state.keyStep : state.keyReturnStep };
+}
+
+/** Pantalla anterior dentro de la fase del texto, o null si «Anterior» sale de la fase. */
+export function getPreviousKeyStep(state: KeyStepState, groupCount: number): number | null {
+  if (groupCount === 0) return null;
+  if (state.keyStep >= groupCount) return Math.min(state.keyReturnStep, groupCount - 1);
+  return state.keyStep > 0 ? state.keyStep - 1 : null;
+}
+
+/** Lee la pantalla guardada. Las sesiones anteriores no la tienen: si ya pasaron del texto, están en la conversación. */
+function normalizeKeySteps(
+  raw: Record<string, unknown>,
+  groupCount: number,
+  isPastKeys: boolean
+): KeyStepState {
+  const read = (value: unknown, max: number, fallback: number) =>
+    Number.isInteger(value) && (value as number) >= 0 ? Math.min(value as number, max) : fallback;
+  const last = Math.max(0, groupCount - 1);
+  return {
+    keyStep: read(raw.keyStep, groupCount, isPastKeys ? groupCount : 0),
+    keyReturnStep: read(raw.keyReturnStep, last, isPastKeys ? last : 0),
   };
 }
 
@@ -451,12 +487,14 @@ export function normalizeClassSession(raw: unknown): ClassSessionState | null {
       if (attempt) items[id] = attempt;
     });
   }
+  const isPastKeys = visited.includes('forma') || lesson.comprehension.some((item) => items[item.id]);
   return {
     version: 1,
     lessonId,
     startedOn: raw.startedOn as string,
     phaseId,
     visitedPhaseIds: Array.from(new Set<ClassPhaseId>([...visited, phaseId])),
+    ...normalizeKeySteps(raw, lesson.keyExpressions.length, isPastKeys),
     items,
     taskMessages: Array.isArray(raw.taskMessages) ? compact(raw.taskMessages.map(normalizeMessage)) : [],
     taskGoalIds: Array.isArray(raw.taskGoalIds)
