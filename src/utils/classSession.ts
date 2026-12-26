@@ -311,13 +311,13 @@ export function evaluateProduction(
   const attempts = current.attempts + 1;
   const isFirstAttempt = current.attempts === 0;
   const matches = (forms: string[]) => forms.some((form) => normalizeAnswer(form) === normalizeAnswer(answer));
-  const isMarked = item.marked !== undefined && matches(item.marked.forms);
-  const isCorrect = isMarked || matches(item.accepted);
+  const marked = item.marked?.find(({ forms }) => matches(forms));
+  const isCorrect = marked !== undefined || matches(item.accepted);
   const firstCorrect = isFirstAttempt ? isCorrect : current.firstCorrect;
   const base = { ...current, attempts, firstCorrect, lastAnswer: answer };
 
   if (isCorrect) {
-    const feedbackEs = isMarked ? item.marked?.commentEs : item.explanationEs;
+    const feedbackEs = marked?.commentEs ?? item.explanationEs;
     return { next: { ...base, solved: true, feedbackEs }, outcome: 'correcta', isFirstAttempt };
   }
   if (attempts >= 3) {

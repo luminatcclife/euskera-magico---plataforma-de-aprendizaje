@@ -17,7 +17,9 @@ import { analyzeSentence } from './euskeraGrammar';
 import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla, respaldo } from './gramatikaRepository';
 import { findBackedAdjustment } from './classSession';
 import { DONE_ANSWER, HomeworkField, HomeworkTask, getFields, isAnswered, shortTaskTitle } from './homework';
-import { FILLERS, PERSON_RULE, VERB_OF, type Person } from './personAgreement';
+import { FILLERS, PERSON_RULE, checkPersonVerb, VERB_OF, type Person } from './personAgreement';
+import { findProfession, findSpanishProfession, professionEs, withArticle } from './professions';
+import { readJobClause } from './lessons/jobs';
 import { removeOpeningSigns } from './lessons/signs';
 import { editDistance, normalizeAnswer, splitSentences, tokenize } from './lessons/text';
 import type { LessonId } from './lessons/types';
@@ -217,6 +219,60 @@ function reviewWhoIs(answer: string, asked: Person, askedName?: string): Content
 }
 
 /* ------------------------------------------------------------------ */
+/* Decir a qué se dedica alguien                                       */
+/* ------------------------------------------------------------------ */
+
+function reviewJob(answer: string, asked: Person, askedJob?: string): ContentReview {
+  const end = asked === 'zu' ? '?' : '.';
+  const model = `${capitalize(asked)} ${askedJob ?? '…'} ${VERB_OF[asked]}${end}`;
+  const adjustment = findBackedAdjustment(removeOpeningSigns(answer), checkPersonVerb);
+  if (adjustment) return { verdict: 'ajuste', noteEs: adjustment.explanationEs, adjustment };
+
+  const words = answer.replace(/[.,;:!?¡¿«»"'()]/g, ' ').split(/\s+/).filter(Boolean);
+  const job = readJobClause(words);
+  const usesVerb = words.some((w) => w.toLowerCase() === VERB_OF[job.person ?? asked]);
+  const spanish = words.some((w) => findProfession(w)) ? undefined : findSpanishProfession(answer);
+  if (spanish) {
+    return { verdict: 'sin-comprobar', noteEs: `En euskera, «${professionEs(spanish)}» es «${withArticle(spanish)}».` };
+  }
+  if (job.misspelled) {
+    return {
+      verdict: 'sin-comprobar',
+      noteEs: `«${job.misspelled.written}» se parece a «${withArticle(job.misspelled.profession)}», pero no está escrito igual. Compáralo letra por letra.`,
+    };
+  }
+  if (job.person && job.person !== asked && (job.profession || job.unlisted)) {
+    return { verdict: 'matiz', noteEs: `La persona y el verbo casan, pero dice «${MEANS[job.person]}…». Lo que se pedía es «${model}»` };
+  }
+  if (!job.profession || job.isNegative || !usesVerb) {
+    if (job.unlisted && usesVerb && !job.isNegative) {
+      return {
+        verdict: 'en-parte',
+        noteEs: `El verbo es el de esa persona. «${job.unlisted}» no está entre las profesiones que puedo comprobar.`,
+      };
+    }
+    return {
+      verdict: 'sin-comprobar',
+      noteEs: `Esta frase no la puedo comprobar con lo que hemos visto. No digo que esté mal: en clase vimos «${model}»`,
+    };
+  }
+  const usual = withArticle(job.profession);
+  if (askedJob && usual !== askedJob) {
+    return { verdict: 'matiz', noteEs: `La frase está bien hecha, pero dice «${professionEs(job.profession)}». Lo que se pedía es «${model}»` };
+  }
+  if (job.lacksArticle) {
+    return { verdict: 'matiz', noteEs: `Sin la -a también existe, sobre todo en el norte y el este. Lo más habitual es «${usual}».` };
+  }
+  if (job.isMarkedOrder) {
+    return { verdict: 'matiz', noteEs: `Ese orden existe, pero destaca otra cosa. El neutro lleva el verbo al final: «${model}»` };
+  }
+  if (job.others.length > 0) {
+    return { verdict: 'en-parte', noteEs: `«${usual}» y el verbo están bien. El resto no lo he comprobado: «${job.others.join(' ')}».` };
+  }
+  return { verdict: 'bien', noteEs: `«${usual}» lleva su -a, y el verbo es el de esa persona.` };
+}
+
+/* ------------------------------------------------------------------ */
 /* Frases libres con la marca -k                                       */
 /* ------------------------------------------------------------------ */
 
@@ -320,6 +376,16 @@ const SPECS: Record<string, Record<string, FieldSpec>> = {
       },
       true
     ),
+  },
+  'c3-deber': {
+    a: { modelEu: 'Ni … naiz.', review: (answer) => reviewJob(answer, 'ni') },
+    b: { modelEu: 'Hura … da.', review: (answer) => reviewJob(answer, 'hura') },
+    c: { modelEu: 'Zu irakaslea zara?', isQuestion: true, review: (answer) => reviewJob(answer, 'zu', 'irakaslea') },
+    d: expression({
+      model: 'etxea',
+      okEs: 'La -a del final es «la».',
+      nuances: { etxe: '«Etxe» es «casa». Para decir «la casa» se añade la -a: «etxea».' },
+    }),
   },
   'hw-1': Object.fromEntries(['a', 'b', 'c', 'd', 'e'].map((id) => [id, { review: reviewErgative }])),
 };

@@ -106,6 +106,26 @@ export const INITIAL_HOMEWORK_LIST: HomeworkTask[] = [
   },
   {
     ...blank,
+    id: 'c3-deber',
+    titleEu: 'Lanbideak',
+    titleEs: 'Profesiones: a qué se dedica cada uno',
+    lessonId: 'c3',
+    steps: [
+      {
+        titleEs: 'A qué se dedica',
+        introEs: 'Escribe en euskera. Si no sabes cómo se dice una profesión, usa una de la clase.',
+        minutes: 5,
+        fields: [
+          text('a', 'Di a qué te dedicas. También eres estudiante de euskera.'),
+          text('b', 'Di a qué se dedica alguien que conoces.'),
+          text('c', 'Pregúntale a Miren si es profesora.'),
+          text('d', '«Casa» es «etxe». Escribe «la casa».'),
+        ],
+      },
+    ],
+  },
+  {
+    ...blank,
     id: 'hw-1',
     titleEu: 'NORK ariketa',
     titleEs: 'Ejercicio de NORK: 5 frases con la marca -k',

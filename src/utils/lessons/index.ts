@@ -2,15 +2,16 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Las clases escritas del curso, en orden. Entre la 2 y la 12 faltan las que aún no se han escrito.
+ * Las clases escritas del curso, en orden. Entre la 3 y la 12 faltan las que aún no se han escrito.
  */
 
 import { LESSON_1 } from './lesson1';
 import { LESSON_2 } from './lesson2';
+import { LESSON_3 } from './lesson3';
 import { LESSON_12 } from './lesson12';
 import type { ClassLesson, LessonId } from './types';
 
-export const CLASS_LESSONS: ClassLesson[] = [LESSON_1, LESSON_2, LESSON_12];
+export const CLASS_LESSONS: ClassLesson[] = [LESSON_1, LESSON_2, LESSON_3, LESSON_12];
 
 export const COMPLETED_LESSONS_STORAGE_KEY = 'euskera_completed_lessons';
 
@@ -35,7 +36,7 @@ export function addCompletedLesson(completed: LessonId[], id: LessonId): LessonI
 
 /**
  * La clase que toca: la primera sin terminar, siempre que todas las anteriores del plan estén escritas.
- * Nunca propone saltar un hueco (de la 2 a la 12); esa clase se puede abrir desde Progreso.
+ * Nunca propone saltar un hueco (de la 3 a la 12); esa clase se puede abrir desde Progreso.
  */
 export function getNextLesson(completed: LessonId[]): ClassLesson | null {
   const next = CLASS_LESSONS.find((l) => !completed.includes(l.id));

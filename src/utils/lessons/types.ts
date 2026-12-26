@@ -92,7 +92,7 @@ export interface ProductionItem {
   hintsEs: [string, string];
   explanationEs: string;
   /** Formas que existen pero destacan otra cosa: se dan por buenas y se comenta el matiz. */
-  marked?: { forms: string[]; commentEs: string };
+  marked?: { forms: string[]; commentEs: string }[];
 }
 
 export interface TaskGoal {
@@ -175,7 +175,7 @@ export interface SentenceCheck {
 /* La clase                                                            */
 /* ------------------------------------------------------------------ */
 
-export type LessonId = 'c1' | 'c2' | 'c12';
+export type LessonId = 'c1' | 'c2' | 'c3' | 'c12';
 
 export interface ClassLesson {
   id: LessonId;

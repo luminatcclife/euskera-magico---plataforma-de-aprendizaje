@@ -12,6 +12,7 @@ import { isAuxiliary, isCommonWord, isKnownProperName } from './euskeraGrammar';
 import { ejemplosDeReglas } from './gramatikaRepository';
 import { LESSON_12 } from './lessons/lesson12';
 import { LESSON_2 } from './lessons/lesson2';
+import { PROFESSIONS, professionEs, withArticle } from './professions';
 import { tokenize } from './lessons/text';
 
 interface Meaning {
@@ -37,6 +38,7 @@ function getMeanings(): Map<string, Meaning> {
       ...lesson.modelText.sentences.flatMap((sentence) => [sentence, ...sentence.words]),
       ...lesson.phrases,
     ]),
+    ...PROFESSIONS.flatMap((p) => [p.eu, withArticle(p)].map((eu) => ({ eu, es: professionEs(p) }))),
     ...OFFICIAL_BATUA_DICTIONARY.map((d) => ({ eu: d.wordEu, es: d.wordEs })),
     // De la clase 1, que usa este módulo y por eso no se puede leer aquí
     { eu: 'egun', es: 'día' },
