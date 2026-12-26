@@ -136,6 +136,34 @@ const isRealWord = (word: string) => isCommonWord(word) || isKnownProperName(wor
 
 const quote = (form: string) => `«${form.charAt(0).toUpperCase()}${form.slice(1)}»`;
 
+/** Desde las cinco de la tarde, «gabon» ya se dice aunque sea de día (Azkue, citado en el OEH). */
+const GABON_FROM_HOUR = 17;
+
+/**
+ * Los saludos con hora también despiden: el EH da «Elkarri gabon esanda abiatu ziren», y el OEH
+ * recoge «egun on» como despedida, aunque menos. Aquí cuenta la hora real, no el saludo de apertura.
+ */
+function findTimedFarewell(
+  said: string,
+  { coveredGoalIds, feeling, hour, openingEu }: Pick<TaskTurnInput, 'coveredGoalIds' | 'hour' | 'openingEu'> & { feeling?: string },
+): { noteEs?: string } | null {
+  const night = TIMED.find(([form, greeting]) => greeting === GABON && said.includes(` ${form} `))?.[0];
+  const isGoodbyeStep = coveredGoalIds.includes('c1-g2');
+  if (night) {
+    // «Ondo. Gabon!» contesta y se despide de una vez
+    const isAfterAnswer =
+      coveredGoalIds.includes('c1-g1') && !!feeling && said.lastIndexOf(` ${night} `) > said.indexOf(` ${feeling} `);
+    if (!isGoodbyeStep && !isAfterAnswer) return null;
+    const isEarly = hour >= 6 && hour < GABON_FROM_HOUR;
+    return { noteEs: isEarly ? `${quote(night)} sirve para despedirse, pero es «buenas noches»: a esta hora es más natural «Agur!»` : undefined };
+  }
+  if (!isGoodbyeStep) return null;
+  const day = TIMED.find(
+    ([form, greeting]) => said.includes(` ${form} `) && (greeting === greetingForHour(hour) || greeting.eu === openingEu),
+  )?.[0];
+  return day ? { noteEs: `${quote(day)} se usa sobre todo para saludar. Para despedirte, lo más habitual es «Agur!»` } : null;
+}
+
 export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTurnInput): TaskTutorTurn {
   // «Gabón» es lo que pone el corrector del móvil: las tildes no cuentan
   const tokens = tokenize(withoutAccents(text));
@@ -170,9 +198,8 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
   if ((timed && !isOffHour) || has(...HELLO) || (has('agur') && !covered.has('c1-g1'))) covered.add('c1-g1');
   const asksBack = has(...ASK_BACK);
   if (feeling && covered.has('c1-g1')) covered.add('c1-g2');
-  // «Gabon!» también despide por la noche, si ya se había contestado a «Zer moduz?»
-  const isNightGoodbye = timed === GABON && !isOffHour && coveredGoalIds.includes('c1-g2');
-  if ((goodbye && covered.has('c1-g2')) || isNightGoodbye) covered.add('c1-g3');
+  const farewell = findTimedFarewell(said, { coveredGoalIds, feeling, hour, openingEu });
+  if ((goodbye && covered.has('c1-g2')) || farewell) covered.add('c1-g3');
 
   const next = GOALS.find((g) => !covered.has(g.id));
   const coveredIds = GOALS.map((g) => g.id).filter((id) => covered.has(id));
@@ -192,7 +219,7 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
       expected: 'Te pregunta qué tal estás. «Ondo, eta zu?» es «bien, ¿y tú?».',
       answers: ['ondo', 'eta zu'],
     },
-    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte'] },
+    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte', 'gabon', 'gau on'] },
   }[step]!;
 
   /** Una expresión correcta que no contesta a lo que ha dicho la profesora: qué significa. */
@@ -206,6 +233,8 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
         ? `La frase está bien hecha, pero no contesta a «${toldEu}»: dice ${SAYS[identity.person!](identity.name!)}.`
         : `Eso no contesta a «${toldEu}»: habla de quién es alguien, y se ve en la clase 2.`;
     }
+    // Al despedirse, un saludo de otro momento del día falla por la hora, no por ser un saludo
+    if (timed && step === 'c1-g3') return `${quote(timedForm!)} es ${plain(timed)}, y a esta hora no toca.`;
     if (timed) return doesNotAnswer(timedForm!, `es ${plain(timed)}`);
     if (goodbye && step !== 'c1-g3') return doesNotAnswer(goodbye, 'sirve para despedirse');
     const hello = find(HELLO);
@@ -232,8 +261,8 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
     return turn(questionBefore, coveredGoalIds, note);
   }
 
-  const offHour = isOffHour ? `${quote(timedForm!)} es para otra hora: ahora toca «${usual.eu}»` : undefined;
-  const comment = misspelling?.note ?? offHour;
+  const offHour = isOffHour && !farewell ? `${quote(timedForm!)} es para otra hora: ahora toca «${usual.eu}»` : undefined;
+  const comment = misspelling?.note ?? (goodbye ? undefined : farewell?.noteEs) ?? offHour;
   if (!next) return turn({ eu: 'Gero arte!', es: '¡Hasta luego!' }, coveredIds, comment);
   if (next.id === 'c1-g3') {
     return asksBack
@@ -446,7 +475,7 @@ export const LESSON_1: ClassLesson = {
     ],
     extendedEs: [
       'Al escribir, los signos ? y ! van solo al final: «Zer moduz?», sin el signo de apertura.',
-      '«Gabon!» es la forma del sur, y «Gau on!» significa lo mismo.',
+      '«Gabon!» es la forma del sur, y «Gau on!» significa lo mismo. Por la noche, las dos sirven también para despedirse.',
       '«Agur!» sirve sobre todo para despedirse, aunque también puede ser un saludo.',
     ],
   },

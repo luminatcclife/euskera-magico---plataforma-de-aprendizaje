@@ -499,7 +499,36 @@ test('clase 1: lo que está bien pero no contesta se reconoce y se dice qué sig
   }
 });
 
-test('clase 1: por la noche también se despide con «Gabon!»', () => {
-  assert.equal(talk(LESSON_1, ['Gabon!', 'Ondo, eta zu?', 'Gabon!'], 22)[2].isComplete, true);
-  assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo, eta zu?', 'Gabon!'], 17)[2].isComplete, false);
+const respondAtGoodbye = (text: string, hour: number, openingEu: string) =>
+  LESSON_1.task.respond({ text, coveredGoalIds: ['c1-g1', 'c1-g2'], turnIndex: 2, hour, tutorName: 'Miren', openingEu });
+
+test('clase 1: «Gabon!» y «Gau on!» también despiden, sea cual sea el saludo de apertura', () => {
+  for (const goodbye of ['Gabon!', 'gabon', 'Gabón', 'Gau on!', 'Agur, gabon!', 'Gabon pasa!']) {
+    for (const [hour, openingEu] of [[17, 'Arratsalde on!'], [19, 'Arratsalde on!'], [20, 'Arratsalde on!'], [22, 'Gabon!'], [1, 'Gabon!']] as const) {
+      const turn = respondAtGoodbye(goodbye, hour, openingEu);
+      assert.equal(turn.isComplete, true, `${goodbye} a las ${hour}`);
+      assert.equal(turn.noteEs, undefined, `${goodbye} a las ${hour}`);
+    }
+  }
+  // De día también vale, con un comentario
+  const early = respondAtGoodbye('Gabon!', 10, 'Egun on!');
+  assert.equal(early.isComplete, true);
+  assert.match(early.noteEs ?? '', /es más natural «Agur!»/);
+});
+
+test('clase 1: «Ondo. Gabon!» contesta y se despide', () => {
+  assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo. Gabon!'], 19)[1].isComplete, true);
+  // Pero saludar con «Gabon!» no es despedirse
+  assert.equal(talk(LESSON_1, ['Gabon! Ondo, eta zu?'], 22)[0].isComplete, false);
+});
+
+test('clase 1: «Egun on!» y «Arratsalde on!» valen al despedirse si son de esa hora', () => {
+  for (const [text, hour, openingEu] of [['Egun on!', 10, 'Egun on!'], ['Arratsalde on!', 18, 'Arratsalde on!'], ['Arratsalde on!', 20, 'Arratsalde on!']] as const) {
+    const turn = respondAtGoodbye(text, hour, openingEu);
+    assert.equal(turn.isComplete, true, `${text} a las ${hour}`);
+    assert.match(turn.noteEs ?? '', /sobre todo para saludar/);
+  }
+  const turn = respondAtGoodbye('Egun on!', 19, 'Arratsalde on!');
+  assert.equal(turn.isComplete, false);
+  assert.match(turn.noteEs ?? '', /^«Egun on» es «buenos días», y a esta hora no toca\. Se está despidiendo/);
 });
