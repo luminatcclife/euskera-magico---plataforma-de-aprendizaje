@@ -21,7 +21,7 @@ El orden no es rígido: las palabras se pueden mover, pero el movimiento cambia 
 
 ### Negación
 
-*Ez* va justo delante del verbo conjugado. Si hay auxiliar, el verbo principal pasa al final:
+*Ez* va justo delante del verbo conjugado. Si hay auxiliar, el verbo principal va detrás de él, normalmente al final:
 
 | Afirmativa | Negativa |
 | :--- | :--- |
@@ -33,7 +33,7 @@ El orden no es rígido: las palabras se pueden mover, pero el movimiento cambia 
 ### Preguntas
 
 - **De sí o no:** la misma frase, con entonación de pregunta. *Etorri da?* · ¿Ha venido? Respuesta: *Bai* (sí) / *Ez* (no).
-- **Con interrogativo:** el interrogativo va **justo delante del verbo**.
+- **Con interrogativo:** el interrogativo va **justo delante del verbo**. Es la regla general; hay ejemplos literarios que no la siguen ([EG2021] §41.4.1, nota 446).
 
 | Pregunta | Respuesta |
 | :--- | :--- |
@@ -74,6 +74,8 @@ Lo que se sitúa al principio de la frase es el **tema** (*mintzagaia*): aquello
 
 - *Mirenek ez du liburua erosi.*
 - *Ez naiz gaur etorriko.* · Hoy no vendré.
+
+Es el orden más corriente hoy, no el único: los complementos pueden ir también detrás del verbo principal ([EG2021] §41.4.3g, i; [EGLU] II, §16.2.2, págs. 491-494).
 
 En la negación, el elemento destacado suele ir justo delante del verbo principal: *Mirenek ez du **liburua** erosi (aldizkaria baizik).* · Miren no ha comprado el libro (sino la revista).
 
@@ -159,7 +161,8 @@ En el oriente, la pregunta de sí o no se marca con *-a* en el verbo: *Etorri de
 ### Concordancia del verbo con grupos coordinados y cuantificados
 
 - Sujetos coordinados: verbo en plural. *Miren eta Ane etorri dira.*
-- Objeto con numeral: plural. *Hiru liburu erosi ditut.*
+- Objeto plural con artículo: plural siempre. *Liburuak erosi ditut.*
+- Objeto con numeral y sin artículo: lo habitual es el plural, *Hiru liburu erosi ditut.* También se usa el singular, sobre todo en el este: *Hiru liburu erosi dut.* ([EG2021] §15.3c; [EGLU] I, pág. 82; [EGLB] pág. 101)
 - Objeto con *asko, gutxi, zenbat*: singular o plural. *Liburu asko erosi dut / ditut.*
 - Partitivo: singular. *Ez dut libururik erosi.*
 

@@ -85,10 +85,23 @@
         "esquema": "Esquema 4 · ¿Hay objeto?",
         "mnemotecnia": "Si el objeto es plural, el auxiliar lleva -it- o -zki-."
       },
+      "variantes": [
+        {
+          "forma": "Hiru liburu erosi dut.",
+          "nota": "Con un número y sin artículo, el singular también se usa, sobre todo en el este. Lo habitual es el plural: ditut. Con liburuak, siempre plural.",
+          "fuente": "[EG2021] §15.3c; [EGLB] pág. 101; [EGLU] I, pág. 82"
+        }
+      ],
       "fuentes": [
         { "documento": "kb-15-esquemas", "seccion": "Esquema 4 · ¿Hay objeto?" },
         { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
-        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
+        { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
+        { "documento": "kb-10-oracion-simple", "seccion": "Concordancia del verbo con grupos coordinados y cuantificados" }
+      ],
+      "consultadas": [
+        { "clave": "EGLU", "ubicacion": "II, §6.7.4, págs. 143-144", "dice": "Si el NOR es plural, la concordancia exige la marca de plural en el verbo.", "postura": "sin-excepciones" },
+        { "clave": "EGLB", "ubicacion": "§11.5, pág. 252; §18.3, pág. 418; pág. 101", "dice": "El verbo concuerda con el objeto plural (liburuak behar ditugu). Con número y sin artículo describe las dos concordancias.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§1.6a-b, §15.3c, §26.1.7a", "dice": "El verbo concuerda en número con el objeto. Con número y sin artículo describe las dos concordancias.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -145,6 +158,36 @@
       "estado": "verificado"
     },
     {
+      "id": "verbo-concordancia-persona",
+      "titulo": "ni naiz, zu zara, hura da",
+      "nivel": "A1",
+      "capa": "esencial",
+      "prerrequisitos": [],
+      "etiquetas": ["izan", "concordancia", "persona", "presentarse"],
+      "regla": "El verbo cambia con la persona: ni naiz (yo soy), zu zara (tú eres), hura da (él o ella es).",
+      "porque": "La n- de naiz es la marca de ni, y la z- de zara, la de zu. La tercera persona no lleva marca: la d- de da indica el tiempo. Las mismas marcas vuelven en otros verbos: nago y zaude, noa y zoaz.",
+      "ejemplos": [
+        { "eu": "Ni Ane naiz.", "es": "Yo soy Ane." },
+        { "eu": "Zu Ander zara.", "es": "Tú eres Ander." },
+        { "eu": "Hura Miren da.", "es": "Ella es Miren." }
+      ],
+      "errorTipico": {
+        "incorrecto": "Ni Ane da",
+        "correcto": "Ni Ane naiz",
+        "explicacion": "Con ni, el verbo es naiz. Da es para hura."
+      },
+      "anclaVisual": { "mnemotecnia": "La primera letra coincide: ni – naiz, zu – zara. Da va por libre." },
+      "fuentes": [
+        { "documento": "kb-08-verbo", "seccion": "El verbo cambia con la persona" }
+      ],
+      "consultadas": [
+        { "clave": "EGLU", "ubicacion": "I, §2.3, págs. 12-13; II, §6.7.3, pág. 142", "dice": "En las oraciones con verbo conjugado, la forma del verbo cambia con el sujeto. La tercera persona no lleva marca.", "postura": "sin-excepciones" },
+        { "clave": "EGLB", "ubicacion": "§11.4, págs. 249-251", "dice": "Marcas de persona al principio del verbo: n- para ni, h- para hi, g- para gu y z- para zu y zuek. La tercera no lleva marca; la d- es de tiempo.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§1.6a, c, e; §26.1.6a, d", "dice": "El verbo concuerda con el sujeto (Zu berandu etorri zara). En pasado, las marcas del sujeto con -k siguen otro patrón; no afecta a naiz, zara y da.", "postura": "describe" }
+      ],
+      "estado": "pendiente-especialista"
+    },
+    {
       "id": "verbo-tres-formas",
       "titulo": "Tres formas del verbo principal",
       "nivel": "A1",
@@ -162,9 +205,22 @@
         "esquema": "Esquema 3 · Tres formas por dos tiempos",
         "mnemotecnia": "Seis tiempos con cinco piezas."
       },
+      "variantes": [
+        {
+          "forma": "joanen",
+          "nota": "Futuro en -en: propio del este. Lo habitual es joango.",
+          "fuente": "[EG2021] §26.3.2.1-26.3.2.3"
+        }
+      ],
       "fuentes": [
         { "documento": "kb-08-verbo", "seccion": "Tres formas del verbo principal" },
+        { "documento": "kb-08-verbo", "seccion": "Cómo se forman las tres formas" },
         { "documento": "kb-15-esquemas", "seccion": "Esquema 3 · Tres formas por dos tiempos" }
+      ],
+      "consultadas": [
+        { "clave": "EG2021", "ubicacion": "§26.3.2.1-26.3.2.3, §26.3.4a-b", "dice": "Tres formas según el aspecto. En el este, el futuro se hace con -en (joanen, etorriren).", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§12.1, págs. 254-256", "dice": "Las mismas tres formas, combinadas con el auxiliar.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "II, §14.3.2-14.3.4, pág. 419", "dice": "Las mismas tres formas.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },

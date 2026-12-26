@@ -22,7 +22,7 @@ El sintagma nominal es el grupo de palabras que se forma alrededor de un nombre:
 | Con números y cantidades, sin artículo | *bi etxe*, *etxe asko* (muchas casas), *zenbat etxe?* |
 | El caso va al final del grupo | *etxe handian* (en la casa grande), *nire lagun onarekin* (con mi buen amigo) |
 
-**Con el verbo *izan* (ser), el atributo lleva artículo** y concuerda en número:
+**Con el verbo *izan* (ser), el atributo normalmente lleva artículo** y concuerda en número:
 
 - *Miren irakaslea da.* · Miren es profesora.
 - *Etxea handia da.* · La casa es grande.
@@ -149,6 +149,7 @@ El caso puede ir solo en el último elemento o repetirse: *aita eta amarekin* / 
 ### Atributo con y sin artículo
 
 - *Irakaslea naiz.* · Soy profesor (identidad).
+- *Miren irakasle da.* · Sin artículo: se oye sobre todo en el norte y el este, y con nombres de profesión. No es un error; lo habitual es *irakaslea* ([EGLB] §5.2, págs. 125-127; [EGLU] I, §4.2.2.2.2, págs. 169-172, que avisa de que no hay reglas exactas).
 - *Irakasle nago Bilbon.* · Estoy de profesor en Bilbao (función temporal).
 - *Lehendakari izendatu dute.* / *Laguntzat hartu dute.* · Lo han nombrado presidente. / Lo han tomado por amigo.
 

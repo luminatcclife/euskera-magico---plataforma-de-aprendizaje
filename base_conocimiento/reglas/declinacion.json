@@ -159,6 +159,11 @@
         { "documento": "kb-04-sintagma-nominal", "seccion": "Capa 1 · Lo esencial" },
         { "documento": "kb-14-metodo", "seccion": "Agrupar lo que sigue un mismo patrón" }
       ],
+      "consultadas": [
+        { "clave": "EG2021", "ubicacion": "§18.6.1a-b, §18.6.2a", "dice": "-en, con -r- tras vocal y -aren con artículo. Va delante del nombre; en unos pocos casos puede ir detrás.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§6.1.1-6.1.3, págs. 156-157", "dice": "La misma forma y la misma posición, con algunos casos detrás del nombre.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, §1.5.2.1-1.5.2.2, pág. 280", "dice": "La misma forma y el mismo uso.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -173,9 +178,22 @@
         { "eu": "gizonarekin", "es": "con el hombre" },
         { "eu": "Mirenekin", "es": "con Miren" }
       ],
+      "variantes": [
+        {
+          "forma": "Jonegaz",
+          "nota": "-gaz en lugar de -rekin: variante vizcaína. En batua, Jonekin.",
+          "fuente": "[EG2021] §21.2.1b-c; [EGLU] I, §1.5.3.3.3, pág. 289"
+        }
+      ],
       "fuentes": [
         { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-05-declinacion", "seccion": "Detalles de forma" },
         { "documento": "kb-15-esquemas", "seccion": "Esquema 2 · La pregunta te da la terminación" }
+      ],
+      "consultadas": [
+        { "clave": "EG2021", "ubicacion": "§21.2.1b-c", "dice": "La compañía se marca con -(r)ekin; describe -gaz en vizcaíno.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§21.7.1, págs. 481-482", "dice": "La misma forma y el mismo uso.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, §1.5.3.1, págs. 287-288, y §1.5.3.3.3, pág. 289", "dice": "La misma forma. Describe la variante vizcaína -gaz.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -281,14 +299,27 @@
       "capa": "esencial",
       "prerrequisitos": ["decl-non"],
       "etiquetas": ["casos", "NONDIK", "ablativo", "lugar", "movimiento"],
-      "regla": "El origen de un movimiento lleva -tik (-etik tras consonante).",
+      "regla": "El origen de un movimiento lleva -tik (-etik tras consonante). En los nombres de lugar acabados en consonante, lo habitual es -tik sin -e-: Eibartik.",
       "ejemplos": [
         { "eu": "etxetik", "es": "desde casa" },
         { "eu": "Bilbotik", "es": "desde Bilbao" }
       ],
+      "variantes": [
+        {
+          "forma": "Eibarretik",
+          "nota": "Nombre de lugar acabado en consonante, con -e-. Se aceptan las dos formas: Eibartik y Eibarretik.",
+          "fuente": "[EG2021] §20.2.1.1c-e"
+        }
+      ],
       "fuentes": [
         { "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" },
+        { "documento": "kb-05-declinacion", "seccion": "Detalles de forma" },
         { "documento": "kb-15-esquemas", "seccion": "Esquema 2 · La pregunta te da la terminación" }
+      ],
+      "consultadas": [
+        { "clave": "EG2021", "ubicacion": "§20.2.1.1a-e, §20.2.3a, f", "dice": "Origen con -tik (-dik tras n y l; también -rik). En topónimos acabados en consonante acepta la forma con -e- y sin ella: Eibartik y Eibarretik.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§21.6.1-21.6.2, págs. 479-481", "dice": "La misma forma. Marca el origen y también el lugar por donde se pasa; con seres animados, -gandik.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, §1.4.7.1, págs. 272-273", "dice": "La misma forma y las mismas variantes.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -346,6 +377,10 @@
       "regla": "En un grupo de palabras, el caso se pone una sola vez, en la última palabra.",
       "ejemplos": [{ "eu": "nire lagun onarekin", "es": "con mi buen amigo" }],
       "fuentes": [{ "documento": "kb-05-declinacion", "seccion": "Capa 1 · Lo esencial" }],
+      "consultadas": [
+        { "clave": "EG2021", "ubicacion": "§1.4a-b, §15.2.2h, §18.3.1b", "dice": "La marca de caso se une una sola vez, al final del grupo.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, pág. 81, y §4.1, pág. 405", "dice": "El caso va en el último elemento del grupo, no en cada palabra.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {

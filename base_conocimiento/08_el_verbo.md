@@ -19,6 +19,16 @@ Las tablas completas están en el [capítulo 09](09_tablas_de_conjugacion.md).
 - *Miren **etorri da**.* · Miren ha venido.
 - *Mirenek liburua **erosi du**.* · Miren ha comprado el libro.
 
+### El verbo cambia con la persona
+
+| Persona | Verbo | Ejemplo |
+| :--- | :--- | :--- |
+| *ni* (yo) | *naiz* | *Ni Ane naiz.* |
+| *zu* (tú) | *zara* | *Zu Ander zara.* |
+| *hura* (él, ella) | *da* | *Hura Miren da.* |
+
+La primera letra ayuda: *ni – naiz*, *zu – zara*. *Da* no lleva marca de persona. No se dice \*_Ni Ane da_ ([EGLU] I, §2.3, págs. 12-13; [EGLB] §11.4, págs. 249-251; [EG2021] §1.6 y §26.1.6).
+
 ### El auxiliar depende de si hay objeto
 
 | Sin objeto: NOR | | Con objeto: NOR-NORK | | |
@@ -137,7 +147,7 @@ El auxiliar recoge hasta tres participantes: quién (NOR), a quién (NORI) y qui
 | *-n* | *-ten* | *egin → egiten*, *jan → jaten*, *esan → esaten*, *eman → ematen*, *joan → joaten*, *izan → izaten*, *egon → egoten*, *entzun → entzuten* |
 | *-si*, *-zi*, *-tsi*, *-tzi*, *-txi* | *-ten* (la africada pierde la *t*) | *ikasi → ikasten*, *ikusi → ikusten*, *erosi → erosten*, *hasi → hasten*; *idatzi → idazten*, *utzi → uzten*, *irakatsi → irakasten*, *itxi → ixten* |
 
-**Futuro, en *-ko* o *-go*:** *-ko* en general (*etorriko, hartuko, ikusiko, hilko*); *-go* tras *-n* (*egingo, jango, esango, emango, joango, izango, egongo*).
+**Futuro, en *-ko* o *-go*:** *-ko* en general (*etorriko, hartuko, ikusiko, hilko*); *-go* tras *-n* (*egingo, jango, esango, emango, joango, izango, egongo*). En el este, *-en*: *joanen*, *etorriren* [EG2021, §26.3.2.1-26.3.2.3].
 
 **Raíz** (se usa con imperativo, potencial y subjuntivo): se quita *-tu, -du* o *-i*; los verbos en *-n* y los acabados en otra vocal no cambian. *hartu → har*, *saldu → sal*, *etorri → etor*, *ikusi → ikus*, *idatzi → idatz*; *egin, jan, esan, joan*; *bete, jo, igo*.
 

@@ -18,6 +18,11 @@
       ],
       "anclaVisual": { "color": "verbo" },
       "fuentes": [{ "documento": "kb-10-oracion-simple", "seccion": "Orden básico: el verbo al final" }],
+      "consultadas": [
+        { "clave": "EG2021", "ubicacion": "§1.2a-b, §41.2a", "dice": "El orden neutro es sujeto, objeto y verbo. Los demás órdenes son gramaticales, pero marcados.", "postura": "describe" },
+        { "clave": "EGLB", "ubicacion": "§1.4.7, pág. 30", "dice": "Da el mismo orden neutro y lo distingue de los órdenes marcados.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, §2.5.1, págs. 15-16, y §1.6, pág. 373", "dice": "Orden no marcado con el verbo tras los complementos. Avisa de que en las negativas el orden es otro y de que es normal poner complementos detrás del verbo.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {
@@ -42,6 +47,11 @@
         { "documento": "kb-10-oracion-simple", "seccion": "Preguntas" },
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
         { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" }
+      ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§1.4.5-1.4.6, págs. 26-27", "dice": "Entre el interrogativo y el verbo no cabe nada.", "postura": "sin-excepciones" },
+        { "clave": "EGLU", "ubicacion": "I, §1.4.1-1.4.2, págs. 365-366", "dice": "Da la misma regla, pero avisa de que no siempre se cumple a rajatabla.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§41.4.1b-c y nota 446", "dice": "Da la regla general y recoge ejemplos literarios con el sujeto entre el interrogativo y el verbo (Zergatik Jainkoak…), además de preguntas sin verbo conjugado.", "postura": "variante" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -69,7 +79,7 @@
       "capa": "esencial",
       "prerrequisitos": ["orac-verbo-al-final"],
       "etiquetas": ["negacion", "orden", "ez"],
-      "regla": "Ez va justo delante del verbo conjugado. Si hay auxiliar, el verbo principal pasa al final.",
+      "regla": "Ez va justo delante del verbo conjugado. Si hay auxiliar, el verbo principal va detrás de él, normalmente al final.",
       "ejemplos": [
         { "eu": "Ez naiz etorri.", "es": "No he venido." },
         { "eu": "Mirenek ez du liburua erosi.", "es": "Miren no ha comprado el libro." }
@@ -77,6 +87,11 @@
       "fuentes": [
         { "documento": "kb-10-oracion-simple", "seccion": "Negación" },
         { "documento": "kb-08-verbo", "seccion": "Negación" }
+      ],
+      "consultadas": [
+        { "clave": "EGLB", "ubicacion": "§1.4.6, pág. 29", "dice": "En la negativa, ez y el auxiliar pasan delante del verbo principal.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, §2.5.1, pág. 16, y §1.4.4, pág. 369; II, §16.2.2, págs. 491-494", "dice": "ez y el verbo conjugado no se separan. El auxiliar delante del principal es lo más corriente hoy, pero hay otros órdenes.", "postura": "describe" },
+        { "clave": "EG2021", "ubicacion": "§41.4.3g, i", "dice": "Los complementos pueden ir también detrás del verbo principal: este no va obligatoriamente al final.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },
@@ -103,7 +118,8 @@
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" }
       ],
       "consultadas": [
-        { "clave": "EGLU", "ubicacion": "I, §2.2.3.3, pág. 342", "dice": "ere se coloca junto al elemento al que se refiere, detrás (Ni ere joango naiz). Solo da por incorrecto ponerlo tras el auxiliar en algunos dialectos; no comenta ere delante.", "postura": "describe" }
+        { "clave": "EG2021", "ubicacion": "§42.19.2a-b, §42.19.2q y su tabla de usos no adecuados", "dice": "ere va detrás del elemento al que se refiere y no puede empezar la frase: da por no adecuado ponerlo delante. La única variación que describe es oriental y es otra: eta ere en enumeraciones y ere tras el auxiliar (§42.19.2c, j).", "postura": "incorrecto" },
+        { "clave": "EGLU", "ubicacion": "I, §2.2.3.3, pág. 342; III, §2.1.1, pág. 35", "dice": "ere va siempre pegado al elemento de su izquierda, el que amplía (Ni ere joango naiz). Aparte, ponerlo tras el auxiliar es incorrecto solo en algunos dialectos.", "postura": "sin-excepciones" }
       ],
       "estado": "pendiente-especialista"
     },

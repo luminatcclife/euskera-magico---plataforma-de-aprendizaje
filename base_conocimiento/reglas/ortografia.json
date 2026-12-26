@@ -2,7 +2,7 @@
   "version": 1,
   "dominio": "ortografia",
   "descripcion": "Reglas de escritura para el tutor y para la corrección de deberes: h, mayúsculas, puntuación, cifras, signos, compuestos, préstamos, topónimos y cambios en los sufijos.",
-  "estado": "Extraído de la base el 17-11-2026 y ampliado el 21-11-2026. Las reglas «verificado» se contrastaron con las normas 25 y 203 de Euskaltzaindia; el resto queda pendiente de revisión por un especialista.",
+  "estado": "Extraído de la base el 17-11-2026 y ampliado el 21-11-2026. Las reglas «verificado» se contrastaron con las normas 25, 200, 202 y 203 de Euskaltzaindia; el resto queda pendiente de revisión por un especialista.",
   "reglas": [
     {
       "id": "orto-porcentaje",
@@ -134,9 +134,9 @@
       ],
       "fuentes": [
         { "documento": "kb-02-ortografia", "seccion": "Capa 1 · Lo esencial" },
-        { "documento": "kb-02-ortografia", "seccion": "Mayúsculas" }
+        { "documento": "kb-02-ortografia", "seccion": "Mayúsculas", "norma": "[Arauak] norma 200, III, §4 y §9 (gentilicios), §10 (lenguas) y §15 (días y meses); II, §2.3.3.7" }
       ],
-      "estado": "pendiente-especialista"
+      "estado": "verificado"
     },
     {
       "id": "orto-mayuscula-nombres-propios",

@@ -27,7 +27,7 @@
       "para": "La gramática académica más reciente. Descriptiva, no prescriptiva",
       "peso": "euskaltzaindia-consulta",
       "consulta": "directa",
-      "estado": "Comprobada. Consultada directamente en línea del 22 al 23-11 y el 23-12-2026: §1.5, §1.8, §16.2.2, §16.2.5, §18.3, §20.1, §20.2.1.1, §20.3, §23.2.1.3, §23.2.2.1 y §23.2.2.4",
+      "estado": "Comprobada. Consultada directamente en línea del 22 al 23-11 y el 23-12-2026: §1.5, §1.8, §16.2.2, §16.2.5, §18.3, §20.1, §20.2.1.1, §20.3, §23.2.1.3, §23.2.2.1 y §23.2.2.4. El 26-12-2026, los apartados citados en las reglas de A1 (ver las comprobaciones de esa fecha)",
       "enlace": "https://www.euskaltzaindia.eus/index.php?Itemid=1765&lang=eu&maila=1&option=com_liburuak&task=gramatika"
     },
     {
@@ -37,7 +37,7 @@
       "para": "La serie anterior, base de [EG2021]: sintagma nominal, verbo, conectores, subordinación",
       "peso": "euskaltzaindia-consulta",
       "consulta": "directa",
-      "estado": "Volumen II consultado directamente: reimpresión de 1997 (1.ª ed., 1987), PDF de Euskaltzaindia, 21 y 22-11 y 23-12-2026 (§6.4, §8.2.2 y §15.1.1; págs. 121-124, 158, 161 y 437-440). Volumen I consultado directamente por apartados, 29-11 y 23-12-2026 (págs. 81, 239, 342, 405, 409, 412 y 427-430). Los demás volúmenes (I eraskina, III, IV, V, VI, VII y el índice temático de 1988), comprobados con la portada del PDF de la usuaria el 23-11-2026; su contenido, sin consultar",
+      "estado": "Volumen II consultado directamente: reimpresión de 1997 (1.ª ed., 1987), PDF de Euskaltzaindia, 21 y 22-11 y 23-12-2026 (§6.4, §8.2.2 y §15.1.1; págs. 121-124, 158, 161 y 437-440) y 26-12-2026 (§6.7, §14.3 y §16.2.2; págs. 142-144, 419 y 491-494). Volumen I consultado directamente por apartados, 29-11 y 23-12-2026 (págs. 81, 239, 342, 405, 409, 412 y 427-430) y 26-12-2026 (las páginas citadas en las reglas de A1). Volumen III consultado directamente, solo la pág. 35, el 26-12-2026. Los demás volúmenes (I eraskina, IV, V, VI, VII y el índice temático de 1988), comprobados con la portada del PDF de la usuaria el 23-11-2026; su contenido, sin consultar",
       "enlace": null,
       "volumenes": [
         {
@@ -86,7 +86,7 @@
           "volumen": "III",
           "titulo": "Euskal Gramatika. Lehen Urratsak-III (Lokailuak)",
           "anio": 1990,
-          "consulta": "comprobada",
+          "consulta": "directa",
           "pdf": {
             "archivo": "3812.pdf",
             "texto": "buscable"
@@ -141,7 +141,7 @@
       "para": "Gramática breve de la oración simple",
       "peso": "euskaltzaindia-consulta",
       "consulta": "directa",
-      "estado": "Consultada directamente: 2.ª ed. (2002), PDF de Euskaltzaindia, 22 y 23-11, 29-11 y 23-12-2026 (§1.2.2, §2.3, §4.1, §4.2.1, §8.2, §9.1.2, §9.2.1, §18.1, §21.2, §21.3 y §22.12). Se cita por página impresa",
+      "estado": "Consultada directamente: 2.ª ed. (2002), PDF de Euskaltzaindia, 22 y 23-11, 29-11 y 23-12-2026 (§1.2.2, §2.3, §4.1, §4.2.1, §8.2, §9.1.2, §9.2.1, §18.1, §21.2, §21.3 y §22.12) y 26-12-2026 (los apartados citados en las reglas de A1). Se cita por página impresa",
       "enlace": null,
       "pdf": {
         "archivo": "67697.pdf",
@@ -153,10 +153,10 @@
       "clave": "Arauak",
       "seccion": "Norma y referencia académica",
       "referencia": "Euskaltzaindia. *Euskaltzaindiaren Arauak* (normas académicas, desde 1994). En línea: [euskaltzaindia.eus](https://www.euskaltzaindia.eus).",
-      "para": "Normas sobre ortografía, declinación, verbo, léxico, topónimos. Citadas aquí: norma 17 (nombres de las letras), norma 25 (*Hitz elkartuen osaera eta idazkera*), norma 87 (pronunciación), norma 202 (*EBO V: Ortografia-markak*), norma 203 (*Zenbakizko adierazpenak*, 2025)",
+      "para": "Normas sobre ortografía, declinación, verbo, léxico, topónimos. Citadas aquí: norma 5 (*Ene/nire, niri*, 1994), norma 17 (nombres de las letras), norma 25 (*Hitz elkartuen osaera eta idazkera*), norma 87 (pronunciación), norma 200 (*EBO IV: Letra larriak eta letra xeheak*), norma 202 (*EBO V: Ortografia-markak*), norma 203 (*Zenbakizko adierazpenak*, 2025)",
       "peso": "norma",
       "consulta": "directa",
-      "estado": "Comprobadas la 25, la 87, la 202 y la 203, con lectura del texto oficial; de la 17, comprobado el título, no la fecha",
+      "estado": "Comprobadas la 5, la 25, la 87, la 200, la 202 y la 203, con lectura del texto oficial; de la 17, comprobado el título, no la fecha",
       "enlace": "https://www.euskaltzaindia.eus"
     },
     {
@@ -188,7 +188,7 @@
       "para": "Diccionario normativo: grafía, forma y uso de cada palabra",
       "peso": "euskaltzaindia-consulta",
       "consulta": "directa",
-      "estado": "De memoria (ediciones). Consultado en línea el 21-11-2026 para el diccionario en red",
+      "estado": "De memoria (ediciones). Consultado en línea el 21-11-2026 para el diccionario en red y el 26-12-2026 para las reglas de A1",
       "enlace": "https://www.euskaltzaindia.eus"
     },
     {

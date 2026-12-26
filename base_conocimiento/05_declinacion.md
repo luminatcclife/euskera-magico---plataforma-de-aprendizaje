@@ -202,6 +202,8 @@ Los casos de lugar no se unen directamente a nombres de persona o animal. Se usa
 El plural que incluye al hablante o al oyente (*-ok*) se declina: *gazteok* (NOR y NORK), *gazteoi*, *gazteon*, *gazteokin*, *gazteontzat*; en lugar, *-otan*, *-otara*: *egunotan* (en estos días).
 
 ### Destino: *-rako*
+- **Variantes de NONDIK.** En los nombres de lugar acabados en consonante lo habitual es *-tik* (*Eibartik*), pero también se acepta *-etik*: *Eibarretik* [EG2021, §20.2.1.1c-e].
+- **Variante de NOREKIN.** En vizcaíno, *-gaz*: *Jonegaz* por *Jonekin* [EG2021, §21.2.1b-c; EGLU I, §1.5.3.3.3, pág. 289].
 
 *-ra* + *-ko* expresa destino o plazo: *Bilborako trena* (el tren para Bilbao), *etxerako lanak* (los deberes), *datorren asterako* (para la semana que viene).
 
