@@ -674,6 +674,21 @@ export function couldBeProperName(word: string): boolean {
   );
 }
 
+/**
+ * Palabra corriente que no puede ser el nombre de alguien: «etorri», «pozik», «irakaslea», «Bilbokoa».
+ * Los sustantivos de cosa no cuentan: Lore, Ibai o Haizea son también nombres.
+ */
+export function isCommonWord(word: string): boolean {
+  const lower = word.toLowerCase();
+  if (isKnownProperName(word)) return false;
+  return (
+    [FUNCTION_WORDS, KNOWN_PARTICIPLES, PRE_AUX_PREDICATES, STANDALONE_PRONOUNS, DETERMINERS].some((set) => set.has(lower)) ||
+    isAnimateNoun(lower) ||
+    isKnownAdjectiveForm(lower) ||
+    PLACE.test(lower)
+  );
+}
+
 function isVerbForm(lower: string): boolean {
   return (
     KNOWN_PARTICIPLES.has(lower) ||

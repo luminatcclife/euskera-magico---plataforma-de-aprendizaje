@@ -375,3 +375,67 @@ test('persona y verbo: al reformular vale cambiar el verbo o la persona', () => 
     assert.equal(evaluateReformulation(correction, no).outcome, 'pista', no);
   }
 });
+
+/** Lo que pasa al contestar a «Nola duzu izena?» y a «Nor da hura?». */
+const answerName = (text: string) => talk(LESSON_2, [text])[0];
+const answerWho = (text: string) => talk(LESSON_2, ['Ni Ane naiz. Eta zu?', text])[1];
+
+test('clase 2: a «Nor da hura?» no vale hablar de otra persona, y se dice por qué', () => {
+  const wrong = answerWho('Ander naiz');
+  assert.equal(wrong.eu, 'Nor da hura?');
+  assert.equal(wrong.isComplete, false);
+  assert.equal(
+    wrong.noteEs,
+    'La frase está bien hecha, pero dice «soy Ander». Te pregunta por la persona que te señala: con «hura» va «da».'
+  );
+  // No es un error de gramática: ni se ajusta ni va a «Correcciones»
+  assert.equal(findLiveAdjustment('Ander naiz', [], LESSON_2.checkSentence), null);
+  assert.deepEqual(collectCorrections([], 'Ander naiz', String, LESSON_2.checkSentence), []);
+
+  for (const text of ['Ni Ander naiz', 'Ander zara', 'Zu Ander zara?', 'Ni Ander da', 'Nire izena Ander da', 'Ander dut izena', 'Ni Ane naiz']) {
+    const turn = answerWho(text);
+    assert.equal(turn.isComplete, false, text);
+    assert.match(turn.noteEs!, /con «hura» va «da»/, text);
+  }
+  assert.match(answerWho('Zu Ander zara').noteEs!, /«tú eres Ander»/);
+  assert.match(answerWho('Miren da').noteEs!, /no es Miren: es Ander/);
+  for (const text of ['Ez da Ander', 'Hura ez da Ander', 'Nor da Ander?', 'Kaixo, Ander!', 'Agur Ander', 'Ez dakit', 'Nor da hura?']) {
+    assert.equal(answerWho(text).isComplete, false, text);
+  }
+});
+
+test('clase 2: a «Nor da hura?» valen todas las respuestas que contestan', () => {
+  const valid = [
+    'Ander', 'ander da', 'Ander da', 'Hura Ander da.', 'Bai, Ander da', 'Hura da Ander', 'Ander da hura', 'Hura, Ander da', 'Hura Ander naiz',
+    'Haren izena Ander da', 'Hura nire laguna Ander da', 'Ni Ane naiz eta hura Ander da', 'Kaixo! Hura Ander da. Agur!', 'Ez, hura Ander da',
+  ];
+  for (const text of valid) assert.equal(answerWho(text).isComplete, true, text);
+});
+
+test('clase 2: a «Nola duzu izena?» solo vale decir el nombre propio', () => {
+  for (const text of ['Ane da', 'Hura Ane da', 'Zu Ane zara', 'Zu Ane naiz', 'Zure izena Ane da']) {
+    const turn = answerName(text);
+    assert.deepEqual(turn.coveredGoalIds, [], text);
+    assert.match(turn.noteEs!, /con «ni» va «naiz»/, text);
+  }
+  assert.match(answerName('Ane da').noteEs!, /dice «es Ane»/);
+  for (const text of ['Ez naiz Ane', 'Ni ez naiz Ane', 'Etorri naiz', 'Ni irakaslea naiz', 'Bilbokoa naiz', 'Pozik']) {
+    assert.deepEqual(answerName(text).coveredGoalIds, [], text);
+  }
+  for (const text of ['Ni Ane da', 'Ez, Ane naiz', 'Kaixo, Ane', 'Ni Lore naiz', 'Ni Argi naiz', 'Lore naiz', 'ane', 'Ane, eta zu?', 'Ane eta zu?']) {
+    assert.ok(answerName(text).coveredGoalIds.includes('c2-g1'), text);
+  }
+  // Contesta mal y pregunta a la vez: se le responde, y se comenta
+  const both = answerName('Ane da, eta zu?');
+  assert.equal(both.eu, 'Ni Markel naiz. Nola duzu izena?');
+  assert.match(both.noteEs!, /dice «es Ane»/);
+});
+
+test('clase 1: una expresión que no contesta no da por hecho el objetivo', () => {
+  for (const text of ['Kaixo!', 'Zer moduz?', 'Agur!', 'Egun on!']) {
+    assert.deepEqual(talk(LESSON_1, ['Kaixo!', text])[1].coveredGoalIds, ['c1-g1'], text);
+  }
+  for (const text of ['Ondo', 'Kaixo!', 'Eta zu?']) {
+    assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo, eta zu?', text])[2].isComplete, false, text);
+  }
+});

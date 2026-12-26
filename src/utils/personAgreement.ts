@@ -52,6 +52,15 @@ function splitClauses(segment: string): string[][] | null {
   return clauses;
 }
 
+/** Todas las oraciones de un mensaje, sin el «eta zu?» con que se devuelve la pregunta. */
+export function readClauses(text: string): string[][] {
+  return text
+    .split(/[^\p{L}\p{N}\s'’-]+/u)
+    .map((segment) => segment.replace(/(?:^|\s)eta zuk?\s*$/i, ''))
+    .flatMap((segment) => splitClauses(segment) ?? [segment.split(/\s+/).filter(Boolean)])
+    .filter((clause) => clause.length > 0);
+}
+
 function checkClause(clause: string[], end: string): PersonMismatch | null {
   const start = clause.findIndex((w) => w.toLowerCase() === 'ez' || !FILLERS.has(w.toLowerCase()));
   const words = clause.slice(Math.max(start, 0));

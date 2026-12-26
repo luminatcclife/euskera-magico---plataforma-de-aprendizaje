@@ -9,12 +9,12 @@
  * habitual con su regla (personAgreement.ts) y la frase vuelve en «Correcciones».
  */
 
-import { FILLERS, VERB_OF, checkPersonVerb } from '../personAgreement';
+import { isCommonWord } from '../euskeraGrammar';
+import { FILLERS, PERSONS, VERB_OF, checkPersonVerb, readClauses, type Person } from '../personAgreement';
 import { checkOpeningSigns, removeOpeningSigns } from './signs';
-import { splitSentences, tokenize } from './text';
+import { tokenize } from './text';
 import type { ClassLesson, TaskTurnInput, TaskTutorTurn } from './types';
 
-const VERBS = Object.values(VERB_OF);
 const SPANISH = new Set(
   'hola soy es eres yo tu él ella usted me llamo llamas llama cómo como mi nombre buenos días buenas tardes noches adiós sí no sé quién quien que qué'.split(
     ' '
@@ -26,52 +26,99 @@ const hasLetters = (token: string) => /\p{L}/u.test(token);
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-interface NameSentence {
-  pronoun: string | null;
-  verb: string | null;
+/** Lo que dice una oración sobre quién es alguien. */
+interface NameClause {
+  /** De quién habla: lo dicen «ni», «zu» y «hura» y, si no están, el verbo. Null si solo hay un nombre. */
+  person: Person | null;
   name: string | null;
+  /** Solo el nombre, sin verbo. */
+  isBare: boolean;
   /** El verbo va delante del nombre: orden marcado, no un error. */
   isMarkedOrder: boolean;
+  /** «Ez da Ander»: dice quién no es. */
+  isNegative: boolean;
+  /** La persona y el verbo casan, y no hay más palabras: se puede decir qué significa. */
+  isClear: boolean;
 }
 
-/** Lee «Ni Ane naiz», «Ane naiz», «Hura Ander da»… Devuelve null si no hay ningún verbo de la ficha. */
-export function parseNameSentence(sentence: string): NameSentence | null {
-  const tokens = tokenize(sentence.replace(/,?\s*eta zuk?\s*\??\s*$/i, ''));
-  const verbIndex = tokens.findIndex((t) => VERBS.includes(t));
-  if (verbIndex === -1) return null;
-  const pronoun = tokens.find((t) => t in VERB_OF) ?? null;
-  const nameTokens = tokens.filter((t, i) => i !== verbIndex && !(t in VERB_OF) && !NOT_A_NAME.has(t) && hasLetters(t));
+const PERSON_OF_VERB = new Map(PERSONS.map((person) => [VERB_OF[person], person]));
+/** «Nire izena Ane da», «Ane dut izena»: con «izena», la persona la dicen estas palabras. */
+const PERSON_OF_NAME = new Map<string, Person>([
+  ['nire', 'ni'], ['dut', 'ni'], ['zure', 'zu'], ['duzu', 'zu'], ['haren', 'hura'], ['bere', 'hura'], ['du', 'hura'],
+]);
+
+/** Lee «Ni Ane naiz», «Ane da», «Ane dut izena», «Ane»… */
+export function readNameClause(words: string[]): NameClause {
+  const tokens = words.map((w) => w.toLowerCase());
+  const verbIndex = tokens.findIndex((t) => PERSON_OF_VERB.has(t));
+  const verbPerson = PERSON_OF_VERB.get(tokens[verbIndex]);
+  const pronoun = PERSONS.find((p) => tokens.includes(p));
+  const saysIzena = tokens.includes('izena');
+  const izenaPerson = saysIzena ? PERSON_OF_NAME.get(tokens.find((t) => PERSON_OF_NAME.has(t)) ?? '') : undefined;
+
+  const others = tokens.flatMap((t, i) => (PERSON_OF_VERB.has(t) || t in VERB_OF || NOT_A_NAME.has(t) || !hasLetters(t) ? [] : [i]));
+  // Una mayúscula en medio de la frase indica un nombre, aunque la palabra exista: «Ni Argi naiz»
+  const nameIndexes = others.filter((i) => !isCommonWord(words[i]) || (i > 0 && /^\p{Lu}\p{Ll}/u.test(words[i])));
+  const ez = tokens.indexOf('ez');
   return {
-    pronoun,
-    verb: tokens[verbIndex],
-    name: nameTokens.length > 0 ? nameTokens.map(capitalize).join(' ') : null,
-    isMarkedOrder: nameTokens.length > 0 && verbIndex < tokens.lastIndexOf(nameTokens[nameTokens.length - 1]),
+    person: izenaPerson ?? pronoun ?? verbPerson ?? null,
+    // «Nor da Ander?» pregunta: no dice quién es nadie
+    name: nameIndexes.length > 0 && !tokens.includes('nor') ? nameIndexes.map((i) => capitalize(tokens[i])).join(' ') : null,
+    isBare: verbIndex === -1 && !pronoun && !saysIzena,
+    isMarkedOrder: !saysIzena && verbIndex !== -1 && nameIndexes.length > 0 && verbIndex < nameIndexes[nameIndexes.length - 1],
+    isNegative: ez !== -1 && (verbIndex === -1 || verbIndex === ez + 1),
+    isClear:
+      nameIndexes.length === others.length &&
+      !tokens.some((t) => SPANISH.has(t)) &&
+      (saysIzena || (verbPerson !== undefined && (pronoun ?? verbPerson) === verbPerson)),
   };
 }
 
 /** El nombre propio que dice el alumno, de cualquiera de las maneras habituales. */
-function findOwnName(sentence: string): { name: string; isBare: boolean; isMarkedOrder: boolean } | null {
-  const tokens = tokenize(sentence);
-  const named = (list: string[]) =>
-    list.filter((t) => !(t in VERB_OF) && t !== 'nik' && !NOT_A_NAME.has(t) && hasLetters(t)).map(capitalize).join(' ');
-  // «Ane dut izena» y «Nire izena Ane da»
-  if (tokens.includes('izena') && !tokens.includes('zure') && !tokens.includes('duzu')) {
-    const name = named(tokens.filter((t) => !VERBS.includes(t)));
-    return name ? { name, isBare: false, isMarkedOrder: false } : null;
-  }
-  const parsed = parseNameSentence(sentence);
-  if (parsed) {
-    const isAboutMe = parsed.pronoun === 'ni' || (parsed.pronoun === null && parsed.verb === 'naiz');
-    return isAboutMe && parsed.name ? { name: parsed.name, isBare: false, isMarkedOrder: parsed.isMarkedOrder } : null;
-  }
-  const rest = tokenize(sentence.replace(/,?\s*eta zuk?\s*\??\s*$/i, '')).filter((t) => !FILLERS.has(t) && hasLetters(t));
-  const isBareName = rest.length > 0 && rest.length <= 2 && rest.every((t) => !NOT_A_NAME.has(t) && !(t in VERB_OF));
-  return isBareName ? { name: rest.map(capitalize).join(' '), isBare: true, isMarkedOrder: false } : null;
+function findOwnName(clauses: NameClause[]): NameClause | undefined {
+  return clauses.find((c) => {
+    if (!c.name || c.isNegative) return false;
+    return c.isBare ? c.name.split(' ').length <= 2 : c.person === 'ni';
+  });
+}
+
+const GREETING = /(?:^| )(?:kaixo|agur|gabon|on|arte)(?: |$)/;
+
+/** ¿Dice quién es la persona señalada? «Kaixo, Ander» la saluda, no contesta. */
+function findPointedName(clauses: NameClause[], texts: string[]): NameClause | undefined {
+  return clauses.find((c, i) => {
+    if (!c.name?.split(' ').includes('Ander') || c.isNegative) return false;
+    return c.isBare ? !texts.slice(Math.max(0, i - 1), i + 1).some((t) => GREETING.test(t)) : c.person === 'hura';
+  });
+}
+
+const SAYS: Record<Person, (name: string) => string> = {
+  ni: (name) => `«soy ${name}»`,
+  zu: (name) => `«tú eres ${name}»`,
+  hura: (name) => `«es ${name}»`,
+};
+const ASKS_ABOUT: Record<'ni' | 'hura', string> = {
+  ni: 'Te pregunta por ti: con «ni» va «naiz».',
+  hura: 'Te pregunta por la persona que te señala: con «hura» va «da».',
+};
+
+/**
+ * La frase habla de otra persona que la pregunta: a «Nor da hura?», «Ander naiz». No es un error de gramática,
+ * así que se dice qué significa y por quién se preguntaba, sin marcar un ajuste.
+ */
+function commentOtherPerson(clauses: NameClause[], asked: 'ni' | 'hura'): string | undefined {
+  const other = clauses.find((c) => c.name && !c.isNegative && c.person !== null && c.person !== asked);
+  if (!other) return undefined;
+  const meaning = other.isClear ? `La frase está bien hecha, pero dice ${SAYS[other.person!](other.name!)}. ` : '';
+  return `${meaning}${ASKS_ABOUT[asked]}`;
 }
 
 const asksName = (text: string): boolean => {
   const said = ` ${tokenize(text).join(' ')} `;
-  return [' eta zu ', ' eta zuk ', ' nola duzu izena ', ' zure izena ', ' nor zara '].some((p) => said.includes(p));
+  return (
+    [' eta zu ', ' eta zuk ', ' nola duzu izena ', ' zein da zure izena ', ' nor zara '].some((p) => said.includes(p)) ||
+    / zure izena (?:zein da )?$/.test(said)
+  );
 };
 
 const GOALS: ClassLesson['task']['goals'] = [
@@ -125,24 +172,36 @@ export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInpu
     return build([wasPending.question.eu], [wasPending.question.es], [`Puedes escribir: «${wasPending.exampleEu}»`]);
   }
 
-  const sentences = splitSentences(text);
-  const own = wasPending.id === 'c2-g1' ? sentences.map(findOwnName).find((n) => n !== null) : undefined;
+  const clauseWords = readClauses(text);
+  const clauses = clauseWords.map(readNameClause);
+  const own = wasPending.id === 'c2-g1' ? findOwnName(clauses) : undefined;
   if (own) covered.add('c2-g1');
   const asksNow = asksName(text) && !covered.has('c2-g2');
   if (asksNow) covered.add('c2-g2');
   const isPointing = wasPending.id === 'c2-g3';
-  // Si solo dice «Ander», o mezcla la persona y el verbo, se entiende igual.
-  const other = isPointing && has('ander');
+  // Si solo dice «Ander», o «Hura Ander naiz», se entiende igual. «Ander naiz» no: habla de sí.
+  const other = isPointing ? findPointedName(clauses, clauseWords.map((c) => c.join(' ').toLowerCase())) : undefined;
   if (other) covered.add('c2-g3');
 
   const order =
-    (own?.isMarkedOrder || (other && sentences.some((s) => parseNameSentence(s)?.isMarkedOrder))) &&
+    (own?.isMarkedOrder || other?.isMarkedOrder) &&
     `Ese orden existe, pero destaca otra cosa. El neutro lleva el verbo al final: «${
       own ? `Ni ${own.name} naiz.` : 'Hura Ander da.'
     }»`;
 
   if (other) {
     return build(['Bai, hura Ander da.', 'Agur! Gero arte!'], ['Sí, es Ander.', '¡Adiós! ¡Hasta luego!'], [order]);
+  }
+
+  const isOpen = !coveredGoalIds.includes(wasPending.id);
+  const otherPerson =
+    isOpen && !own && wasPending.id !== 'c2-g2' && commentOtherPerson(clauses, wasPending.id === 'c2-g1' ? 'ni' : 'hura');
+  if (otherPerson && !asksNow) return build([wasPending.question.eu], [wasPending.question.es], [otherPerson]);
+  // La persona es la que se pregunta, pero el nombre no
+  const misnamed = isOpen && isPointing && clauses.find((c) => c.person === 'hura' && c.isClear && !c.isNegative && c.name);
+  if (misnamed) {
+    const note = `La frase está bien hecha, pero esa persona no es ${misnamed.name}: es Ander.`;
+    return build([wasPending.question.eu], [wasPending.question.es], [note]);
   }
 
   if (!own && !asksNow) {
@@ -170,6 +229,7 @@ export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInpu
   if (next.id !== 'c2-g2') say(next.question.eu, next.question.es);
   return build(eu, es, [
     order,
+    otherPerson,
     own?.isBare && `Con la frase entera: «Ni ${own.name} naiz.»`,
     next.id === 'c2-g2' && ASK_BACK,
     next.id === 'c2-g3' && POINTS_AT_ANDER,
