@@ -14,8 +14,8 @@ import {
   TutorId,
   WeekSummary,
   describeReviewWithTime,
-  shortTaskTitle,
 } from '../utils/today';
+import { shortTaskTitle } from '../utils/homework';
 import { ReviewSummary } from '../utils/spacedReview';
 
 interface TodayViewProps {

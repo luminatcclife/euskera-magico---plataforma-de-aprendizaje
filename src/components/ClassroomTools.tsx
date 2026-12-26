@@ -196,7 +196,7 @@ const VocabularyTool: React.FC<Pick<ClassroomToolsProps, 'lesson' | 'isWordSaved
 
 /* ---------------- Ficha de la regla ---------------- */
 
-const RuleTool: React.FC<{ card: RuleCard }> = ({ card }) => (
+export const RuleTool: React.FC<{ card: RuleCard }> = ({ card }) => (
   <div className="space-y-3">
     <p className="text-sm font-semibold text-[#1C1B1A]">{card.titleEs}</p>
     <ul className="space-y-2">

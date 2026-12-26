@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getGreetingByTime, INITIAL_HOMEWORK_LIST, visibleHomework } from './classSchedule';
+import { getGreetingByTime } from './classSchedule';
+import { INITIAL_HOMEWORK_LIST, visibleHomework } from './homework';
 import { ALL_OBJECTIVES } from './courseObjectives';
 import { UNIT_REVIEW_DECK } from './spacedReview';
 import {

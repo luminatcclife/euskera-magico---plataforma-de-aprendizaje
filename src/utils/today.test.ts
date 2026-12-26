@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { INITIAL_HOMEWORK_LIST } from './classSchedule';
+import { INITIAL_HOMEWORK_LIST } from './homework';
 import { createClassSession } from './classSession';
 import { LESSON_1 } from './lessons/lesson1';
 import { LESSON_2 } from './lessons/lesson2';
@@ -144,7 +144,7 @@ test('«Tengo poco tiempo» ofrece 3, 5 y 10 min, y tiene alternativa si no hay 
 
 test('ningún texto de Hoy culpa ni mete prisa', () => {
   const session = { ...createClassSession(new Date(2026, 9, 1), 'c12'), phaseId: 'tarea' as const };
-  const late = INITIAL_HOMEWORK_LIST.map((t) => ({ ...t, status: 'fuera_de_plazo' as const }));
+  const late = INITIAL_HOMEWORK_LIST.map((t) => ({ ...t, dueOn: '2026-10-01' }));
   const plans = [
     planToday(input({ session, tasks: late })),
     planToday(input({ tasks: late })),

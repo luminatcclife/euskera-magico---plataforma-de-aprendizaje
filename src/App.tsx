@@ -23,9 +23,23 @@ import { GrammarToolsView } from './components/GrammarToolsView';
 import { HomeworkTasksView } from './components/HomeworkTasksView';
 import { OralGamesView } from './components/OralGamesView';
 import { PrintableSheetModal } from './components/PrintableSheetModal';
-import { TaskModal } from './components/TaskModal';
 import { SpacedReviewModal } from './components/SpacedReviewModal';
-import { WEEKLY_SCHEDULE, INITIAL_HOMEWORK_LIST, HomeworkTask, visibleHomework } from './utils/classSchedule';
+import { WEEKLY_SCHEDULE } from './utils/classSchedule';
+import {
+  HomeworkTask,
+  INITIAL_HOMEWORK_LIST,
+  archiveHomework,
+  assignDueDates,
+  homeworkOfLesson,
+  markTold,
+  moveDueDate,
+  normalizeHomeworkTasks,
+  resumeHomework,
+  saveAnswer,
+  sortHomework,
+  submitHomework,
+  visibleHomework,
+} from './utils/homework';
 import {
   getRecentWeeks,
   getTotalLessons,
@@ -46,7 +60,6 @@ import {
   DEFAULT_STUDENT_PROFILE,
   HOMEWORK_TASKS_STORAGE_KEY,
   STUDENT_PROFILE_STORAGE_KEY,
-  normalizeHomeworkTasks,
   normalizeStudentProfile,
   readStoredJson,
   writeStoredJson,
@@ -175,7 +188,12 @@ export default function App() {
   useEffect(() => {
     writeStoredJson(HOMEWORK_TASKS_STORAGE_KEY, tasks);
   }, [tasks]);
-  const homework = visibleHomework(tasks, completedLessons);
+  // Al terminar una clase, el tutor pone fecha a los deberes que manda.
+  useEffect(() => {
+    setTasks(prev => assignDueDates(prev, completedLessons, new Date()));
+  }, [completedLessons]);
+  const homework = sortHomework(visibleHomework(tasks, completedLessons));
+  const [openTaskId, setOpenTaskId] = useState<string | null>(null);
   const [personalGlossary, setPersonalGlossary] = useState<PersonalGlossaryEntry[]>(() => {
     const saved = readStoredJson('euskera_personal_glossary');
     return Array.isArray(saved) ? (saved as PersonalGlossaryEntry[]) : [];
@@ -186,7 +204,6 @@ export default function App() {
     activeTag: string | null;
     searchQuery: string;
   } | null>(null);
-  const [activeTaskModal, setActiveTaskModal] = useState<HomeworkTask | null>(null);
 
   // Repaso espaciado: programación por tarjeta y sesión en curso (instantánea de las que tocaban al empezar).
   const [reviewSchedule, setReviewSchedule] = useState<ReviewSchedule>(() =>
@@ -276,6 +293,11 @@ export default function App() {
     setActiveTab('clase');
   };
 
+  const handleOpenHomework = (taskId: string) => {
+    setOpenTaskId(taskId);
+    setActiveTab('tareas');
+  };
+
   const handleTodayAction = (action: TodayAction) => {
     switch (action.type) {
       case 'clase':
@@ -288,7 +310,7 @@ export default function App() {
         handleStartReview();
         break;
       case 'tarea':
-        setActiveTaskModal(tasks.find(t => t.id === action.taskId) ?? null);
+        handleOpenHomework(action.taskId);
         break;
       case 'practica':
         setPracticeGame(action.game);
@@ -351,7 +373,7 @@ export default function App() {
     }
   };
 
-  const handleFinishClass = (moodEntry?: MoodCheckInEntry | null) => {
+  const handleFinishClass = (moodEntry: MoodCheckInEntry | null, homeworkId: string | null) => {
     setCompletedLessons(prev => addCompletedLesson(prev, openLessonId));
     setClassDays(prev => recordClassDay(prev, new Date(), true));
     // Las tarjetas de la clase entran en el repaso y vuelven al día siguiente.
@@ -369,7 +391,8 @@ export default function App() {
         return updated;
       });
     }
-    setActiveTab('dashboard');
+    if (homeworkId) handleOpenHomework(homeworkId);
+    else setActiveTab('dashboard');
   };
 
   const handleSaveToPersonalGlossary = (input: {
@@ -441,27 +464,9 @@ export default function App() {
     });
   };
 
-  const handleUpdateTaskStatus = (
-    taskId: string,
-    newStatus: HomeworkTask['status'],
-    submissionText?: string
-  ) => {
-    if (newStatus === 'entregada' && submissionText?.trim()) {
-      recordObjectiveEvidence(objectiveIdsForTask(taskId), 'practicada', 'tarea');
-    }
-    setTasks(prev => prev.map(t => {
-      if (t.id === taskId) {
-        const hasSubmission = Boolean(submissionText?.trim());
-        return {
-          ...t,
-          status: newStatus,
-          statusLabelEs: newStatus === 'entregada' ? 'entregada pendiente de corregir' : t.statusLabelEs,
-          submittedAnswer: hasSubmission ? submissionText!.trim() : t.submittedAnswer,
-          submittedAt: hasSubmission ? new Date().toISOString() : t.submittedAt,
-        };
-      }
-      return t;
-    }));
+  const handleSubmitHomework = (taskId: string) => {
+    recordObjectiveEvidence(objectiveIdsForTask(taskId), 'practicada', 'tarea');
+    setTasks(prev => submitHomework(prev, taskId, new Date()));
   };
 
   return (
@@ -488,7 +493,11 @@ export default function App() {
             tutorId={tutorId}
             onSelectTutor={setTutorId}
             onAction={handleTodayAction}
-            onOpenHomework={() => handleSelectTab('tareas')}
+            onOpenHomework={() => {
+              const pending = todayPlan.pendingTasks;
+              setOpenTaskId(pending.length === 1 ? pending[0].id : null);
+              handleSelectTab('tareas');
+            }}
             onStartReview={handleStartReview}
             onOpenProgress={() => handleSelectTab('progreso')}
           />
@@ -547,7 +556,12 @@ export default function App() {
             latestMood={latestMood}
             personalGlossary={personalGlossary}
             sessionObjectives={lessonObjectives(openLessonId)}
-            nextHomework={visibleHomework(tasks, addCompletedLesson(completedLessons, openLessonId)).find(t => t.status === 'pendiente') ?? null}
+            homework={homework}
+            lessonHomework={homeworkOfLesson(tasks, openLessonId).filter(t => t.status === 'pendiente')}
+            onHomeworkTold={(ids) => setTasks(prev => markTold(prev, ids, new Date()))}
+            onOpenHomework={handleOpenHomework}
+            onMoveHomework={(ids) => setTasks(prev => markTold(moveDueDate(prev, ids, new Date()), ids, new Date()))}
+            onArchiveHomework={(ids) => setTasks(prev => archiveHomework(prev, ids))}
             onSaveToPersonalGlossary={handleSaveToPersonalGlossary}
             onSprintAnswer={handleSprintAnswer}
             onClassItemAnswer={handleClassItemAnswer}
@@ -582,8 +596,14 @@ export default function App() {
         {activeTab === 'tareas' && (
           <HomeworkTasksView
             tasks={homework}
-            onUpdateTaskStatus={handleUpdateTaskStatus}
-            onOpenTaskModal={(t) => setActiveTaskModal(t)}
+            tutorName={tutor.name}
+            openTaskId={openTaskId}
+            onOpenTask={setOpenTaskId}
+            onAnswer={(id, fieldId, value) => setTasks(prev => saveAnswer(prev, id, fieldId, value))}
+            onSubmit={handleSubmitHomework}
+            onMoveDate={(id) => setTasks(prev => moveDueDate(prev, [id], new Date()))}
+            onArchive={(id) => setTasks(prev => archiveHomework(prev, [id]))}
+            onResume={(id) => setTasks(prev => resumeHomework(prev, id, new Date()))}
           />
         )}
 
@@ -635,14 +655,6 @@ export default function App() {
           onClose={() => setReviewSession(null)}
         />
       )}
-
-      {/* Modal de entrega de tarea */}
-      <TaskModal
-        key={activeTaskModal?.id ?? 'sin-tarea'}
-        task={activeTaskModal}
-        onClose={() => setActiveTaskModal(null)}
-        onSubmit={(taskId, answerText) => handleUpdateTaskStatus(taskId, 'entregada', answerText)}
-      />
     </div>
   );
 }

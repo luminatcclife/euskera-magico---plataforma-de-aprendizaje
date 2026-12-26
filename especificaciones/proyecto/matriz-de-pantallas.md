@@ -11,7 +11,7 @@
 | :--- | :--- | :--- |
 | 0 | **Hoy** (recibidor; sustituye a «Mis clases») | **Definida y con wireframes** (escritorio y 5 móviles) → «Hoy (pantalla de inicio)» y «Decisiones 19-11» |
 | 1 | Aula virtual | **Wireframes hechos** (escritorio y móvil) → «Aula virtual (definición)» y «Decisiones 19-11» |
-| 2 | Deberes | **Wireframes hechos** (escritorio) → «Decisiones 19-11». Falta móvil |
+| 2 | Deberes | **Wireframes hechos** (escritorio y móvil) → «Decisiones 19-11». Programada el 26-12-2026, sin «Añadir deberes» |
 | 3–7 | Patio de juegos, Vocabulario, Cuaderno, Sala de fonética, Trucos y reglas | En pausa |
 
 ## Cómo leer las etiquetas

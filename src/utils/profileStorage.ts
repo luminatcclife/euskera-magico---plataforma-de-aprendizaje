@@ -2,13 +2,12 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Persistencia local del perfil del estudiante y de las tareas:
+ * Persistencia local del perfil del estudiante:
  * - Lectura y escritura tolerantes a fallos de `localStorage` (cuota, modo privado, datos corruptos)
  * - Normalización de lo guardado para que un dato inválido nunca rompa la aplicación
  */
 
 import { LearningProfileMode, StudentProfile } from '../types';
-import { HomeworkStatus, HomeworkTask } from './classSchedule';
 
 export const STUDENT_PROFILE_STORAGE_KEY = 'euskera_student_profile';
 export const HOMEWORK_TASKS_STORAGE_KEY = 'euskera_homework_tasks';
@@ -24,7 +23,6 @@ export const DEFAULT_STUDENT_PROFILE: StudentProfile = {
 };
 
 const LEARNING_PROFILE_MODES: LearningProfileMode[] = ['estandar', 'tdah_ejecutivo', 'tdah_altas_capacidades'];
-const HOMEWORK_STATUSES: HomeworkStatus[] = ['pendiente', 'entregada', 'fuera_de_plazo'];
 const MAX_NAME_LENGTH = 40;
 
 /** Lee texto de `localStorage`; devuelve null si no existe o el almacenamiento no está disponible. */
@@ -88,28 +86,4 @@ export function normalizeStudentProfile(
     streakDays: toCount(raw.streakDays, fallback.streakDays),
     learningProfile: learningProfile ?? fallback.learningProfile,
   };
-}
-
-/**
- * Aplica el estado guardado de cada tarea sobre la lista definida en el código, de modo que
- * títulos e instrucciones se mantengan al día y solo se conserve lo que aportó el estudiante.
- */
-export function normalizeHomeworkTasks(raw: unknown, fallback: HomeworkTask[]): HomeworkTask[] {
-  if (!Array.isArray(raw)) return fallback;
-
-  return fallback.map((task) => {
-    const stored = raw.find((item) => isRecord(item) && item.id === task.id);
-    if (!isRecord(stored)) return task;
-
-    const status = HOMEWORK_STATUSES.find((s) => s === stored.status);
-    if (!status) return task;
-
-    return {
-      ...task,
-      status,
-      statusLabelEs: typeof stored.statusLabelEs === 'string' && stored.statusLabelEs ? stored.statusLabelEs : task.statusLabelEs,
-      submittedAnswer: typeof stored.submittedAnswer === 'string' ? stored.submittedAnswer : undefined,
-      submittedAt: typeof stored.submittedAt === 'string' ? stored.submittedAt : undefined,
-    };
-  });
 }

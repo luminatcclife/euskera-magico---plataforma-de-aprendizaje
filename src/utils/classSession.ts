@@ -113,25 +113,31 @@ const ISSUE_RULES: Record<ErgativeIssue, string> = {
 export const MAX_LIVE_ADJUSTMENTS_PER_RULE = 2;
 
 /**
- * El ajuste que se enseña dentro de la respuesta de la profesora: uno por mensaje como máximo, y solo
- * si su regla tiene respaldo para marcar error (puedeMarcarError). La explicación es la de la base.
+ * El ajuste de una frase, solo si su regla tiene respaldo para marcar error (puedeMarcarError).
+ * La explicación es la de la base.
  */
+export function findBackedAdjustment(sentence: string): MessageAdjustment | null {
+  const { isCorrect, issue, suggestedCorrection } = analyzeSentence(sentence);
+  if (isCorrect || !issue || !suggestedCorrection) return null;
+  const rule = regla(ISSUE_RULES[issue]);
+  if (!rule?.errorTipico || !puedeMarcarError(rule)) return null;
+  return {
+    ruleId: rule.id,
+    original: sentence,
+    suggested: suggestedCorrection,
+    explanationEs: rule.errorTipico.explicacion,
+    whyEs: paraAlumno(rule.porque ?? rule.regla),
+    sourceLabel: etiquetaRespaldo(rule),
+  };
+}
+
+/** El ajuste que se enseña dentro de la respuesta de la profesora: uno por mensaje como máximo. */
 export function findLiveAdjustment(message: string, previous: ChatMessage[]): MessageAdjustment | null {
   for (const sentence of splitSentences(message)) {
-    const { isCorrect, issue, suggestedCorrection } = analyzeSentence(sentence);
-    if (isCorrect || !issue || !suggestedCorrection) continue;
-    const rule = regla(ISSUE_RULES[issue]);
-    if (!rule?.errorTipico || !puedeMarcarError(rule)) continue;
-    const shown = previous.filter((m) => m.adjustment?.ruleId === rule.id).length;
-    if (shown >= MAX_LIVE_ADJUSTMENTS_PER_RULE) continue;
-    return {
-      ruleId: rule.id,
-      original: sentence,
-      suggested: suggestedCorrection,
-      explanationEs: rule.errorTipico.explicacion,
-      whyEs: paraAlumno(rule.porque ?? rule.regla),
-      sourceLabel: etiquetaRespaldo(rule),
-    };
+    const adjustment = findBackedAdjustment(sentence);
+    if (!adjustment) continue;
+    const shown = previous.filter((m) => m.adjustment?.ruleId === adjustment.ruleId).length;
+    if (shown < MAX_LIVE_ADJUSTMENTS_PER_RULE) return adjustment;
   }
   return null;
 }
@@ -336,6 +342,8 @@ export interface ClassSessionState {
   taskGoalIds: string[];
   corrections: CollectedCorrection[];
   doubts: ClassDoubt[];
+  /** Deberes que el tutor ya ha comentado o recordado en esta clase: siguen a la vista en «Inicio». */
+  toldHomeworkIds: string[];
   elapsedSeconds: number;
   showClock: boolean;
 }
@@ -354,6 +362,7 @@ export function createClassSession(today: Date, lessonId: LessonId): ClassSessio
     taskGoalIds: [],
     corrections: [],
     doubts: [],
+    toldHomeworkIds: [],
     elapsedSeconds: 0,
     showClock: false,
   };
@@ -504,6 +513,7 @@ export function normalizeClassSession(raw: unknown): ClassSessionState | null {
       ? compact(raw.corrections.map(normalizeCorrection)).slice(-MAX_SESSION_CORRECTIONS)
       : [],
     doubts: Array.isArray(raw.doubts) ? compact(raw.doubts.map(normalizeDoubt)) : [],
+    toldHomeworkIds: Array.isArray(raw.toldHomeworkIds) ? raw.toldHomeworkIds.filter(isString) : [],
     elapsedSeconds:
       typeof raw.elapsedSeconds === 'number' && raw.elapsedSeconds >= 0 ? Math.floor(raw.elapsedSeconds) : 0,
     showClock: raw.showClock === true,

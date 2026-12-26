@@ -37,6 +37,7 @@ import {
   saveSession,
   summarizeSession,
 } from '../utils/classSession';
+import { HomeworkTask, homeworkForClassStart } from '../utils/homework';
 import {
   CLASS_PHASE_IDS,
   ChoiceItem,
@@ -69,8 +70,15 @@ interface ClassroomViewProps {
   personalGlossary?: PersonalGlossaryEntry[];
   /** Objetivos «Puedo…» que trabaja esta clase, con su estado. */
   sessionObjectives?: ObjectiveProgress[];
-  /** Primera tarea pendiente, para recordarla al cerrar. */
-  nextHomework?: { titleEs: string; dueDate: string } | null;
+  /** Deberes que ya se ven: los entregados se comentan al empezar. */
+  homework: HomeworkTask[];
+  /** Los que manda esta clase y siguen sin entregar: se proponen al cerrar. */
+  lessonHomework: HomeworkTask[];
+  /** El tutor ya ha comentado, o recordado, estos deberes. */
+  onHomeworkTold: (taskIds: string[]) => void;
+  onOpenHomework: (taskId: string) => void;
+  onMoveHomework: (taskIds: string[]) => void;
+  onArchiveHomework: (taskIds: string[]) => void;
   onSaveToPersonalGlossary?: (input: {
     wordEu: string;
     translationEs: string;
@@ -88,7 +96,8 @@ interface ClassroomViewProps {
   tutorName: string;
   onSelfAssess?: (objectiveId: string, rating: SelfAssessmentRating) => void;
   onBackToDashboard?: () => void;
-  onFinishClass: (moodEntry?: MoodCheckInEntry | null) => void;
+  /** Con `homeworkId`, después de la clase se abren esos deberes. */
+  onFinishClass: (moodEntry: MoodCheckInEntry | null, homeworkId: string | null) => void;
   onOpenPrintModal: (sheetId: string) => void;
 }
 
@@ -118,7 +127,12 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   latestMood = null,
   personalGlossary = [],
   sessionObjectives = [],
-  nextHomework = null,
+  homework,
+  lessonHomework,
+  onHomeworkTold,
+  onOpenHomework,
+  onMoveHomework,
+  onArchiveHomework,
   onSaveToPersonalGlossary,
   onSprintAnswer,
   onClassItemAnswer,
@@ -136,6 +150,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   const [elapsed, setElapsed] = useState(initial.session.elapsedSeconds);
   const [isPaused, setIsPaused] = useState(false);
   const [isMoodOpen, setIsMoodOpen] = useState(false);
+  const [homeworkAfterClass, setHomeworkAfterClass] = useState<string | null>(null);
   const [openToolId, setOpenToolId] = useState<ClassToolId | null>(null);
   const [helpLevel, setHelpLevel] = useState(0);
   const [draft, setDraft] = useState('');
@@ -237,9 +252,16 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     activityRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const startHomework = homeworkForClassStart(homework, session.toldHomeworkIds);
+
   const goToPhase = (id: ClassPhaseId) => {
+    // Al salir de «Inicio», lo que se ha visto ahí queda contado y no se repite en otra clase
+    const discussedIds = startHomework.toDiscuss.map((t) => t.id);
+    const leavesStart = phaseId === 'inicio' && id !== 'inicio';
+    if (leavesStart) onHomeworkTold([...discussedIds, ...startHomework.toRemind.map((t) => t.id)]);
     setSession((s) => ({
       ...s,
+      toldHomeworkIds: leavesStart ? discussedIds : s.toldHomeworkIds,
       phaseId: id,
       visitedPhaseIds: s.visitedPhaseIds.includes(id) ? s.visitedPhaseIds : [...s.visitedPhaseIds, id],
     }));
@@ -386,7 +408,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     isFinishedRef.current = true;
     writeStoredJson(CLASS_SESSION_STORAGE_KEY, removeSession(readSessions(), lesson.id));
     setIsMoodOpen(false);
-    onFinishClass(moodEntry);
+    onFinishClass(moodEntry, homeworkAfterClass);
   };
 
   /* ---------------- Datos derivados ---------------- */
@@ -419,6 +441,16 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
             latestMood={latestMood}
             items={session.items}
             onAnswer={handleChoice}
+            tutorName={tutorName}
+            homework={homework}
+            startHomework={startHomework}
+            onOpenHomework={(taskId) => {
+              persist();
+              onHomeworkTold(startHomework.toRemind.map((t) => t.id));
+              onOpenHomework(taskId);
+            }}
+            onMoveHomework={onMoveHomework}
+            onArchiveHomework={onArchiveHomework}
           />
         );
       case 'input':
@@ -483,9 +515,13 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
             summary={summarizeSession(session)}
             isWordSaved={isWordSaved}
             onSaveWord={handleSaveWord}
-            nextHomework={nextHomework}
+            lessonHomework={lessonHomework}
+            tutorName={tutorName}
             unansweredDoubts={session.doubts.filter((d) => !d.answerEs).length}
-            onFinish={() => setIsMoodOpen(true)}
+            onFinish={(homeworkId) => {
+              setHomeworkAfterClass(homeworkId);
+              setIsMoodOpen(true);
+            }}
           />
         );
     }

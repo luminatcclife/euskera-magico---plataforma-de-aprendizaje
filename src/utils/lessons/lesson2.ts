@@ -14,10 +14,10 @@ import { checkOpeningSigns, removeOpeningSigns } from './signs';
 import { splitSentences, tokenize } from './text';
 import type { ClassLesson, SentenceCheck, TaskTurnInput, TaskTutorTurn } from './types';
 
-const VERB_OF: Record<string, string> = { ni: 'naiz', zu: 'zara', hura: 'da' };
+export const VERB_OF: Record<string, string> = { ni: 'naiz', zu: 'zara', hura: 'da' };
 const VERBS = Object.values(VERB_OF);
 /** Palabras que pueden acompañar a la frase sin formar parte del nombre. */
-const FILLERS = new Set('kaixo egun on arratsalde gabon gau bai ez eta agur gero arte ondo zer moduz'.split(' '));
+export const FILLERS = new Set('kaixo egun on arratsalde gabon gau bai ez eta agur gero arte ondo zer moduz'.split(' '));
 const SPANISH = new Set(
   'hola soy es eres yo tu él ella usted me llamo llamas llama cómo como mi nombre buenos días buenas tardes noches adiós sí no sé quién quien que qué'.split(
     ' '

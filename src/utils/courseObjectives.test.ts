@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PersonalGlossaryEntry } from '../types';
 import { analyzeSentence, numberToEuskera } from './euskeraGrammar';
 import { CLASS_MICRO_SPRINTS } from './neuroAdaptive';
-import { INITIAL_HOMEWORK_LIST } from './classSchedule';
+import { INITIAL_HOMEWORK_LIST } from './homework';
 import { EXPRESSION_REVIEW_DECK, UNIT_REVIEW_DECK, buildReviewCards, introduceReviewCards } from './spacedReview';
 import {
   ALL_OBJECTIVES,
