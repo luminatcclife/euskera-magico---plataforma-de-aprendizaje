@@ -98,7 +98,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
     );
   }
 
-  const isDone = card.kind === 'todo-hecho' || card.kind === 'unidad-terminada';
+  const isDone = ['todo-hecho', 'unidad-terminada', 'clases-al-dia'].includes(card.kind);
   const rows = [
     pendingTasks.length > 0 &&
       card.kind !== 'deberes' && {

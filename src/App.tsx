@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActiveTab,
   StudentProfile,
@@ -25,7 +25,7 @@ import { OralGamesView } from './components/OralGamesView';
 import { PrintableSheetModal } from './components/PrintableSheetModal';
 import { TaskModal } from './components/TaskModal';
 import { SpacedReviewModal } from './components/SpacedReviewModal';
-import { WEEKLY_SCHEDULE, INITIAL_HOMEWORK_LIST, HomeworkTask } from './utils/classSchedule';
+import { WEEKLY_SCHEDULE, INITIAL_HOMEWORK_LIST, HomeworkTask, visibleHomework } from './utils/classSchedule';
 import {
   getRecentWeeks,
   getTotalLessons,
@@ -62,7 +62,7 @@ import {
   getDueReviewCards,
   getReviewSummary,
   glossaryCardId,
-  introduceUnitReviewCards,
+  introduceReviewCards,
   normalizeReviewSchedule,
   removeReviewCard,
   toDateKey,
@@ -81,7 +81,6 @@ import {
   appendEvidence,
   computeUnitProgress,
   createEvidence,
-  getClassObjectiveIds,
   getObjectiveAction,
   normalizeObjectiveEvidence,
   normalizeSelfAssessments,
@@ -92,7 +91,15 @@ import {
   objectiveIdsForTask,
 } from './utils/courseObjectives';
 
-import { CLASS_SESSION_STORAGE_KEY, normalizeClassSession } from './utils/classSession';
+import { CLASS_SESSION_STORAGE_KEY, getLessonsInProgress, getSessionInProgress, normalizeClassSessions } from './utils/classSession';
+import {
+  COMPLETED_LESSONS_STORAGE_KEY,
+  addCompletedLesson,
+  getLesson,
+  getNextLesson,
+  normalizeCompletedLessons,
+} from './utils/lessons';
+import { LessonId } from './utils/lessons/types';
 import {
   CLASS_DAYS_STORAGE_KEY,
   ClassDays,
@@ -138,9 +145,14 @@ export default function App() {
     writeStoredJson(STUDENT_PROFILE_STORAGE_KEY, profile);
   }, [profile]);
 
-  const [completedSprintIds, setCompletedSprintIds] = useState<string[]>([]);
-  // Tras finalizar una clase, la siguiente arranca con el ciclo de micro-sprints a cero.
-  const shouldResetSprintsRef = useRef<boolean>(false);
+  // Qué clases se han terminado, y cuál está abierta en el Aula.
+  const [completedLessons, setCompletedLessons] = useState<LessonId[]>(() =>
+    normalizeCompletedLessons(readStoredJson(COMPLETED_LESSONS_STORAGE_KEY), profile.completedLessons)
+  );
+  useEffect(() => {
+    writeStoredJson(COMPLETED_LESSONS_STORAGE_KEY, completedLessons);
+  }, [completedLessons]);
+  const [openLessonId, setOpenLessonId] = useState<LessonId>('c1');
   const [moodHistory, setMoodHistory] = useState<MoodCheckInEntry[]>(() => {
     try {
       const saved = localStorage.getItem('euskera_mood_history');
@@ -163,6 +175,7 @@ export default function App() {
   useEffect(() => {
     writeStoredJson(HOMEWORK_TASKS_STORAGE_KEY, tasks);
   }, [tasks]);
+  const homework = visibleHomework(tasks, completedLessons);
   const [personalGlossary, setPersonalGlossary] = useState<PersonalGlossaryEntry[]>(() => {
     const saved = readStoredJson('euskera_personal_glossary');
     return Array.isArray(saved) ? (saved as PersonalGlossaryEntry[]) : [];
@@ -201,8 +214,8 @@ export default function App() {
   }, [selfAssessments]);
 
   const unitProgress = computeUnitProgress(COURSE_UNITS[0], objectiveEvidence, selfAssessments);
-  const classObjectiveIds = getClassObjectiveIds();
-  const sessionObjectives = unitProgress.objectives.filter(p => classObjectiveIds.includes(p.objective.id));
+  const lessonObjectives = (id: LessonId) =>
+    unitProgress.objectives.filter(p => getLesson(id).objectiveIds.includes(p.objective.id));
   const dueReviewCards = getDueReviewCards(reviewCards, new Date());
   const objectiveActions: Record<string, ObjectiveAction> = Object.fromEntries(
     ALL_OBJECTIVES.map(objective => {
@@ -238,13 +251,16 @@ export default function App() {
   }, [rewards]);
   const [practiceGame, setPracticeGame] = useState<PracticeGame>('vigesimal');
 
+  // El Aula guarda la clase a cada paso, así que basta con leerla al pintar las demás pantallas.
+  const classSessions = normalizeClassSessions(readStoredJson(CLASS_SESSION_STORAGE_KEY));
+  const sessionInProgress = getSessionInProgress(classSessions);
   const todayPlan = planToday({
     today: new Date(),
-    // El Aula guarda la clase a cada paso, así que basta con leerla al pintar Hoy.
-    session: activeTab === 'dashboard' ? normalizeClassSession(readStoredJson(CLASS_SESSION_STORAGE_KEY)) : null,
+    session: sessionInProgress,
     classDays,
-    completedLessons: profile.completedLessons,
-    tasks,
+    completedLessons,
+    lessonsToRepeat: completedLessons.filter(id => lessonObjectives(id).some(p => p.status !== 'logrado')),
+    tasks: homework,
     review: reviewSummary,
     achievedObjectives: unitProgress.achievedCount,
     totalObjectives: unitProgress.objectives.length,
@@ -253,24 +269,20 @@ export default function App() {
   });
   const isFirstUse = activeTab === 'dashboard' && todayPlan.card.kind === 'primer-uso';
 
-  const prepareClassSession = () => {
-    if (shouldResetSprintsRef.current) {
-      shouldResetSprintsRef.current = false;
-      setCompletedSprintIds([]);
-    }
-  };
+  const handleSelectTab = (tab: ActiveTab) => setActiveTab(tab);
 
-  const handleSelectTab = (tab: ActiveTab) => {
-    if (tab === 'clase') {
-      prepareClassSession();
-    }
-    setActiveTab(tab);
+  const handleOpenLesson = (id: LessonId) => {
+    setOpenLessonId(id);
+    setActiveTab('clase');
   };
 
   const handleTodayAction = (action: TodayAction) => {
     switch (action.type) {
       case 'clase':
-        handleSelectTab('clase');
+        handleOpenLesson(action.lessonId);
+        break;
+      case 'progreso':
+        handleSelectTab('progreso');
         break;
       case 'repaso':
         handleStartReview();
@@ -331,6 +343,8 @@ export default function App() {
     if (!action) return;
     if (action.target === 'repaso') {
       startReviewSession(card => objectiveIdsForReviewCard(card, personalGlossary).includes(objectiveId));
+    } else if (action.target === 'clase') {
+      handleOpenLesson(action.lessonId ?? sessionInProgress?.lessonId ?? getNextLesson(completedLessons)?.id ?? 'c1');
     } else {
       if (action.target === 'juegos') setPracticeGame('vigesimal');
       handleSelectTab(action.target);
@@ -338,10 +352,10 @@ export default function App() {
   };
 
   const handleFinishClass = (moodEntry?: MoodCheckInEntry | null) => {
-    shouldResetSprintsRef.current = true;
+    setCompletedLessons(prev => addCompletedLesson(prev, openLessonId));
     setClassDays(prev => recordClassDay(prev, new Date(), true));
-    // Las estructuras y expresiones de la unidad entran en el repaso y vuelven al día siguiente.
-    setReviewSchedule(prev => introduceUnitReviewCards(prev, new Date()));
+    // Las tarjetas de la clase entran en el repaso y vuelven al día siguiente.
+    setReviewSchedule(prev => introduceReviewCards(prev, getLesson(openLessonId).reviewCardIds, new Date()));
     setProfile(prev => ({ ...prev, completedLessons: prev.completedLessons + 1 }));
     setWeeklyLessons(prev => recordLessonCompletionInWeeklyHistory(prev));
     if (moodEntry) {
@@ -427,14 +441,6 @@ export default function App() {
     });
   };
 
-  const handleCompleteSprint = (sprintId: string) => {
-    setCompletedSprintIds(prev => (prev.includes(sprintId) ? prev : [...prev, sprintId]));
-  };
-
-  const handleResetSprints = () => {
-    setCompletedSprintIds([]);
-  };
-
   const handleUpdateTaskStatus = (
     taskId: string,
     newStatus: HomeworkTask['status'],
@@ -496,6 +502,9 @@ export default function App() {
             rewards={rewards}
             unitProgress={unitProgress}
             objectiveActions={objectiveActions}
+            completedLessons={completedLessons}
+            lessonsInProgress={getLessonsInProgress(classSessions)}
+            onOpenLesson={handleOpenLesson}
             onPracticeObjective={handlePracticeObjective}
             onSelfAssessObjective={handleSelfAssess}
             onBack={() => handleSelectTab('dashboard')}
@@ -530,16 +539,16 @@ export default function App() {
 
         {activeTab === 'clase' && (
           <ClassroomView
+            key={openLessonId}
+            lesson={getLesson(openLessonId)}
+            isRepeat={completedLessons.includes(openLessonId)}
             currentPlan={currentPlan}
             profile={profile}
-            completedSprintIds={completedSprintIds}
             latestMood={latestMood}
             personalGlossary={personalGlossary}
-            sessionObjectives={sessionObjectives}
-            nextHomework={tasks.find(t => t.status === 'pendiente') ?? null}
+            sessionObjectives={lessonObjectives(openLessonId)}
+            nextHomework={visibleHomework(tasks, addCompletedLesson(completedLessons, openLessonId)).find(t => t.status === 'pendiente') ?? null}
             onSaveToPersonalGlossary={handleSaveToPersonalGlossary}
-            onCompleteSprint={handleCompleteSprint}
-            onResetSprints={handleResetSprints}
             onSprintAnswer={handleSprintAnswer}
             onClassItemAnswer={handleClassItemAnswer}
             onStudied={() => setClassDays(prev => recordClassDay(prev, new Date(), false))}
@@ -572,7 +581,7 @@ export default function App() {
 
         {activeTab === 'tareas' && (
           <HomeworkTasksView
-            tasks={tasks}
+            tasks={homework}
             onUpdateTaskStatus={handleUpdateTaskStatus}
             onOpenTaskModal={(t) => setActiveTaskModal(t)}
           />

@@ -8,7 +8,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Lightbulb, Volume2 } from 'lucide-react';
-import { ChoiceItem, ItemAttemptState, ProductionItem, isItemFinished } from '../utils/classSession';
+import { ItemAttemptState, isItemFinished } from '../utils/classSession';
+import { ChoiceItem, ProductionItem } from '../utils/lessons/types';
 import { isSpeechSupported, speakBasque } from '../utils/speechSynthesis';
 
 /**

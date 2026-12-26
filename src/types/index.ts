@@ -68,6 +68,8 @@ export interface ChatMessage {
   selfInstructionTip?: string; // Pista de lenguaje interno / autoinstrucción
   suggestedPhrases?: string[];
   adjustment?: MessageAdjustment;
+  /** Comentario en castellano junto a la respuesta: un matiz o una idea para seguir. No marca error. */
+  noteEs?: string;
   timestamp: string;
 }
 
