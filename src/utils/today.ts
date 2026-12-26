@@ -8,14 +8,9 @@
  */
 
 import { HomeworkTask } from './classSchedule';
-import {
-  CLASS_PHASES,
-  CLASS_SESSION_INFO,
-  ClassPhaseId,
-  ClassSessionState,
-  getPhase,
-  hasSessionProgress,
-} from './classSession';
+import { ClassSessionState, hasSessionProgress } from './classSession';
+import { getLesson, getNextLesson } from './lessons';
+import { CLASS_PHASE_IDS, ClassLesson, ClassPhaseId, LessonId, PHASE_NAMES_ES } from './lessons/types';
 import { ReviewSummary, toDateKey } from './spacedReview';
 
 /* ------------------------------------------------------------------ */
@@ -140,9 +135,9 @@ function averageMinutes(label: string): number {
 }
 
 /** Minutos aproximados desde el principio de una fase, redondeados de 5 en 5. */
-export function estimateMinutesFrom(phaseId: ClassPhaseId): number {
-  const index = CLASS_PHASES.findIndex((p) => p.id === phaseId);
-  const minutes = CLASS_PHASES.slice(index).reduce((sum, p) => sum + averageMinutes(p.minutesLabel), 0);
+export function estimateMinutesFrom(lesson: ClassLesson, phaseId: ClassPhaseId): number {
+  const remaining = CLASS_PHASE_IDS.slice(CLASS_PHASE_IDS.indexOf(phaseId));
+  const minutes = remaining.reduce((sum, id) => sum + averageMinutes(lesson.minutes[id]), 0);
   return Math.max(5, Math.round(minutes / 5) * 5);
 }
 
@@ -155,7 +150,8 @@ const aboutMinutes = (minutes: number) => (minutes === 1 ? 'un minuto' : `unos $
 export type PracticeGame = 'vigesimal' | 'ergatibo';
 
 export type TodayAction =
-  | { type: 'clase' }
+  | { type: 'clase'; lessonId: LessonId }
+  | { type: 'progreso' }
   | { type: 'repaso' }
   | { type: 'tarea'; taskId: string }
   | { type: 'practica'; game: PracticeGame };
@@ -167,6 +163,7 @@ export type TodayCardKind =
   | 'repaso'
   | 'deberes'
   | 'unidad-terminada'
+  | 'clases-al-dia'
   | 'todo-hecho';
 
 export interface TodayCard {
@@ -188,7 +185,10 @@ export interface TodayInput {
   today: Date;
   session: ClassSessionState | null;
   classDays: ClassDays;
-  completedLessons: number;
+  /** Clases terminadas al menos una vez. */
+  completedLessons: LessonId[];
+  /** Clases terminadas con algún objetivo por confirmar. */
+  lessonsToRepeat: LessonId[];
   tasks: HomeworkTask[];
   review: ReviewSummary;
   achievedObjectives: number;
@@ -222,50 +222,54 @@ export function planToday(input: TodayInput): TodayPlan {
   const { session, review } = input;
   const pendingTasks = input.tasks.filter((t) => t.status !== 'entregada');
   const inProgress = session !== null && hasSessionProgress(session) ? session : null;
+  const nextLesson = getNextLesson(input.completedLessons);
   const finishedToday = input.classDays.finished.includes(toDateKey(input.today));
   const unitFinished = input.totalObjectives > 0 && input.achievedObjectives >= input.totalObjectives;
 
   const card = chooseCard();
-  const isClassCard = card.kind === 'a-medias' || card.kind === 'siguiente';
-  return { card, shortOptions: isClassCard ? buildShortOptions() : [], pendingTasks };
+  const lessonOnCard = card.action.type === 'clase' ? card.action.lessonId : null;
+  return {
+    card,
+    shortOptions: lessonOnCard && (card.kind === 'a-medias' || card.kind === 'siguiente') ? buildShortOptions(lessonOnCard) : [],
+    pendingTasks,
+  };
 
   function chooseCard(): TodayCard {
     if (inProgress) {
-      const phase = getPhase(inProgress.phaseId);
-      const position = CLASS_PHASES.findIndex((p) => p.id === phase.id) + 1;
+      const lesson = getLesson(inProgress.lessonId);
+      const { phaseId } = inProgress;
+      const position = CLASS_PHASE_IDS.indexOf(phaseId) + 1;
       return {
         kind: 'a-medias',
-        kicker: `Unidad 1 · ${phase.nameEs}, ${position} de ${CLASS_PHASES.length}`,
+        kicker: `Clase ${lesson.number} · ${PHASE_NAMES_ES[phaseId]}, ${position} de ${CLASS_PHASE_IDS.length}`,
         title: 'Seguimos donde lo dejaste',
-        detail: `Quedan ${aboutMinutes(estimateMinutesFrom(phase.id))}`,
+        detail: `Quedan ${aboutMinutes(estimateMinutesFrom(lesson, phaseId))}`,
         buttonLabel: 'Continuar',
-        action: { type: 'clase' },
+        action: { type: 'clase', lessonId: lesson.id },
       };
     }
 
     const isFirstUse =
-      input.completedLessons === 0 && input.classDays.studied.length === 0 && !input.hasOtherActivity;
-    if (isFirstUse) {
+      input.completedLessons.length === 0 && input.classDays.studied.length === 0 && !input.hasOtherActivity;
+    if (isFirstUse && nextLesson) {
       return {
         kind: 'primer-uso',
         kicker: 'Primera clase',
-        title: CLASS_SESSION_INFO.titleEs,
-        detail: `Tu primera clase dura unos ${estimateMinutesFrom('inicio')} minutos. Puedes parar cuando quieras y seguir otro día.`,
+        title: nextLesson.titleEs,
+        detail: `Tu primera clase dura unos ${estimateMinutesFrom(nextLesson, 'inicio')} minutos. Puedes parar cuando quieras y seguir otro día.`,
         buttonLabel: 'Empezar clase',
-        action: { type: 'clase' },
+        action: { type: 'clase', lessonId: nextLesson.id },
       };
     }
 
-    if (!finishedToday && !unitFinished) {
-      // Solo hay una clase escrita: a partir de la segunda vez se dice que se repite.
-      const isRepeat = input.completedLessons > 0;
+    if (nextLesson && !finishedToday) {
       return {
         kind: 'siguiente',
-        kicker: `${isRepeat ? 'Repetir la clase' : 'Siguiente clase'} · ${aboutMinutes(estimateMinutesFrom('inicio'))}`,
-        title: CLASS_SESSION_INFO.titleEs,
-        detail: isRepeat ? 'Cada objetivo pide acertar en dos días.' : null,
+        kicker: `Clase ${nextLesson.number} · ${aboutMinutes(estimateMinutesFrom(nextLesson, 'inicio'))}`,
+        title: nextLesson.titleEs,
+        detail: null,
         buttonLabel: 'Empezar clase',
-        action: { type: 'clase' },
+        action: { type: 'clase', lessonId: nextLesson.id },
       };
     }
 
@@ -291,48 +295,80 @@ export function planToday(input: TodayInput): TodayPlan {
       };
     }
 
+    if (nextLesson) {
+      return {
+        kind: 'todo-hecho',
+        kicker: 'Clase, repaso y deberes',
+        title: 'Por hoy, todo hecho',
+        detail: `Si te apetece seguir, la clase ${nextLesson.number} ya está lista.`,
+        buttonLabel: `Empezar la clase ${nextLesson.number}`,
+        action: { type: 'clase', lessonId: nextLesson.id },
+      };
+    }
+
+    // Sin clase nueva escrita: se repite la que aún tiene objetivos por confirmar.
+    const toRepeat = finishedToday ? undefined : input.lessonsToRepeat[0];
+    if (toRepeat && !unitFinished) {
+      const lesson = getLesson(toRepeat);
+      return {
+        kind: 'siguiente',
+        kicker: `Repetir la clase ${lesson.number} · ${aboutMinutes(estimateMinutesFrom(lesson, 'inicio'))}`,
+        title: lesson.titleEs,
+        detail: 'Cada objetivo pide acertar en dos días.',
+        buttonLabel: 'Empezar clase',
+        action: { type: 'clase', lessonId: lesson.id },
+      };
+    }
+
     if (unitFinished) {
       return {
         kind: 'unidad-terminada',
         kicker: `${input.achievedObjectives} de ${input.totalObjectives} objetivos logrados`,
         title: 'Unidad 1, terminada',
-        detail: 'La unidad 2 todavía no está lista. Mientras tanto, hay práctica corta.',
+        detail: 'Las clases siguientes todavía no están listas. Mientras tanto, hay práctica corta.',
         buttonLabel: 'Practicar un rato',
         action: { type: 'practica', game: 'vigesimal' },
       };
     }
 
     return {
-      kind: 'todo-hecho',
+      kind: 'clases-al-dia',
       kicker: 'Clase, repaso y deberes',
       title: 'Por hoy, todo hecho',
-      detail: 'Si te apetece seguir, hay una práctica corta.',
-      buttonLabel: 'Practicar un rato',
-      action: { type: 'practica', game: 'vigesimal' },
+      detail: 'Las clases siguientes se están escribiendo. En Progreso puedes repetir cualquiera de las que hay.',
+      buttonLabel: 'Ver las clases',
+      action: { type: 'progreso' },
     };
   }
 
-  function buildShortOptions(): ShortTimeOption[] {
-    return [
+  /** La práctica corta es de números y de la marca -k: antes de la clase 12 no se ofrece. */
+  function buildShortOptions(lessonId: LessonId): ShortTimeOption[] {
+    const canPractise = input.completedLessons.includes('c12') || inProgress?.lessonId === 'c12';
+    const options: (ShortTimeOption | false)[] = [
       review.dueCount > 0
         ? {
             minutes: 3,
             label: review.estimatedMinutes > 3 ? 'Una parte del repaso de hoy' : `Repaso de hoy, ${describeReview(review)}`,
             action: { type: 'repaso' },
           }
-        : { minutes: 3, label: 'Práctica corta: los números', action: { type: 'practica', game: 'vigesimal' } },
+        : canPractise && { minutes: 3, label: 'Práctica corta: los números', action: { type: 'practica', game: 'vigesimal' } },
       pendingTasks.length > 0
         ? {
             minutes: 5,
             label: `Deberes: ${shortTaskTitle(pendingTasks[0])}`,
             action: { type: 'tarea', taskId: pendingTasks[0].id },
           }
-        : { minutes: 5, label: 'Práctica corta: ¿con -k o sin -k?', action: { type: 'practica', game: 'ergatibo' } },
+        : canPractise && {
+            minutes: 5,
+            label: 'Práctica corta: ¿con -k o sin -k?',
+            action: { type: 'practica', game: 'ergatibo' },
+          },
       {
         minutes: 10,
-        label: inProgress ? `Una parte de la clase: ${getPhase(inProgress.phaseId).nameEs}` : 'Una parte de la clase',
-        action: { type: 'clase' },
+        label: inProgress ? `Una parte de la clase: ${PHASE_NAMES_ES[inProgress.phaseId]}` : 'Una parte de la clase',
+        action: { type: 'clase', lessonId },
       },
     ];
+    return options.filter((option) => option !== false);
   }
 }

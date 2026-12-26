@@ -26,16 +26,11 @@ import {
 } from 'lucide-react';
 import {
   ClassDoubt,
-  ClassPhaseId,
   CollectedCorrection,
   ISSUE_PROMPTS,
-  LESSON_VOCABULARY,
-  MODEL_TEXT,
-  RULE_CARD,
-  TASK_GOALS,
-  USEFUL_PHRASES,
   getCorrectionSecondHint,
 } from '../utils/classSession';
+import { ClassLesson, ClassPhaseId, RuleCard } from '../utils/lessons/types';
 import { analyzeSentence, numberToEuskera, SentenceAnalysis } from '../utils/euskeraGrammar';
 import { OFFICIAL_BATUA_DICTIONARY } from '../utils/dictionaryData';
 import {
@@ -71,6 +66,9 @@ export const CLASS_TOOLS: { id: ClassToolId; label: string; icon: LucideIcon }[]
   { id: 'correcciones', label: 'Mis correcciones de hoy', icon: CheckCheck },
 ];
 
+/** Solo miran la marca -k y los números: fuera de las clases que los trabajan, distraen o confunden. */
+const ERGATIVE_TOOLS: ClassToolId[] = ['tablas', 'comprobar'];
+
 export interface SaveWordInput {
   wordEu: string;
   translationEs: string;
@@ -80,6 +78,7 @@ export interface SaveWordInput {
 }
 
 interface ClassroomToolsProps {
+  lesson: ClassLesson;
   openToolId: ClassToolId | null;
   onToggleTool: (id: ClassToolId) => void;
   phaseId: ClassPhaseId;
@@ -113,10 +112,14 @@ const SaveWordButton: React.FC<{ saved: boolean; onSave: () => void; word: strin
 
 /* ---------------- Vocabulario ---------------- */
 
-const VocabularyTool: React.FC<Pick<ClassroomToolsProps, 'isWordSaved' | 'onSaveWord'>> = ({ isWordSaved, onSaveWord }) => {
+const VocabularyTool: React.FC<Pick<ClassroomToolsProps, 'lesson' | 'isWordSaved' | 'onSaveWord'>> = ({
+  lesson: { vocabulary },
+  isWordSaved,
+  onSaveWord,
+}) => {
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
-  const lesson = LESSON_VOCABULARY.filter((w) => !q || w.eu.includes(q) || w.es.toLowerCase().includes(q));
+  const lesson = vocabulary.filter((w) => !q || w.eu.includes(q) || w.es.toLowerCase().includes(q));
   const dictionary = q
     ? OFFICIAL_BATUA_DICTIONARY.filter(
         (d) => d.wordEu.toLowerCase().includes(q) || d.wordEs.toLowerCase().includes(q)
@@ -193,11 +196,11 @@ const VocabularyTool: React.FC<Pick<ClassroomToolsProps, 'isWordSaved' | 'onSave
 
 /* ---------------- Ficha de la regla ---------------- */
 
-const RuleTool: React.FC = () => (
+const RuleTool: React.FC<{ card: RuleCard }> = ({ card }) => (
   <div className="space-y-3">
-    <p className="text-sm font-semibold text-[#1C1B1A]">{RULE_CARD.titleEs}</p>
+    <p className="text-sm font-semibold text-[#1C1B1A]">{card.titleEs}</p>
     <ul className="space-y-2">
-      {RULE_CARD.points.map((point) => (
+      {card.points.map((point) => (
         <li key={point.labelEs} className="p-3 bg-white border border-[#E4DFD5] rounded-xl space-y-1">
           <p className="text-sm font-semibold text-[#1C1B1A]">{point.labelEs}</p>
           <p className="font-serif text-base text-[#1C1B1A] flex items-center justify-between gap-2" lang="eu">
@@ -209,9 +212,9 @@ const RuleTool: React.FC = () => (
       ))}
     </ul>
     <table className="w-full text-sm">
-      <caption className="sr-only">Formas de la marca -k</caption>
+      <caption className="sr-only">{card.formsCaptionEs}</caption>
       <tbody className="divide-y divide-[#E4DFD5]">
-        {RULE_CARD.forms.map((form) => (
+        {card.forms.map((form) => (
           <tr key={form.caseEs}>
             <th scope="row" className="py-1.5 pr-2 text-left font-normal text-[#66625C]">
               {form.caseEs}
@@ -224,7 +227,7 @@ const RuleTool: React.FC = () => (
       </tbody>
     </table>
     <Disclosure summary="Explicación ampliada">
-      {RULE_CARD.extendedEs.map((paragraph) => (
+      {card.extendedEs.map((paragraph) => (
         <p key={paragraph} className="leading-relaxed">
           {paragraph}
         </p>
@@ -471,7 +474,11 @@ const CheckSentenceTool: React.FC<{ draft: string }> = ({ draft }) => {
 
 /* ---------------- Frases útiles ---------------- */
 
-const PhrasesTool: React.FC<{ canInsert: boolean; onInsert: (text: string) => void }> = ({ canInsert, onInsert }) => (
+const PhrasesTool: React.FC<{ phrases: ClassLesson['phrases']; canInsert: boolean; onInsert: (text: string) => void }> = ({
+  phrases,
+  canInsert,
+  onInsert,
+}) => (
   <div className="space-y-2">
     <p className="text-sm text-[#66625C]">
       {canInsert
@@ -479,7 +486,7 @@ const PhrasesTool: React.FC<{ canInsert: boolean; onInsert: (text: string) => vo
         : 'Podrás añadirlas a tu respuesta en la fase «Tarea».'}
     </p>
     <ul className="divide-y divide-[#E4DFD5]">
-      {USEFUL_PHRASES.map((phrase) => (
+      {phrases.map((phrase) => (
         <li key={phrase.eu} className="py-1.5 flex items-center justify-between gap-2">
           <span className="min-w-0">
             <span className="font-serif font-semibold" lang="eu">
@@ -507,10 +514,14 @@ const PhrasesTool: React.FC<{ canInsert: boolean; onInsert: (text: string) => vo
 
 /* ---------------- Grabadora ---------------- */
 
-const RECORDER_MODELS = [...MODEL_TEXT.sentences.map((s) => s.eu), ...TASK_GOALS.map((g) => g.exampleEu)];
-
-const RecorderTool: React.FC = () => {
-  const [model, setModel] = useState(RECORDER_MODELS[1]);
+const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
+  const models = [
+    ...new Set([
+      ...lesson.modelText.sentences.map((s) => s.eu),
+      ...lesson.task.goals.map((g) => g.exampleEu).filter((eu) => !eu.includes('…')),
+    ]),
+  ];
+  const [model, setModel] = useState(models[1]);
   const [isRecording, setIsRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -595,7 +606,7 @@ const RecorderTool: React.FC = () => {
         }}
         className="w-full px-2 py-2 text-sm font-serif bg-white border border-[#C4BCAD] rounded-lg"
       >
-        {RECORDER_MODELS.map((m) => (
+        {models.map((m) => (
           <option key={m} value={m}>
             {m}
           </option>
@@ -872,17 +883,17 @@ export const ClassroomTools: React.FC<ClassroomToolsProps> = (props) => {
   const renderTool = (id: ClassToolId) => {
     switch (id) {
       case 'vocabulario':
-        return <VocabularyTool isWordSaved={props.isWordSaved} onSaveWord={props.onSaveWord} />;
+        return <VocabularyTool lesson={props.lesson} isWordSaved={props.isWordSaved} onSaveWord={props.onSaveWord} />;
       case 'regla':
-        return <RuleTool />;
+        return <RuleTool card={props.lesson.ruleCard} />;
       case 'tablas':
         return <TablesTool />;
       case 'comprobar':
         return <CheckSentenceTool draft={props.draft} />;
       case 'frases':
-        return <PhrasesTool canInsert={props.phaseId === 'tarea'} onInsert={props.onInsertPhrase} />;
+        return <PhrasesTool phrases={props.lesson.phrases} canInsert={props.phaseId === 'tarea'} onInsert={props.onInsertPhrase} />;
       case 'grabadora':
-        return <RecorderTool />;
+        return <RecorderTool lesson={props.lesson} />;
       case 'apuntes':
         return <NotesTool notes={props.notes} onChange={props.onChangeNotes} onPrint={props.onPrintDiary} />;
       case 'duda':
@@ -892,6 +903,7 @@ export const ClassroomTools: React.FC<ClassroomToolsProps> = (props) => {
     }
   };
 
+  const tools = CLASS_TOOLS.filter((tool) => props.lesson.usesErgative || !ERGATIVE_TOOLS.includes(tool.id));
   const pendingCorrections = props.corrections.filter((c) => c.status === 'pendiente').length;
 
   return (
@@ -900,7 +912,7 @@ export const ClassroomTools: React.FC<ClassroomToolsProps> = (props) => {
         Herramientas
       </h2>
       <ul className="divide-y divide-[#E4DFD5]">
-        {CLASS_TOOLS.map((tool) => {
+        {tools.map((tool) => {
           const isOpen = openToolId === tool.id;
           const Icon = tool.icon;
           const badge =

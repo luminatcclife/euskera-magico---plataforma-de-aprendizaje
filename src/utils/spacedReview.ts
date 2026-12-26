@@ -50,6 +50,8 @@ export interface ReviewCard {
   kind: ReviewCardKind;
   /** Forma que el alumno debe escribir. */
   answer: string;
+  /** Otras formas igual de buenas, como «Gau on» por «Gabon». */
+  alsoAccepted?: string[];
   /** Significado en castellano. */
   promptEs?: string;
   /** Frase en euskera con un hueco (_____) donde va la respuesta. */
@@ -65,6 +67,7 @@ export interface UnitReviewItem {
   promptEs: string;
   clozeEu?: string;
   answer: string;
+  alsoAccepted?: string[];
   topic: string;
 }
 
@@ -72,10 +75,11 @@ export const CLOZE_GAP = '_____';
 
 const NORK_TOPIC = 'NORK kasua (ergatiboa)';
 const GREETINGS_TOPIC = 'Agurrak · Saludos';
+const INTRODUCTIONS_TOPIC = 'Aurkezpenak · Presentarse';
 const NUMBERS_TOPIC = 'Zenbakiak · Números';
 
-const structure = (id: string, promptEs: string, clozeEu: string, answer: string): UnitReviewItem => ({
-  id, kind: 'estructura', promptEs, clozeEu, answer, topic: NORK_TOPIC,
+const structure = (id: string, promptEs: string, clozeEu: string, answer: string, topic = NORK_TOPIC): UnitReviewItem => ({
+  id, kind: 'estructura', promptEs, clozeEu, answer, topic,
 });
 
 /**
@@ -92,25 +96,42 @@ export const STRUCTURE_REVIEW_DECK: UnitReviewItem[] = [
   structure('estructura:nik-kafea', 'Yo he bebido el café.', `${CLOZE_GAP} kafea edan dut.`, 'Nik'),
 ];
 
-/** Saludos y números de la unidad 1: se escriben a partir del significado o de la cifra. */
+/** Clase 2: la pareja de persona y verbo. */
+export const IZAN_REVIEW_DECK: UnitReviewItem[] = [
+  structure('estructura:ni-naiz', 'Yo soy Miren.', `Ni Miren ${CLOZE_GAP}.`, 'naiz', INTRODUCTIONS_TOPIC),
+  structure('estructura:zu-zara', '¿Tú eres Ander?', `Zu Ander ${CLOZE_GAP}?`, 'zara', INTRODUCTIONS_TOPIC),
+  structure('estructura:hura-da', 'Ella es Ane.', `Hura Ane ${CLOZE_GAP}.`, 'da', INTRODUCTIONS_TOPIC),
+];
+
+/** Saludos, presentaciones y números de la unidad 1: se escriben a partir del significado o de la cifra. */
 export const EXPRESSION_REVIEW_DECK: UnitReviewItem[] = [
   ...[
     ['kaixo', 'Hola', 'Kaixo'],
     ['egun-on', 'Buenos días', 'Egun on'],
     ['arratsalde-on', 'Buenas tardes', 'Arratsalde on'],
     ['gabon', 'Buenas noches', 'Gabon'],
+    ['zer-moduz', '¿Qué tal?', 'Zer moduz'],
+    ['ondo-eta-zu', 'Bien, ¿y tú?', 'Ondo, eta zu'],
     ['agur', 'Adiós', 'Agur'],
     ['gero-arte', 'Hasta luego', 'Gero arte'],
   ].map(([slug, promptEs, answer]): UnitReviewItem => ({
     id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, topic: GREETINGS_TOPIC,
+    ...(slug === 'gabon' ? { alsoAccepted: ['Gau on'] } : {}),
+  })),
+  ...[
+    ['nola-duzu-izena', '¿Cómo te llamas?', 'Nola duzu izena'],
+    ['nor-da', '¿Quién es?', 'Nor da'],
+    ['bai', 'Sí', 'Bai'],
+  ].map(([slug, promptEs, answer]): UnitReviewItem => ({
+    id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, topic: INTRODUCTIONS_TOPIC,
   })),
   ...[21, 35, 40, 57, 80, 99].map((n): UnitReviewItem => ({
     id: `expresion:zenbakia-${n}`, kind: 'expresion', promptEs: String(n), answer: numberToEuskera(n).text, topic: NUMBERS_TOPIC,
   })),
 ];
 
-/** Todo lo que entra en el repaso al terminar una clase de la unidad. */
-export const UNIT_REVIEW_DECK: UnitReviewItem[] = [...STRUCTURE_REVIEW_DECK, ...EXPRESSION_REVIEW_DECK];
+/** Todas las tarjetas de la unidad. Cada clase indica cuáles trae (reviewCardIds). */
+export const UNIT_REVIEW_DECK: UnitReviewItem[] = [...IZAN_REVIEW_DECK, ...STRUCTURE_REVIEW_DECK, ...EXPRESSION_REVIEW_DECK];
 
 /* ------------------------------------------------------------------ */
 /* Fechas locales                                                      */
@@ -197,13 +218,13 @@ export function applyReviewOutcome(
   return { ...schedule, [card.id]: scheduleNextReview(current, outcome, today) };
 }
 
-/** Las estructuras y expresiones de la unidad entran en el repaso al terminar una clase; no reinicia las que ya estaban. */
-export function introduceUnitReviewCards(schedule: ReviewSchedule, today: Date): ReviewSchedule {
+/** Las tarjetas de una clase entran en el repaso al terminarla; no reinicia las que ya estaban. */
+export function introduceReviewCards(schedule: ReviewSchedule, cardIds: string[], today: Date): ReviewSchedule {
   const todayKey = toDateKey(today);
   const updated = { ...schedule };
-  for (const item of UNIT_REVIEW_DECK) {
-    if (!updated[item.id]) {
-      updated[item.id] = createInitialReviewState(todayKey);
+  for (const id of cardIds) {
+    if (!updated[id]) {
+      updated[id] = createInitialReviewState(todayKey);
     }
   }
   return updated;
@@ -313,7 +334,7 @@ export function buildReviewCards(
   const unitCards = UNIT_REVIEW_DECK.flatMap((item): ReviewCard[] => {
     const state = schedule[item.id];
     return state
-      ? [{ id: item.id, kind: item.kind, answer: item.answer, promptEs: item.promptEs, clozeEu: item.clozeEu, topic: item.topic, state }]
+      ? [{ id: item.id, kind: item.kind, answer: item.answer, alsoAccepted: item.alsoAccepted, promptEs: item.promptEs, clozeEu: item.clozeEu, topic: item.topic, state }]
       : [];
   });
   return [...words, ...unitCards];
@@ -398,10 +419,10 @@ export interface AnswerCheck {
  * Una letra de diferencia cuenta como «casi», salvo que esa diferencia sea justo la marca de
  * ergativo (-k / -ek): ese es el contenido que se practica, no un despiste.
  */
-export function checkAnswer(input: string, expected: string): AnswerCheck {
+export function checkAnswer(input: string, expected: string, alsoAccepted: string[] = []): AnswerCheck {
   const given = normalizeAnswer(input);
   const target = normalizeAnswer(expected);
-  if (given === target) return { outcome: 'correcta' };
+  if (given === target || alsoAccepted.some((form) => normalizeAnswer(form) === given)) return { outcome: 'correcta' };
 
   for (const suffix of ['ek', 'k']) {
     if (target === given + suffix) return { outcome: 'incorrecta', hint: 'marca-ergativo', expectedHasErgative: true };

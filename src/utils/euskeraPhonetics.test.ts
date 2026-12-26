@@ -11,7 +11,7 @@ import {
   transcribeText,
   transcribeWord,
 } from './euskeraPhonetics';
-import { MODEL_TEXT } from './classSession';
+import { MODEL_TEXT } from './lessons/lesson12';
 
 test('las sibilantes y africadas se distinguen en la transcripción', () => {
   assert.equal(transcribeWord('zu'), '/s̻u/');

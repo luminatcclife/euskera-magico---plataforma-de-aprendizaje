@@ -1,0 +1,308 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getGreetingByTime, INITIAL_HOMEWORK_LIST, visibleHomework } from './classSchedule';
+import { ALL_OBJECTIVES } from './courseObjectives';
+import { UNIT_REVIEW_DECK } from './spacedReview';
+import {
+  collectCorrections,
+  createClassSession,
+  evaluateProduction,
+  evaluateReformulation,
+  getPreviousKeyStep,
+  getSessionInProgress,
+  goToKeyStep,
+  normalizeAnswer,
+  normalizeClassSession,
+  normalizeClassSessions,
+  removeSession,
+  saveSession,
+} from './classSession';
+import { CLASS_LESSONS, addCompletedLesson, getNextLesson, normalizeCompletedLessons } from './lessons';
+import { LESSON_1, greetingForHour } from './lessons/lesson1';
+import { LESSON_2, checkPersonVerb } from './lessons/lesson2';
+import { tokenize } from './lessons/text';
+import { CLASS_PHASE_IDS, ClassLesson, TaskTutorTurn } from './lessons/types';
+
+const choicesOf = (lesson: ClassLesson) => [
+  ...lesson.retrieval,
+  ...lesson.comprehension,
+  lesson.discovery,
+  ...lesson.practice,
+  lesson.extension,
+];
+
+/** Conversación completa: devuelve los turnos de la profesora. */
+function talk(lesson: ClassLesson, messages: string[], hour = 10): TaskTutorTurn[] {
+  let coveredGoalIds: string[] = [];
+  return messages.map((text, turnIndex) => {
+    const turn = lesson.task.respond({ text, coveredGoalIds, turnIndex, hour, tutorName: 'Markel' });
+    coveredGoalIds = turn.coveredGoalIds;
+    return turn;
+  });
+}
+
+/* Contenido de todas las clases */
+
+test('las clases están en orden y no repiten identificadores', () => {
+  const numbers = CLASS_LESSONS.map((l) => l.number);
+  assert.deepEqual(numbers, [...numbers].sort((a, b) => a - b));
+  const ids = CLASS_LESSONS.flatMap((l) => [
+    ...choicesOf(l).map((i) => i.id),
+    ...l.production.map((p) => p.id),
+    ...l.task.goals.map((g) => g.id),
+  ]);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('cada pregunta tiene una sola respuesta buena y su pista no la da', () => {
+  for (const item of CLASS_LESSONS.flatMap(choicesOf)) {
+    const correct = item.options.filter((o) => o.isCorrect);
+    assert.equal(correct.length, 1, item.id);
+    assert.ok(!item.hintEs.includes(correct[0].label), item.id);
+    assert.ok(item.explanationEs.length > 0, item.id);
+  }
+  for (const item of CLASS_LESSONS.flatMap((l) => l.production)) {
+    for (const hint of item.hintsEs) {
+      assert.ok(!normalizeAnswer(hint).includes(normalizeAnswer(item.accepted[0])), `${item.id}: ${hint}`);
+    }
+  }
+});
+
+test('las clases 1 y 2 no preguntan ninguna palabra que no se haya enseñado antes', () => {
+  // Lo que cada pregunta enseña ella misma en su enunciado también cuenta.
+  const basque = (text: string) => [...text.matchAll(/«([^»]+)»/g)].map((m) => m[1]).join(' ');
+  const taught = new Set<string>();
+  const learn = (text: string) => tokenize(text).forEach((word) => taught.add(word));
+  const assertTaught = (id: string, text: string) =>
+    tokenize(text).forEach((word) => assert.ok(taught.has(word), `${id}: «${word}» no se ha enseñado antes`));
+
+  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 2)) {
+    assert.ok(lesson.keyExpressions.length > 0, lesson.id);
+    lesson.keyExpressions.flatMap((g) => g.items).forEach((item) => {
+      learn(item.eu);
+      learn(basque(item.useEs ?? ''));
+    });
+    lesson.modelText.sentences.forEach((s) => learn(s.speaker ?? ''));
+    // El texto solo usa lo que se acaba de enseñar, o lo de clases anteriores
+    lesson.modelText.sentences.forEach((s) => assertTaught(s.id, s.eu));
+    lesson.discovery.table.rows.flat().filter((c) => c.lang === 'eu').forEach((c) => assertTaught(lesson.discovery.id, c.text));
+    lesson.production.forEach((p) => assertTaught(p.id, p.accepted.join(' ')));
+    lesson.task.goals.forEach((g) => assertTaught(g.id, `${g.question.eu} ${g.exampleEu}`.replace('…', '')));
+    lesson.phrases.forEach((p) => assertTaught(p.eu, p.eu.replace('…', '')));
+  }
+});
+
+test('el momento de cada saludo se explica antes de preguntar cuándo ocurre el diálogo', () => {
+  const greetings = LESSON_1.keyExpressions[0].items;
+  const moments = LESSON_1.comprehension[0].options.map((o) => o.label);
+  moments.forEach((moment) => assert.ok(greetings.some((g) => g.useEs?.startsWith(moment)), moment));
+});
+
+test('las glosas cubren cada frase del texto y hay tres ayudas por fase', () => {
+  for (const lesson of CLASS_LESSONS) {
+    for (const sentence of lesson.modelText.sentences) {
+      assert.equal(sentence.words.map((w) => w.eu).join(' '), sentence.eu, sentence.id);
+    }
+    CLASS_PHASE_IDS.forEach((id) => assert.equal(lesson.help[id].length, 3, `${lesson.id} ${id}`));
+  }
+});
+
+test('ninguna frase en euskera lleva signos de apertura', () => {
+  for (const lesson of CLASS_LESSONS) {
+    const eu = [
+      ...lesson.modelText.sentences.map((s) => s.eu),
+      ...lesson.phrases.map((p) => p.eu),
+      ...lesson.production.flatMap((p) => p.accepted),
+      ...lesson.task.goals.flatMap((g) => [g.question.eu, g.exampleEu]),
+      lesson.task.opening(10).eu,
+    ];
+    eu.forEach((text) => assert.doesNotMatch(text, /[¿¡]/, text));
+  }
+});
+
+test('las evidencias, los objetivos, el repaso y los deberes de cada clase existen', () => {
+  const declared = ALL_OBJECTIVES.flatMap((o) => o.evidence.classItemIds ?? []);
+  assert.deepEqual([...declared].sort(), CLASS_LESSONS.flatMap((l) => l.evidenceItemIds).sort());
+  const objectiveIds = ALL_OBJECTIVES.map((o) => o.id);
+  const cardIds = CLASS_LESSONS.flatMap((l) => l.reviewCardIds);
+  assert.deepEqual([...cardIds].sort(), UNIT_REVIEW_DECK.map((c) => c.id).sort());
+  for (const lesson of CLASS_LESSONS) {
+    lesson.objectiveIds.forEach((id) => assert.ok(objectiveIds.includes(id), id));
+    const items = [...choicesOf(lesson), ...lesson.production].map((i) => i.id);
+    lesson.evidenceItemIds.forEach((id) => assert.ok(items.includes(id), id));
+    assert.ok(INITIAL_HOMEWORK_LIST.some((t) => t.lessonId === lesson.id), lesson.id);
+  }
+});
+
+/* Orden de las clases */
+
+test('la siguiente clase va en orden y nunca salta un hueco', () => {
+  assert.equal(getNextLesson([])?.id, 'c1');
+  assert.equal(getNextLesson(['c12'])?.id, 'c1');
+  assert.equal(getNextLesson(['c1'])?.id, 'c2');
+  assert.equal(getNextLesson(['c1', 'c2']), null);
+});
+
+test('quien ya había hecho clases antes de haber varias hizo la 12', () => {
+  assert.deepEqual(normalizeCompletedLessons(null, 3), ['c12']);
+  assert.deepEqual(normalizeCompletedLessons(null, 0), []);
+  assert.deepEqual(normalizeCompletedLessons(['c2', 'otra', 'c1'], 5), ['c1', 'c2']);
+  assert.deepEqual(addCompletedLesson(['c12'], 'c1'), ['c1', 'c12']);
+});
+
+test('los deberes aparecen al terminar su clase', () => {
+  const ids = (completed: Parameters<typeof visibleHomework>[1]) =>
+    visibleHomework(INITIAL_HOMEWORK_LIST, completed).map((t) => t.id);
+  assert.deepEqual(ids([]), []);
+  assert.deepEqual(ids(['c1']), ['c1-deber']);
+  assert.deepEqual(ids(['c1', 'c2']), ['c1-deber', 'c2-deber']);
+  // La ficha antigua solo se ve si se entregó
+  const delivered = INITIAL_HOMEWORK_LIST.map((t) => (t.id === 'hw-3' ? { ...t, status: 'entregada' as const } : t));
+  assert.deepEqual(visibleHomework(delivered, []).map((t) => t.id), ['hw-3']);
+});
+
+/* Clases a medias */
+
+test('cada clase guarda su propio punto y la sesión antigua es de la clase 12', () => {
+  const today = new Date(2026, 11, 26);
+  const { lessonId: _unused, ...legacy } = { ...createClassSession(today, 'c12'), phaseId: 'forma' as const };
+  const old = normalizeClassSessions(JSON.parse(JSON.stringify(legacy)));
+  assert.equal(getSessionInProgress(old)?.lessonId, 'c12');
+
+  const both = saveSession(old, { ...createClassSession(today, 'c1'), phaseId: 'input' });
+  const stored = normalizeClassSessions(JSON.parse(JSON.stringify(both)));
+  assert.equal(getSessionInProgress(stored)?.lessonId, 'c1');
+  assert.equal(stored.byLesson.c12?.phaseId, 'forma');
+  assert.equal(getSessionInProgress(removeSession(stored, 'c1'))?.lessonId, 'c12');
+  // Abrir una clase sin hacer nada no tapa la que está a medias
+  assert.equal(getSessionInProgress(saveSession(old, createClassSession(today, 'c2')))?.lessonId, 'c12');
+  assert.deepEqual(normalizeClassSessions('corrupto'), { lastLessonId: null, byLesson: {} });
+});
+
+test('desde la conversación se vuelve a la pantalla de la que se salió, también al recargar', () => {
+  const today = new Date(2026, 11, 26);
+  for (const lesson of [LESSON_1, LESSON_2]) {
+    const count = lesson.keyExpressions.length;
+    for (let from = 0; from < count; from++) {
+      const start = { ...createClassSession(today, lesson.id), phaseId: 'input' as const, keyStep: from };
+      const inText = { ...start, ...goToKeyStep(start, count, count) };
+      const reloaded = normalizeClassSession(JSON.parse(JSON.stringify(inText)))!;
+      assert.equal(reloaded.keyStep, count);
+      assert.equal(getPreviousKeyStep(reloaded, count), from, `${lesson.id}, pantalla ${from + 1}`);
+    }
+    assert.equal(getPreviousKeyStep({ keyStep: 1, keyReturnStep: 0 }, count), 0);
+    assert.equal(getPreviousKeyStep({ keyStep: 0, keyReturnStep: 0 }, count), null);
+  }
+  // Una clase sin «Antes de leer» sale de la fase, y una sesión anterior que ya pasó del texto sigue en él
+  assert.equal(getPreviousKeyStep(createClassSession(today, 'c12'), 0), null);
+  const { keyStep: _step, keyReturnStep: _from, ...old } = createClassSession(today, 'c1');
+  assert.equal(normalizeClassSession(old)?.keyStep, 0);
+  assert.equal(normalizeClassSession({ ...old, visitedPhaseIds: ['inicio', 'input', 'forma'] })?.keyStep, 3);
+});
+
+/* Clase 1 */
+
+test('clase 1: el saludo depende de la hora, igual que en el resto de la aplicación', () => {
+  for (let hour = 0; hour < 24; hour++) {
+    assert.equal(greetingForHour(hour).eu, getGreetingByTime('', new Date(2026, 0, 1, hour)).greetingEu, `${hour} h`);
+  }
+});
+
+test('clase 1: la conversación completa', () => {
+  const turns = talk(LESSON_1, ['Egun on!', 'Ondo, eta zu?', 'Agur!']);
+  assert.deepEqual(turns.map((t) => t.eu), ['Zer moduz?', 'Ondo. Agur!', 'Gero arte!']);
+  assert.deepEqual(turns.map((t) => t.noteEs), [undefined, undefined, undefined]);
+  assert.equal(turns[2].isComplete, true);
+  const inOne = talk(LESSON_1, ['Kaixo! Ondo, eta zu? Agur!']);
+  assert.equal(inOne[0].isComplete, true);
+});
+
+test('clase 1: un saludo de otra hora se comenta, no se corrige', () => {
+  const [turn] = talk(LESSON_1, ['Egun on!'], 17);
+  assert.deepEqual(turn.coveredGoalIds, ['c1-g1']);
+  assert.match(turn.noteEs!, /Arratsalde on!/);
+  assert.equal(talk(LESSON_1, ['Gau on!'], 22)[0].noteEs, undefined);
+  assert.equal(talk(LESSON_1, ['Kaixo!'], 17)[0].noteEs, undefined);
+});
+
+test('clase 1: responder sin devolver la pregunta vale, y se sugiere devolverla', () => {
+  const turns = talk(LESSON_1, ['Kaixo', 'Ondo', 'Eta zu?', 'Gero arte']);
+  assert.match(turns[1].noteEs!, /Eta zu\?/);
+  assert.equal(turns[2].eu, 'Ondo. Agur!');
+  assert.equal(turns[3].isComplete, true);
+});
+
+test('clase 1: en castellano se entiende y se enseña la expresión; lo desconocido se dice', () => {
+  const [spanish] = talk(LESSON_1, ['¡Buenos días!']);
+  assert.deepEqual(spanish.coveredGoalIds, []);
+  assert.match(spanish.noteEs!, /Egun on!/);
+  assert.match(talk(LESSON_1, ['blabla'])[0].noteEs!, /Frases útiles/);
+});
+
+test('clase 1: solo se corrigen los signos de apertura', () => {
+  const list = collectCorrections([], '¡Egun on! Ondo, ¿eta zu?', (i) => `c-${i}`, LESSON_1.checkSentence);
+  assert.deepEqual(list.map((c) => c.suggested), ['Egun on!', 'Ondo, eta zu?']);
+  assert.equal(evaluateReformulation(list[0], '¡Egun on!').outcome, 'pista');
+  assert.equal(evaluateReformulation(list[0], 'Egun on!').outcome, 'correcta');
+  assert.deepEqual(collectCorrections([], 'Kaixo! Ondo, eta zu?', String, LESSON_1.checkSentence), []);
+});
+
+/* Clase 2 */
+
+test('clase 2: la conversación completa, con el nombre del tutor elegido', () => {
+  const turns = talk(LESSON_2, ['Kaixo! Ni Ane naiz.', 'Eta zu?', 'Hura Ander da.']);
+  assert.deepEqual(turns.map((t) => t.eu), [
+    'Zu Ane zara. Kaixo!',
+    'Ni Markel naiz. Nor da hura?',
+    'Bai, hura Ander da. Agur! Gero arte!',
+  ]);
+  assert.match(turns[0].noteEs!, /Eta zu\?/);
+  assert.equal(turns[2].isComplete, true);
+  const together = talk(LESSON_2, ['Ni Ane naiz, eta zu?', 'Ander da']);
+  assert.equal(together[0].eu, 'Zu Ane zara. Kaixo! Ni Markel naiz. Nor da hura?');
+  assert.equal(together[1].isComplete, true);
+});
+
+test('clase 2: reconoce las demás maneras de decir el nombre', () => {
+  for (const text of ['Ane naiz', 'Ane dut izena', 'Nire izena Ane da', 'Ane', 'Ni naiz Ane', 'Kaixo, ni Ane naiz!']) {
+    const [turn] = talk(LESSON_2, [text]);
+    assert.deepEqual(turn.coveredGoalIds, ['c2-g1'], text);
+    assert.ok(turn.eu.startsWith('Zu Ane zara.'), `${text}: ${turn.eu}`);
+  }
+  assert.match(talk(LESSON_2, ['Ni naiz Ane'])[0].noteEs!, /destaca otra cosa/);
+  // La plantilla sin rellenar o un saludo no son un nombre
+  for (const text of ['Ni … naiz.', 'Kaixo!', 'Hola', 'Bai', 'Ondo, eta zu?']) {
+    assert.ok(!talk(LESSON_2, [text])[0].coveredGoalIds.includes('c2-g1'), text);
+  }
+  assert.match(talk(LESSON_2, ['Me llamo Ane'])[0].noteEs!, /Ni Ane naiz/);
+});
+
+test('clase 2: se puede preguntar primero, y quien se llama Ander no contesta sin querer a la última', () => {
+  const asked = talk(LESSON_2, ['Nola duzu izena?', 'Ni Ander naiz', 'Ander']);
+  assert.equal(asked[0].eu, 'Ni Markel naiz. Nola duzu izena?');
+  assert.deepEqual(asked[1].coveredGoalIds, ['c2-g1', 'c2-g2']);
+  assert.equal(asked[2].isComplete, true);
+});
+
+test('clase 2: mezclar persona y verbo no corta la conversación y se guarda para después', () => {
+  const [turn] = talk(LESSON_2, ['Ni Ane da']);
+  assert.ok(turn.eu.startsWith('Zu Ane zara.'));
+  assert.deepEqual(checkPersonVerb('Ni Ane da.')?.suggested, 'Ni Ane naiz.');
+  assert.equal(checkPersonVerb('Zu Miren naiz?')?.suggested, 'Zu Miren zara?');
+  for (const ok of ['Ni Ane naiz', 'Ane naiz', 'Ni naiz Ane', 'Hura Ander da.', 'Nor da hura?', 'Ni … da']) {
+    assert.equal(checkPersonVerb(ok), null, ok);
+  }
+  const [correction] = collectCorrections([], 'Ni Ane da', String, LESSON_2.checkSentence);
+  assert.equal(evaluateReformulation(correction, 'Ni Ane zara').outcome, 'pista');
+  assert.equal(evaluateReformulation(correction, 'Ane naiz').outcome, 'correcta');
+});
+
+test('clase 2: el orden marcado se acepta con un comentario, y una mezcla no se da por bien construida', () => {
+  const [ane] = LESSON_2.production;
+  const marked = evaluateProduction(ane, undefined, 'Ni naiz Ane', false)!;
+  assert.equal(marked.outcome, 'correcta');
+  assert.match(marked.next.feedbackEs!, /orden neutro/);
+  const mixed = evaluateProduction(ane, undefined, 'Ni Ane da', false)!;
+  assert.equal(mixed.outcome, 'pista');
+  assert.equal(mixed.next.feedbackEs, ane.hintsEs[0]);
+});

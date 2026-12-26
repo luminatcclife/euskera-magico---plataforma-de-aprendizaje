@@ -18,23 +18,9 @@ import { speakBasque } from '../utils/speechSynthesis';
 import { inferGlossaryTags } from '../utils/personalGlossary';
 import { readStoredJson, readStoredText, writeStoredJson, writeStoredText } from '../utils/profileStorage';
 import { ObjectiveProgress, SelfAssessmentRating } from '../utils/courseObjectives';
-import { CLASS_MICRO_SPRINTS } from '../utils/neuroAdaptive';
 import {
-  CLASS_PHASES,
-  CLASS_SESSION_INFO,
   CLASS_SESSION_STORAGE_KEY,
-  ChoiceItem,
-  ClassPhaseId,
   ClassSessionState,
-  EXTENSION_CHOICE,
-  FORM_PRACTICE_CHOICES,
-  HELP_STEPS,
-  PRODUCTION_ITEMS,
-  PracticeChoiceItem,
-  ProductionItem,
-  RETRIEVAL_QUESTIONS,
-  TASK_INFO,
-  buildTaskTutorTurn,
   collectCorrections,
   createClassSession,
   evaluateChoice,
@@ -42,19 +28,43 @@ import {
   evaluateReformulation,
   findLiveAdjustment,
   getAdjacentPhaseId,
-  getPhase,
+  getPreviousKeyStep,
+  goToKeyStep,
   hasSessionProgress,
-  normalizeClassSession,
+  isItemFinished,
+  normalizeClassSessions,
+  removeSession,
+  saveSession,
   summarizeSession,
 } from '../utils/classSession';
+import {
+  CLASS_PHASE_IDS,
+  ChoiceItem,
+  ClassLesson,
+  ClassPhaseId,
+  LessonId,
+  PHASE_NAMES_ES,
+  PracticeChoiceItem,
+  ProductionItem,
+} from '../utils/lessons/types';
 import { MoodCheckInModal } from './MoodCheckInModal';
 import { ClassToolId, ClassroomTools, SaveWordInput } from './ClassroomTools';
-import { CierrePhase, FormaPhase, InicioPhase, InputPhase, RetroPhase, TareaPhase } from './ClassroomPhases';
+import {
+  CierrePhase,
+  FormaPhase,
+  InicioPhase,
+  InputPhase,
+  KeyExpressionsStep,
+  RetroPhase,
+  TareaPhase,
+} from './ClassroomPhases';
 
 interface ClassroomViewProps {
+  lesson: ClassLesson;
+  /** Ya se había terminado antes: se puede preguntar por ella al empezar. */
+  isRepeat: boolean;
   currentPlan: DayLessonPlan;
   profile: StudentProfile;
-  completedSprintIds: string[];
   latestMood?: MoodCheckInEntry | null;
   personalGlossary?: PersonalGlossaryEntry[];
   /** Objetivos «Puedo…» que trabaja esta clase, con su estado. */
@@ -69,8 +79,6 @@ interface ClassroomViewProps {
     tags?: string[];
     lessonTopic?: string;
   }) => void;
-  onCompleteSprint: (sprintId: string) => void;
-  onResetSprints: () => void;
   /** Primer intento de un sprint de la clase (evidencia de los objetivos). */
   onSprintAnswer?: (sprintId: string, isCorrect: boolean) => void;
   /** Primer intento de una pregunta o ejercicio de escritura de la clase (evidencia). */
@@ -84,7 +92,6 @@ interface ClassroomViewProps {
   onOpenPrintModal: (sheetId: string) => void;
 }
 
-const LESSON_TOPIC = `${CLASS_SESSION_INFO.unitLabel} · ${CLASS_SESSION_INFO.titleEs}`;
 const PERSIST_EVERY_SECONDS = 15;
 
 const formatClock = (totalSeconds: number) => {
@@ -95,23 +102,24 @@ const formatClock = (totalSeconds: number) => {
 
 const timestamp = () => new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
-function loadInitialSession(): { session: ClassSessionState; resumed: boolean } {
-  const stored = normalizeClassSession(readStoredJson(CLASS_SESSION_STORAGE_KEY));
+const readSessions = () => normalizeClassSessions(readStoredJson(CLASS_SESSION_STORAGE_KEY));
+
+function loadInitialSession(lessonId: LessonId): { session: ClassSessionState; resumed: boolean } {
+  const stored = readSessions().byLesson[lessonId];
   if (stored && hasSessionProgress(stored)) return { session: stored, resumed: true };
-  return { session: createClassSession(new Date()), resumed: false };
+  return { session: createClassSession(new Date(), lessonId), resumed: false };
 }
 
 export const ClassroomView: React.FC<ClassroomViewProps> = ({
+  lesson,
+  isRepeat,
   currentPlan,
   profile,
-  completedSprintIds,
   latestMood = null,
   personalGlossary = [],
   sessionObjectives = [],
   nextHomework = null,
   onSaveToPersonalGlossary,
-  onCompleteSprint,
-  onResetSprints,
   onSprintAnswer,
   onClassItemAnswer,
   onStudied,
@@ -121,7 +129,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   onFinishClass,
   onOpenPrintModal,
 }) => {
-  const [initial] = useState(loadInitialSession);
+  const [initial] = useState(() => loadInitialSession(lesson.id));
   const [session, setSession] = useState<ClassSessionState>(initial.session);
   const [showResumeNotice, setShowResumeNotice] = useState(initial.resumed);
   const [sessionKey, setSessionKey] = useState(0);
@@ -145,7 +153,8 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
 
   const persist = () => {
     if (isFinishedRef.current) return;
-    writeStoredJson(CLASS_SESSION_STORAGE_KEY, { ...sessionRef.current, elapsedSeconds: elapsedRef.current });
+    const current = { ...sessionRef.current, elapsedSeconds: elapsedRef.current };
+    writeStoredJson(CLASS_SESSION_STORAGE_KEY, saveSession(readSessions(), current));
   };
 
   useEffect(persist, [session]);
@@ -169,6 +178,8 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isPaused]);
+
+  const lessonTopic = `Clase ${lesson.number} · ${lesson.titleEs}`;
 
   /* ---------------- Apuntes y vocabulario (diario imprimible) ---------------- */
 
@@ -202,17 +213,29 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       translationEs,
       pronunciation,
       exampleEu,
-      tags: inferGlossaryTags(wordEu, translationEs, category ?? LESSON_TOPIC),
-      lessonTopic: LESSON_TOPIC,
+      tags: inferGlossaryTags(wordEu, translationEs, category ?? lessonTopic),
+      lessonTopic,
     });
   };
 
   /* ---------------- Fases ---------------- */
 
-  const phase = getPhase(session.phaseId);
-  const phaseIndex = CLASS_PHASES.findIndex((p) => p.id === phase.id);
-  const prevPhaseId = getAdjacentPhaseId(phase.id, -1);
-  const nextPhaseId = getAdjacentPhaseId(phase.id, 1);
+  const { phaseId } = session;
+  const phaseName = PHASE_NAMES_ES[phaseId];
+  const phaseIndex = CLASS_PHASE_IDS.indexOf(phaseId);
+  const helpSteps = lesson.help[phaseId];
+  const prevPhaseId = getAdjacentPhaseId(phaseId, -1);
+  const nextPhaseId = getAdjacentPhaseId(phaseId, 1);
+
+  const keyGroups = lesson.keyExpressions;
+  const isReadingKeys = phaseId === 'input' && session.keyStep < keyGroups.length;
+  const previousKeyStep = phaseId === 'input' ? getPreviousKeyStep(session, keyGroups.length) : null;
+
+  const showKeyStep = (step: number) => {
+    setSession((s) => ({ ...s, ...goToKeyStep(s, step, keyGroups.length) }));
+    setHelpLevel(0);
+    activityRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const goToPhase = (id: ClassPhaseId) => {
     setSession((s) => ({
@@ -240,15 +263,13 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     updateItem(item.id, result.next);
     const isCorrect = result.outcome === 'correcta';
     const sprintId = (item as PracticeChoiceItem).sprintId;
-    if (result.isFirstAttempt) {
-      if (sprintId) onSprintAnswer?.(sprintId, isCorrect);
-      else if (RETRIEVAL_QUESTIONS.some((q) => q.id === item.id)) onClassItemAnswer?.(item.id, isCorrect);
-    }
-    if (sprintId && (result.next.solved || result.next.revealed)) onCompleteSprint(sprintId);
+    if (!result.isFirstAttempt) return;
+    if (sprintId) onSprintAnswer?.(sprintId, isCorrect);
+    else if (lesson.evidenceItemIds.includes(item.id)) onClassItemAnswer?.(item.id, isCorrect);
   };
 
   const handleProduction = (item: ProductionItem, answer: string) => {
-    const result = evaluateProduction(item, session.items[item.id], answer);
+    const result = evaluateProduction(item, session.items[item.id], answer, lesson.usesErgative);
     if (!result) return;
     onStudied?.();
     updateItem(item.id, result.next);
@@ -257,11 +278,12 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
 
   /* ---------------- Tarea ---------------- */
 
+  const opening = lesson.task.opening(new Date().getHours());
   const openingMessage: ChatMessage = {
     id: 'task-opening',
     sender: 'tutor',
-    text: TASK_INFO.opening.eu,
-    translation: TASK_INFO.opening.es,
+    text: opening.eu,
+    translation: opening.es,
     timestamp: '',
   };
   const taskMessages = session.taskMessages.length > 0 ? session.taskMessages : [openingMessage];
@@ -278,7 +300,13 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     };
     const history = [...taskMessages, studentMessage];
     const studentTurns = history.filter((m) => m.sender === 'student').length;
-    const turn = buildTaskTutorTurn(text, session.taskGoalIds, studentTurns - 1);
+    const turn = lesson.task.respond({
+      text,
+      coveredGoalIds: session.taskGoalIds,
+      turnIndex: studentTurns - 1,
+      hour: new Date().getHours(),
+      tutorName,
+    });
     const correctionPrefix = `corr-${Date.now()}`;
     // La respuesta y el ajuste salen de la base, sin esperar al modelo, que solo contesta dudas.
     const tutorMessage: ChatMessage = {
@@ -286,14 +314,15 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       sender: 'tutor',
       text: turn.eu,
       translation: turn.es,
-      adjustment: findLiveAdjustment(text, taskMessages) ?? undefined,
+      adjustment: (lesson.usesErgative && findLiveAdjustment(text, taskMessages)) || undefined,
+      noteEs: turn.noteEs,
       timestamp: timestamp(),
     };
     setSession((s) => ({
       ...s,
       taskMessages: [...history, tutorMessage],
       taskGoalIds: turn.coveredGoalIds,
-      corrections: collectCorrections(s.corrections, text, (i) => `${correctionPrefix}-${i}`),
+      corrections: collectCorrections(s.corrections, text, (i) => `${correctionPrefix}-${i}`, lesson.checkSentence),
     }));
     setDraft('');
     if (turn.speakSlowly) speakBasque(turn.eu, undefined, { slow: true });
@@ -344,26 +373,26 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   };
 
   const handleRestart = () => {
-    const fresh = createClassSession(new Date());
+    const fresh = createClassSession(new Date(), lesson.id);
     setSession(fresh);
     setElapsed(0);
     setDraft('');
     setHelpLevel(0);
     setShowResumeNotice(false);
     setSessionKey((k) => k + 1);
-    onResetSprints();
   };
 
   const handleConfirmFinish = (moodEntry: MoodCheckInEntry | null) => {
     isFinishedRef.current = true;
-    writeStoredJson(CLASS_SESSION_STORAGE_KEY, null);
+    writeStoredJson(CLASS_SESSION_STORAGE_KEY, removeSession(readSessions(), lesson.id));
     setIsMoodOpen(false);
     onFinishClass(moodEntry);
   };
 
   /* ---------------- Datos derivados ---------------- */
 
-  const practiceReview = [...FORM_PRACTICE_CHOICES, EXTENSION_CHOICE]
+  const practiceChoices = [...lesson.practice, lesson.extension];
+  const practiceReview = practiceChoices
     .filter((item) => session.items[item.id]?.firstCorrect === false)
     .map((item) => ({
       id: item.id,
@@ -371,7 +400,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       solution: item.options.find((o) => o.isCorrect)?.label ?? '',
     }))
     .concat(
-      PRODUCTION_ITEMS.filter((item) => session.items[item.id]?.firstCorrect === false).map((item) => ({
+      lesson.production.filter((item) => session.items[item.id]?.firstCorrect === false).map((item) => ({
         id: item.id,
         promptEs: item.promptEs,
         solution: item.accepted[0],
@@ -379,12 +408,13 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
     );
 
   const renderPhase = () => {
-    switch (phase.id) {
+    switch (phaseId) {
       case 'inicio':
         return (
           <InicioPhase
             studentName={profile.name}
-            isFirstClass={profile.completedLessons === 0}
+            lesson={lesson}
+            isRepeat={isRepeat}
             sessionObjectives={sessionObjectives}
             latestMood={latestMood}
             items={session.items}
@@ -392,12 +422,23 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
           />
         );
       case 'input':
+        if (isReadingKeys) {
+          return <KeyExpressionsStep groups={keyGroups} step={session.keyStep} onSelect={showKeyStep} />;
+        }
         return (
-          <InputPhase items={session.items} onAnswer={handleChoice} isWordSaved={isWordSaved} onSaveWord={handleSaveWord} />
+          <InputPhase
+            lesson={lesson}
+            items={session.items}
+            onAnswer={handleChoice}
+            isWordSaved={isWordSaved}
+            onSaveWord={handleSaveWord}
+            onSelectStep={showKeyStep}
+          />
         );
       case 'forma':
         return (
           <FormaPhase
+            lesson={lesson}
             items={session.items}
             onAnswer={handleChoice}
             onProduce={handleProduction}
@@ -408,6 +449,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       case 'tarea':
         return (
           <TareaPhase
+            task={lesson.task}
             messages={taskMessages}
             coveredGoalIds={session.taskGoalIds}
             draft={draft}
@@ -422,6 +464,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       case 'retro':
         return (
           <RetroPhase
+            noCorrectionsEs={lesson.noCorrectionsEs}
             corrections={session.corrections}
             onReformulate={handleReformulate}
             doubts={session.doubts}
@@ -434,6 +477,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       case 'cierre':
         return (
           <CierrePhase
+            vocabulary={lesson.vocabulary}
             sessionObjectives={sessionObjectives}
             onSelfAssess={onSelfAssess}
             summary={summarizeSession(session)}
@@ -462,10 +506,10 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
               Salir y guardar
             </button>
             <div className="min-w-0">
-              <p className="text-sm text-[#66625C]">{CLASS_SESSION_INFO.unitLabel} · Clase con {tutorName}</p>
+              <p className="text-sm text-[#66625C]">Clase {lesson.number} · A1 · Con {tutorName}</p>
               <h2 className="font-display text-xl font-bold text-[#1C1B1A] leading-tight">
-                <span lang="eu">{CLASS_SESSION_INFO.titleEu}</span>{' '}
-                <span className="font-sans text-base font-normal text-[#66625C]">· {CLASS_SESSION_INFO.titleEs}</span>
+                <span lang="eu">{lesson.titleEu}</span>{' '}
+                <span className="font-sans text-base font-normal text-[#66625C]">· {lesson.titleEs}</span>
               </h2>
             </div>
           </div>
@@ -504,14 +548,14 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
 
         <nav aria-label="Fases de la clase">
           <ol className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-            {CLASS_PHASES.map((p, index) => {
-              const isCurrent = p.id === phase.id;
-              const visited = session.visitedPhaseIds.includes(p.id);
+            {CLASS_PHASE_IDS.map((id, index) => {
+              const isCurrent = id === phaseId;
+              const visited = session.visitedPhaseIds.includes(id);
               return (
-                <li key={p.id}>
+                <li key={id}>
                   <button
                     type="button"
-                    onClick={() => goToPhase(p.id)}
+                    onClick={() => goToPhase(id)}
                     aria-current={isCurrent ? 'step' : undefined}
                     className={`w-full h-full px-2 py-2 rounded-xl border text-left transition-colors ${
                       isCurrent
@@ -525,7 +569,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                       {index + 1}
                       {visited && !isCurrent && <Check className="w-3 h-3" aria-label="visitada" />}
                     </span>
-                    <span className="block text-sm font-semibold leading-tight">{p.nameEs}</span>
+                    <span className="block text-sm font-semibold leading-tight">{PHASE_NAMES_ES[id]}</span>
                   </button>
                 </li>
               );
@@ -540,7 +584,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
           className="p-3 bg-[#EBF4FF] border border-[#93C5FD] rounded-2xl flex flex-wrap items-center justify-between gap-3"
         >
           <p className="text-sm text-[#1C1B1A]">
-            Retomas la clase donde la dejaste: fase {phaseIndex + 1}, {phase.nameEs.toLowerCase()}.
+            Retomas la clase donde la dejaste: fase {phaseIndex + 1}, {phaseName.toLowerCase()}.
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -566,16 +610,16 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
         {/* ZONA CENTRAL: la actividad en curso */}
         <section
           ref={activityRef}
-          aria-label={`Fase ${phaseIndex + 1} de ${CLASS_PHASES.length}: ${phase.nameEs}`}
-          className="lg:col-span-8 bg-white border border-[#E4DFD5] rounded-2xl shadow-xs scroll-mt-4"
+          aria-label={`Fase ${phaseIndex + 1} de ${CLASS_PHASE_IDS.length}: ${phaseName}`}
+          className="lg:col-span-8 bg-white border border-[#E4DFD5] rounded-2xl shadow-xs scroll-mt-36"
         >
           <div className="px-4 sm:px-6 pt-4 text-sm text-[#66625C] flex flex-wrap gap-x-3 gap-y-1">
             <span className="tabular-nums">
-              Fase {phaseIndex + 1} de {CLASS_PHASES.length}
+              Fase {phaseIndex + 1} de {CLASS_PHASE_IDS.length}
             </span>
-            <span>Unos {phase.minutesLabel}</span>
+            <span>Unos {lesson.minutes[phaseId]}</span>
           </div>
-          <div key={`${sessionKey}-${phase.id}`} className="p-4 sm:p-6">
+          <div key={`${sessionKey}-${phaseId}`} className="p-4 sm:p-6">
             {renderPhase()}
           </div>
 
@@ -584,11 +628,11 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
             {helpLevel > 0 && (
               <div role="status" className="p-3 bg-white border border-[#93C5FD] rounded-xl space-y-2">
                 <p className="text-sm font-semibold text-[#2B6CB0]">
-                  Ayuda {helpLevel} de {HELP_STEPS[phase.id].length}
+                  Ayuda {helpLevel} de {helpSteps.length}
                 </p>
-                <p className="text-base text-[#1C1B1A] leading-relaxed">{HELP_STEPS[phase.id][helpLevel - 1]}</p>
+                <p className="text-base text-[#1C1B1A] leading-relaxed">{helpSteps[helpLevel - 1]}</p>
                 <div className="flex flex-wrap gap-2">
-                  {helpLevel < HELP_STEPS[phase.id].length && (
+                  {helpLevel < helpSteps.length && (
                     <button
                       type="button"
                       onClick={() => setHelpLevel((l) => l + 1)}
@@ -620,7 +664,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                 {prevPhaseId && (
                   <button
                     type="button"
-                    onClick={() => goToPhase(prevPhaseId)}
+                    onClick={() => (previousKeyStep !== null ? showKeyStep(previousKeyStep) : goToPhase(prevPhaseId))}
                     className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A]"
                   >
                     Anterior
@@ -629,10 +673,13 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                 {nextPhaseId && (
                   <button
                     type="button"
-                    onClick={() => goToPhase(nextPhaseId)}
+                    onClick={() => (isReadingKeys ? showKeyStep(session.keyStep + 1) : goToPhase(nextPhaseId))}
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#1C1B1A] hover:bg-[#33312E] text-white rounded-xl"
                   >
-                    Siguiente: {getPhase(nextPhaseId).nameEs}
+                    Siguiente:{' '}
+                    {isReadingKeys
+                      ? keyGroups[session.keyStep + 1]?.titleEs ?? 'La conversación'
+                      : PHASE_NAMES_ES[nextPhaseId]}
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 )}
@@ -642,11 +689,12 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
         </section>
 
         {/* PANEL LATERAL: herramientas plegadas */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto rounded-2xl">
+        <aside className="lg:col-span-4 lg:sticky lg:top-36 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto rounded-2xl">
           <ClassroomTools
+            lesson={lesson}
             openToolId={openToolId}
             onToggleTool={toggleTool}
-            phaseId={phase.id}
+            phaseId={phaseId}
             isWordSaved={isWordSaved}
             onSaveWord={handleSaveWord}
             notes={notes}
@@ -675,7 +723,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
               Pausa
             </h3>
             <p className="text-base text-[#1C1B1A] leading-relaxed">
-              Estás en la fase {phaseIndex + 1}, {phase.nameEs.toLowerCase()}. Al volver, sigues en el mismo punto.
+              Estás en la fase {phaseIndex + 1}, {phaseName.toLowerCase()}. Al volver, sigues en el mismo punto.
             </p>
             <p className="text-sm text-[#66625C]">
               Si te ayuda, aparta la vista de la pantalla unos segundos o levántate un momento.
@@ -705,9 +753,9 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       {/* REGISTRO DE ÁNIMO AL TERMINAR LA CLASE */}
       <MoodCheckInModal
         isOpen={isMoodOpen}
-        lessonTopic={CLASS_SESSION_INFO.titleEs}
-        completedSprintsCount={completedSprintIds.length}
-        totalSprintsCount={CLASS_MICRO_SPRINTS.length}
+        lessonTopic={lesson.titleEs}
+        completedSprintsCount={practiceChoices.filter((item) => isItemFinished(session.items[item.id])).length}
+        totalSprintsCount={practiceChoices.length}
         onCancel={() => setIsMoodOpen(false)}
         onConfirmFinish={handleConfirmFinish}
       />

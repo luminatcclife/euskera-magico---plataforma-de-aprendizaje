@@ -4,7 +4,7 @@ import { PersonalGlossaryEntry } from '../types';
 import { analyzeSentence, numberToEuskera } from './euskeraGrammar';
 import { CLASS_MICRO_SPRINTS } from './neuroAdaptive';
 import { INITIAL_HOMEWORK_LIST } from './classSchedule';
-import { EXPRESSION_REVIEW_DECK, UNIT_REVIEW_DECK, buildReviewCards, introduceUnitReviewCards } from './spacedReview';
+import { EXPRESSION_REVIEW_DECK, UNIT_REVIEW_DECK, buildReviewCards, introduceReviewCards } from './spacedReview';
 import {
   ALL_OBJECTIVES,
   COURSE_UNITS,
@@ -15,7 +15,6 @@ import {
   computeObjectiveProgress,
   computeUnitProgress,
   createEvidence,
-  getClassObjectiveIds,
   getObjectiveAction,
   normalizeObjectiveEvidence,
   normalizeSelfAssessments,
@@ -37,7 +36,7 @@ const GAME_KEYS = ['vigesimal', 'ergatibo:0', 'ergatibo:1', 'ergatibo:2'];
 test('unit 1 objectives are can-do statements with correct Batua examples', () => {
   assert.equal(COURSE_UNITS.length, 1);
   assert.equal(COURSE_UNITS[0].level, 'A1');
-  assert.equal(ALL_OBJECTIVES.length, 4);
+  assert.equal(ALL_OBJECTIVES.length, 5);
   for (const objective of ALL_OBJECTIVES) {
     assert.match(objective.canDoEs, /^Puedo /, objective.id);
     assert.ok(objective.cefrReference.endsWith('A1'), objective.id);
@@ -87,11 +86,10 @@ test('activities map to the objectives they evidence', () => {
   assert.deepEqual(objectiveIdsForSprint('sprint-4'), []);
   assert.deepEqual(objectiveIdsForGame('vigesimal'), [OBJECTIVE_IDS.zenbakiak]);
   assert.deepEqual(objectiveIdsForGame('ergatibo:1'), [OBJECTIVE_IDS.nor]);
-  assert.deepEqual(objectiveIdsForTask('hw-3'), [OBJECTIVE_IDS.agurrak]);
-  assert.deepEqual(getClassObjectiveIds(), [OBJECTIVE_IDS.nork, OBJECTIVE_IDS.nor]);
+  assert.deepEqual(objectiveIdsForTask('c1-deber'), [OBJECTIVE_IDS.agurrak]);
 
   const today = new Date(2026, 10, 16, 10);
-  const cards = buildReviewCards([], introduceUnitReviewCards({}, today), today);
+  const cards = buildReviewCards([], introduceReviewCards({}, ['estructura:anderrek-ura'], today), today);
   const anderrek = cards.find((c) => c.id === 'estructura:anderrek-ura')!;
   assert.deepEqual(objectiveIdsForReviewCard(anderrek, []), [OBJECTIVE_IDS.nork]);
 
@@ -161,7 +159,7 @@ test('self-assessment is shown next to the evidence but does not change the stat
     ev(OBJECTIVE_IDS.zenbakiak, 'correcta', '2026-11-16'),
   ]);
   assert.equal(unit.achievedCount, 1);
-  assert.equal(unit.objectives.length, 4);
+  assert.equal(unit.objectives.length, 5);
 });
 
 test('the next action is a review when cards are due, otherwise the usual practice', () => {

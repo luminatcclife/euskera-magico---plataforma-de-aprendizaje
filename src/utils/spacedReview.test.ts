@@ -4,6 +4,7 @@ import { PersonalGlossaryEntry } from '../types';
 import { analyzeSentence } from './euskeraGrammar';
 import {
   CLOZE_GAP,
+  IZAN_REVIEW_DECK,
   MAX_REVIEW_LEVEL,
   REVIEW_INTERVAL_DAYS,
   REVIEW_SESSION_SIZE,
@@ -25,12 +26,14 @@ import {
   getDueReviewCards,
   getReviewSummary,
   glossaryCardId,
-  introduceUnitReviewCards,
+  introduceReviewCards,
   normalizeReviewSchedule,
   removeReviewCard,
   scheduleNextReview,
   toDateKey,
 } from './spacedReview';
+
+const UNIT_CARD_IDS = UNIT_REVIEW_DECK.map((item) => item.id);
 
 const day = (d: number, month = 11) => new Date(2026, month - 1, d, 10, 0);
 
@@ -131,16 +134,16 @@ test('buildCloze only replaces whole words, ignoring case', () => {
 test('structures and unit expressions enter the review when a class ends, without resetting cards in progress', () => {
   assert.equal(buildReviewCards([], {}, day(16)).length, 0);
 
-  const introduced = introduceUnitReviewCards({}, day(16));
+  const introduced = introduceReviewCards({}, UNIT_CARD_IDS, day(16));
   const cards = buildReviewCards([], introduced, day(16));
   assert.equal(cards.length, UNIT_REVIEW_DECK.length);
-  assert.equal(cards.filter((c) => c.kind === 'estructura').length, STRUCTURE_REVIEW_DECK.length);
-  assert.equal(cards.filter((c) => c.kind === 'expresion').length, 12);
+  assert.equal(cards.filter((c) => c.kind === 'estructura').length, STRUCTURE_REVIEW_DECK.length + IZAN_REVIEW_DECK.length);
+  assert.equal(cards.filter((c) => c.kind === 'expresion').length, 17);
   assert.ok(cards.every((c) => c.state.dueOn === '2026-11-17'));
-  assert.equal(getReviewSummary(cards, day(17)).dueExpressions, 12);
+  assert.equal(getReviewSummary(cards, day(17)).dueExpressions, 17);
 
   const reviewed = applyReviewOutcome(introduced, cards[0], 'correcta', day(17));
-  const again = introduceUnitReviewCards(reviewed, day(18));
+  const again = introduceReviewCards(reviewed, UNIT_CARD_IDS, day(18));
   assert.deepEqual(again[cards[0].id], reviewed[cards[0].id]);
 });
 
@@ -207,7 +210,7 @@ test('checkAnswer tolerates case, punctuation and one-letter slips, but not the 
 });
 
 test('feedback says which form is right and when the card returns, without blame', () => {
-  const card = buildReviewCards([], introduceUnitReviewCards({}, day(16)), day(17)).find((c) => c.answer === 'Anderrek')!;
+  const card = buildReviewCards([], introduceReviewCards({}, UNIT_CARD_IDS, day(16)), day(17)).find((c) => c.answer === 'Anderrek')!;
   const after = (outcome: Parameters<typeof scheduleNextReview>[1]) => scheduleNextReview(card.state, outcome, day(17));
 
   const right = describeReviewFeedback(card, 'correcta', checkAnswer('Anderrek', 'Anderrek'), after('correcta'), day(17));
@@ -233,7 +236,7 @@ test('feedback says which form is right and when the card returns, without blame
   const forgot = describeReviewFeedback(card, 'olvidada', null, after('olvidada'), day(17));
   assert.equal(forgot.title, 'La forma es «Anderrek»');
 
-  const noMark = buildReviewCards([], introduceUnitReviewCards({}, day(16)), day(17)).find((c) => c.answer === 'Ane')!;
+  const noMark = buildReviewCards([], introduceReviewCards({}, UNIT_CARD_IDS, day(16)), day(17)).find((c) => c.answer === 'Ane')!;
   const extraMark = describeReviewFeedback(noMark, 'incorrecta', checkAnswer('Anek', 'Ane'), scheduleNextReview(noMark.state, 'incorrecta', day(17)), day(17));
   assert.equal(extraMark.detail, 'Aquí la forma va sin la marca de ergativo -k. Volverá mañana.');
 
@@ -272,4 +275,10 @@ test('stored schedules are validated and removed words drop out of the review', 
   const withWord = { [glossaryCardId('pg-1')]: createInitialReviewState('2026-11-15') };
   assert.deepEqual(removeReviewCard(withWord, glossaryCardId('pg-1')), {});
   assert.equal(removeReviewCard(withWord, 'otra'), withWord);
+});
+
+test('una tarjeta con dos formas buenas acepta las dos', () => {
+  const gabon = UNIT_REVIEW_DECK.find((item) => item.id === 'expresion:gabon')!;
+  assert.equal(checkAnswer('Gau on!', gabon.answer, gabon.alsoAccepted).outcome, 'correcta');
+  assert.equal(checkAnswer('Egun on!', gabon.answer, gabon.alsoAccepted).outcome, 'incorrecta');
 });
