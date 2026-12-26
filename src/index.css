@@ -18,6 +18,34 @@
   --color-on-accent: #FFFFFF;
   --color-sun: #D9822B;
   --color-mar: #2B6CB0;
+
+  /* Sistema de diseño «Euskera mágico — Plataforma» (tema claro). Lo usan Hoy, Progreso, Ajustes
+     y la barra de áreas; las demás pantallas pasarán a él cuando se rehagan. */
+  --font-rounded: "Fredoka", "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-legible: "Atkinson Hyperlegible", "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --color-plat-surface: #f7f3ec;
+  --color-plat-raised: #fffdf9;
+  --color-plat-ink: #22302b;
+  --color-plat-muted: #55625c;
+  --color-plat-line: #dcd3c5;
+  --color-plat-line-strong: #877a68;
+  --color-plat-menta: #92bc9f;
+  --color-plat-menta-strong: #2e6a4b;
+  --color-plat-menta-tint: #dcebe1;
+}
+
+/* Móvil con poca altura (barras del navegador incluidas): Hoy se aprieta para caber sin desplazarse */
+@custom-variant short (@media (max-height: 760px) and (max-width: 1023px));
+
+/* Pantallas del sistema «Plataforma»: letra, color y anillo de foco */
+.plat {
+  font-family: var(--font-legible);
+  color: var(--color-plat-ink);
+}
+
+.plat :focus-visible {
+  outline: 3px solid var(--color-plat-menta-strong);
+  outline-offset: 2px;
 }
 
 /* Custom typography classes according to Euskera Mágico design manual */

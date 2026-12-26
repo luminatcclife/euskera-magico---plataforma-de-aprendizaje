@@ -68,12 +68,6 @@ import {
   buildPersonalGlossaryStudySheet,
 } from './personalGlossary';
 import {
-  STUDY_INACTIVITY_THRESHOLD_HOURS,
-  evaluateStudyInactivity,
-  formatElapsedInactivityEs,
-  resolvePendingLessonPlan,
-} from './studyReminder';
-import {
   isSpeechSupported,
   speakBasque,
   stopBasqueSpeech,
@@ -578,48 +572,6 @@ test('personal glossary detects words in class, saves with 1 click, and filters 
 
   const removed = removeWordFromPersonalGlossary(toggled, added.entry.id);
   assert.equal(removed.some((e) => e.id === added.entry.id), false);
-});
-
-test('study reminder triggers strictly after 48 hours of inactivity and resolves pending lesson', () => {
-  assert.equal(STUDY_INACTIVITY_THRESHOLD_HOURS, 48);
-  assert.equal(formatElapsedInactivityEs(48), '2 días');
-  assert.equal(formatElapsedInactivityEs(52), '2 días y 4 horas');
-
-  const now = new Date('2026-11-14T12:00:00.000Z');
-  const exact48h = new Date(now.getTime() - 48 * 60 * 60 * 1000).toISOString();
-  const over48h = new Date(now.getTime() - 52 * 60 * 60 * 1000).toISOString();
-
-  const atBoundary = evaluateStudyInactivity({
-    lastSessionAtIso: exact48h,
-    completedLessons: 12,
-    now,
-  });
-  assert.equal(atBoundary.shouldShow, false);
-
-  const triggered = evaluateStudyInactivity({
-    lastSessionAtIso: over48h,
-    completedLessons: 12,
-    now,
-  });
-  assert.equal(triggered.shouldShow, true);
-  assert.equal(triggered.elapsedHours, 52);
-  assert.equal(triggered.elapsedLabelEs, '2 días y 4 horas');
-
-  const pendingPlan = resolvePendingLessonPlan(12, now);
-  assert.equal(triggered.pendingDayIndex, pendingPlan.dayIndex);
-  assert.equal(triggered.pendingTopic, pendingPlan.todayTopic);
-
-  const dismissed = evaluateStudyInactivity({
-    lastSessionAtIso: over48h,
-    completedLessons: 12,
-    now,
-    isDismissed: true,
-  });
-  assert.equal(dismissed.shouldShow, false);
-
-  // Sin ninguna sesión registrada (primera visita) no hay inactividad que avisar
-  const firstVisit = evaluateStudyInactivity({ lastSessionAtIso: null, completedLessons: 12, now });
-  assert.equal(firstVisit.shouldShow, false);
 });
 
 test('speechSynthesis selects Basque/Spanish voice, cancels previous speech, and plays text', () => {

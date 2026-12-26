@@ -75,6 +75,9 @@ interface ClassroomViewProps {
   onSprintAnswer?: (sprintId: string, isCorrect: boolean) => void;
   /** Primer intento de una pregunta o ejercicio de escritura de la clase (evidencia). */
   onClassItemAnswer?: (itemId: string, isCorrect: boolean) => void;
+  /** El alumno ha contestado o escrito algo: hoy cuenta como día con clase. */
+  onStudied?: () => void;
+  tutorName: string;
   onSelfAssess?: (objectiveId: string, rating: SelfAssessmentRating) => void;
   onBackToDashboard?: () => void;
   onFinishClass: (moodEntry?: MoodCheckInEntry | null) => void;
@@ -111,6 +114,8 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   onResetSprints,
   onSprintAnswer,
   onClassItemAnswer,
+  onStudied,
+  tutorName,
   onSelfAssess,
   onBackToDashboard,
   onFinishClass,
@@ -231,6 +236,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   const handleChoice = (item: ChoiceItem, optionId: string) => {
     const result = evaluateChoice(item, session.items[item.id], optionId);
     if (!result) return;
+    onStudied?.();
     updateItem(item.id, result.next);
     const isCorrect = result.outcome === 'correcta';
     const sprintId = (item as PracticeChoiceItem).sprintId;
@@ -244,6 +250,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   const handleProduction = (item: ProductionItem, answer: string) => {
     const result = evaluateProduction(item, session.items[item.id], answer);
     if (!result) return;
+    onStudied?.();
     updateItem(item.id, result.next);
     if (result.isFirstAttempt) onClassItemAnswer?.(item.id, result.outcome === 'correcta');
   };
@@ -262,6 +269,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   const handleSendTask = () => {
     const text = draft.trim();
     if (!text) return;
+    onStudied?.();
     const studentMessage: ChatMessage = {
       id: `task-student-${Date.now()}`,
       sender: 'student',
@@ -454,7 +462,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
               Salir y guardar
             </button>
             <div className="min-w-0">
-              <p className="text-sm text-[#66625C]">{CLASS_SESSION_INFO.unitLabel} · Clase</p>
+              <p className="text-sm text-[#66625C]">{CLASS_SESSION_INFO.unitLabel} · Clase con {tutorName}</p>
               <h2 className="font-display text-xl font-bold text-[#1C1B1A] leading-tight">
                 <span lang="eu">{CLASS_SESSION_INFO.titleEu}</span>{' '}
                 <span className="font-sans text-base font-normal text-[#66625C]">· {CLASS_SESSION_INFO.titleEs}</span>

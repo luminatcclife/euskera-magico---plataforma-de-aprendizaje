@@ -108,7 +108,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
 ## Decisiones tomadas
 
 - **La base es la fuente de verdad:** el tutor IA consulta la base y no explica reglas de memoria.
-- **Diseño visual:** nada hasta validar los wireframes (hechos para Hoy, Aula y Deberes; revisión pendiente).
+- **Diseño visual:** nada hasta validar los wireframes (hechos para Hoy, Aula y Deberes; los de Hoy, validados el 24-12-2026; el resto, pendientes de revisión).
 - **Recursos externos:** se enlazan, no se copian.
 - **Norma:** euskera batua según Euskaltzaindia. Las dudas se marcan «⚠ comprobar» hasta verificarlas con la fuente.
 - **Perfil:** adultos con TDAH y altas capacidades. Baja carga cognitiva y «el porqué» a mano.
@@ -116,7 +116,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
 - **Aula (18-11-2026):** chat de burbujas con una sola activa; las seis fases son estructura, no navegación.
 - **Color (18-11-2026):** lo pone Biok; los roles NORK/NORI/NOR, con subrayado y etiqueta. El color nunca es la única señal.
 - **Perfil (18-11-2026):** ajustes por dimensión, sin perfiles fijos (falta aplicarlo a Ajustes de Hoy).
-- **Hoy (19-11-2026):** es el recibidor, con barra de áreas. Deberes tiene pantalla propia.
+- **Hoy (19-11-2026):** es el recibidor, con barra de áreas. Deberes tiene pantalla propia. Wireframes validados y pantalla programada el 24-12-2026; ver §14 de «Hoy».
 - **Visibilidad sin castigo (19-11-2026):** sustituye a «sin culpa» a secas. Sin rachas que se rompen ni rojo agresivo, pero se dice lo no hecho, con fecha y sin adjetivos.
 - **Deberes (19-11-2026):** el tutor fija la fecha, corrige solo y lo cuenta al empezar la clase siguiente. Formulario solo si el enunciado viene estructurado.
 - **Cuándo marca error el tutor (22-11-2026):** con una araua numerada, o cuando todas las fuentes de consulta de Euskaltzaindia (EGLU, EG2021, EBE, EH y la Gramática Laburra, EGLB) lo dan por incorrecto. Si describen variación, es una variante: no se marca como error, y el tutor puede decir cuál es la forma habitual. Es la regla de la tarea 16 (§2 bis); el borrador del alcance v2 está alineado. «Todas las fuentes» quiere decir: al menos una obra de consulta de Euskaltzaindia lo da expresamente por incorrecto, y ninguna de las consultadas describe variación; mínimo dos obras consultadas, anotadas en el campo `consultadas` de la regla (alcance v2, §4).
