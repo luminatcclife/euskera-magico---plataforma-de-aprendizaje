@@ -7,8 +7,18 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Lightbulb, Volume2 } from 'lucide-react';
+import {
+  Check,
+  CircleQuestionMark,
+  Languages,
+  LucideIcon,
+  MessageCircleQuestionMark,
+  PencilLine,
+  Volume2,
+} from 'lucide-react';
+import { NoteKind } from '../types';
 import { ItemAttemptState, isItemFinished } from '../utils/classSession';
+import { markChangedWords } from '../utils/lessons/text';
 import { ChoiceItem, ProductionItem } from '../utils/lessons/types';
 import { isSpeechSupported, speakBasque } from '../utils/speechSynthesis';
 
@@ -81,31 +91,94 @@ export const SpeakButton: React.FC<{ text: string; slow?: boolean; label?: strin
   );
 };
 
-type FeedbackTone = 'pista' | 'correcta' | 'solucion';
-
-const FEEDBACK_STYLES: Record<FeedbackTone, string> = {
-  pista: 'bg-[#FFFBEB] border-[#FDE68A]',
-  correcta: 'bg-[#F0FDF4] border-[#86EFAC]',
-  solucion: 'bg-[#EBF4FF] border-[#93C5FD]',
+/**
+ * Aviso sobre una respuesta. Cada caso tiene su palabra, su icono y su borde, además del color: el ocre (borde
+ * discontinuo) pide revisar algo; el azul dice que falta contestar; el neutro, que no se ha podido valorar.
+ * Son colores del sistema «Plataforma». Sin rojo: no castiga, y además es el del auxiliar UKAN.
+ */
+const NOTICES: Record<NoteKind, { titleEs: string; icon: LucideIcon; box: string; chip: string }> = {
+  revisa: {
+    titleEs: 'Revisa',
+    icon: PencilLine,
+    box: 'bg-plat-sun-tint border-dashed border-plat-warning',
+    chip: 'bg-plat-sun border-plat-sun text-plat-ink',
+  },
+  'no-contesta': {
+    titleEs: 'Todavía no contesta',
+    icon: MessageCircleQuestionMark,
+    box: 'bg-plat-ur-tint border-plat-ur',
+    chip: 'bg-plat-ur border-plat-ur text-white',
+  },
+  'en-castellano': {
+    titleEs: 'Dilo en euskera',
+    icon: Languages,
+    box: 'bg-plat-sunken border-plat-line-strong',
+    chip: 'bg-plat-raised border-plat-line-strong text-plat-ink',
+  },
+  'no-reconocido': {
+    titleEs: 'No lo reconozco',
+    icon: CircleQuestionMark,
+    box: 'bg-plat-sunken border-plat-line-strong',
+    chip: 'bg-plat-raised border-plat-line-strong text-plat-ink',
+  },
 };
 
-const FEEDBACK_TITLES: Record<FeedbackTone, string> = {
-  pista: 'Pista · inténtalo otra vez',
-  correcta: 'Bien',
-  solucion: 'Solución',
+export const NoticeChip: React.FC<{ kind: NoteKind; children?: React.ReactNode }> = ({ kind, children }) => {
+  const { titleEs, icon: Icon, chip } = NOTICES[kind];
+  return (
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-sm font-bold ${chip}`}>
+      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+      {children ?? titleEs}
+    </span>
+  );
+};
+
+export const Notice: React.FC<{ kind: NoteKind; titleEs?: string; children: React.ReactNode }> = ({
+  kind,
+  titleEs,
+  children,
+}) => (
+  <div className={`p-3 rounded-xl border-2 text-base text-plat-ink space-y-2 ${NOTICES[kind].box}`}>
+    <p>
+      <NoticeChip kind={kind}>{titleEs}</NoticeChip>
+    </p>
+    {children}
+  </div>
+);
+
+/** Frase con lo que cambia respecto a otra resaltado: la forma corregida frente a lo escrito, o al revés. */
+export const ChangedWords: React.FC<{ text: string; comparedTo: string }> = ({ text, comparedTo }) => (
+  <>
+    {markChangedWords(text, comparedTo).map(({ word, isChanged }, index) => (
+      <React.Fragment key={index}>
+        {index > 0 && ' '}
+        {isChanged ? <mark className="px-1 rounded bg-plat-sun text-plat-ink">{word}</mark> : word}
+      </React.Fragment>
+    ))}
+  </>
+);
+
+type FeedbackTone = 'pista' | 'no-contesta' | 'correcta' | 'solucion';
+
+const FEEDBACK_NOTICES: Record<Exclude<FeedbackTone, 'correcta'>, { kind: NoteKind; titleEs: string }> = {
+  pista: { kind: 'revisa', titleEs: 'Revisa · inténtalo otra vez' },
+  'no-contesta': { kind: 'no-contesta', titleEs: 'Bien escrita, pero no es lo que se pide' },
+  solucion: { kind: 'revisa', titleEs: 'Revisa · esta es la solución' },
 };
 
 export const FeedbackBox: React.FC<{ tone: FeedbackTone; children: React.ReactNode }> = ({ tone, children }) => (
-  <div role="status" className={`p-3 rounded-xl border text-sm text-[#1C1B1A] space-y-1 ${FEEDBACK_STYLES[tone]}`}>
-    <div className="font-semibold flex items-center gap-1.5">
-      {tone === 'pista' ? (
-        <Lightbulb className="w-4 h-4 text-[#B45309]" aria-hidden="true" />
-      ) : (
-        <Check className="w-4 h-4 text-[#2D5D46]" aria-hidden="true" />
-      )}
-      {FEEDBACK_TITLES[tone]}
-    </div>
-    <div className="leading-relaxed">{children}</div>
+  <div role="status">
+    {tone === 'correcta' ? (
+      <div className="p-3 rounded-xl border text-sm text-[#1C1B1A] space-y-1 bg-[#F0FDF4] border-[#86EFAC]">
+        <div className="font-semibold flex items-center gap-1.5">
+          <Check className="w-4 h-4 text-[#2D5D46]" aria-hidden="true" />
+          Bien
+        </div>
+        <div className="leading-relaxed">{children}</div>
+      </div>
+    ) : (
+      <Notice {...FEEDBACK_NOTICES[tone]}>{children}</Notice>
+    )}
   </div>
 );
 
@@ -113,7 +186,7 @@ export function toneFromState(state: ItemAttemptState | undefined): FeedbackTone
   if (!state || state.attempts === 0) return null;
   if (state.solved) return 'correcta';
   if (state.revealed) return 'solucion';
-  return 'pista';
+  return state.isOffTopic ? 'no-contesta' : 'pista';
 }
 
 /** Frase en euskera con audio y traducción a demanda. */
@@ -176,13 +249,14 @@ export const ChoiceQuestionCard: React.FC<ChoiceQuestionCardProps> = ({ item, st
                 isAnswer
                   ? 'bg-[#F0FDF4] border-[#2D5D46] text-[#2D5D46] font-semibold'
                   : discarded
-                    ? 'bg-[#EFECE4] border-[#E4DFD5] text-[#8A857C] line-through'
+                    ? 'bg-plat-sun-tint border-dashed border-plat-warning text-plat-ink line-through'
                     : finished
                       ? 'bg-white border-[#E4DFD5] text-[#8A857C]'
                       : 'bg-white border-[#C4BCAD] text-[#1C1B1A] hover:border-[#2D5D46] hover:text-[#2D5D46]'
               }`}
             >
               {option.label}
+              {discarded && <span className="sr-only"> (no es esta)</span>}
             </button>
           );
         })}

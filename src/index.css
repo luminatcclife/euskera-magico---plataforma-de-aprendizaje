@@ -32,6 +32,13 @@
   --color-plat-menta: #92bc9f;
   --color-plat-menta-strong: #2e6a4b;
   --color-plat-menta-tint: #dcebe1;
+  --color-plat-sunken: #ece5da;
+  /* Avisos sobre una respuesta: ocre, algo que revisar; azul, está bien pero no contesta (ver Notice) */
+  --color-plat-sun: #e0a32e;
+  --color-plat-sun-tint: #f7e8c4;
+  --color-plat-warning: #7a4f00;
+  --color-plat-ur: #2a6788;
+  --color-plat-ur-tint: #dbe9f1;
 }
 
 /* Móvil con poca altura (barras del navegador incluidas): Hoy se aprieta para caber sin desplazarse */

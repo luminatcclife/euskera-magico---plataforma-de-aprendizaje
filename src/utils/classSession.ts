@@ -15,7 +15,7 @@
  * Aquí está el funcionamiento, común a todas las clases. El contenido de cada una está en lessons/.
  */
 
-import { ChatMessage, MessageAdjustment } from '../types';
+import { ChatMessage, MessageAdjustment, NOTE_KINDS } from '../types';
 import { analyzeSentence, ErgativeIssue, SentenceAnalysis } from './euskeraGrammar';
 import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla } from './gramatikaRepository';
 import { PERSONS, PERSON_RULE, findPersonMismatch } from './personAgreement';
@@ -242,6 +242,8 @@ export interface ItemAttemptState {
   wrongOptionIds: string[];
   lastAnswer?: string;
   feedbackEs?: string;
+  /** La última respuesta es una frase bien hecha, pero no la que se pedía. */
+  isOffTopic?: boolean;
 }
 
 export const EMPTY_ATTEMPT: ItemAttemptState = {
@@ -314,7 +316,7 @@ export function evaluateProduction(
   const isMarked = item.marked !== undefined && matches(item.marked.forms);
   const isCorrect = isMarked || matches(item.accepted);
   const firstCorrect = isFirstAttempt ? isCorrect : current.firstCorrect;
-  const base = { ...current, attempts, firstCorrect, lastAnswer: answer };
+  const base = { ...current, attempts, firstCorrect, lastAnswer: answer, isOffTopic: false };
 
   if (isCorrect) {
     const feedbackEs = isMarked ? item.marked?.commentEs : item.explanationEs;
@@ -324,14 +326,16 @@ export function evaluateProduction(
     return { next: { ...base, revealed: true, feedbackEs: item.explanationEs }, outcome: 'solucion', isFirstAttempt };
   }
   let feedbackEs: string;
+  let isOffTopic = false;
   if (attempts === 1 && analysis?.issue) {
     feedbackEs = ISSUE_PROMPTS[analysis.issue];
   } else if (analysis?.isCorrect && analysis.auxiliary) {
+    isOffTopic = true;
     feedbackEs = `La frase está bien construida, pero no dice lo que se pide. ${item.hintsEs[attempts - 1]}`;
   } else {
     feedbackEs = item.hintsEs[attempts - 1];
   }
-  return { next: { ...base, feedbackEs }, outcome: 'pista', isFirstAttempt };
+  return { next: { ...base, feedbackEs, isOffTopic }, outcome: 'pista', isFirstAttempt };
 }
 
 /* ------------------------------------------------------------------ */
@@ -444,6 +448,7 @@ function normalizeAttempt(raw: unknown): ItemAttemptState | null {
     wrongOptionIds: Array.isArray(raw.wrongOptionIds) ? raw.wrongOptionIds.filter(isString) : [],
     lastAnswer: isString(raw.lastAnswer) ? raw.lastAnswer : undefined,
     feedbackEs: isString(raw.feedbackEs) ? raw.feedbackEs : undefined,
+    isOffTopic: raw.isOffTopic === true,
   };
 }
 
@@ -465,6 +470,7 @@ function normalizeMessage(raw: unknown): ChatMessage | null {
     pronunciation: isString(raw.pronunciation) ? raw.pronunciation : undefined,
     adjustment: normalizeAdjustment(raw.adjustment),
     noteEs: isString(raw.noteEs) ? raw.noteEs : undefined,
+    noteKind: NOTE_KINDS.find((kind) => kind === raw.noteKind),
     timestamp: isString(raw.timestamp) ? raw.timestamp : '',
   };
 }
