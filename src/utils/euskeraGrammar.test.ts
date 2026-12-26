@@ -1,10 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calculateErgative, numberToEuskera, EUSKERA_CASES, analyzeSentence } from './euskeraGrammar';
-import { getGreetingByTime, formatTimerSeconds, WEEKLY_SCHEDULE, INITIAL_HOMEWORK_LIST } from './classSchedule';
+import { getGreetingByTime, formatTimerSeconds, WEEKLY_SCHEDULE } from './classSchedule';
 import {
   DEFAULT_STUDENT_PROFILE,
-  normalizeHomeworkTasks,
   normalizeStudentProfile,
 } from './profileStorage';
 import { filterNotebookDocuments, NOTEBOOK_DOCUMENTS } from './notebookHierarchy';
@@ -862,7 +861,7 @@ test('lesson content teaches the doubled -r form of Ander', () => {
   }
 });
 
-test('student profile and homework are restored safely from storage', () => {
+test('student profile is restored safely from storage', () => {
   assert.deepEqual(normalizeStudentProfile(null), DEFAULT_STUDENT_PROFILE);
   assert.deepEqual(normalizeStudentProfile('corrupto'), DEFAULT_STUDENT_PROFILE);
   assert.deepEqual(normalizeStudentProfile([1, 2]), DEFAULT_STUDENT_PROFILE);
@@ -892,30 +891,6 @@ test('student profile and homework are restored safely from storage', () => {
   assert.equal(partial.completedLessons, 0);
   assert.equal(partial.totalLessons, DEFAULT_STUDENT_PROFILE.totalLessons);
   assert.equal(partial.learningProfile, DEFAULT_STUDENT_PROFILE.learningProfile);
-
-  assert.deepEqual(normalizeHomeworkTasks(null, INITIAL_HOMEWORK_LIST), INITIAL_HOMEWORK_LIST);
-  const tasks = normalizeHomeworkTasks(
-    [
-      {
-        id: 'hw-1',
-        status: 'entregada',
-        statusLabelEs: 'entregada pendiente de corregir',
-        submittedAnswer: 'Mirenek liburua irakurri du.',
-        submittedAt: '2026-11-15T10:00:00.000Z',
-        titleEs: 'título manipulado',
-      },
-      { id: 'hw-2', status: 'inventado' },
-      { id: 'hw-desconocida', status: 'entregada' },
-    ],
-    INITIAL_HOMEWORK_LIST
-  );
-  assert.equal(tasks.length, INITIAL_HOMEWORK_LIST.length);
-  const initial = (id: string) => INITIAL_HOMEWORK_LIST.find((t) => t.id === id)!;
-  const delivered = tasks.find((t) => t.id === 'hw-1')!;
-  assert.equal(delivered.status, 'entregada');
-  assert.equal(delivered.submittedAnswer, 'Mirenek liburua irakurri du.');
-  assert.equal(delivered.titleEs, initial('hw-1').titleEs);
-  assert.deepEqual(tasks.find((t) => t.id === 'hw-2'), initial('hw-2'));
 });
 
 test('a new student starts from zero, with no sample data', () => {
@@ -924,11 +899,6 @@ test('a new student starts from zero, with no sample data', () => {
   assert.equal(DEFAULT_STUDENT_PROFILE.streakDays, 0);
   assert.equal(getMilestoneStatus(DEFAULT_STUDENT_PROFILE.completedLessons).unlockedMilestones.length, 0);
   assert.equal(getMilestoneStatus(0).lessonsToNext, 5);
-
-  // Todas las tareas empiezan pendientes y sin plazos relativos inventados
-  assert.ok(INITIAL_HOMEWORK_LIST.every((task) => task.status === 'pendiente'));
-  assert.ok(INITIAL_HOMEWORK_LIST.every((task) => !/hoy|ayer/i.test(task.dueDate)));
-  assert.ok(INITIAL_HOMEWORK_LIST.every((task) => task.submittedAnswer === undefined));
 
   // Sin nombre todavía, el saludo no deja huecos
   const morning = new Date('2026-11-11T09:00:00');

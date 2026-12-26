@@ -7,7 +7,7 @@
  * Definición: especificaciones/proyecto/hoy-pantalla-de-inicio.md
  */
 
-import { HomeworkTask } from './classSchedule';
+import { HomeworkTask, countAnswered, getMinutes, shortTaskTitle } from './homework';
 import { ClassSessionState, hasSessionProgress } from './classSession';
 import { getLesson, getNextLesson } from './lessons';
 import { CLASS_PHASE_IDS, ClassLesson, ClassPhaseId, LessonId, PHASE_NAMES_ES } from './lessons/types';
@@ -204,9 +204,6 @@ export interface TodayPlan {
   pendingTasks: HomeworkTask[];
 }
 
-/** «Ejercicio de NORK: 5 oraciones…» → «Ejercicio de NORK». */
-export const shortTaskTitle = (task: HomeworkTask): string => task.titleEs.split(':')[0].trim();
-
 export function describeReview(review: ReviewSummary): string {
   const onlyWords = review.dueWords === review.dueCount;
   const noun = onlyWords
@@ -220,7 +217,7 @@ export const describeReviewWithTime = (review: ReviewSummary): string =>
 
 export function planToday(input: TodayInput): TodayPlan {
   const { session, review } = input;
-  const pendingTasks = input.tasks.filter((t) => t.status !== 'entregada');
+  const pendingTasks = input.tasks.filter((t) => t.status === 'pendiente');
   const inProgress = session !== null && hasSessionProgress(session) ? session : null;
   const nextLesson = getNextLesson(input.completedLessons);
   const finishedToday = input.classDays.finished.includes(toDateKey(input.today));
@@ -289,8 +286,8 @@ export function planToday(input: TodayInput): TodayPlan {
         kind: 'deberes',
         kicker: 'Deberes',
         title: shortTaskTitle(pendingTasks[0]),
-        detail: null,
-        buttonLabel: 'Continuar',
+        detail: `Te llevarán ${aboutMinutes(getMinutes(pendingTasks[0]))}. Al empezar la clase siguiente los comentamos.`,
+        buttonLabel: countAnswered(pendingTasks[0]) > 0 ? 'Seguir con los deberes' : 'Hacer los deberes',
         action: { type: 'tarea', taskId: pendingTasks[0].id },
       };
     }

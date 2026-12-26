@@ -5,8 +5,6 @@
  * Lógica de horarios psicopedagógicos, días de la semana y control de clases.
  */
 
-import type { LessonId } from './lessons/types';
-
 export type DayType = 
   | 'tema-nuevo' 
   | 'practica-auditiva' 
@@ -114,95 +112,6 @@ export const WEEKLY_SCHEDULE: Record<number, DayLessonPlan> = {
     defaultDurationMinutes: 45,
   }
 };
-
-export type HomeworkStatus = 'pendiente' | 'entregada' | 'fuera_de_plazo';
-
-export interface HomeworkTask {
-  id: string;
-  titleEu: string;
-  titleEs: string;
-  dueDate: string;
-  status: HomeworkStatus;
-  statusLabelEs: string;
-  instructions: string;
-  areaId: number;
-  /** Clase que la manda: hasta terminarla, la tarea no aparece. */
-  lessonId: LessonId;
-  /** Ejemplo que se ve en el hueco de la respuesta. */
-  placeholder?: string;
-  /** Sustituida por otra: solo se conserva para quien ya la entregó. */
-  isRetired?: boolean;
-  /** Texto que entregó el estudiante y momento de la entrega (ISO). */
-  submittedAnswer?: string;
-  submittedAt?: string;
-}
-
-export const INITIAL_HOMEWORK_LIST: HomeworkTask[] = [
-  {
-    id: 'c1-deber',
-    titleEu: 'Agurrak',
-    titleEs: 'Saludos: qué dirías en cada momento',
-    dueDate: 'Esta semana',
-    status: 'pendiente',
-    statusLabelEs: 'pendiente de entrega',
-    instructions:
-      'Escribe qué dirías en euskera:\na) Son las 9 de la mañana.\nb) Son las 6 de la tarde.\nc) Te vas a dormir.\nd) Te despides hasta más tarde.',
-    areaId: 3,
-    lessonId: 'c1',
-    placeholder: 'a) … b) … c) … d) …',
-  },
-  {
-    id: 'c2-deber',
-    titleEu: 'Aurkezpenak',
-    titleEs: 'Presentarse: quién soy y quién es',
-    dueDate: 'Esta semana',
-    status: 'pendiente',
-    statusLabelEs: 'pendiente de entrega',
-    instructions:
-      'Escribe en euskera:\na) Quién eres.\nb) Quién es alguien que conoces.\nc) Pregúntale a Miren si es Miren.\nd) Pregunta a alguien cómo se llama.',
-    areaId: 3,
-    lessonId: 'c2',
-    placeholder: 'a) Ni … naiz. b) …',
-  },
-  {
-    id: 'hw-1',
-    titleEu: 'NORK ariketa: 5 esaldi ereduarekin',
-    titleEs: 'Ejercicio de NORK: 5 oraciones con el modelo ergativo',
-    dueDate: 'Esta semana',
-    status: 'pendiente',
-    statusLabelEs: 'pendiente de entrega',
-    instructions: 'Escribe 5 oraciones usando verbos transitivos (jan, edan, ikusi, irakurri, erosi) marcando el sujeto con -k.',
-    areaId: 2,
-    lessonId: 'c12',
-  },
-  {
-    id: 'hw-2',
-    titleEu: 'Zenbaki vigesimalak: 20tik 60ra idatzi',
-    titleEs: 'Grabación de pronunciación: Números vigesimales de 20 a 60',
-    dueDate: 'Esta semana',
-    status: 'pendiente',
-    statusLabelEs: 'pendiente de entrega',
-    instructions: 'Lee en voz alta: hogei, hogeita hamabost, berrogei, berrogeita hamazazpi.',
-    areaId: 1,
-    lessonId: 'c12',
-  },
-  {
-    id: 'hw-3',
-    titleEu: 'Agurren fitxa deskargagarria osatu',
-    titleEs: 'Completar ficha imprimible de fórmulas de saludo',
-    dueDate: 'Esta semana',
-    status: 'pendiente',
-    statusLabelEs: 'pendiente de entrega',
-    instructions: 'Rellenar los huecos de la Ficha 01 (Egun on, Arratsalde on, Gabon, Gero arte).',
-    areaId: 3,
-    lessonId: 'c1',
-    isRetired: true,
-  },
-];
-
-/** Tareas que ya se pueden ver: las de clases terminadas y las que se entregaron. */
-export const visibleHomework = (tasks: HomeworkTask[], completed: LessonId[]): HomeworkTask[] =>
-  tasks.filter((task) => task.status === 'entregada' || (!task.isRetired && completed.includes(task.lessonId)));
 
 /**
  * Obtiene el saludo personalizado según la hora del día en euskera y castellano

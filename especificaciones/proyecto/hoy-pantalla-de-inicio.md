@@ -89,7 +89,7 @@ Se evalúa en este orden y se muestra **solo la primera** que se cumpla:
 | 1 | Hay una clase a medias | «Seguimos donde lo dejaste» + fase y minutos aproximados | Continuar |
 | 2 | No hay clase a medias y toca la siguiente de la unidad | «Siguiente clase» + título, tutor a elegir y duración estimada | Empezar clase |
 | 3 | Ya se ha hecho clase hoy y hay repaso pendiente | «Repaso de hoy» + número de palabras y minutos | Repasar |
-| 4 | Ya se ha hecho clase y no hay repaso, pero hay deberes | «Deberes» + la siguiente cápsula | Continuar |
+| 4 | Ya se ha hecho clase y no hay repaso, pero hay deberes | «Deberes» + la siguiente cápsula | Hacer los deberes; si están a medias, Seguir con los deberes (26-12) |
 | 5 | Todo al día | «Todo al día por hoy» + una práctica libre opcional | Practicar un rato |
 
 **Ritmo libre con sugerencia:** la «siguiente clase» es el siguiente paso de la unidad, no la del día de la semana. Si el alumno no viene en una semana, no se acumula nada.

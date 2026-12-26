@@ -32,6 +32,7 @@ import {
   SELF_ASSESSMENT_OPTIONS,
   SelfAssessmentRating,
 } from '../utils/courseObjectives';
+import { ClassStartHomework, HomeworkTask, getMinutes, shortTaskTitle } from '../utils/homework';
 import { getInternalSpeechProtocol } from '../utils/neuroAdaptive';
 import { hasBasqueVoice, isSpeechSupported, speakBasque } from '../utils/speechSynthesis';
 import {
@@ -45,6 +46,7 @@ import {
 import { toReadingGuide, transcribeWord } from '../utils/euskeraPhonetics';
 import { ObjectiveStatusChip, describeCalibration } from './ObjectivesPanel';
 import { SaveWordInput } from './ClassroomTools';
+import { HomeworkReviewPanel } from './HomeworkReviewPanel';
 
 /** Cuántos elementos mostrar: los terminados y el primero sin terminar. */
 function countVisible(ids: string[], items: Record<string, ItemAttemptState>): number {
@@ -72,7 +74,71 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 /* 1. Inicio                                                           */
 /* ================================================================== */
 
+interface PendingHomeworkProps {
+  tasks: HomeworkTask[];
+  onOpen: (taskId: string) => void;
+  onMove: (taskIds: string[]) => void;
+  onArchive: (taskIds: string[]) => void;
+}
+
+/** Lo que está sin entregar: se dice una sola vez y decide el alumno. */
+const PendingHomework: React.FC<PendingHomeworkProps> = ({ tasks, onOpen, onMove, onArchive }) => {
+  const [decisionEs, setDecisionEs] = useState<string | null>(null);
+  if (decisionEs) {
+    return (
+      <p role="status" className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl text-base text-[#1C1B1A]">
+        {decisionEs}
+      </p>
+    );
+  }
+  if (tasks.length === 0) return null;
+  const ids = tasks.map((t) => t.id);
+  const isOne = tasks.length === 1;
+  const buttonClass =
+    'px-4 py-2 text-sm font-semibold rounded-xl border border-[#C4BCAD] bg-white text-[#1C1B1A] hover:border-[#2D5D46]';
+  return (
+    <section aria-label="Deberes sin entregar" className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-3">
+      <p className="text-base text-[#1C1B1A] leading-relaxed">
+        {isOne ? `Tienes sin entregar «${shortTaskTitle(tasks[0])}».` : `Tienes ${tasks.length} deberes sin entregar.`} Sin
+        entregar no puedo corregirlos, y esos fallos no se repasan. ¿Qué prefieres?
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => onOpen(ids[0])} className={buttonClass}>
+          Hacerlos ahora
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            onMove(ids);
+            setDecisionEs('Hecho: los tienes en «Deberes» con una semana más. Seguimos con la clase.');
+          }}
+          className={buttonClass}
+        >
+          Moverlos una semana
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            onArchive(ids);
+            setDecisionEs('De acuerdo, los dejamos. Si cambias de idea, siguen en «Deberes». Seguimos con la clase.');
+          }}
+          className={buttonClass}
+        >
+          Dejarlos
+        </button>
+      </div>
+      <p className="text-sm text-[#66625C]">Solo te lo digo ahora. También puedes seguir con la clase sin decidir nada.</p>
+    </section>
+  );
+};
+
 interface InicioPhaseProps {
+  tutorName: string;
+  homework: HomeworkTask[];
+  startHomework: ClassStartHomework;
+  onOpenHomework: (taskId: string) => void;
+  onMoveHomework: (taskIds: string[]) => void;
+  onArchiveHomework: (taskIds: string[]) => void;
   lesson: ClassLesson;
   studentName: string;
   isRepeat: boolean;
@@ -90,6 +156,12 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
   latestMood,
   items,
   onAnswer,
+  tutorName,
+  homework,
+  startHomework,
+  onOpenHomework,
+  onMoveHomework,
+  onArchiveHomework,
 }) => {
   const questions = lesson.retrievalOnlyOnRepeat && !isRepeat ? [] : lesson.retrieval;
   const visible = countVisible(
@@ -103,6 +175,25 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
       <PhaseIntro eyebrow="Hasiera · Inicio" title={studentName ? `Kaixo, ${studentName}!` : 'Kaixo!'}>
         {lesson.introEs}
       </PhaseIntro>
+
+      {startHomework.toDiscuss.map((task) => (
+        <section
+          key={task.id}
+          aria-label={`Corrección de los deberes: ${shortTaskTitle(task)}`}
+          className="p-4 sm:p-5 bg-white border border-[#C4BCAD] rounded-2xl space-y-3"
+        >
+          <SectionTitle>
+            {tutorName}: antes de empezar, te cuento cómo te han salido los deberes «{shortTaskTitle(task)}»
+          </SectionTitle>
+          <HomeworkReviewPanel task={task} allTasks={homework} isSummary />
+        </section>
+      ))}
+      <PendingHomework
+        tasks={startHomework.toRemind}
+        onOpen={onOpenHomework}
+        onMove={onMoveHomework}
+        onArchive={onArchiveHomework}
+      />
 
       {sessionObjectives.length > 0 && (
         <section aria-label="Objetivos de hoy" className="space-y-2">
@@ -130,7 +221,7 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
         </p>
       )}
 
-      {lesson.number === 1 && (
+      {lesson.number === 1 && !isRepeat && (
         <p className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl text-sm text-[#1C1B1A]">
           Es tu primera clase: todavía no hay nada que recordar. En las próximas, aquí empezarás con dos o tres preguntas
           sobre la clase anterior.
@@ -1015,9 +1106,11 @@ interface CierrePhaseProps {
   summary: SessionSummary;
   isWordSaved: (wordEu: string) => boolean;
   onSaveWord: (input: SaveWordInput) => void;
-  nextHomework: { titleEs: string; dueDate: string } | null;
+  lessonHomework: HomeworkTask[];
+  tutorName: string;
   unansweredDoubts: number;
-  onFinish: () => void;
+  /** Con un identificador, al terminar se abren esos deberes. */
+  onFinish: (homeworkId: string | null) => void;
 }
 
 const countLabel = (n: number, total: number) => `${n} de ${total}`;
@@ -1029,7 +1122,8 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
   summary,
   isWordSaved,
   onSaveWord,
-  nextHomework,
+  lessonHomework,
+  tutorName,
   unansweredDoubts,
   onFinish,
 }) => {
@@ -1140,11 +1234,6 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
         <SectionTitle>Lo que viene</SectionTitle>
         <ul className="text-base text-[#1C1B1A] space-y-1 list-disc pl-5">
           <li>Lo esencial de esta clase entra en tu repaso espaciado al terminarla: volverá cuando toque.</li>
-          {nextHomework && (
-            <li>
-              Tarea pendiente: {nextHomework.titleEs} ({nextHomework.dueDate.toLowerCase()}).
-            </li>
-          )}
           {unansweredDoubts > 0 && (
             <li>
               {unansweredDoubts === 1 ? 'Tienes 1 duda sin preguntar' : `Tienes ${unansweredDoubts} dudas sin preguntar`}:
@@ -1154,14 +1243,42 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
         </ul>
       </section>
 
-      <button
-        type="button"
-        onClick={onFinish}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#2D5D46] hover:bg-[#23503B] text-white text-base font-semibold rounded-xl transition-colors"
-      >
-        <Check className="w-5 h-5" aria-hidden="true" />
-        Terminar la clase
-      </button>
+      {lessonHomework.length > 0 && (
+        <section aria-label="Deberes" className="p-4 sm:p-5 bg-[#FBF9F4] border border-[#2D5D46] rounded-2xl space-y-2">
+          <SectionTitle>Tus deberes, para cuando quieras</SectionTitle>
+          <ul className="text-base text-[#1C1B1A] space-y-1 list-disc pl-5">
+            {lessonHomework.map((task) => (
+              <li key={task.id}>
+                {task.titleEs}. Unos {getMinutes(task)} min.
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-[#66625C] leading-relaxed">
+            Los tendrás en «Deberes». Se guardan solos, así que puedes dejarlos a medias. Cuando los entregues, {tutorName}{' '}
+            los corrige y los comentáis al empezar la clase siguiente.
+          </p>
+        </section>
+      )}
+
+      <div className="flex flex-col sm:flex-row gap-3">
+        <button
+          type="button"
+          onClick={() => onFinish(null)}
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#2D5D46] hover:bg-[#23503B] text-white text-base font-semibold rounded-xl transition-colors"
+        >
+          <Check className="w-5 h-5" aria-hidden="true" />
+          Terminar la clase
+        </button>
+        {lessonHomework.length > 0 && (
+          <button
+            type="button"
+            onClick={() => onFinish(lessonHomework[0].id)}
+            className="px-6 py-3 bg-white border border-[#2D5D46] text-[#2D5D46] text-base font-semibold rounded-xl hover:bg-[#F0FDF4] transition-colors"
+          >
+            Terminar y hacer los deberes ahora
+          </button>
+        )}
+      </div>
     </div>
   );
 };
