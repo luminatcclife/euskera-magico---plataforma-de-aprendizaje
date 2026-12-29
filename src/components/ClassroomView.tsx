@@ -29,6 +29,7 @@ import {
   findLiveAdjustment,
   getAdjacentPhaseId,
   getPreviousKeyStep,
+  getTextSteps,
   goToKeyStep,
   hasSessionProgress,
   isItemFinished,
@@ -48,6 +49,7 @@ import {
   PracticeChoiceItem,
   ProductionItem,
 } from '../utils/lessons/types';
+import { theorySheetId } from '../utils/lessons';
 import { MoodCheckInModal } from './MoodCheckInModal';
 import { ClassToolId, ClassroomTools, SaveWordInput } from './ClassroomTools';
 import {
@@ -56,6 +58,7 @@ import {
   InicioPhase,
   InputPhase,
   KeyExpressionsStep,
+  SentencesStep,
   RetroPhase,
   TareaPhase,
 } from './ClassroomPhases';
@@ -242,14 +245,29 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   const prevPhaseId = getAdjacentPhaseId(phaseId, -1);
   const nextPhaseId = getAdjacentPhaseId(phaseId, 1);
 
-  const keyGroups = lesson.keyExpressions;
-  const isReadingKeys = phaseId === 'input' && session.keyStep < keyGroups.length;
-  const previousKeyStep = phaseId === 'input' ? getPreviousKeyStep(session, keyGroups.length) : null;
+  const { titles: textStepTitles, sentencesStep, textStep } = getTextSteps(lesson);
+  const { sentences } = lesson.modelText;
+  const isBeforeText = phaseId === 'input' && session.keyStep < textStep;
+  const hasMoreSentences =
+    phaseId === 'input' && session.keyStep === sentencesStep && session.sentenceStep < sentences.length - 1;
+  const previousKeyStep = phaseId === 'input' ? getPreviousKeyStep(session, textStep) : null;
 
   const showKeyStep = (step: number) => {
-    setSession((s) => ({ ...s, ...goToKeyStep(s, step, keyGroups.length) }));
+    setSession((s) => ({ ...s, ...goToKeyStep(s, step, textStep) }));
     setHelpLevel(0);
     activityRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const showNextSentence = () => {
+    setSession((s) => ({ ...s, sentenceStep: Math.min(s.sentenceStep + 1, sentences.length - 1) }));
+    setHelpLevel(0);
+  };
+
+  /** Un solo botón para avanzar: la frase siguiente, la pantalla siguiente o la fase siguiente. */
+  const goForward = () => {
+    if (hasMoreSentences) showNextSentence();
+    else if (isBeforeText) showKeyStep(session.keyStep + 1);
+    else if (nextPhaseId) goToPhase(nextPhaseId);
   };
 
   const startHomework = homeworkForClassStart(homework, session.toldHomeworkIds);
@@ -457,9 +475,13 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
             onArchiveHomework={onArchiveHomework}
           />
         );
-      case 'input':
-        if (isReadingKeys) {
-          return <KeyExpressionsStep groups={keyGroups} step={session.keyStep} onSelect={showKeyStep} />;
+      case 'input': {
+        const nav = { titles: textStepTitles, step: session.keyStep, onSelect: showKeyStep };
+        if (session.keyStep < sentencesStep) {
+          return <KeyExpressionsStep {...nav} group={lesson.keyExpressions[session.keyStep]} />;
+        }
+        if (session.keyStep === sentencesStep) {
+          return <SentencesStep {...nav} sentences={sentences} lastOpen={session.sentenceStep} />;
         }
         return (
           <InputPhase
@@ -468,9 +490,11 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
             onAnswer={handleChoice}
             isWordSaved={isWordSaved}
             onSaveWord={handleSaveWord}
+            stepTitles={textStepTitles}
             onSelectStep={showKeyStep}
           />
         );
+      }
       case 'forma':
         return (
           <FormaPhase
@@ -514,6 +538,8 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
         return (
           <CierrePhase
             vocabulary={lesson.vocabulary}
+            theory={lesson.theory}
+            onOpenTheorySheet={() => onOpenPrintModal(theorySheetId(lesson.id))}
             sessionObjectives={sessionObjectives}
             onSelfAssess={onSelfAssess}
             summary={summarizeSession(session)}
@@ -713,13 +739,15 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                 {nextPhaseId && (
                   <button
                     type="button"
-                    onClick={() => (isReadingKeys ? showKeyStep(session.keyStep + 1) : goToPhase(nextPhaseId))}
+                    onClick={goForward}
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#1C1B1A] hover:bg-[#33312E] text-white rounded-xl"
                   >
                     Siguiente:{' '}
-                    {isReadingKeys
-                      ? keyGroups[session.keyStep + 1]?.titleEs ?? 'La conversación'
-                      : PHASE_NAMES_ES[nextPhaseId]}
+                    {hasMoreSentences
+                      ? 'otra frase'
+                      : isBeforeText
+                        ? textStepTitles[session.keyStep + 1]
+                        : PHASE_NAMES_ES[nextPhaseId]}
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 )}

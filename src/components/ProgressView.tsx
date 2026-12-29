@@ -26,6 +26,7 @@ interface ProgressViewProps {
   completedLessons: LessonId[];
   lessonsInProgress: LessonId[];
   onOpenLesson: (id: LessonId) => void;
+  onOpenTheory: (id: LessonId) => void;
   onPracticeObjective: (objectiveId: string) => void;
   onSelfAssessObjective: (objectiveId: string, rating: SelfAssessmentRating) => void;
   onBack: () => void;
@@ -41,6 +42,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   completedLessons,
   lessonsInProgress,
   onOpenLesson,
+  onOpenTheory,
   onPracticeObjective,
   onSelfAssessObjective,
   onBack,
@@ -68,6 +70,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       completedLessons={completedLessons}
       lessonsInProgress={lessonsInProgress}
       onOpenLesson={onOpenLesson}
+      onOpenTheory={onOpenTheory}
     />
 
     {rewards.weeklyChart && <WeeklyProgressChart weeklyLessons={weeklyLessons} />}

@@ -74,7 +74,12 @@ export interface ModelSentence {
   speaker?: string;
   eu: string;
   es: string;
+  /** Una glosa por palabra: ninguna frase «se aprende entera» sin saber qué es cada pieza. */
   words: GlossedWord[];
+  /** Lo que hace falta para entenderla sin adivinar; se ve en «Frase a frase», antes de las preguntas. */
+  explainEs: string;
+  /** El porqué, plegado, para quien quiera saber más. */
+  whyEs?: string;
 }
 
 /** Práctica controlada de opción, sin cuenta atrás. */
@@ -180,6 +185,22 @@ export interface SentenceCheck {
 
 export type LessonId = 'c1' | 'c2' | 'c3' | 'c12';
 
+export type TheoryArea = 'Gramática' | 'Sintaxis' | 'Escritura y pronunciación' | 'Uso';
+
+export interface TheoryPoint {
+  /** Regla de la base que respalda el punto; sin respaldo no puede estar en la hoja. */
+  ruleId: string;
+  titleEs: string;
+  /** Una o dos frases, recortadas a lo que se ha visto en la clase. Las palabras en euskera van entre «». */
+  textEs: string;
+  example: { eu: string; es: string };
+}
+
+export interface TheoryGroup {
+  area: TheoryArea;
+  points: TheoryPoint[];
+}
+
 export interface ClassLesson {
   id: LessonId;
   /** Lugar en el plan de A1 (especificaciones/2026-12-26_plan_a1_clase_a_clase.md). */
@@ -223,6 +244,8 @@ export interface ClassLesson {
   noCorrectionsEs: string;
   help: Record<ClassPhaseId, [string, string, string]>;
   vocabulary: { eu: string; es: string }[];
+  /** Hoja de teoría del final: solo lo que ha salido en la clase, cada punto con su regla de la base. */
+  theory: TheoryGroup[];
   /** Tarjetas que entran en el repaso al terminarla (spacedReview.ts). */
   reviewCardIds: string[];
 }

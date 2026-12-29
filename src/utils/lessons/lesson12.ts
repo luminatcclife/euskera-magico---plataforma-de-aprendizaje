@@ -72,6 +72,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'Miren', es: 'Miren (nombre)' },
         { eu: 'naiz.', es: 'soy' },
       ],
+      explainEs: 'Miren saluda y dice quién es: «ni … naiz» es «yo soy».',
     },
     {
       id: 't2',
@@ -84,6 +85,8 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'edan', es: 'beber (bebido)' },
         { eu: 'dut.', es: 'he (yo he…)' },
       ],
+      explainEs: '«Gaur goizean» es «hoy por la mañana». La acción va en dos piezas: «edan», «bebido», y «dut», «yo he».',
+      whyEs: '«Dut» ya dice que es «yo». Por eso no hace falta añadirlo.',
     },
     {
       id: 't3',
@@ -95,6 +98,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'jan', es: 'comer (comido)' },
         { eu: 'du.', es: 'ha (él o ella ha…)' },
       ],
+      explainEs: '«Jan» es «comido» y «du», «él o ella ha». «Anderrek» es Ander: qué hace ese final lo descubrirás en «La regla».',
     },
     {
       id: 't4',
@@ -107,6 +111,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'joan', es: 'ir (ido)' },
         { eu: 'da.', es: 'ha (él o ella ha…)' },
       ],
+      explainEs: '«Joan» es «ido». «Donostiara» es «a Donostia»: el final -ra dice adónde. Aquí «ha» es «da», y no «du»: también lo verás en «La regla».',
     },
     {
       id: 't5',
@@ -120,6 +125,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'erosi', es: 'comprar (comprado)' },
         { eu: 'du.', es: 'ha (él o ella ha…)' },
       ],
+      explainEs: '«Han» es «allí», en Donostia. «Liburu bat» es «un libro», y «erosi du» es «ha comprado».',
     },
     {
       id: 't6',
@@ -132,6 +138,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'irakurri', es: 'leer (leído)' },
         { eu: 'dut.', es: 'he (yo he…)' },
       ],
+      explainEs: '«Gauean» es «por la noche». «Nik» es «yo», e «irakurri dut», «he leído». «Liburua» es «el libro».',
     },
   ],
 };
@@ -457,7 +464,7 @@ export const HELP_STEPS: ClassLesson['help'] = {
     'En castellano: en euskera, la persona que hace algo sobre un objeto lleva la marca -k. Si solo va, viene o es, no la lleva.',
   ],
   input: [
-    'Toca cualquier palabra del texto para ver qué significa.',
+    'En «Frase a frase» tienes qué significa cada palabra. En el texto, toca una palabra para verlo otra vez.',
     'Pulsa «Traducir» debajo de una frase para verla en castellano.',
     'En castellano: el texto cuenta el día de Miren: qué ha bebido, quién ha comido pan, adónde ha ido Ane, qué ha comprado y qué ha leído Miren.',
   ],
@@ -552,6 +559,71 @@ export const LESSON_12: ClassLesson = {
     'En tus frases no hemos encontrado ajustes de la marca -k ni de la persona y el verbo (ni – naiz). La revisión automática solo mira eso: si tienes otras dudas, apúntalas en «Duda para luego».',
   help: HELP_STEPS,
   vocabulary: LESSON_VOCABULARY,
+  theory: [
+    {
+      area: 'Gramática',
+      points: [
+        {
+          ruleId: 'verbo-da-du',
+          titleEs: '¿Hay objeto? «du». ¿No hay? «da»',
+          textEs: 'Es la regla general para «él» y «ella». Unos pocos verbos se la saltan; ya los verás.',
+          example: { eu: 'Anderrek ogia jan du.', es: 'Ander ha comido el pan.' },
+        },
+        {
+          ruleId: 'decl-nork',
+          titleEs: 'NORK: la «-k» de quien actúa',
+          textEs: 'Quien hace algo sobre algo lleva «-k». Ane compra un libro, así que «Anek».',
+          example: { eu: 'Anek liburu bat erosi du.', es: 'Ane ha comprado un libro.' },
+        },
+        {
+          ruleId: 'decl-nor',
+          titleEs: 'NOR: sin marca',
+          textEs: 'Sin objeto, el sujeto normalmente no lleva «-k».',
+          example: { eu: 'Ane Donostiara joan da.', es: 'Ane ha ido a Donostia.' },
+        },
+        {
+          ruleId: 'decl-nora',
+          titleEs: 'NORA: «-ra» es adónde',
+          textEs: 'El lugar al que vas lleva «-ra».',
+          example: { eu: 'Donostiara', es: 'a Donostia' },
+        },
+      ],
+    },
+    {
+      area: 'Sintaxis',
+      points: [
+        {
+          ruleId: 'orac-verbo-al-final',
+          titleEs: 'El verbo, al final',
+          textEs: 'El orden neutro es: quién, qué y, al final, el verbo.',
+          example: { eu: 'Nik liburua irakurri dut.', es: 'Yo he leído el libro.' },
+        },
+        {
+          ruleId: 'num-bat-detras',
+          titleEs: '«bat» va detrás',
+          textEs: '«un» y «una» se dicen «bat», y van después del nombre.',
+          example: { eu: 'liburu bat', es: 'un libro' },
+        },
+      ],
+    },
+    {
+      area: 'Escritura y pronunciación',
+      points: [
+        {
+          ruleId: 'decl-e-epentetica',
+          titleEs: 'Tras consonante, «-ek»',
+          textEs: 'Una «e» hace de puente con la «-k»: Miren + k.',
+          example: { eu: 'Mirenek', es: 'Miren (quien actúa)' },
+        },
+        {
+          ruleId: 'orto-r-final',
+          titleEs: '«Ander» con «-ek» lleva dos erres',
+          textEs: 'La r fuerte del final se escribe una vez, pero se duplica al añadir una terminación que empieza por vocal.',
+          example: { eu: 'Anderrek', es: 'Ander (quien actúa)' },
+        },
+      ],
+    },
+  ],
   reviewCardIds: [
     'estructura:mirenek-liburua',
     'estructura:anderrek-ura',

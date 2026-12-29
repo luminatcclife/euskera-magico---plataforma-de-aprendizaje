@@ -44,3 +44,13 @@ export function getNextLesson(completed: LessonId[]): ClassLesson | null {
   const index = CLASS_LESSONS.indexOf(next);
   return next.number === index + 1 ? next : null;
 }
+
+const THEORY_SHEET_PREFIX = 'sheet-teoria-';
+
+/** Identificador de la hoja de teoría de una clase en la vista de impresión. */
+export const theorySheetId = (id: LessonId): string => `${THEORY_SHEET_PREFIX}${id}`;
+
+/** La clase cuya hoja de teoría se pide, o null si el identificador es de otra hoja. */
+export function lessonOfTheorySheet(sheetId: string | null): ClassLesson | null {
+  return CLASS_LESSONS.find((lesson) => theorySheetId(lesson.id) === sheetId) ?? null;
+}

@@ -301,7 +301,7 @@ const PRODUCTION: ClassLesson['production'] = [
     promptEs: 'Escribe en euskera: «¿Qué tal?».',
     accepted: ['Zer moduz'],
     hintsEs: ['Son dos palabras. La primera empieza por «z».', '«Zer m…»'],
-    explanationEs: 'Zer moduz? se aprende entero, y el signo va solo al final.',
+    explanationEs: 'Zer moduz? es «¿qué tal?», y el signo va solo al final.',
   },
   {
     id: 'c1-prod-3',
@@ -367,6 +367,7 @@ export const LESSON_1: ClassLesson = {
           { eu: 'Egun', es: 'día' },
           { eu: 'on!', es: 'bueno' },
         ],
+        explainEs: 'Es el saludo de la mañana. Con él, Miren saluda a Ane.',
       },
       {
         id: 'c1-t2',
@@ -376,8 +377,11 @@ export const LESSON_1: ClassLesson = {
         words: [
           { eu: 'Egun', es: 'día' },
           { eu: 'on!', es: 'bueno' },
-          { eu: 'Zer moduz?', es: '¿qué tal? (se aprende entero)' },
+          { eu: 'Zer', es: 'qué' },
+          { eu: 'moduz?', es: 'de modo' },
         ],
+        explainEs: 'Ane devuelve el saludo y pregunta. «Zer moduz?» se usa como «¿qué tal?».',
+        whyEs: '«Moduz» viene de «modu», que es «modo», y la -z del final indica la manera. Al pie de la letra: «¿de qué modo?».',
       },
       {
         id: 'c1-t3',
@@ -389,9 +393,25 @@ export const LESSON_1: ClassLesson = {
           { eu: 'eta', es: 'y' },
           { eu: 'zu?', es: 'tú' },
         ],
+        explainEs: 'Miren contesta y devuelve la pregunta con «eta zu?».',
+        whyEs: '«Zu» vale para cualquier persona: una amiga, un desconocido o tu médica. No hay otra palabra para «usted».',
       },
-      { id: 'c1-t4', speaker: 'Ane', eu: 'Ondo.', es: 'Bien.', words: [{ eu: 'Ondo.', es: 'bien' }] },
-      { id: 'c1-t5', speaker: 'Miren', eu: 'Agur!', es: '¡Adiós!', words: [{ eu: 'Agur!', es: '¡adiós!' }] },
+      {
+        id: 'c1-t4',
+        speaker: 'Ane',
+        eu: 'Ondo.',
+        es: 'Bien.',
+        words: [{ eu: 'Ondo.', es: 'bien' }],
+        explainEs: 'Ane contesta que está bien. Con una palabra basta.',
+      },
+      {
+        id: 'c1-t5',
+        speaker: 'Miren',
+        eu: 'Agur!',
+        es: '¡Adiós!',
+        words: [{ eu: 'Agur!', es: '¡adiós!' }],
+        explainEs: 'Miren se despide: «agur» es «adiós».',
+      },
       {
         id: 'c1-t6',
         speaker: 'Ane',
@@ -401,6 +421,7 @@ export const LESSON_1: ClassLesson = {
           { eu: 'Gero', es: 'luego' },
           { eu: 'arte!', es: 'hasta' },
         ],
+        explainEs: 'Ane se despide de otra manera: «hasta luego». Sirve cuando esperáis volver a veros.',
       },
     ],
   },
@@ -592,7 +613,7 @@ export const LESSON_1: ClassLesson = {
     ],
     input: [
       'Ve de una en una: lee la expresión en euskera y su significado. No hay que memorizar nada.',
-      'En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
+      'En «Frase a frase» tienes qué significa cada palabra. En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
       'En castellano: Miren y Ane se dan los buenos días, se preguntan qué tal y se despiden.',
     ],
     forma: [
@@ -624,6 +645,70 @@ export const LESSON_1: ClassLesson = {
     { eu: 'ondo', es: 'bien' },
     { eu: 'eta', es: 'y' },
     { eu: 'zu', es: 'tú, usted' },
+  ],
+  theory: [
+    {
+      area: 'Gramática',
+      points: [
+        {
+          ruleId: 'pronom-zu-trato',
+          titleEs: '«zu» vale para todo el mundo',
+          textEs: 'Con «zu» te diriges a una persona, la conozcas o no. No hay que elegir entre «tú» y «usted».',
+          example: { eu: 'Eta zu?', es: '¿Y tú? / ¿Y usted?' },
+        },
+      ],
+    },
+    {
+      area: 'Sintaxis',
+      points: [
+        {
+          ruleId: 'sint-adjetivo-detras',
+          titleEs: 'Primero el nombre, después cómo es',
+          textEs: 'El adjetivo va detrás del nombre: «egun» es «día» y «on», «bueno».',
+          example: { eu: 'Egun on!', es: '¡Buenos días! (día bueno)' },
+        },
+      ],
+    },
+    {
+      area: 'Escritura y pronunciación',
+      points: [
+        {
+          ruleId: 'orto-signos-final',
+          titleEs: '«?» y «!», solo al final',
+          textEs: 'No existen los signos de apertura: ni «¿» ni «¡».',
+          example: { eu: 'Zer moduz?', es: '¿Qué tal?' },
+        },
+        {
+          ruleId: 'pron-x',
+          titleEs: 'La «x» suena como «sh»',
+          textEs: 'Es el sonido de «sh» en inglés.',
+          example: { eu: 'Kaixo!', es: '¡Hola!' },
+        },
+        {
+          ruleId: 'pron-z',
+          titleEs: 'La «z» es una s suave',
+          textEs: 'Con la lengua plana, detrás de los dientes. Nunca como la z de «zapato».',
+          example: { eu: 'zu', es: 'tú, usted' },
+        },
+      ],
+    },
+    {
+      area: 'Uso',
+      points: [
+        {
+          ruleId: 'estilo-saludos',
+          titleEs: 'El saludo depende de la hora',
+          textEs: '«Egun on» por la mañana, «Arratsalde on» por la tarde y «Gabon» por la noche. «Kaixo» vale a cualquier hora, con confianza.',
+          example: { eu: 'Arratsalde on!', es: '¡Buenas tardes!' },
+        },
+        {
+          ruleId: 'estilo-saludos',
+          titleEs: '«Agur», para despedirte',
+          textEs: 'También puede servir de saludo, pero sobre todo se usa al irse.',
+          example: { eu: 'Agur!', es: '¡Adiós!' },
+        },
+      ],
+    },
   ],
   reviewCardIds: [
     'expresion:kaixo',

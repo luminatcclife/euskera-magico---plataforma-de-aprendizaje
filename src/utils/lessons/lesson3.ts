@@ -360,6 +360,8 @@ export const LESSON_3: ClassLesson = {
           { eu: 'irakaslea', es: 'profesor' },
           { eu: 'zara?', es: 'eres' },
         ],
+        explainEs: '«Zu … zara?» es «¿tú eres…?», como en la clase 2. Donde iba el nombre va ahora la profesión: «irakaslea».',
+        whyEs: 'Para preguntar no cambia ninguna palabra: cambian la entonación y, al escribir, el «?» del final.',
       },
       {
         id: 'c3-t2',
@@ -374,6 +376,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'Eta', es: 'y' },
           { eu: 'zu?', es: 'tú' },
         ],
+        explainEs: '«Ez» es «no». Después, Ander dice a qué se dedica con «ni … naiz», «yo soy», y devuelve la pregunta.',
       },
       {
         id: 'c3-t3',
@@ -385,6 +388,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'irakaslea', es: 'profesora' },
           { eu: 'naiz.', es: 'soy' },
         ],
+        explainEs: 'Miren contesta con la misma frase y su profesión. «Irakaslea» vale para «profesor» y para «profesora».',
       },
       {
         id: 'c3-t4',
@@ -395,6 +399,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'Eta', es: 'y' },
           { eu: 'Ane?', es: 'Ane (nombre)' },
         ],
+        explainEs: '«Eta» es «y». Ander pregunta lo mismo de otra persona: a qué se dedica Ane.',
       },
       {
         id: 'c3-t5',
@@ -406,6 +411,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'ikaslea', es: 'estudiante' },
           { eu: 'da.', es: 'es' },
         ],
+        explainEs: 'Miren habla de Ane, así que usa «da», «es». «Ikaslea» es «estudiante».',
       },
       {
         id: 'c3-t6',
@@ -418,6 +424,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'ikaslea', es: 'estudiante' },
           { eu: 'naiz.', es: 'soy' },
         ],
+        explainEs: 'Ane dice que sí, «bai», y habla de sí misma: por eso «da» pasa a «naiz». ¿Has visto que todas las profesiones acaban en -a? Lo descubrirás en «La regla».',
       },
     ],
   },
@@ -609,7 +616,7 @@ export const LESSON_3: ClassLesson = {
     ],
     input: [
       'Ve de una en una: lee la expresión en euskera y su significado. No hay que memorizar nada.',
-      'En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
+      'En «Frase a frase» tienes qué significa cada palabra. En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
       'En castellano: Ander es médico, Miren es profesora y Ane es estudiante.',
     ],
     forma: [
@@ -640,6 +647,42 @@ export const LESSON_3: ClassLesson = {
     { eu: 'idazle', es: 'escritor, escritora' },
     { eu: 'etxe', es: 'casa' },
     { eu: 'ez', es: 'no' },
+  ],
+  theory: [
+    {
+      area: 'Gramática',
+      points: [
+        {
+          ruleId: 'sint-articulo-final',
+          titleEs: 'El artículo va pegado al final',
+          textEs: '«irakasle» es la palabra del diccionario; con el artículo «-a», «irakaslea». Esa «-a» no es femenino: vale para cualquiera.',
+          example: { eu: 'irakaslea', es: 'el profesor, la profesora' },
+        },
+        {
+          ruleId: 'sint-atributo-articulo',
+          titleEs: 'Con la profesión, lo habitual es la «-a»',
+          textEs: 'En castellano dices «soy profesora», sin artículo. En euskera lo habitual es ponerlo. También oirás «irakasle naiz», y no es un error.',
+          example: { eu: 'Ni irakaslea naiz.', es: 'Yo soy profesora.' },
+        },
+        {
+          ruleId: 'verbo-concordancia-persona',
+          titleEs: 'Con un nombre propio, «da»',
+          textEs: 'Si hablas de otra persona, el verbo es «da», igual que con «hura».',
+          example: { eu: 'Ane ikaslea da.', es: 'Ane es estudiante.' },
+        },
+      ],
+    },
+    {
+      area: 'Sintaxis',
+      points: [
+        {
+          ruleId: 'orac-verbo-al-final',
+          titleEs: 'La profesión, delante del verbo',
+          textEs: 'El orden neutro es: quién, qué es y, al final, el verbo.',
+          example: { eu: 'Ni medikua naiz.', es: 'Yo soy médico.' },
+        },
+      ],
+    },
   ],
   reviewCardIds: [
     'estructura:irakaslea-naiz',

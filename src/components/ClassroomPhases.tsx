@@ -25,6 +25,7 @@ import {
   DiscoveryCell,
   KeyExpressionGroup,
   LessonTask,
+  ModelSentence,
   ProductionItem,
 } from '../utils/lessons/types';
 import {
@@ -46,6 +47,7 @@ import {
   useBasqueDictation,
 } from './ClassroomShared';
 import { toReadingGuide, transcribeWord } from '../utils/euskeraPhonetics';
+import { LessonTheorySection } from './LessonTheory';
 import { ObjectiveStatusChip, describeCalibration } from './ObjectivesPanel';
 import { SaveWordInput } from './ClassroomTools';
 import { HomeworkReviewPanel } from './HomeworkReviewPanel';
@@ -278,18 +280,20 @@ const KeyExpressionList: React.FC<{ group: KeyExpressionGroup }> = ({ group }) =
   </>
 );
 
+const cleanWord = (word: string) => word.replace(/[.,!?¡¿]/g, '');
+
 interface TextStepsNavProps {
-  groups: KeyExpressionGroup[];
-  /** Pantalla actual; el número de grupos es la conversación. */
+  /** Títulos de las pantallas, en orden (getTextSteps). */
+  titles: string[];
   step: number;
   onSelect: (step: number) => void;
 }
 
 /** Pasos de la fase del texto, siempre a la vista: se puede ir a cualquiera y volver. */
-const TextStepsNav: React.FC<TextStepsNavProps> = ({ groups, step, onSelect }) => (
+const TextStepsNav: React.FC<TextStepsNavProps> = ({ titles, step, onSelect }) => (
   <nav aria-label="Pasos del texto">
     <ol className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
-      {[...groups.map((group) => group.titleEs), 'La conversación'].map((title, index) => {
+      {titles.map((title, index) => {
         const isCurrent = index === step;
         return (
           <li key={title} className="flex">
@@ -313,15 +317,113 @@ const TextStepsNav: React.FC<TextStepsNavProps> = ({ groups, step, onSelect }) =
 );
 
 /** «Antes de leer»: un grupo de expresiones por pantalla. */
-export const KeyExpressionsStep: React.FC<TextStepsNavProps> = ({ groups, step, onSelect }) => {
-  const group = groups[step];
+export const KeyExpressionsStep: React.FC<TextStepsNavProps & { group: KeyExpressionGroup }> = ({ group, ...nav }) => (
+  <div className="space-y-4">
+    <TextStepsNav {...nav} />
+    <PhaseIntro eyebrow="Testua · Antes de leer" title={group.titleEs}>
+      {group.introEs}
+    </PhaseIntro>
+    <KeyExpressionList group={group} />
+  </div>
+);
+
+/** Una frase con cada palabra encima de su significado y lo que hace falta para entenderla. */
+const SentenceExplanation: React.FC<{ sentence: ModelSentence }> = ({ sentence }) => (
+  <>
+    {sentence.words.length > 1 && (
+      <dl className="flex flex-wrap gap-2">
+        {sentence.words.map((word, index) => (
+          <div key={index} className="px-2.5 py-1.5 bg-white border border-[#E4DFD5] rounded-lg">
+            <dt className="font-serif text-lg leading-tight text-[#1C1B1A]" lang="eu">
+              {cleanWord(word.eu)}
+            </dt>
+            <dd className="text-sm text-[#66625C]">{word.es}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <p className="text-base text-[#1C1B1A] leading-relaxed">{sentence.explainEs}</p>
+    {sentence.whyEs && (
+      <Disclosure summary="El porqué">
+        <p>{sentence.whyEs}</p>
+      </Disclosure>
+    )}
+  </>
+);
+
+interface SentencesStepProps extends TextStepsNavProps {
+  sentences: ModelSentence[];
+  /** Última frase abierta: las siguientes aún no se ven. */
+  lastOpen: number;
+}
+
+/**
+ * «Frase a frase»: el texto explicado antes de leerlo seguido y de cualquier pregunta. Solo hay una frase
+ * desplegada; las anteriores se quedan arriba, con su traducción, y se pueden volver a abrir.
+ */
+export const SentencesStep: React.FC<SentencesStepProps> = ({ sentences, lastOpen, ...nav }) => {
+  const [expanded, setExpanded] = useState(lastOpen);
+  const currentRef = useRef<HTMLLIElement | null>(null);
+  const previousOpen = useRef(lastOpen);
+  useEffect(() => {
+    if (previousOpen.current === lastOpen) return;
+    previousOpen.current = lastOpen;
+    setExpanded(lastOpen);
+    currentRef.current?.focus({ preventScroll: true });
+    currentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [lastOpen]);
+
   return (
     <div className="space-y-4">
-      <TextStepsNav groups={groups} step={step} onSelect={onSelect} />
-      <PhaseIntro eyebrow="Testua · Antes de leer" title={group.titleEs}>
-        {group.introEs}
+      <TextStepsNav {...nav} />
+      <PhaseIntro eyebrow="Testua · Antes de leer" title="Frase a frase">
+        Esto es lo que vas a leer después, explicado. No hay que memorizar nada.
       </PhaseIntro>
-      <KeyExpressionList group={group} />
+      <ol className="space-y-2">
+        {sentences.slice(0, lastOpen + 1).map((sentence, index) => {
+          const isExpanded = index === expanded;
+          return (
+            <li
+              key={sentence.id}
+              ref={index === lastOpen ? currentRef : undefined}
+              tabIndex={-1}
+              aria-label={`Frase ${index + 1} de ${sentences.length}`}
+              className={`rounded-xl border outline-none ${
+                isExpanded ? 'p-4 bg-[#FBF9F4] border-[#C4BCAD] space-y-3' : 'px-4 py-2 bg-white border-[#E4DFD5]'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  {sentence.speaker && <p className="text-sm font-semibold text-[#66625C]">{sentence.speaker}</p>}
+                  <p className={`font-serif text-[#1C1B1A] ${isExpanded ? 'text-2xl' : 'text-lg'}`} lang="eu">
+                    {sentence.eu}
+                  </p>
+                  <p className={isExpanded ? 'text-base text-[#1C1B1A]' : 'text-sm text-[#66625C]'}>{sentence.es}</p>
+                </div>
+                <span className="flex items-center shrink-0">
+                  {!isExpanded && (
+                    <button
+                      type="button"
+                      onClick={() => setExpanded(index)}
+                      aria-label={`Ver la explicación de «${sentence.eu}»`}
+                      className="px-2 py-1 text-sm text-[#2B6CB0] hover:underline"
+                    >
+                      Ver
+                    </button>
+                  )}
+                  <SpeakButton text={sentence.eu} />
+                </span>
+              </div>
+              {isExpanded && <SentenceExplanation sentence={sentence} />}
+            </li>
+          );
+        })}
+      </ol>
+      <p className="text-sm text-[#66625C]">
+        {lastOpen + 1 < sentences.length
+          ? `Frase ${lastOpen + 1} de ${sentences.length}`
+          : 'Ya las tienes todas. Ahora, léelas seguidas.'}
+      </p>
     </div>
   );
 };
@@ -332,11 +434,10 @@ interface InputPhaseProps {
   onAnswer: (item: ChoiceItem, optionId: string) => void;
   isWordSaved: (wordEu: string) => boolean;
   onSaveWord: (input: SaveWordInput) => void;
-  /** Vuelve a un grupo de «Antes de leer». */
+  /** Pantallas de la fase; el texto es la última. */
+  stepTitles: string[];
   onSelectStep: (step: number) => void;
 }
-
-const cleanWord = (word: string) => word.replace(/[.,!?¡¿]/g, '');
 
 export const InputPhase: React.FC<InputPhaseProps> = ({
   lesson,
@@ -344,9 +445,10 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
   onAnswer,
   isWordSaved,
   onSaveWord,
+  stepTitles,
   onSelectStep,
 }) => {
-  const { modelText, comprehension, keyExpressions } = lesson;
+  const { modelText, comprehension } = lesson;
   const [slow, setSlow] = useState(false);
   const [selected, setSelected] = useState<{ sentenceId: string; index: number } | null>(null);
   const [translated, setTranslated] = useState<string[]>([]);
@@ -361,9 +463,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
 
   return (
     <div className="space-y-6">
-      {keyExpressions.length > 0 && (
-        <TextStepsNav groups={keyExpressions} step={keyExpressions.length} onSelect={onSelectStep} />
-      )}
+      <TextStepsNav titles={stepTitles} step={stepTitles.length - 1} onSelect={onSelectStep} />
       <PhaseIntro eyebrow="Testua · Texto" title={`${modelText.titleEu} · ${modelText.titleEs}`}>
         {modelText.introEs}
       </PhaseIntro>
@@ -1122,6 +1222,8 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
 
 interface CierrePhaseProps {
   vocabulary: ClassLesson['vocabulary'];
+  theory: ClassLesson['theory'];
+  onOpenTheorySheet: () => void;
   sessionObjectives: ObjectiveProgress[];
   onSelfAssess?: (objectiveId: string, rating: SelfAssessmentRating) => void;
   summary: SessionSummary;
@@ -1138,6 +1240,8 @@ const countLabel = (n: number, total: number) => `${n} de ${total}`;
 
 export const CierrePhase: React.FC<CierrePhaseProps> = ({
   vocabulary,
+  theory,
+  onOpenTheorySheet,
   sessionObjectives,
   onSelfAssess,
   summary,
@@ -1250,6 +1354,8 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
           })}
         </div>
       </section>
+
+      <LessonTheorySection theory={theory} onOpenSheet={onOpenTheorySheet} />
 
       <section aria-label="Lo que viene" className="space-y-2">
         <SectionTitle>Lo que viene</SectionTitle>
