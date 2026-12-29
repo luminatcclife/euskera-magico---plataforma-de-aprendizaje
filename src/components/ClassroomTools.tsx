@@ -496,7 +496,7 @@ const PhrasesTool: React.FC<{ phrases: ClassLesson['phrases']; canInsert: boolea
           </span>
           <span className="flex items-center gap-1">
             <SpeakButton text={phrase.eu.replace(/…/g, '')} />
-            {canInsert && (
+            {canInsert && phrase.insert !== '' && (
               <button
                 type="button"
                 onClick={() => onInsert(phrase.insert)}

@@ -18,6 +18,7 @@ import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla, respaldo } from 
 import { findBackedAdjustment } from './classSession';
 import { DONE_ANSWER, HomeworkField, HomeworkTask, getFields, isAnswered, shortTaskTitle } from './homework';
 import { FILLERS, PERSON_RULE, checkPersonVerb, VERB_OF, type Person } from './personAgreement';
+import { BAT_RULE, NUMBER_NAMES, checkBatOrder } from './quantities';
 import { findProfession, findSpanishProfession, professionEs, withArticle } from './professions';
 import { readJobClause } from './lessons/jobs';
 import { removeOpeningSigns } from './lessons/signs';
@@ -275,6 +276,33 @@ function reviewJob(answer: string, asked: Person, askedJob?: string): ContentRev
 }
 
 /* ------------------------------------------------------------------ */
+/* Números y cantidades                                                */
+/* ------------------------------------------------------------------ */
+
+const OTHER_NAMES: Record<string, string> = { hirur: 'hiru', bortz: 'bost' };
+
+/** Una lista de números en letras, en el orden pedido. */
+function reviewNumbers(answer: string, asked: number[]): ContentReview {
+  const written = tokenize(answer).filter((w) => w !== 'eta');
+  const model = asked.map((n) => NUMBER_NAMES[n]);
+  if (written.length !== asked.length) {
+    return { verdict: 'sin-comprobar', noteEs: `Se pedían ${asked.length} números y leo ${written.length}. En clase vimos «${model.join(', ')}».` };
+  }
+  if (written.every((w, i) => w === String(asked[i]))) {
+    return { verdict: 'sin-comprobar', noteEs: `Son esos números, pero se pedían con letras: «${model.join(', ')}».` };
+  }
+  const wrong = asked.flatMap((n, i) => ((OTHER_NAMES[written[i]] ?? written[i]) === NUMBER_NAMES[n] ? [] : [`${n} es «${NUMBER_NAMES[n]}», y has escrito «${written[i]}»`]));
+  if (wrong.length === 0) return { verdict: 'bien', noteEs: 'Los números están bien escritos y en su orden.' };
+  return { verdict: wrong.length < asked.length ? 'en-parte' : 'sin-comprobar', noteEs: `${wrong.join('. ')}. Compáralo letra por letra.` };
+}
+
+/** Un nombre con su número: el sitio de «bat» se ajusta con su regla; lo demás se compara con lo previsto. */
+function reviewQuantity(answer: string, expected: Expected): ContentReview {
+  const adjustment = findBackedAdjustment(removeOpeningSigns(answer), checkBatOrder);
+  return adjustment ? { verdict: 'ajuste', noteEs: adjustment.explanationEs, adjustment } : reviewExpression(answer, expected);
+}
+
+/* ------------------------------------------------------------------ */
 /* Frases libres con la marca -k                                       */
 /* ------------------------------------------------------------------ */
 
@@ -389,6 +417,49 @@ const SPECS: Record<string, Record<string, FieldSpec>> = {
       nuances: { etxe: '«Etxe» es «casa». Para decir «la casa» se añade la -a: «etxea».' },
     }),
   },
+  'c4-deber': {
+    a: { modelEu: 'hiru, zazpi, hamar', review: (answer) => reviewNumbers(answer, [3, 7, 10]) },
+    b: {
+      modelEu: 'Etxe bat',
+      review: (answer) =>
+        reviewQuantity(answer, {
+          model: 'Etxe bat',
+          okEs: '«Bat» va detrás, y «etxe», sin la -a.',
+          nuances: {
+            Etxea: '«Etxea» es «la casa». Para decir que es una, «Etxe bat».',
+            'Etxea bat': 'El orden está bien. Con «bat», el nombre va sin la -a: «Etxe bat».',
+          },
+        }),
+    },
+    c: {
+      modelEu: 'Bi mediku',
+      review: (answer) =>
+        reviewQuantity(answer, {
+          model: 'Bi mediku',
+          usual: ['Bi sendagile'],
+          okEs: 'El número va delante, y el nombre, sin la -a.',
+          nuances: {
+            'Mediku bi': '«Bi» detrás también existe, sobre todo en el oeste. En clase vimos «Bi mediku».',
+            'Bi medikuak': '«Bi medikuak» es «los dos médicos». Para decir cuántos hay, «Bi mediku».',
+            'Bi medikua': 'El número está en su sitio. Con un número, el nombre va sin la -a: «Bi mediku».',
+          },
+        }),
+    },
+    d: expression(
+      {
+        model: 'Zenbat ikasle?',
+        usual: ['Zenbat ikasle dira', 'Zenbat ikasle daude', 'Zenbat ikasle dago'],
+        okEs: '«Zenbat» va delante, y el nombre, sin la -a.',
+        nuances: {
+          'Zenbat ikaslea': '«Zenbat» está en su sitio. Detrás, el nombre va sin la -a: «Zenbat ikasle?»',
+          'Zenbat ikasleak': '«Zenbat» está en su sitio. Detrás, el nombre va sin nada: «Zenbat ikasle?»',
+          'Ikasle zenbat': '«Zenbat» va delante del nombre: «Zenbat ikasle?»',
+        },
+        alongside: ['Kaixo'],
+      },
+      true
+    ),
+  },
   'hw-1': Object.fromEntries(['a', 'b', 'c', 'd', 'e'].map((id) => [id, { review: reviewErgative }])),
 };
 
@@ -402,6 +473,7 @@ const SIGNS_RULE = 'orto-signos-final';
 const RULE_TOPICS: Record<string, { topicEs: string; lessonId: LessonId }> = {
   [SIGNS_RULE]: { topicEs: 'El signo del principio', lessonId: 'c1' },
   [PERSON_RULE]: { topicEs: 'La pareja de persona y verbo', lessonId: 'c2' },
+  [BAT_RULE]: { topicEs: 'El sitio de «bat»', lessonId: 'c4' },
   'decl-nork': { topicEs: 'La marca -k', lessonId: 'c12' },
 };
 

@@ -6,6 +6,7 @@ import {
   CLOZE_GAP,
   IZAN_REVIEW_DECK,
   JOBS_REVIEW_DECK,
+  QUANTITY_REVIEW_DECK,
   MAX_REVIEW_LEVEL,
   REVIEW_INTERVAL_DAYS,
   REVIEW_SESSION_SIZE,
@@ -138,10 +139,10 @@ test('structures and unit expressions enter the review when a class ends, withou
   const introduced = introduceReviewCards({}, UNIT_CARD_IDS, day(16));
   const cards = buildReviewCards([], introduced, day(16));
   assert.equal(cards.length, UNIT_REVIEW_DECK.length);
-  assert.equal(cards.filter((c) => c.kind === 'estructura').length, STRUCTURE_REVIEW_DECK.length + IZAN_REVIEW_DECK.length + JOBS_REVIEW_DECK.length);
-  assert.equal(cards.filter((c) => c.kind === 'expresion').length, 19);
+  assert.equal(cards.filter((c) => c.kind === 'estructura').length, STRUCTURE_REVIEW_DECK.length + IZAN_REVIEW_DECK.length + JOBS_REVIEW_DECK.length + QUANTITY_REVIEW_DECK.length);
+  assert.equal(cards.filter((c) => c.kind === 'expresion').length, 25);
   assert.ok(cards.every((c) => c.state.dueOn === '2026-11-17'));
-  assert.equal(getReviewSummary(cards, day(17)).dueExpressions, 19);
+  assert.equal(getReviewSummary(cards, day(17)).dueExpressions, 25);
 
   const reviewed = applyReviewOutcome(introduced, cards[0], 'correcta', day(17));
   const again = introduceReviewCards(reviewed, UNIT_CARD_IDS, day(18));

@@ -212,6 +212,21 @@ test('clase 3: profesión, persona y -a final', () => {
   assert.match(crossed.fields[1].noteEs, /iturgina/);
 });
 
+test('clase 4: números en letras, el sitio de «bat» y preguntar cuántos', () => {
+  const good = deliver('c4-deber', ['hiru, zazpi, hamar', 'Etxe bat.', 'Bi mediku', 'Zenbat ikasle?']);
+  assert.deepEqual(verdicts(good), Array(4).fill('bien'));
+  assert.deepEqual(verdicts(deliver('c4-deber', ['Hiru zazpi eta hamar', 'etxe bat', 'Bi sendagile', 'Zenbat ikasle dira?'])), Array(4).fill('bien'));
+  // «Mediku bi» es una variante; lo demás no es lo que se pedía: matices, no errores
+  const nuance = deliver('c4-deber', ['iru, zazpi, hamar', 'Etxea bat', 'Mediku bi', 'Zenbat ikaslea?']);
+  assert.deepEqual(verdicts(nuance), ['en-parte', 'matiz', 'matiz', 'matiz']);
+  assert.deepEqual(reviewHomework(nuance).adjustments, []);
+  assert.match(reviewHomework(deliver('c4-deber', ['3, 7, 10', '', '', ''])).fields[0].noteEs, /con letras/);
+  const wrongPlace = reviewHomework(deliver('c4-deber', ['hiru, zazpi, hamar', 'Bat etxe', 'Bi mediku', 'Zenbat ikasle?']));
+  assert.deepEqual(wrongPlace.fields.map((f) => f.verdict), ['bien', 'ajuste', 'bien', 'bien']);
+  assert.equal(wrongPlace.adjustments[0].ruleId, 'num-bat-detras');
+  assert.equal(wrongPlace.adjustments[0].examples[0].suggested, 'Etxe bat.');
+});
+
 test('clase 12: la falta de -k se corrige con su regla, y lo demás no se da por comprobado', () => {
   const task = deliver('hw-1', ['Ane ura edan du', 'Mirenek liburua irakurri du', 'Hola qué tal', 'Ane etorri da', '']);
   const review = reviewHomework(task);

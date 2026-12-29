@@ -171,7 +171,7 @@ export interface LessonSound {
   words: string[];
 }
 
-export type CorrectionIssue = ErgativeIssue | 'opening-sign' | 'person-verb';
+export type CorrectionIssue = ErgativeIssue | 'opening-sign' | 'person-verb' | 'bat-order';
 
 export interface SentenceCheck {
   issue: CorrectionIssue;
@@ -183,7 +183,7 @@ export interface SentenceCheck {
 /* La clase                                                            */
 /* ------------------------------------------------------------------ */
 
-export type LessonId = 'c1' | 'c2' | 'c3' | 'c12';
+export type LessonId = 'c1' | 'c2' | 'c3' | 'c4' | 'c12';
 
 export type TheoryArea = 'Gramática' | 'Sintaxis' | 'Escritura y pronunciación' | 'Uso';
 

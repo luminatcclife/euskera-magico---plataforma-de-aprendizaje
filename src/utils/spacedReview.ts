@@ -111,6 +111,15 @@ export const JOBS_REVIEW_DECK: UnitReviewItem[] = [
   { ...structure('estructura:medikua-da', 'Ander es médico.', `Ander ${CLOZE_GAP} da.`, 'medikua', JOBS_TOPIC), alsoAccepted: ['mediku', 'sendagilea'] },
 ];
 
+/** Clase 4: el número y su sitio. Los demás números van como expresión, a partir de la cifra. */
+export const QUANTITY_REVIEW_DECK: UnitReviewItem[] = [
+  structure('estructura:etxe-bat', 'Una casa.', `Etxe ${CLOZE_GAP}.`, 'bat', NUMBERS_TOPIC),
+  structure('estructura:bi-etxe', 'Dos casas.', `${CLOZE_GAP} etxe.`, 'Bi', NUMBERS_TOPIC),
+  structure('estructura:hiru-mediku', 'Tres médicos.', `${CLOZE_GAP} mediku.`, 'Hiru', NUMBERS_TOPIC),
+  { ...structure('estructura:bost-ikasle', 'Cinco estudiantes.', `${CLOZE_GAP} ikasle.`, 'Bost', NUMBERS_TOPIC), alsoAccepted: ['Bortz'] },
+  structure('estructura:zenbat-ikasle', '¿Cuántos estudiantes?', `${CLOZE_GAP} ikasle?`, 'Zenbat', NUMBERS_TOPIC),
+];
+
 /** Saludos, presentaciones y números de la unidad 1: se escriben a partir del significado o de la cifra. */
 export const EXPRESSION_REVIEW_DECK: UnitReviewItem[] = [
   ...[
@@ -139,13 +148,13 @@ export const EXPRESSION_REVIEW_DECK: UnitReviewItem[] = [
   ].map(([slug, promptEs, answer]): UnitReviewItem => ({
     id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, topic: JOBS_TOPIC,
   })),
-  ...[21, 35, 40, 57, 80, 99].map((n): UnitReviewItem => ({
+  ...[4, 6, 7, 8, 9, 10, 21, 35, 40, 57, 80, 99].map((n): UnitReviewItem => ({
     id: `expresion:zenbakia-${n}`, kind: 'expresion', promptEs: String(n), answer: numberToEuskera(n).text, topic: NUMBERS_TOPIC,
   })),
 ];
 
 /** Todas las tarjetas de la unidad. Cada clase indica cuáles trae (reviewCardIds). */
-export const UNIT_REVIEW_DECK: UnitReviewItem[] = [...IZAN_REVIEW_DECK, ...JOBS_REVIEW_DECK, ...STRUCTURE_REVIEW_DECK, ...EXPRESSION_REVIEW_DECK];
+export const UNIT_REVIEW_DECK: UnitReviewItem[] = [...IZAN_REVIEW_DECK, ...JOBS_REVIEW_DECK, ...QUANTITY_REVIEW_DECK, ...STRUCTURE_REVIEW_DECK, ...EXPRESSION_REVIEW_DECK];
 
 /* ------------------------------------------------------------------ */
 /* Fechas locales                                                      */

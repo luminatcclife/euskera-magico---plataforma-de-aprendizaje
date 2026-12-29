@@ -42,6 +42,11 @@
         { "eu": "bi etxe", "es": "dos casas" },
         { "eu": "hamar urte", "es": "diez años" }
       ],
+      "errorTipico": {
+        "incorrecto": "bat etxe",
+        "correcto": "etxe bat",
+        "explicacion": "«Bat» va siempre detrás del nombre."
+      },
       "variantes": [
         {
           "forma": "etxe bi",
@@ -53,13 +58,14 @@
         {
           "documento": "kb-07-numerales",
           "seccion": "Dónde va el número",
-          "norma": "[EGLB] §4.2.1 «Zenbatzaile zehaztuak», págs. 86 y 94 (2.ª ed., 2002); [EG2021] §16.2.2a y l, §16.2.5b y c"
+          "norma": "[EGLB] §4.2.1 «Zenbatzaile zehaztuak», págs. 86 y 94 (2.ª ed., 2002); [EG2021] §16.2.2a y l, §16.2.5b y c; [EGLU] I, §3.2.1.1, pág. 98, y §3.2.1.3.1, pág. 101"
         },
         { "documento": "kb-07-numerales", "seccion": "Bat, bi y sus particularidades" }
       ],
       "consultadas": [
         { "clave": "EGLB", "ubicacion": "§4.2.1, págs. 86 y 94", "dice": "Los numerales van delante del nombre, salvo bat y, en algunos dialectos, bi.", "postura": "describe" },
-        { "clave": "EG2021", "ubicacion": "§16.2.2a y l, §16.2.5b y c", "dice": "bat va siempre detrás. bi va delante o detrás, según el dialecto o el estilo.", "postura": "describe" }
+        { "clave": "EG2021", "ubicacion": "§16.2.2a y l, §16.2.5b y c", "dice": "bat va siempre y necesariamente detrás del nombre, en todos los dialectos y épocas. bi va delante o detrás, según el dialecto o el estilo.", "postura": "sin-excepciones" },
+        { "clave": "EGLU", "ubicacion": "I, §3.2.1.1, pág. 98, y §3.2.1.3.1, pág. 101", "dice": "Los numerales van delante del nombre, salvo bat, que va detrás, y a veces bi.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },

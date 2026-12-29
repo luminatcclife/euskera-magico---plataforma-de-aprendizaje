@@ -18,6 +18,7 @@
 import { ChatMessage, MessageAdjustment, NOTE_KINDS } from '../types';
 import { analyzeSentence, ErgativeIssue, SentenceAnalysis } from './euskeraGrammar';
 import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla } from './gramatikaRepository';
+import { BAT_RULE } from './quantities';
 import { PERSONS, PERSON_RULE, findPersonMismatch } from './personAgreement';
 import { reframeErrorNeutrally } from './neuroAdaptive';
 import { isValidDateKey, toDateKey } from './spacedReview';
@@ -74,6 +75,7 @@ export const ISSUE_PROMPTS: Record<CorrectionIssue, string> = {
   'unexpected-ergative': 'Aquí nadie actúa sobre un objeto. ¿Hace falta la marca -k?',
   'double-r-spelling': 'La marca está bien. Revisa cómo se escribe el nombre al añadir -ek.',
   'person-verb': 'Mira quién es y el verbo. ¿Qué verbo acompaña a esa persona?',
+  'bat-order': 'Mira dónde está «bat». ¿Va delante o detrás del nombre?',
   'opening-sign': 'Mira los signos. ¿Cuántos usa el euskera?',
 };
 
@@ -111,6 +113,7 @@ const ISSUE_RULES: Partial<Record<CorrectionIssue, string>> = {
   'unexpected-ergative': 'decl-nor',
   'double-r-spelling': 'orto-r-final',
   'person-verb': PERSON_RULE,
+  'bat-order': BAT_RULE,
 };
 
 /** Veces que se muestra el mismo ajuste en la conversación; el resto queda para «Correcciones». */
@@ -155,6 +158,7 @@ export type AttemptOutcome = 'correcta' | 'pista' | 'solucion';
 /** Segunda pista de una corrección: el dato concreto, sin escribir la frase corregida. */
 export function getCorrectionSecondHint(correction: CollectedCorrection): string {
   if (correction.issue === 'person-verb') return 'La primera letra ayuda: ni – naiz, zu – zara. Y «hura» va con «da».';
+  if (correction.issue === 'bat-order') return 'Primero el nombre y después «bat».';
   if (correction.issue === 'opening-sign') return 'Quita el signo del principio y deja solo el del final.';
   const analysis = analyzeSentence(correction.original);
   return reframeErrorNeutrally(correction.issue, analysis.detectedSubject).calibrationMessage;
@@ -184,7 +188,7 @@ function matchesSuggested(correction: CollectedCorrection, attempt: string): boo
 }
 
 const isErgativeIssue = (issue: CorrectionIssue): issue is ErgativeIssue =>
-  issue !== 'person-verb' && issue !== 'opening-sign';
+  issue !== 'person-verb' && issue !== 'bat-order' && issue !== 'opening-sign';
 
 /**
  * Comprueba la reformulación de una frase propia. Vale la forma sugerida o cualquier otra frase
