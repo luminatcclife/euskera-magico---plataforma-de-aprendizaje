@@ -251,7 +251,7 @@ export const LESSON_2: ClassLesson = {
       titleEs: 'Decir quién eres',
       introEs: 'Para presentarte te basta con una pregunta y su respuesta.',
       items: [
-        { eu: 'Nola duzu izena?', es: '¿Cómo te llamas?', useEs: 'Se aprende entero' },
+        { eu: 'Nola duzu izena?', es: '¿Cómo te llamas?', useEs: 'Al pie de la letra, «¿cómo tienes el nombre?»' },
         { eu: 'Ni Ane naiz.', es: 'Yo soy Ane.', useEs: 'Para responder' },
         { eu: 'Zu Ander zara?', es: '¿Tú eres Ander?', useEs: 'Para comprobar quién es' },
       ],
@@ -261,7 +261,7 @@ export const LESSON_2: ClassLesson = {
       titleEs: 'Hablar de otra persona',
       introEs: 'Con esto preguntas por alguien que está lejos.',
       items: [
-        { eu: 'Nor da hura?', es: '¿Quién es esa persona de allí?' },
+        { eu: 'Nor da hura?', es: '¿Quién es esa persona de allí?', useEs: '«Nor» es «quién» y «da», «es»' },
         { eu: 'Hura Ander da.', es: 'Es Ander.', useEs: '«Hura» es «él» y también «ella»' },
         { eu: 'Bai', es: 'Sí' },
       ],
@@ -279,8 +279,12 @@ export const LESSON_2: ClassLesson = {
         es: '¡Hola! ¿Cómo te llamas?',
         words: [
           { eu: 'Kaixo!', es: '¡hola!' },
-          { eu: 'Nola duzu izena?', es: '¿cómo te llamas? (se aprende entero)' },
+          { eu: 'Nola', es: 'cómo' },
+          { eu: 'duzu', es: 'tienes' },
+          { eu: 'izena?', es: 'el nombre' },
         ],
+        explainEs: 'Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice «¿cómo tienes el nombre?».',
+        whyEs: 'No hace falta decir «zu», «tú»: ya está en el final de «duzu».',
       },
       {
         id: 'c2-t2',
@@ -294,6 +298,7 @@ export const LESSON_2: ClassLesson = {
           { eu: 'Eta', es: 'y' },
           { eu: 'zu?', es: 'tú' },
         ],
+        explainEs: 'Ane dice quién es y devuelve la pregunta con «eta zu?», como en la clase 1.',
       },
       {
         id: 'c2-t3',
@@ -305,6 +310,7 @@ export const LESSON_2: ClassLesson = {
           { eu: 'Miren', es: 'Miren (nombre)' },
           { eu: 'naiz.', es: 'soy' },
         ],
+        explainEs: 'Es la misma frase que la de Ane. Solo cambia el nombre.',
       },
       {
         id: 'c2-t4',
@@ -316,6 +322,8 @@ export const LESSON_2: ClassLesson = {
           { eu: 'da', es: 'es' },
           { eu: 'hura?', es: 'él, ella' },
         ],
+        explainEs: 'Ane pregunta por otra persona. «Hura» es alguien que está lejos de las dos: «él» o «ella».',
+        whyEs: '«Hura» también es «aquel» y «aquella»: señala a quien no está cerca ni de quien habla ni de quien escucha. Y no distingue entre hombre y mujer.',
       },
       {
         id: 'c2-t5',
@@ -327,6 +335,7 @@ export const LESSON_2: ClassLesson = {
           { eu: 'Ander', es: 'Ander (nombre)' },
           { eu: 'da.', es: 'es' },
         ],
+        explainEs: 'Miren contesta. «Hura» sigue siendo la persona de allí, y «da» es «es»: es Ander.',
       },
       {
         id: 'c2-t6',
@@ -339,6 +348,7 @@ export const LESSON_2: ClassLesson = {
           { eu: 'Ander', es: 'Ander (nombre)' },
           { eu: 'zara?', es: 'eres' },
         ],
+        explainEs: 'Ahora Ane habla con Ander, no de él. Por eso dice «zu», «tú», en vez de «hura». Y «zara» es «eres».',
       },
       {
         id: 'c2-t7',
@@ -351,6 +361,7 @@ export const LESSON_2: ClassLesson = {
           { eu: 'Ander', es: 'Ander (nombre)' },
           { eu: 'naiz.', es: 'soy' },
         ],
+        explainEs: '«Bai» es «sí». Ander habla de sí mismo, así que vuelven «ni», «yo», y «naiz», «soy».',
       },
     ],
   },
@@ -542,7 +553,7 @@ export const LESSON_2: ClassLesson = {
     ],
     input: [
       'Ve de una en una: lee la expresión en euskera y su significado. No hay que memorizar nada.',
-      'En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
+      'En «Frase a frase» tienes qué significa cada palabra. En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
       'En castellano: Miren y Ane se dicen cómo se llaman. Después llega Ander.',
     ],
     forma: [

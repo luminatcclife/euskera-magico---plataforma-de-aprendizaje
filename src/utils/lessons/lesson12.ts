@@ -72,6 +72,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'Miren', es: 'Miren (nombre)' },
         { eu: 'naiz.', es: 'soy' },
       ],
+      explainEs: 'Miren saluda y dice quién es: «ni … naiz» es «yo soy».',
     },
     {
       id: 't2',
@@ -84,6 +85,8 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'edan', es: 'beber (bebido)' },
         { eu: 'dut.', es: 'he (yo he…)' },
       ],
+      explainEs: '«Gaur goizean» es «hoy por la mañana». La acción va en dos piezas: «edan», «bebido», y «dut», «yo he».',
+      whyEs: '«Dut» ya dice que es «yo». Por eso no hace falta añadirlo.',
     },
     {
       id: 't3',
@@ -95,6 +98,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'jan', es: 'comer (comido)' },
         { eu: 'du.', es: 'ha (él o ella ha…)' },
       ],
+      explainEs: '«Jan» es «comido» y «du», «él o ella ha». «Anderrek» es Ander: qué hace ese final lo descubrirás en «La regla».',
     },
     {
       id: 't4',
@@ -107,6 +111,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'joan', es: 'ir (ido)' },
         { eu: 'da.', es: 'ha (él o ella ha…)' },
       ],
+      explainEs: '«Joan» es «ido». «Donostiara» es «a Donostia»: el final -ra dice adónde. Aquí «ha» es «da», y no «du»: también lo verás en «La regla».',
     },
     {
       id: 't5',
@@ -120,6 +125,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'erosi', es: 'comprar (comprado)' },
         { eu: 'du.', es: 'ha (él o ella ha…)' },
       ],
+      explainEs: '«Han» es «allí», en Donostia. «Liburu bat» es «un libro», y «erosi du» es «ha comprado».',
     },
     {
       id: 't6',
@@ -132,6 +138,7 @@ export const MODEL_TEXT: ClassLesson['modelText'] = {
         { eu: 'irakurri', es: 'leer (leído)' },
         { eu: 'dut.', es: 'he (yo he…)' },
       ],
+      explainEs: '«Gauean» es «por la noche». «Nik» es «yo», e «irakurri dut», «he leído». «Liburua» es «el libro».',
     },
   ],
 };
@@ -457,7 +464,7 @@ export const HELP_STEPS: ClassLesson['help'] = {
     'En castellano: en euskera, la persona que hace algo sobre un objeto lleva la marca -k. Si solo va, viene o es, no la lleva.',
   ],
   input: [
-    'Toca cualquier palabra del texto para ver qué significa.',
+    'En «Frase a frase» tienes qué significa cada palabra. En el texto, toca una palabra para verlo otra vez.',
     'Pulsa «Traducir» debajo de una frase para verla en castellano.',
     'En castellano: el texto cuenta el día de Miren: qué ha bebido, quién ha comido pan, adónde ha ido Ane, qué ha comprado y qué ha leído Miren.',
   ],

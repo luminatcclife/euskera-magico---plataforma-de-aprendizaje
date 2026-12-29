@@ -74,7 +74,12 @@ export interface ModelSentence {
   speaker?: string;
   eu: string;
   es: string;
+  /** Una glosa por palabra: ninguna frase «se aprende entera» sin saber qué es cada pieza. */
   words: GlossedWord[];
+  /** Lo que hace falta para entenderla sin adivinar; se ve en «Frase a frase», antes de las preguntas. */
+  explainEs: string;
+  /** El porqué, plegado, para quien quiera saber más. */
+  whyEs?: string;
 }
 
 /** Práctica controlada de opción, sin cuenta atrás. */

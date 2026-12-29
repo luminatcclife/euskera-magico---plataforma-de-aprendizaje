@@ -360,6 +360,8 @@ export const LESSON_3: ClassLesson = {
           { eu: 'irakaslea', es: 'profesor' },
           { eu: 'zara?', es: 'eres' },
         ],
+        explainEs: '«Zu … zara?» es «¿tú eres…?», como en la clase 2. Donde iba el nombre va ahora la profesión: «irakaslea».',
+        whyEs: 'Para preguntar no cambia ninguna palabra: cambian la entonación y, al escribir, el «?» del final.',
       },
       {
         id: 'c3-t2',
@@ -374,6 +376,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'Eta', es: 'y' },
           { eu: 'zu?', es: 'tú' },
         ],
+        explainEs: '«Ez» es «no». Después, Ander dice a qué se dedica con «ni … naiz», «yo soy», y devuelve la pregunta.',
       },
       {
         id: 'c3-t3',
@@ -385,6 +388,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'irakaslea', es: 'profesora' },
           { eu: 'naiz.', es: 'soy' },
         ],
+        explainEs: 'Miren contesta con la misma frase y su profesión. «Irakaslea» vale para «profesor» y para «profesora».',
       },
       {
         id: 'c3-t4',
@@ -395,6 +399,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'Eta', es: 'y' },
           { eu: 'Ane?', es: 'Ane (nombre)' },
         ],
+        explainEs: '«Eta» es «y». Ander pregunta lo mismo de otra persona: a qué se dedica Ane.',
       },
       {
         id: 'c3-t5',
@@ -406,6 +411,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'ikaslea', es: 'estudiante' },
           { eu: 'da.', es: 'es' },
         ],
+        explainEs: 'Miren habla de Ane, así que usa «da», «es». «Ikaslea» es «estudiante».',
       },
       {
         id: 'c3-t6',
@@ -418,6 +424,7 @@ export const LESSON_3: ClassLesson = {
           { eu: 'ikaslea', es: 'estudiante' },
           { eu: 'naiz.', es: 'soy' },
         ],
+        explainEs: 'Ane dice que sí, «bai», y habla de sí misma: por eso «da» pasa a «naiz». ¿Has visto que todas las profesiones acaban en -a? Lo descubrirás en «La regla».',
       },
     ],
   },
@@ -609,7 +616,7 @@ export const LESSON_3: ClassLesson = {
     ],
     input: [
       'Ve de una en una: lee la expresión en euskera y su significado. No hay que memorizar nada.',
-      'En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
+      'En «Frase a frase» tienes qué significa cada palabra. En la conversación, toca una palabra para ver qué significa o pulsa «Traducir» debajo de una frase para verla en castellano.',
       'En castellano: Ander es médico, Miren es profesora y Ane es estudiante.',
     ],
     forma: [

@@ -12,6 +12,7 @@ import {
   findLiveAdjustment,
   getPreviousKeyStep,
   getSessionInProgress,
+  getTextSteps,
   goToKeyStep,
   normalizeAnswer,
   normalizeClassSession,
@@ -91,6 +92,8 @@ test('las clases 1 a 3 no preguntan ninguna palabra que no se haya enseñado ant
     lesson.modelText.sentences.forEach((s) => learn(s.speaker ?? ''));
     // El texto solo usa lo que se acaba de enseñar, o lo de clases anteriores
     lesson.modelText.sentences.forEach((s) => assertTaught(s.id, s.eu));
+    // Las preguntas de comprensión, con sus pistas, van justo después del texto
+    lesson.comprehension.forEach((q) => assertTaught(q.id, basque(`${q.promptEs} ${q.hintEs}`)));
     // El enunciado y los nombres de persona que presentan las instrucciones se ven antes que las preguntas
     learn(basque(lesson.discovery.promptEs));
     tokenize(lesson.task.instructionsEs).filter(isKnownProperName).forEach((name) => taught.add(name));
@@ -105,6 +108,23 @@ test('el momento de cada saludo se explica antes de preguntar cuándo ocurre el 
   const greetings = LESSON_1.keyExpressions[0].items;
   const moments = LESSON_1.comprehension[0].options.map((o) => o.label);
   moments.forEach((moment) => assert.ok(greetings.some((g) => g.useEs?.startsWith(moment)), moment));
+});
+
+test('cada frase del texto se explica palabra por palabra antes de la conversación y sus preguntas', () => {
+  for (const lesson of CLASS_LESSONS) {
+    const { titles, sentencesStep, textStep } = getTextSteps(lesson);
+    assert.equal(titles[sentencesStep], 'Frase a frase', lesson.id);
+    // La conversación, con las preguntas, es la última pantalla y va justo detrás
+    assert.equal(textStep, sentencesStep + 1);
+    assert.equal(textStep, titles.length - 1);
+    for (const sentence of lesson.modelText.sentences) {
+      assert.ok(sentence.explainEs.length > 0, sentence.id);
+      for (const word of sentence.words) {
+        assert.equal(tokenize(word.eu).length, 1, `${sentence.id}: «${word.eu}» va sin separar`);
+        assert.ok(word.es.length > 0, `${sentence.id}: «${word.eu}»`);
+      }
+    }
+  }
 });
 
 test('las glosas cubren cada frase del texto y hay tres ayudas por fase', () => {
@@ -191,23 +211,34 @@ test('cada clase guarda su propio punto y la sesión antigua es de la clase 12',
 
 test('desde la conversación se vuelve a la pantalla de la que se salió, también al recargar', () => {
   const today = new Date(2026, 11, 26);
-  for (const lesson of [LESSON_1, LESSON_2, LESSON_3]) {
-    const count = lesson.keyExpressions.length;
-    for (let from = 0; from < count; from++) {
+  for (const lesson of CLASS_LESSONS) {
+    const { textStep } = getTextSteps(lesson);
+    for (let from = 0; from < textStep; from++) {
       const start = { ...createClassSession(today, lesson.id), phaseId: 'input' as const, keyStep: from };
-      const inText = { ...start, ...goToKeyStep(start, count, count) };
+      const inText = { ...start, ...goToKeyStep(start, textStep, textStep) };
       const reloaded = normalizeClassSession(JSON.parse(JSON.stringify(inText)))!;
-      assert.equal(reloaded.keyStep, count);
-      assert.equal(getPreviousKeyStep(reloaded, count), from, `${lesson.id}, pantalla ${from + 1}`);
+      assert.equal(reloaded.keyStep, textStep);
+      assert.equal(getPreviousKeyStep(reloaded, textStep), from, `${lesson.id}, pantalla ${from + 1}`);
     }
-    assert.equal(getPreviousKeyStep({ keyStep: 1, keyReturnStep: 0 }, count), 0);
-    assert.equal(getPreviousKeyStep({ keyStep: 0, keyReturnStep: 0 }, count), null);
+    assert.equal(getPreviousKeyStep({ keyStep: 1, keyReturnStep: 0 }, textStep), 0);
+    assert.equal(getPreviousKeyStep({ keyStep: 0, keyReturnStep: 0 }, textStep), null);
   }
-  // Una clase sin «Antes de leer» sale de la fase, y una sesión anterior que ya pasó del texto sigue en él
-  assert.equal(getPreviousKeyStep(createClassSession(today, 'c12'), 0), null);
-  const { keyStep: _step, keyReturnStep: _from, ...old } = createClassSession(today, 'c1');
+});
+
+test('las sesiones guardadas antes de «Frase a frase» se retoman en su sitio', () => {
+  const { textStep, sentencesStep } = getTextSteps(LESSON_1);
+  const { keyStep: _step, keyReturnStep: _from, sentenceStep: _sentence, ...old } = createClassSession(new Date(2026, 11, 26), 'c1');
   assert.equal(normalizeClassSession(old)?.keyStep, 0);
-  assert.equal(normalizeClassSession({ ...old, visitedPhaseIds: ['inicio', 'input', 'forma'] })?.keyStep, 3);
+  assert.equal(normalizeClassSession({ ...old, visitedPhaseIds: ['inicio', 'input', 'forma'] })?.keyStep, textStep);
+  // Entonces la conversación era la pantalla que ahora explica las frases
+  const inText = { ...old, phaseId: 'input', keyStep: LESSON_1.keyExpressions.length };
+  assert.equal(normalizeClassSession(inText)?.keyStep, sentencesStep);
+  const answered = { ...inText, items: { 'c1-comp-1': { attempts: 1, solved: true, revealed: false } } };
+  assert.equal(normalizeClassSession(answered)?.keyStep, textStep);
+  // La frase por la que se iba se conserva, sin pasarse de la última
+  const current = createClassSession(new Date(2026, 11, 26), 'c1');
+  assert.equal(normalizeClassSession({ ...current, sentenceStep: 3 })?.sentenceStep, 3);
+  assert.equal(normalizeClassSession({ ...current, sentenceStep: 99 })?.sentenceStep, 5);
 });
 
 /* Clase 1 */
