@@ -111,6 +111,7 @@ import {
   getLesson,
   getNextLesson,
   normalizeCompletedLessons,
+  theorySheetId,
 } from './utils/lessons';
 import { LessonId } from './utils/lessons/types';
 import {
@@ -470,7 +471,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-plat-surface text-[#1C1B1A] flex flex-col font-sans selection:bg-[#E4DFD5]">
+    <div className="min-h-dvh print:min-h-0 bg-plat-surface print:bg-white text-[#1C1B1A] flex flex-col font-sans selection:bg-[#E4DFD5]">
       {/* Cabecera general de navegación */}
       {!isFirstUse && (
         <Header activeTab={activeTab} onSelectTab={handleSelectTab} studentName={profile.name} />
@@ -514,6 +515,7 @@ export default function App() {
             completedLessons={completedLessons}
             lessonsInProgress={getLessonsInProgress(classSessions)}
             onOpenLesson={handleOpenLesson}
+            onOpenTheory={(id) => setPrintableSheetId(theorySheetId(id))}
             onPracticeObjective={handlePracticeObjective}
             onSelfAssessObjective={handleSelfAssess}
             onBack={() => handleSelectTab('dashboard')}

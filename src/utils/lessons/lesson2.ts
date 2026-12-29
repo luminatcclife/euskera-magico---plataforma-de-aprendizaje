@@ -584,6 +584,65 @@ export const LESSON_2: ClassLesson = {
     { eu: 'nor', es: 'quién' },
     { eu: 'izena', es: 'el nombre' },
   ],
+  theory: [
+    {
+      area: 'Gramática',
+      points: [
+        {
+          ruleId: 'verbo-concordancia-persona',
+          titleEs: 'El verbo cambia con la persona',
+          textEs: '«ni» va con «naiz», «zu» con «zara» y «hura» con «da».',
+          example: { eu: 'Ni Ane naiz.', es: 'Yo soy Ane.' },
+        },
+        {
+          ruleId: 'pronom-hura-sin-genero',
+          titleEs: '«hura» es «él» y «ella»',
+          textEs: 'El euskera no distingue masculino y femenino en los pronombres.',
+          example: { eu: 'Hura Ander da.', es: 'Él es Ander.' },
+        },
+        {
+          ruleId: 'pronom-sujeto-omitido',
+          titleEs: '«ni» se puede quitar',
+          textEs: 'El verbo ya dice quién es: «naiz» lleva dentro el «yo».',
+          example: { eu: 'Ane naiz.', es: 'Soy Ane.' },
+        },
+        {
+          ruleId: 'pronom-interrogativos',
+          titleEs: 'Dos palabras para preguntar',
+          textEs: '«nor» es «quién» y «nola» es «cómo».',
+          example: { eu: 'Nola duzu izena?', es: '¿Cómo te llamas?' },
+        },
+      ],
+    },
+    {
+      area: 'Sintaxis',
+      points: [
+        {
+          ruleId: 'orac-verbo-al-final',
+          titleEs: 'El verbo, al final',
+          textEs: 'El orden neutro es: quién, lo que dices de esa persona y, al final, el verbo.',
+          example: { eu: 'Ni Miren naiz.', es: 'Yo soy Miren.' },
+        },
+        {
+          ruleId: 'orac-interrogativo-pegado',
+          titleEs: 'La palabra de pregunta, delante del verbo',
+          textEs: '«nor» y «nola» van, en general, justo delante del verbo.',
+          example: { eu: 'Nor da hura?', es: '¿Quién es él? / ¿Quién es ella?' },
+        },
+      ],
+    },
+    {
+      area: 'Escritura y pronunciación',
+      points: [
+        {
+          ruleId: 'pron-h',
+          titleEs: 'La «h» puede sonar o no',
+          textEs: 'Al sur de los Pirineos no se pronuncia; al norte se aspira. Las dos formas son correctas.',
+          example: { eu: 'hura', es: 'él, ella' },
+        },
+      ],
+    },
+  ],
   reviewCardIds: [
     'expresion:nola-duzu-izena',
     'expresion:nor-da',

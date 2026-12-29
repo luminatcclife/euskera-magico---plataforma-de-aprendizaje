@@ -646,6 +646,70 @@ export const LESSON_1: ClassLesson = {
     { eu: 'eta', es: 'y' },
     { eu: 'zu', es: 'tú, usted' },
   ],
+  theory: [
+    {
+      area: 'Gramática',
+      points: [
+        {
+          ruleId: 'pronom-zu-trato',
+          titleEs: '«zu» vale para todo el mundo',
+          textEs: 'Con «zu» te diriges a una persona, la conozcas o no. No hay que elegir entre «tú» y «usted».',
+          example: { eu: 'Eta zu?', es: '¿Y tú? / ¿Y usted?' },
+        },
+      ],
+    },
+    {
+      area: 'Sintaxis',
+      points: [
+        {
+          ruleId: 'sint-adjetivo-detras',
+          titleEs: 'Primero el nombre, después cómo es',
+          textEs: 'El adjetivo va detrás del nombre: «egun» es «día» y «on», «bueno».',
+          example: { eu: 'Egun on!', es: '¡Buenos días! (día bueno)' },
+        },
+      ],
+    },
+    {
+      area: 'Escritura y pronunciación',
+      points: [
+        {
+          ruleId: 'orto-signos-final',
+          titleEs: '«?» y «!», solo al final',
+          textEs: 'No existen los signos de apertura: ni «¿» ni «¡».',
+          example: { eu: 'Zer moduz?', es: '¿Qué tal?' },
+        },
+        {
+          ruleId: 'pron-x',
+          titleEs: 'La «x» suena como «sh»',
+          textEs: 'Es el sonido de «sh» en inglés.',
+          example: { eu: 'Kaixo!', es: '¡Hola!' },
+        },
+        {
+          ruleId: 'pron-z',
+          titleEs: 'La «z» es una s suave',
+          textEs: 'Con la lengua plana, detrás de los dientes. Nunca como la z de «zapato».',
+          example: { eu: 'zu', es: 'tú, usted' },
+        },
+      ],
+    },
+    {
+      area: 'Uso',
+      points: [
+        {
+          ruleId: 'estilo-saludos',
+          titleEs: 'El saludo depende de la hora',
+          textEs: '«Egun on» por la mañana, «Arratsalde on» por la tarde y «Gabon» por la noche. «Kaixo» vale a cualquier hora, con confianza.',
+          example: { eu: 'Arratsalde on!', es: '¡Buenas tardes!' },
+        },
+        {
+          ruleId: 'estilo-saludos',
+          titleEs: '«Agur», para despedirte',
+          textEs: 'También puede servir de saludo, pero sobre todo se usa al irse.',
+          example: { eu: 'Agur!', es: '¡Adiós!' },
+        },
+      ],
+    },
+  ],
   reviewCardIds: [
     'expresion:kaixo',
     'expresion:egun-on',

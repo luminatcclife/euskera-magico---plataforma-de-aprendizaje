@@ -49,6 +49,7 @@ import {
   PracticeChoiceItem,
   ProductionItem,
 } from '../utils/lessons/types';
+import { theorySheetId } from '../utils/lessons';
 import { MoodCheckInModal } from './MoodCheckInModal';
 import { ClassToolId, ClassroomTools, SaveWordInput } from './ClassroomTools';
 import {
@@ -537,6 +538,8 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
         return (
           <CierrePhase
             vocabulary={lesson.vocabulary}
+            theory={lesson.theory}
+            onOpenTheorySheet={() => onOpenPrintModal(theorySheetId(lesson.id))}
             sessionObjectives={sessionObjectives}
             onSelfAssess={onSelfAssess}
             summary={summarizeSession(session)}

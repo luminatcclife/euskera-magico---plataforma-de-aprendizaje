@@ -648,6 +648,42 @@ export const LESSON_3: ClassLesson = {
     { eu: 'etxe', es: 'casa' },
     { eu: 'ez', es: 'no' },
   ],
+  theory: [
+    {
+      area: 'Gramática',
+      points: [
+        {
+          ruleId: 'sint-articulo-final',
+          titleEs: 'El artículo va pegado al final',
+          textEs: '«irakasle» es la palabra del diccionario; con el artículo «-a», «irakaslea». Esa «-a» no es femenino: vale para cualquiera.',
+          example: { eu: 'irakaslea', es: 'el profesor, la profesora' },
+        },
+        {
+          ruleId: 'sint-atributo-articulo',
+          titleEs: 'Con la profesión, lo habitual es la «-a»',
+          textEs: 'En castellano dices «soy profesora», sin artículo. En euskera lo habitual es ponerlo. También oirás «irakasle naiz», y no es un error.',
+          example: { eu: 'Ni irakaslea naiz.', es: 'Yo soy profesora.' },
+        },
+        {
+          ruleId: 'verbo-concordancia-persona',
+          titleEs: 'Con un nombre propio, «da»',
+          textEs: 'Si hablas de otra persona, el verbo es «da», igual que con «hura».',
+          example: { eu: 'Ane ikaslea da.', es: 'Ane es estudiante.' },
+        },
+      ],
+    },
+    {
+      area: 'Sintaxis',
+      points: [
+        {
+          ruleId: 'orac-verbo-al-final',
+          titleEs: 'La profesión, delante del verbo',
+          textEs: 'El orden neutro es: quién, qué es y, al final, el verbo.',
+          example: { eu: 'Ni medikua naiz.', es: 'Yo soy médico.' },
+        },
+      ],
+    },
+  ],
   reviewCardIds: [
     'estructura:irakaslea-naiz',
     'estructura:ikaslea-zara',

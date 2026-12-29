@@ -112,6 +112,13 @@
     border: none !important;
   }
 
+  /* La hoja de teoría cabe en una página: le bastan los márgenes de @page. */
+  .print-page.theory-sheet {
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
   .break-inside-avoid {
     break-inside: avoid;
     page-break-inside: avoid;

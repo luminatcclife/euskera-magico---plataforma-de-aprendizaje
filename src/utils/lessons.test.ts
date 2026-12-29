@@ -20,7 +20,15 @@ import {
   removeSession,
   saveSession,
 } from './classSession';
-import { CLASS_LESSONS, addCompletedLesson, getNextLesson, normalizeCompletedLessons } from './lessons';
+import {
+  CLASS_LESSONS,
+  addCompletedLesson,
+  getNextLesson,
+  lessonOfTheorySheet,
+  normalizeCompletedLessons,
+  theorySheetId,
+} from './lessons';
+import { regla, respaldo } from './gramatikaRepository';
 import { LESSON_1, greetingForHour } from './lessons/lesson1';
 import { LESSON_2 } from './lessons/lesson2';
 import { LESSON_3 } from './lessons/lesson3';
@@ -735,4 +743,33 @@ test('clase 3: cada respuesta que no vale lleva su clase de aviso', () => {
     ['Ez dakit', [], undefined],
   ];
   for (const [text, covered, kind] of cases) assert.equal(at(text, covered).noteKind, kind, text);
+});
+
+test('la hoja de teoría solo usa reglas con respaldo y lo que ha salido en la clase', () => {
+  const words = (text: string) => text.toLowerCase().match(/[\p{L}]+/gu) ?? [];
+  for (const lesson of CLASS_LESSONS) {
+    const { theory, ...rest } = lesson;
+    // Las funciones no pasan a JSON: aquí solo quedan los textos que ve quien estudia.
+    const seen = new Set(words(JSON.stringify(rest)));
+    assert.ok(theory.length > 0, `la clase ${lesson.number} no tiene hoja de teoría`);
+    assert.equal(new Set(theory.map((g) => g.area)).size, theory.length);
+    const titles = theory.flatMap((g) => g.points.map((p) => p.titleEs));
+    assert.equal(new Set(titles).size, titles.length);
+    for (const point of theory.flatMap((g) => g.points)) {
+      const rule = regla(point.ruleId);
+      assert.ok(rule, `no existe la regla ${point.ruleId}`);
+      assert.notEqual(respaldo(rule), 'sin-verificar', point.ruleId);
+      assert.ok(point.textEs.length <= 160, `«${point.titleEs}» es demasiado largo`);
+      const quoted = [...`${point.titleEs} ${point.textEs}`.matchAll(/«([^»]+)»/g)].map((m) => m[1]).join(' ');
+      for (const word of [...words(point.example.eu), ...words(quoted)]) {
+        assert.ok(seen.has(word), `clase ${lesson.number}: «${word}» no sale en la clase`);
+      }
+    }
+  }
+});
+
+test('cada clase abre su propia hoja de teoría', () => {
+  for (const lesson of CLASS_LESSONS) assert.equal(lessonOfTheorySheet(theorySheetId(lesson.id)), lesson);
+  assert.equal(lessonOfTheorySheet('sheet-glosario-personal'), null);
+  assert.equal(lessonOfTheorySheet(null), null);
 });

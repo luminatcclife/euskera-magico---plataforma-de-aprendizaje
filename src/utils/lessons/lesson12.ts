@@ -559,6 +559,71 @@ export const LESSON_12: ClassLesson = {
     'En tus frases no hemos encontrado ajustes de la marca -k ni de la persona y el verbo (ni – naiz). La revisión automática solo mira eso: si tienes otras dudas, apúntalas en «Duda para luego».',
   help: HELP_STEPS,
   vocabulary: LESSON_VOCABULARY,
+  theory: [
+    {
+      area: 'Gramática',
+      points: [
+        {
+          ruleId: 'verbo-da-du',
+          titleEs: '¿Hay objeto? «du». ¿No hay? «da»',
+          textEs: 'Es la regla general para «él» y «ella». Unos pocos verbos se la saltan; ya los verás.',
+          example: { eu: 'Anderrek ogia jan du.', es: 'Ander ha comido el pan.' },
+        },
+        {
+          ruleId: 'decl-nork',
+          titleEs: 'NORK: la «-k» de quien actúa',
+          textEs: 'Quien hace algo sobre algo lleva «-k». Ane compra un libro, así que «Anek».',
+          example: { eu: 'Anek liburu bat erosi du.', es: 'Ane ha comprado un libro.' },
+        },
+        {
+          ruleId: 'decl-nor',
+          titleEs: 'NOR: sin marca',
+          textEs: 'Sin objeto, el sujeto normalmente no lleva «-k».',
+          example: { eu: 'Ane Donostiara joan da.', es: 'Ane ha ido a Donostia.' },
+        },
+        {
+          ruleId: 'decl-nora',
+          titleEs: 'NORA: «-ra» es adónde',
+          textEs: 'El lugar al que vas lleva «-ra».',
+          example: { eu: 'Donostiara', es: 'a Donostia' },
+        },
+      ],
+    },
+    {
+      area: 'Sintaxis',
+      points: [
+        {
+          ruleId: 'orac-verbo-al-final',
+          titleEs: 'El verbo, al final',
+          textEs: 'El orden neutro es: quién, qué y, al final, el verbo.',
+          example: { eu: 'Nik liburua irakurri dut.', es: 'Yo he leído el libro.' },
+        },
+        {
+          ruleId: 'num-bat-detras',
+          titleEs: '«bat» va detrás',
+          textEs: '«un» y «una» se dicen «bat», y van después del nombre.',
+          example: { eu: 'liburu bat', es: 'un libro' },
+        },
+      ],
+    },
+    {
+      area: 'Escritura y pronunciación',
+      points: [
+        {
+          ruleId: 'decl-e-epentetica',
+          titleEs: 'Tras consonante, «-ek»',
+          textEs: 'Una «e» hace de puente con la «-k»: Miren + k.',
+          example: { eu: 'Mirenek', es: 'Miren (quien actúa)' },
+        },
+        {
+          ruleId: 'orto-r-final',
+          titleEs: '«Ander» con «-ek» lleva dos erres',
+          textEs: 'La r fuerte del final se escribe una vez, pero se duplica al añadir una terminación que empieza por vocal.',
+          example: { eu: 'Anderrek', es: 'Ander (quien actúa)' },
+        },
+      ],
+    },
+  ],
   reviewCardIds: [
     'estructura:mirenek-liburua',
     'estructura:anderrek-ura',

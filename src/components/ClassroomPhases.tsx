@@ -47,6 +47,7 @@ import {
   useBasqueDictation,
 } from './ClassroomShared';
 import { toReadingGuide, transcribeWord } from '../utils/euskeraPhonetics';
+import { LessonTheorySection } from './LessonTheory';
 import { ObjectiveStatusChip, describeCalibration } from './ObjectivesPanel';
 import { SaveWordInput } from './ClassroomTools';
 import { HomeworkReviewPanel } from './HomeworkReviewPanel';
@@ -1221,6 +1222,8 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
 
 interface CierrePhaseProps {
   vocabulary: ClassLesson['vocabulary'];
+  theory: ClassLesson['theory'];
+  onOpenTheorySheet: () => void;
   sessionObjectives: ObjectiveProgress[];
   onSelfAssess?: (objectiveId: string, rating: SelfAssessmentRating) => void;
   summary: SessionSummary;
@@ -1237,6 +1240,8 @@ const countLabel = (n: number, total: number) => `${n} de ${total}`;
 
 export const CierrePhase: React.FC<CierrePhaseProps> = ({
   vocabulary,
+  theory,
+  onOpenTheorySheet,
   sessionObjectives,
   onSelfAssess,
   summary,
@@ -1349,6 +1354,8 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
           })}
         </div>
       </section>
+
+      <LessonTheorySection theory={theory} onOpenSheet={onOpenTheorySheet} />
 
       <section aria-label="Lo que viene" className="space-y-2">
         <SectionTitle>Lo que viene</SectionTitle>

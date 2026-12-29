@@ -16,6 +16,8 @@ import { PersonalGlossaryEntry } from '../types';
 import { NOTEBOOK_DOCUMENTS } from '../utils/notebookHierarchy';
 import { buildPersonalGlossaryStudySheet } from '../utils/personalGlossary';
 import { readStoredJson, readStoredText } from '../utils/profileStorage';
+import { lessonOfTheorySheet } from '../utils/lessons';
+import { LessonTheoryPage } from './LessonTheory';
 import { Printer, X } from 'lucide-react';
 
 interface PrintableSheetModalProps {
@@ -53,6 +55,7 @@ export const PrintableSheetModal: React.FC<PrintableSheetModalProps> = ({
 
   if (!sheetId) return null;
 
+  const theoryLesson = lessonOfTheorySheet(sheetId);
   const isPersonalGlossarySheet = sheetId === 'sheet-glosario-personal';
   const doc = NOTEBOOK_DOCUMENTS.find(d => d.printableSheetId === sheetId) || NOTEBOOK_DOCUMENTS[0];
   const isClassroomDiary = sheetId === 'sheet-diario-clase';
@@ -82,7 +85,9 @@ export const PrintableSheetModal: React.FC<PrintableSheetModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={
-        glossaryStudySheet
+        theoryLesson
+          ? `Hoja de teoría de la clase ${theoryLesson.number}`
+          : glossaryStudySheet
           ? `Vista previa de impresión A4: ${glossaryStudySheet.titleEs}`
           : `Vista previa de impresión A4: ${doc.titleEu}`
       }
@@ -110,7 +115,9 @@ export const PrintableSheetModal: React.FC<PrintableSheetModalProps> = ({
       </div>
 
       {/* HOJA A4 REAL (print-page) */}
-      {glossaryStudySheet ? (
+      {theoryLesson ? (
+        <LessonTheoryPage lesson={theoryLesson} />
+      ) : glossaryStudySheet ? (
         <div className="print-page bg-white text-[#1C1B1A] w-[210mm] min-h-[297mm] p-[20mm_20mm_25mm_20mm] rounded shadow-2xl relative flex flex-col justify-between border border-[#E4DFD5] print:border-none print:shadow-none">
           <div>
             {/* Cabecera de Ficha de Estudio del Glosario Personal */}

@@ -15,9 +15,15 @@ interface LessonsPanelProps {
   completedLessons: LessonId[];
   lessonsInProgress: LessonId[];
   onOpenLesson: (id: LessonId) => void;
+  onOpenTheory: (id: LessonId) => void;
 }
 
-export const LessonsPanel: React.FC<LessonsPanelProps> = ({ completedLessons, lessonsInProgress, onOpenLesson }) => (
+export const LessonsPanel: React.FC<LessonsPanelProps> = ({
+  completedLessons,
+  lessonsInProgress,
+  onOpenLesson,
+  onOpenTheory,
+}) => (
   <section aria-label="Clases" className="bg-white border border-[#E4DFD5] rounded-2xl p-6 shadow-xs space-y-4">
     <h2 className="font-display text-xl text-[#1C1B1A] leading-snug">Clases</h2>
     <ol className="divide-y divide-[#E4DFD5]">
@@ -46,15 +52,27 @@ export const LessonsPanel: React.FC<LessonsPanelProps> = ({ completedLessons, le
                   {inProgress ? ' · a medias' : isDone ? ' · terminada' : ''}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => onOpenLesson(lesson.id)}
-                aria-label={`${inProgress ? 'Continuar' : isDone ? 'Repetir' : 'Empezar'} la clase ${lesson.number}`}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg border border-[#2D5D46] text-[#2D5D46] hover:bg-[#F0FDF4] transition-colors whitespace-nowrap"
-              >
-                {inProgress ? 'Continuar' : isDone ? 'Repetir' : 'Empezar'}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {isDone && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenTheory(lesson.id)}
+                    aria-label={`Hoja de teoría de la clase ${lesson.number}`}
+                    className="px-3.5 py-2 text-sm font-semibold rounded-lg text-[#2B6CB0] hover:underline whitespace-nowrap"
+                  >
+                    Hoja de teoría
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onOpenLesson(lesson.id)}
+                  aria-label={`${inProgress ? 'Continuar' : isDone ? 'Repetir' : 'Empezar'} la clase ${lesson.number}`}
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg border border-[#2D5D46] text-[#2D5D46] hover:bg-[#F0FDF4] transition-colors whitespace-nowrap"
+                >
+                  {inProgress ? 'Continuar' : isDone ? 'Repetir' : 'Empezar'}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
             </li>
           </React.Fragment>
         );
