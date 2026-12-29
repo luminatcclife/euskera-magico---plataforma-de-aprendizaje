@@ -76,6 +76,7 @@ export const CLOZE_GAP = '_____';
 const NORK_TOPIC = 'NORK kasua (ergatiboa)';
 const GREETINGS_TOPIC = 'Agurrak · Saludos';
 const INTRODUCTIONS_TOPIC = 'Aurkezpenak · Presentarse';
+const JOBS_TOPIC = 'Lanbideak · Profesiones';
 const NUMBERS_TOPIC = 'Zenbakiak · Números';
 
 const structure = (id: string, promptEs: string, clozeEu: string, answer: string, topic = NORK_TOPIC): UnitReviewItem => ({
@@ -103,6 +104,13 @@ export const IZAN_REVIEW_DECK: UnitReviewItem[] = [
   structure('estructura:hura-da', 'Ella es Ane.', `Hura Ane ${CLOZE_GAP}.`, 'da', INTRODUCTIONS_TOPIC),
 ];
 
+/** Clase 3: la -a final al decir a qué se dedica alguien. Sin ella también existe (sint-atributo-articulo). */
+export const JOBS_REVIEW_DECK: UnitReviewItem[] = [
+  { ...structure('estructura:irakaslea-naiz', 'Yo soy profesora.', `Ni ${CLOZE_GAP} naiz.`, 'irakaslea', JOBS_TOPIC), alsoAccepted: ['irakasle'] },
+  { ...structure('estructura:ikaslea-zara', '¿Tú eres estudiante?', `Zu ${CLOZE_GAP} zara?`, 'ikaslea', JOBS_TOPIC), alsoAccepted: ['ikasle'] },
+  { ...structure('estructura:medikua-da', 'Ander es médico.', `Ander ${CLOZE_GAP} da.`, 'medikua', JOBS_TOPIC), alsoAccepted: ['mediku', 'sendagilea'] },
+];
+
 /** Saludos, presentaciones y números de la unidad 1: se escriben a partir del significado o de la cifra. */
 export const EXPRESSION_REVIEW_DECK: UnitReviewItem[] = [
   ...[
@@ -125,13 +133,19 @@ export const EXPRESSION_REVIEW_DECK: UnitReviewItem[] = [
   ].map(([slug, promptEs, answer]): UnitReviewItem => ({
     id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, topic: INTRODUCTIONS_TOPIC,
   })),
+  ...[
+    ['etxea', 'La casa', 'Etxea'],
+    ['ez', 'No', 'Ez'],
+  ].map(([slug, promptEs, answer]): UnitReviewItem => ({
+    id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, topic: JOBS_TOPIC,
+  })),
   ...[21, 35, 40, 57, 80, 99].map((n): UnitReviewItem => ({
     id: `expresion:zenbakia-${n}`, kind: 'expresion', promptEs: String(n), answer: numberToEuskera(n).text, topic: NUMBERS_TOPIC,
   })),
 ];
 
 /** Todas las tarjetas de la unidad. Cada clase indica cuáles trae (reviewCardIds). */
-export const UNIT_REVIEW_DECK: UnitReviewItem[] = [...IZAN_REVIEW_DECK, ...STRUCTURE_REVIEW_DECK, ...EXPRESSION_REVIEW_DECK];
+export const UNIT_REVIEW_DECK: UnitReviewItem[] = [...IZAN_REVIEW_DECK, ...JOBS_REVIEW_DECK, ...STRUCTURE_REVIEW_DECK, ...EXPRESSION_REVIEW_DECK];
 
 /* ------------------------------------------------------------------ */
 /* Fechas locales                                                      */

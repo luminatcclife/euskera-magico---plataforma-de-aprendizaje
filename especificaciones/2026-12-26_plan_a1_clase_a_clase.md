@@ -1,7 +1,7 @@
 # Plan de A1, clase a clase · 26-12-2026
 
 **Estado:** propuesta. Decidido por la usuaria el 26-12-2026: la hora pasa al bloque 3. El resto, por revisar. Copia del [documento de trabajo](https://claude.ai/artifact/8ce23ekpGfpMqN3enAGknH).
-**Clases escritas:** la 1 y la 2, en [clases 1 y 2](2026-12-26_clases_1_y_2.md); la 12 ya está en la aplicación.
+**Clases escritas:** la 1 y la 2, en [clases 1 y 2](2026-12-26_clases_1_y_2.md); la 3, en [clase 3](2026-12-26_clase_3.md); la 12 ya está en la aplicación.
 
 A1 queda en **28 clases, repartidas en 6 bloques**. Se empieza por saludar y presentarse, y *Gaur zer egin dut?*, la única clase escrita en la app, pasa a ser la **clase 12**. Es una propuesta para corregir: la app no se ha tocado.
 

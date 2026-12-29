@@ -197,6 +197,21 @@ test('clase 2: persona y verbo cruzados solo son un ajuste si la base tiene la r
   }
 });
 
+test('clase 3: profesión, persona y -a final', () => {
+  const good = deliver('c3-deber', ['Ni ikaslea naiz.', 'Ane erizaina da.', 'Zu irakaslea zara?', 'Etxea']);
+  assert.deepEqual(verdicts(good), Array(4).fill('bien'));
+  assert.deepEqual(verdicts(deliver('c3-deber', ['Artista naiz', 'Hura idazlea da', 'Kaixo, Miren! Irakaslea al zara?', 'etxea'])), Array(4).fill('bien'));
+  // Sin la -a, para otra persona o sin la interrogación: matices
+  const nuance = deliver('c3-deber', ['Irakasle naiz', 'Medikua zara', 'Miren irakaslea da?', 'etxe']);
+  assert.deepEqual(verdicts(nuance), Array(4).fill('matiz'));
+  assert.deepEqual(reviewHomework(nuance).adjustments, []);
+  assert.deepEqual(verdicts(deliver('c3-deber', ['Ni kamioilaria naiz', 'Nire laguna medikua da', 'Zu irakaslea zara', 'etxia'])), ['en-parte', 'en-parte', 'matiz', 'sin-comprobar']);
+  const crossed = reviewHomework(deliver('c3-deber', ['Ni irakaslea da', 'Soy fontanera', 'Zu medikua zara?', '']));
+  assert.deepEqual(crossed.fields.map((f) => f.verdict), ['ajuste', 'sin-comprobar', 'matiz', 'vacia']);
+  assert.equal(crossed.adjustments[0].examples[0].suggested, 'Ni irakaslea naiz.');
+  assert.match(crossed.fields[1].noteEs, /iturgina/);
+});
+
 test('clase 12: la falta de -k se corrige con su regla, y lo demás no se da por comprobado', () => {
   const task = deliver('hw-1', ['Ane ura edan du', 'Mirenek liburua irakurri du', 'Hola qué tal', 'Ane etorri da', '']);
   const review = reviewHomework(task);

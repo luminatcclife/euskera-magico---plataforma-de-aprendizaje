@@ -5,12 +5,13 @@
  * Persona y verbo cruzados en lo que se escribe al conversar: «Ni Ane da», «Zu Ane naiz», «Hura Ane zara»
  * (regla verbo-concordancia-persona).
  *
- * Solo mira oraciones enteras en las que se dice quién es alguien: ni/zu/hura, un nombre propio y
- * naiz/zara/da. Ante cualquier otra palabra calla, porque «ni» y «da» juntos no bastan para que haya un
+ * Solo mira oraciones enteras en las que se dice quién es alguien o a qué se dedica: ni/zu/hura, un nombre
+ * propio o una profesión de la lista (professions.ts), y naiz/zara/da. Ante cualquier otra palabra calla, porque «ni» y «da» juntos no bastan para que haya un
  * error: «Ni baino altuagoa da», «Zu ikustera etorri da» y «Ni etortzea ona da» son correctas.
  */
 
 import { couldBeProperName, isKnownProperName } from './euskeraGrammar';
+import { findProfession } from './professions';
 import type { SentenceCheck } from './lessons/types';
 
 export type Person = 'ni' | 'zu' | 'hura';
@@ -80,7 +81,8 @@ function checkClause(clause: string[], end: string): PersonMismatch | null {
   if (names.length === 0 || names.length > MAX_NAME_WORDS) return null;
   // Si todo va en mayúsculas, la mayúscula no dice qué es un nombre
   const capitalsTell = words[verbIndex] === verb;
-  if (!names.every((n) => isKnownProperName(n) || (capitalsTell && couldBeProperName(n)))) return null;
+  const isJob = names.length === 1 && findProfession(names[0]) !== undefined;
+  if (!isJob && !names.every((n) => isKnownProperName(n) || (capitalsTell && couldBeProperName(n)))) return null;
 
   const other = PERSONS.find((p) => VERB_OF[p] === verb)!;
   const write = (p: Person) =>

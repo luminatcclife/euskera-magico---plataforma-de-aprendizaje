@@ -509,7 +509,8 @@ interface FormaPhaseProps {
 }
 
 const DiscoveryText: React.FC<{ cell: DiscoveryCell }> = ({ cell }) => {
-  const start = cell.strong ? cell.text.indexOf(cell.strong) : -1;
+  // La última aparición: en «irakaslea» se destaca la -a del final, no la primera «a»
+  const start = cell.strong ? cell.text.lastIndexOf(cell.strong) : -1;
   if (!cell.strong || start === -1) return <>{cell.text}</>;
   return (
     <>

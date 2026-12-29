@@ -66,6 +66,7 @@ export interface CourseUnit {
 export const OBJECTIVE_IDS = {
   agurrak: 'obj-agurrak',
   aurkezpena: 'obj-aurkezpena',
+  lanbidea: 'obj-lanbidea',
   nork: 'obj-nork',
   nor: 'obj-nor',
   zenbakiak: 'obj-zenbakiak',
@@ -113,7 +114,7 @@ export const COURSE_UNITS: CourseUnit[] = [
         exampleEs: 'Yo soy Miren · ¿Quién es?',
         cefrReference: 'Presentarse y presentar a otra persona · A1',
         evidence: {
-          classItemIds: ['c2-p1', 'c2-p2', 'c2-p3', 'c2-prod-1', 'c2-prod-2', 'c2-prod-3'],
+          classItemIds: ['c2-p1', 'c2-p2', 'c2-p3', 'c2-prod-1', 'c2-prod-2', 'c2-prod-3', 'c3-rec-1', 'c3-rec-2'],
           reviewCardIds: [
             'expresion:nola-duzu-izena',
             'expresion:nor-da',
@@ -126,6 +127,27 @@ export const COURSE_UNITS: CourseUnit[] = [
         },
         practice: { target: 'clase', label: 'Ir a la clase 2', lessonId: 'c2' },
         howToStart: 'Se practica en la clase 2 y sigue en tu repaso.',
+      },
+      {
+        id: OBJECTIVE_IDS.lanbidea,
+        unitId: UNIT_1_ID,
+        canDoEs: 'Puedo decir a qué me dedico, preguntarlo y decir a qué se dedica otra persona.',
+        exampleEu: 'Ni irakaslea naiz. · Ander medikua da.',
+        exampleEs: 'Yo soy profesora · Ander es médico',
+        cefrReference: 'Dar información personal: la ocupación · A1',
+        evidence: {
+          classItemIds: ['c3-p1', 'c3-p2', 'c3-prod-1', 'c3-prod-2', 'c3-prod-3'],
+          reviewCardIds: [
+            'estructura:irakaslea-naiz',
+            'estructura:ikaslea-zara',
+            'estructura:medikua-da',
+            'expresion:etxea',
+            'expresion:ez',
+          ],
+          taskIds: ['c3-deber'],
+        },
+        practice: { target: 'clase', label: 'Ir a la clase 3', lessonId: 'c3' },
+        howToStart: 'Se practica en la clase 3 y sigue en tu repaso.',
       },
       {
         id: OBJECTIVE_IDS.nork,
