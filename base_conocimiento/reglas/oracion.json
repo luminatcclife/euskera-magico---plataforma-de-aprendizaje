@@ -84,13 +84,18 @@
         { "eu": "Ez naiz etorri.", "es": "No he venido." },
         { "eu": "Mirenek ez du liburua erosi.", "es": "Miren no ha comprado el libro." }
       ],
+      "errorTipico": {
+        "incorrecto": "Ni ez irakaslea naiz.",
+        "correcto": "Ni ez naiz irakaslea.",
+        "explicacion": "ez va justo delante del verbo conjugado: lo que se niega no se pone en medio."
+      },
       "fuentes": [
         { "documento": "kb-10-oracion-simple", "seccion": "Negación" },
         { "documento": "kb-08-verbo", "seccion": "Negación" }
       ],
       "consultadas": [
         { "clave": "EGLB", "ubicacion": "§1.4.6, pág. 29", "dice": "En la negativa, ez y el auxiliar pasan delante del verbo principal.", "postura": "describe" },
-        { "clave": "EGLU", "ubicacion": "I, §2.5.1, pág. 16, y §1.4.4, pág. 369; II, §16.2.2, págs. 491-494", "dice": "ez y el verbo conjugado no se separan. El auxiliar delante del principal es lo más corriente hoy, pero hay otros órdenes.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "I, §2.5.1, pág. 16, y §1.4.4, pág. 369; II, §16.2.1, pág. 490, y §16.2.2, págs. 491-494", "dice": "Entre ez y el verbo conjugado solo caben otras partículas del verbo (ez ote da): da por incorrecto *ez Mikel da y *ez Mikel dator. Aparte, el auxiliar delante del principal es lo más corriente hoy, pero hay otros órdenes.", "postura": "incorrecto" },
         { "clave": "EG2021", "ubicacion": "§41.4.3g, i", "dice": "Los complementos pueden ir también detrás del verbo principal: este no va obligatoriamente al final.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"

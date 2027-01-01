@@ -43,6 +43,10 @@ function getMeanings(): Map<string, Meaning> {
     // De la clase 4, que también usa este módulo
     ...NUMBER_NAMES.map((eu, value) => ({ eu, es: SPANISH_NUMBERS[value] })),
     { eu: 'zenbat', es: 'cuántos, cuántas' },
+    // De la clase 5, que también lo usa
+    { eu: 'ere', es: 'también' },
+    { eu: 'ni ere bai', es: 'yo también' },
+    { eu: 'ni ere ez', es: 'yo tampoco' },
     ...OFFICIAL_BATUA_DICTIONARY.map((d) => ({ eu: d.wordEu, es: d.wordEs })),
     // De la clase 1, que usa este módulo y por eso no se puede leer aquí
     { eu: 'egun', es: 'día' },

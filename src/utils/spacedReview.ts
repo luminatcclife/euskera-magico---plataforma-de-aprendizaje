@@ -77,6 +77,7 @@ const NORK_TOPIC = 'NORK kasua (ergatiboa)';
 const GREETINGS_TOPIC = 'Agurrak · Saludos';
 const INTRODUCTIONS_TOPIC = 'Aurkezpenak · Presentarse';
 const JOBS_TOPIC = 'Lanbideak · Profesiones';
+const NEGATION_TOPIC = 'Ez eta ere · Decir que no y «también»';
 const NUMBERS_TOPIC = 'Zenbakiak · Números';
 
 const structure = (id: string, promptEs: string, clozeEu: string, answer: string, topic = NORK_TOPIC): UnitReviewItem => ({
@@ -120,6 +121,12 @@ export const QUANTITY_REVIEW_DECK: UnitReviewItem[] = [
   structure('estructura:zenbat-ikasle', '¿Cuántos estudiantes?', `${CLOZE_GAP} ikasle?`, 'Zenbat', NUMBERS_TOPIC),
 ];
 
+/** Clase 5: «ez» junto al verbo. */
+export const NEGATION_REVIEW_DECK: UnitReviewItem[] = [
+  structure('estructura:ez-naiz', 'Yo no soy profesora.', `Ni ${CLOZE_GAP} irakaslea.`, 'ez naiz', NEGATION_TOPIC),
+  structure('estructura:ez-da', 'Ane no es médica.', `Ane ${CLOZE_GAP} medikua.`, 'ez da', NEGATION_TOPIC),
+];
+
 /** Saludos, presentaciones y números de la unidad 1: se escriben a partir del significado o de la cifra. */
 export const EXPRESSION_REVIEW_DECK: UnitReviewItem[] = [
   ...[
@@ -148,13 +155,19 @@ export const EXPRESSION_REVIEW_DECK: UnitReviewItem[] = [
   ].map(([slug, promptEs, answer]): UnitReviewItem => ({
     id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, topic: JOBS_TOPIC,
   })),
+  ...[
+    ['ni-ere-bai', 'Yo también', 'Ni ere bai', 'Baita ni ere'],
+    ['ni-ere-ez', 'Yo tampoco', 'Ni ere ez', 'Ezta ni ere'],
+  ].map(([slug, promptEs, answer, other]): UnitReviewItem => ({
+    id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, alsoAccepted: [other], topic: NEGATION_TOPIC,
+  })),
   ...[4, 6, 7, 8, 9, 10, 21, 35, 40, 57, 80, 99].map((n): UnitReviewItem => ({
     id: `expresion:zenbakia-${n}`, kind: 'expresion', promptEs: String(n), answer: numberToEuskera(n).text, topic: NUMBERS_TOPIC,
   })),
 ];
 
 /** Todas las tarjetas de la unidad. Cada clase indica cuáles trae (reviewCardIds). */
-export const UNIT_REVIEW_DECK: UnitReviewItem[] = [...IZAN_REVIEW_DECK, ...JOBS_REVIEW_DECK, ...QUANTITY_REVIEW_DECK, ...STRUCTURE_REVIEW_DECK, ...EXPRESSION_REVIEW_DECK];
+export const UNIT_REVIEW_DECK: UnitReviewItem[] = [...IZAN_REVIEW_DECK, ...JOBS_REVIEW_DECK, ...QUANTITY_REVIEW_DECK, ...NEGATION_REVIEW_DECK, ...STRUCTURE_REVIEW_DECK, ...EXPRESSION_REVIEW_DECK];
 
 /* ------------------------------------------------------------------ */
 /* Fechas locales                                                      */

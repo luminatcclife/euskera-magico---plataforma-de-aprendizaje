@@ -227,6 +227,21 @@ test('clase 4: números en letras, el sitio de «bat» y preguntar cuántos', ()
   assert.equal(wrongPlace.adjustments[0].examples[0].suggested, 'Etxe bat.');
 });
 
+test('clase 5: decir que no, «yo también» y «yo tampoco»', () => {
+  for (const answers of [
+    ['Ez naiz medikua.', 'Ander ez da irakaslea.', 'Ni ere bai.', 'Ni ere ez.'],
+    ['Ez, ni ez naiz medikua', 'Ander ez da irakaslea', 'Bai, ni ere bai', 'Ezta ni ere'],
+  ]) assert.deepEqual(verdicts(deliver('c5-deber', answers)), Array(4).fill('bien'));
+  const nuance = deliver('c5-deber', ['Ez medikua naiz', 'Ander irakaslea ez da', 'Ni ere ez', 'Ni ere']);
+  assert.deepEqual(verdicts(nuance), Array(4).fill('matiz'));
+  assert.deepEqual(reviewHomework(nuance).adjustments, []);
+  const wrong = reviewHomework(deliver('c5-deber', ['Ni ez medikua naiz', 'Ander ez irakaslea da', 'Ere ni bai', 'Nire etxea']));
+  assert.deepEqual(wrong.fields.map((f) => f.verdict), ['ajuste', 'ajuste', 'ajuste', 'sin-comprobar']);
+  assert.deepEqual(wrong.adjustments.map((a) => a.ruleId), ['orac-negacion', 'orac-ere-detras']);
+  const typos = reviewHomework(deliver('c5-deber', ['Ez nais medikua', 'Ander ez da irakazlea', 'Ni here bai', 'Ni ere es']));
+  [/«naiz»/, /«irakaslea»/, /«ere»/, /«ez»/].forEach((m, i) => assert.match(typos.fields[i].noteEs, m, typos.fields[i].noteEs));
+});
+
 test('clase 12: la falta de -k se corrige con su regla, y lo demás no se da por comprobado', () => {
   const task = deliver('hw-1', ['Ane ura edan du', 'Mirenek liburua irakurri du', 'Hola qué tal', 'Ane etorri da', '']);
   const review = reviewHomework(task);

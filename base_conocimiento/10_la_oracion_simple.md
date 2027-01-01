@@ -29,6 +29,9 @@ El orden no es rígido: las palabras se pueden mover, pero el movimiento cambia 
 | *Mirenek liburua erosi du.* | *Mirenek ez du liburua erosi.* |
 | *Badakit.* | *Ez dakit.* |
 | *Etxean nago.* | *Ez nago etxean.* |
+| *Ni irakaslea naiz.* | *Ni ez naiz irakaslea.* |
+
+Entre *ez* y el verbo conjugado solo caben otras partículas del verbo (*ez ote da*), no lo que se niega: se dice *Ni ez naiz irakaslea.*, y no \**Ni ez irakaslea naiz.* (EGLU II, §16.2.1, pág. 490, y §16.2.2, pág. 494). Con una coma cambia el sentido: *Ez, irakaslea naiz.* · No, soy profesora.
 
 ### Preguntas
 

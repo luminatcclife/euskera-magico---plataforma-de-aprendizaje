@@ -19,6 +19,7 @@ import { ChatMessage, MessageAdjustment, NOTE_KINDS } from '../types';
 import { analyzeSentence, ErgativeIssue, SentenceAnalysis } from './euskeraGrammar';
 import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla } from './gramatikaRepository';
 import { diagnoseAnswer } from './answerDiagnosis';
+import { ERE_RULE, EZ_RULE } from './negation';
 import { BAT_RULE } from './quantities';
 import { PERSONS, PERSON_RULE, findPersonMismatch } from './personAgreement';
 import { reframeErrorNeutrally } from './neuroAdaptive';
@@ -77,6 +78,8 @@ export const ISSUE_PROMPTS: Record<CorrectionIssue, string> = {
   'double-r-spelling': 'La marca está bien. Revisa cómo se escribe el nombre al añadir -ek.',
   'person-verb': 'Mira quién es y el verbo. ¿Qué verbo acompaña a esa persona?',
   'bat-order': 'Mira dónde está «bat». ¿Va delante o detrás del nombre?',
+  'ere-order': 'Mira dónde está «ere». ¿Qué palabra lleva delante?',
+  'ez-order': 'Mira qué hay entre «ez» y el verbo. ¿Van juntos?',
   'opening-sign': 'Mira los signos. ¿Cuántos usa el euskera?',
 };
 
@@ -115,6 +118,8 @@ const ISSUE_RULES: Partial<Record<CorrectionIssue, string>> = {
   'double-r-spelling': 'orto-r-final',
   'person-verb': PERSON_RULE,
   'bat-order': BAT_RULE,
+  'ere-order': ERE_RULE,
+  'ez-order': EZ_RULE,
 };
 
 /** Veces que se muestra el mismo ajuste en la conversación; el resto queda para «Correcciones». */
@@ -163,6 +168,8 @@ export function getCorrectionSecondHint(correction: CollectedCorrection): string
   if (typo?.isOnlySpelling) return typo.textEs;
   if (correction.issue === 'person-verb') return 'La primera letra ayuda: ni – naiz, zu – zara. Y «hura» va con «da».';
   if (correction.issue === 'bat-order') return 'Primero el nombre y después «bat».';
+  if (correction.issue === 'ere-order') return 'Primero quién, y «ere» justo detrás.';
+  if (correction.issue === 'ez-order') return 'Junta «ez» con el verbo y deja la profesión para el final.';
   if (correction.issue === 'opening-sign') return 'Quita el signo del principio y deja solo el del final.';
   const analysis = analyzeSentence(correction.original);
   return reframeErrorNeutrally(correction.issue, analysis.detectedSubject).calibrationMessage;
@@ -188,11 +195,13 @@ function matchesSuggested(correction: CollectedCorrection, attempt: string): boo
   const suggested = normalizeAnswer(correction.suggested);
   if (correction.issue === 'opening-sign') return written === suggested && !/[¿¡]/.test(attempt);
   if (correction.issue === 'person-verb' && fixesPerson(correction.original, attempt)) return true;
+  // Sin «ni» o «zu» también vale: «Ez naiz irakaslea»
+  if (correction.issue === 'ez-order' && PERSONS.some((p) => suggested === `${p} ${written}`)) return true;
   return written === suggested;
 }
 
 const isErgativeIssue = (issue: CorrectionIssue): issue is ErgativeIssue =>
-  issue !== 'person-verb' && issue !== 'bat-order' && issue !== 'opening-sign';
+  !['person-verb', 'bat-order', 'ere-order', 'ez-order', 'opening-sign'].includes(issue);
 
 /**
  * Comprueba la reformulación de una frase propia. Vale la forma sugerida o cualquier otra frase
