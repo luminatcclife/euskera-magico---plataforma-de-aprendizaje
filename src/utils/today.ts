@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Lógica pura de «Hoy», la pantalla de inicio: qué propone la tarjeta principal, los caminos
+ * Lógica pura del dashboard, la pantalla de entrada: qué propone la tarjeta principal, los caminos
  * de «Tengo poco tiempo» y el registro de los días con clase.
  * Definición: especificaciones/proyecto/hoy-pantalla-de-inicio.md
  */
@@ -161,6 +161,8 @@ export interface TodayInput {
 
 export interface TodayPlan {
   card: TodayCard;
+  /** Lo que propone la entrada del aula: siempre una clase, o nada si no queda ninguna por hacer. */
+  classroom: TodayCard | null;
   /** Vacía cuando no hay nada que acortar. */
   shortOptions: ShortTimeOption[];
   pendingTasks: HomeworkTask[];
@@ -185,15 +187,18 @@ export function planToday(input: TodayInput): TodayPlan {
   const finishedToday = input.classDays.finished.includes(toDateKey(input.today));
   const unitFinished = input.totalObjectives > 0 && input.achievedObjectives >= input.totalObjectives;
 
+  const classroom = chooseClassroomCard();
   const card = chooseCard();
   const lessonOnCard = card.action.type === 'clase' ? card.action.lessonId : null;
   return {
     card,
+    classroom,
     shortOptions: lessonOnCard && (card.kind === 'a-medias' || card.kind === 'siguiente') ? buildShortOptions(lessonOnCard) : [],
     pendingTasks,
   };
 
-  function chooseCard(): TodayCard {
+  /** La clase que toca en el aula, haya o no algo más urgente fuera de ella. Nula si no queda ninguna por hacer. */
+  function chooseClassroomCard(): TodayCard | null {
     if (inProgress) {
       const lesson = getLesson(inProgress.lessonId);
       const { phaseId } = inProgress;
@@ -221,7 +226,7 @@ export function planToday(input: TodayInput): TodayPlan {
       };
     }
 
-    if (nextLesson && !finishedToday) {
+    if (nextLesson) {
       return {
         kind: 'siguiente',
         kicker: `Clase ${nextLesson.number} · ${aboutMinutes(estimateMinutesFrom(nextLesson, 'inicio'))}`,
@@ -231,6 +236,23 @@ export function planToday(input: TodayInput): TodayPlan {
         action: { type: 'clase', lessonId: nextLesson.id },
       };
     }
+
+    // Sin clase nueva escrita: se repite la que aún tiene objetivos por confirmar.
+    const toRepeat = input.lessonsToRepeat[0];
+    if (!toRepeat || unitFinished) return null;
+    const lesson = getLesson(toRepeat);
+    return {
+      kind: 'siguiente',
+      kicker: `Repetir la clase ${lesson.number} · ${aboutMinutes(estimateMinutesFrom(lesson, 'inicio'))}`,
+      title: lesson.titleEs,
+      detail: 'Cada objetivo pide acertar en dos días.',
+      buttonLabel: 'Empezar clase',
+      action: { type: 'clase', lessonId: lesson.id },
+    };
+  }
+
+  function chooseCard(): TodayCard {
+    if (classroom && (classroom.kind !== 'siguiente' || (nextLesson && !finishedToday))) return classroom;
 
     if (review.dueCount > 0) {
       return {
@@ -265,19 +287,7 @@ export function planToday(input: TodayInput): TodayPlan {
       };
     }
 
-    // Sin clase nueva escrita: se repite la que aún tiene objetivos por confirmar.
-    const toRepeat = finishedToday ? undefined : input.lessonsToRepeat[0];
-    if (toRepeat && !unitFinished) {
-      const lesson = getLesson(toRepeat);
-      return {
-        kind: 'siguiente',
-        kicker: `Repetir la clase ${lesson.number} · ${aboutMinutes(estimateMinutesFrom(lesson, 'inicio'))}`,
-        title: lesson.titleEs,
-        detail: 'Cada objetivo pide acertar en dos días.',
-        buttonLabel: 'Empezar clase',
-        action: { type: 'clase', lessonId: lesson.id },
-      };
-    }
+    if (classroom && !finishedToday) return classroom;
 
     if (unitFinished) {
       return {
@@ -294,8 +304,8 @@ export function planToday(input: TodayInput): TodayPlan {
       kind: 'clases-al-dia',
       kicker: 'Clase, repaso y deberes',
       title: 'Por hoy, todo hecho',
-      detail: 'Las clases siguientes se están escribiendo. En Progreso puedes repetir cualquiera de las que hay.',
-      buttonLabel: 'Ver las clases',
+      detail: 'Las clases siguientes se están escribiendo. En el aula puedes repetir cualquiera de las que hay.',
+      buttonLabel: 'Ver mi progreso',
       action: { type: 'progreso' },
     };
   }

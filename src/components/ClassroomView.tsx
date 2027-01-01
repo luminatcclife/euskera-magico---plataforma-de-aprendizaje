@@ -558,38 +558,38 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
   };
 
   return (
-    <div className="relative space-y-4 pb-16">
+    <div className="plat aula relative space-y-4 pb-16">
       {/* BARRA SUPERIOR: título, objetivos, fases, reloj opcional, pausa y salida */}
-      <header className="bg-white border border-[#E4DFD5] rounded-2xl p-4 sm:p-5 space-y-4 shadow-xs">
+      <header className="bg-plat-sun-tint rounded-[28px] p-4 sm:p-5 space-y-4 shadow-plat-card">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={handleExit}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#1C1B1A] bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl hover:border-[#C4BCAD] shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-plat-ink bg-plat-surface border border-plat-line rounded-xl hover:border-plat-line-strong shrink-0"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               Salir y guardar
             </button>
             <div className="min-w-0">
-              <p className="text-sm text-[#66625C]">Clase {lesson.number} · A1 · Con {tutorName}</p>
-              <h2 className="font-display text-xl font-bold text-[#1C1B1A] leading-tight">
+              <p className="text-sm text-plat-muted">Clase {lesson.number} · A1 · Con {tutorName}</p>
+              <h2 className="font-display text-xl font-bold text-plat-ink leading-tight">
                 <span lang="eu">{lesson.titleEu}</span>{' '}
-                <span className="font-sans text-base font-normal text-[#66625C]">· {lesson.titleEs}</span>
+                <span className="font-sans text-base font-normal text-plat-muted">· {lesson.titleEs}</span>
               </h2>
             </div>
           </div>
           <div className="flex items-center gap-2">
             {session.showClock && (
-              <span className="inline-flex items-center gap-1 font-mono text-sm tabular-nums text-[#1C1B1A]" aria-label={`Tiempo de clase: ${formatClock(elapsed)}`}>
-                <Clock className="w-4 h-4 text-[#66625C]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 font-mono text-sm tabular-nums text-plat-ink" aria-label={`Tiempo de clase: ${formatClock(elapsed)}`}>
+                <Clock className="w-4 h-4 text-plat-muted" aria-hidden="true" />
                 {formatClock(elapsed)}
               </span>
             )}
             <button
               type="button"
               onClick={() => setSession((s) => ({ ...s, showClock: !s.showClock }))}
-              className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A] rounded-xl"
+              className="px-3 py-2 text-sm text-plat-muted hover:text-plat-ink rounded-xl"
               aria-pressed={session.showClock}
             >
               {session.showClock ? 'Ocultar reloj' : 'Mostrar reloj'}
@@ -597,7 +597,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
             <button
               type="button"
               onClick={() => setIsPaused(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#2B6CB0] bg-[#EBF4FF] border border-[#93C5FD] rounded-xl hover:bg-[#DBEAFE]"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-plat-ur bg-plat-ur-tint border border-plat-ur rounded-xl hover:bg-plat-ur-tint"
             >
               <Pause className="w-4 h-4" aria-hidden="true" />
               Pausa
@@ -606,7 +606,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
         </div>
 
         {sessionObjectives.length > 0 && (
-          <p className="text-sm text-[#1C1B1A]">
+          <p className="text-sm text-plat-ink">
             <span className="font-semibold">Objetivos de hoy:</span>{' '}
             {sessionObjectives.map((p) => p.objective.canDoEs).join(' · ')}
           </p>
@@ -625,10 +625,10 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                     aria-current={isCurrent ? 'step' : undefined}
                     className={`w-full h-full px-2 py-2 rounded-xl border text-left transition-colors ${
                       isCurrent
-                        ? 'bg-[#1C1B1A] border-[#1C1B1A] text-white'
+                        ? 'bg-plat-menta border-plat-menta-strong text-plat-ink'
                         : visited
-                          ? 'bg-[#FBF9F4] border-[#E4DFD5] text-[#1C1B1A] hover:border-[#C4BCAD]'
-                          : 'bg-white border-[#E4DFD5] text-[#66625C] hover:border-[#C4BCAD]'
+                          ? 'bg-plat-menta-tint border-plat-line text-plat-ink hover:border-plat-line-strong'
+                          : 'bg-plat-raised border-plat-line text-plat-muted hover:border-plat-line-strong'
                     }`}
                   >
                     <span className="flex items-center gap-1 text-xs tabular-nums opacity-80">
@@ -647,23 +647,23 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
       {showResumeNotice && (
         <div
           role="status"
-          className="p-3 bg-[#EBF4FF] border border-[#93C5FD] rounded-2xl flex flex-wrap items-center justify-between gap-3"
+          className="p-3 bg-plat-ur-tint border border-plat-ur rounded-2xl flex flex-wrap items-center justify-between gap-3"
         >
-          <p className="text-sm text-[#1C1B1A]">
+          <p className="text-sm text-plat-ink">
             Retomas la clase donde la dejaste: fase {phaseIndex + 1}, {phaseName.toLowerCase()}.
           </p>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleRestart}
-              className="px-3 py-1.5 text-sm font-semibold border border-[#93C5FD] rounded-lg bg-white hover:bg-[#F8FBFF]"
+              className="px-3 py-1.5 text-sm font-semibold border border-plat-ur rounded-lg bg-plat-raised hover:bg-plat-ur-tint"
             >
               Empezar de cero
             </button>
             <button
               type="button"
               onClick={() => setShowResumeNotice(false)}
-              className="p-1.5 text-[#66625C] hover:text-[#1C1B1A]"
+              className="p-1.5 text-plat-muted hover:text-plat-ink"
               aria-label="Cerrar aviso"
             >
               <X className="w-4 h-4" aria-hidden="true" />
@@ -677,9 +677,9 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
         <section
           ref={activityRef}
           aria-label={`Fase ${phaseIndex + 1} de ${CLASS_PHASE_IDS.length}: ${phaseName}`}
-          className="lg:col-span-8 bg-white border border-[#E4DFD5] rounded-2xl shadow-xs scroll-mt-36"
+          className="lg:col-span-8 bg-plat-raised border border-plat-line rounded-2xl shadow-xs scroll-mt-24"
         >
-          <div className="px-4 sm:px-6 pt-4 text-sm text-[#66625C] flex flex-wrap gap-x-3 gap-y-1">
+          <div className="px-4 sm:px-6 pt-4 text-sm text-plat-muted flex flex-wrap gap-x-3 gap-y-1">
             <span className="tabular-nums">
               Fase {phaseIndex + 1} de {CLASS_PHASE_IDS.length}
             </span>
@@ -690,19 +690,19 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
           </div>
 
           {/* ZONA INFERIOR: «No lo entiendo» y navegación entre fases */}
-          <footer className="border-t border-[#E4DFD5] bg-[#FBF9F4] rounded-b-2xl p-4 space-y-3">
+          <footer className="border-t border-plat-line bg-plat-surface rounded-b-2xl p-4 space-y-3">
             {helpLevel > 0 && (
-              <div role="status" className="p-3 bg-white border border-[#93C5FD] rounded-xl space-y-2">
-                <p className="text-sm font-semibold text-[#2B6CB0]">
+              <div role="status" className="p-3 bg-plat-raised border border-plat-ur rounded-xl space-y-2">
+                <p className="text-sm font-semibold text-plat-ur">
                   Ayuda {helpLevel} de {helpSteps.length}
                 </p>
-                <p className="text-base text-[#1C1B1A] leading-relaxed">{helpSteps[helpLevel - 1]}</p>
+                <p className="text-base text-plat-ink leading-relaxed">{helpSteps[helpLevel - 1]}</p>
                 <div className="flex flex-wrap gap-2">
                   {helpLevel < helpSteps.length && (
                     <button
                       type="button"
                       onClick={() => setHelpLevel((l) => l + 1)}
-                      className="px-3 py-1.5 text-sm font-semibold border border-[#93C5FD] rounded-lg hover:bg-[#EBF4FF]"
+                      className="px-3 py-1.5 text-sm font-semibold border border-plat-ur rounded-lg hover:bg-plat-ur-tint"
                     >
                       Sigo sin entenderlo
                     </button>
@@ -710,7 +710,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setHelpLevel(0)}
-                    className="px-3 py-1.5 text-sm text-[#66625C] hover:text-[#1C1B1A]"
+                    className="px-3 py-1.5 text-sm text-plat-muted hover:text-plat-ink"
                   >
                     Cerrar
                   </button>
@@ -721,7 +721,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
               <button
                 type="button"
                 onClick={() => setHelpLevel((l) => (l === 0 ? 1 : l))}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#2B6CB0] bg-white border border-[#93C5FD] rounded-xl hover:bg-[#EBF4FF]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-plat-ur bg-plat-raised border border-plat-ur rounded-xl hover:bg-plat-ur-tint"
               >
                 <HelpCircle className="w-4 h-4" aria-hidden="true" />
                 No lo entiendo
@@ -731,7 +731,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                   <button
                     type="button"
                     onClick={() => (previousKeyStep !== null ? showKeyStep(previousKeyStep) : goToPhase(prevPhaseId))}
-                    className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A]"
+                    className="px-3 py-2 text-sm text-plat-muted hover:text-plat-ink"
                   >
                     Anterior
                   </button>
@@ -740,7 +740,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                   <button
                     type="button"
                     onClick={goForward}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#1C1B1A] hover:bg-[#33312E] text-white rounded-xl"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-plat-menta hover:brightness-95 text-plat-ink rounded-xl"
                   >
                     Siguiente:{' '}
                     {hasMoreSentences
@@ -757,7 +757,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
         </section>
 
         {/* PANEL LATERAL: herramientas plegadas */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-36 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto rounded-2xl">
+        <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto rounded-2xl">
           <ClassroomTools
             lesson={lesson}
             openToolId={openToolId}
@@ -784,23 +784,23 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="pause-title"
-          className="fixed inset-0 z-40 bg-[#1C1B1A]/80 flex items-center justify-center p-4"
+          className="fixed inset-0 z-40 bg-plat-ink/80 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-md bg-[#FBF9F4] border border-[#1C1B1A] rounded-2xl p-6 space-y-4 shadow-xl">
-            <h3 id="pause-title" className="font-display text-2xl font-bold text-[#1C1B1A]">
+          <div className="w-full max-w-md bg-plat-surface border border-plat-ink rounded-2xl p-6 space-y-4 shadow-xl">
+            <h3 id="pause-title" className="font-display text-2xl font-bold text-plat-ink">
               Pausa
             </h3>
-            <p className="text-base text-[#1C1B1A] leading-relaxed">
+            <p className="text-base text-plat-ink leading-relaxed">
               Estás en la fase {phaseIndex + 1}, {phaseName.toLowerCase()}. Al volver, sigues en el mismo punto.
             </p>
-            <p className="text-sm text-[#66625C]">
+            <p className="text-sm text-plat-muted">
               Si te ayuda, aparta la vista de la pantalla unos segundos o levántate un momento.
             </p>
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <button
                 type="button"
                 onClick={handleExit}
-                className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A]"
+                className="px-3 py-2 text-sm text-plat-muted hover:text-plat-ink"
               >
                 Salir y guardar
               </button>
@@ -808,7 +808,7 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
                 type="button"
                 autoFocus
                 onClick={() => setIsPaused(false)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2D5D46] hover:bg-[#23503B] text-white text-sm font-semibold rounded-xl"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-plat-menta hover:brightness-95 text-plat-ink text-sm font-semibold rounded-xl"
               >
                 <Play className="w-4 h-4" aria-hidden="true" />
                 Continuar

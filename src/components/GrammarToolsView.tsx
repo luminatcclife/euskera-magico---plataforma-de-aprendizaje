@@ -411,9 +411,9 @@ export const GrammarToolsView: React.FC = () => {
                 <tr>
                   <th className="p-3 font-semibold">Pertsona</th>
                   <th className="p-3 font-semibold">Izenordaina (Pronombre)</th>
-                  <th className="p-3 font-semibold text-[#2D5D46]">IZAN (NOR - Ser/Estar)</th>
-                  <th className="p-3 font-semibold text-[#C04A38]">UKAN Sing. (NOR-NORK 1 objeto)</th>
-                  <th className="p-3 font-semibold text-[#2B6CB0]">UKAN Plur. (NOR-NORK varios obj.)</th>
+                  <th className="p-3 font-semibold text-biok-izan">IZAN (NOR - Ser/Estar)</th>
+                  <th className="p-3 font-semibold text-biok-ukan">UKAN Sing. (NOR-NORK 1 objeto)</th>
+                  <th className="p-3 font-semibold text-biok-ukan">UKAN Plur. (NOR-NORK varios obj.)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4DFD5]">
@@ -421,9 +421,9 @@ export const GrammarToolsView: React.FC = () => {
                   <tr key={i} className="hover:bg-[#FDFBF7]">
                     <td className="p-3 text-[#66625C]">{v.person}</td>
                     <td className="p-3 font-medium text-[#1C1B1A]">{v.pronoun}</td>
-                    <td className="p-3 font-mono font-bold text-[#2D5D46] text-sm">{v.izanPresent}</td>
-                    <td className="p-3 font-mono font-bold text-[#C04A38] text-sm">{v.ukanPresentSingular}</td>
-                    <td className="p-3 font-mono font-bold text-[#2B6CB0] text-sm">{v.ukanPresentPlural}</td>
+                    <td className="p-3 font-mono font-bold text-biok-izan text-sm">{v.izanPresent}</td>
+                    <td className="p-3 font-mono font-bold text-biok-ukan text-sm">{v.ukanPresentSingular}</td>
+                    <td className="p-3 font-mono font-bold text-biok-ukan text-sm">{v.ukanPresentPlural}</td>
                   </tr>
                 ))}
               </tbody>

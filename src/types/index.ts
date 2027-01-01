@@ -5,6 +5,8 @@
 
 export type ActiveTab =
   | 'dashboard'
+  | 'aula'
+  | 'estudiar'
   | 'clase'
   | 'cuaderno'
   | 'gramatica'

@@ -13,7 +13,9 @@ import {
   WeeklyLessonRecord,
 } from './types';
 import { Header } from './components/Header';
-import { TodayView } from './components/TodayView';
+import { DashboardView } from './components/DashboardView';
+import { ClassroomEntryView } from './components/ClassroomEntryView';
+import { StudyView } from './components/StudyView';
 import { ProgressView } from './components/ProgressView';
 import { SettingsView } from './components/SettingsView';
 import { PendingAreaView } from './components/PendingAreaView';
@@ -166,6 +168,8 @@ export default function App() {
     writeStoredJson(COMPLETED_LESSONS_STORAGE_KEY, completedLessons);
   }, [completedLessons]);
   const [openLessonId, setOpenLessonId] = useState<LessonId>('c1');
+  // Clase elegida en Estudiar; sin elegir, el móvil enseña la lista y el escritorio, la última clase hecha.
+  const [studyLessonId, setStudyLessonId] = useState<LessonId | null>(null);
   const [moodHistory, setMoodHistory] = useState<MoodCheckInEntry[]>(() => {
     try {
       const saved = localStorage.getItem('euskera_mood_history');
@@ -248,7 +252,7 @@ export default function App() {
     setObjectiveEvidence(prev => appendEvidence(prev, createEvidence(objectiveIds, result, source, new Date())));
   };
 
-  // «Hoy»: días con clase, tutor elegido y recompensas que se quieren ver.
+  // Dashboard: días con clase, tutor elegido y recompensas que se quieren ver.
   const [classDays, setClassDays] = useState<ClassDays>(() =>
     normalizeClassDays(readStoredJson(CLASS_DAYS_STORAGE_KEY))
   );
@@ -284,12 +288,11 @@ export default function App() {
     hasOtherActivity:
       personalGlossary.length > 0 || objectiveEvidence.length > 0 || tasks.some(t => t.status === 'entregada'),
   });
-  const isFirstUse = activeTab === 'dashboard' && todayPlan.card.kind === 'primer-uso';
 
-  // En el Aula la barra se queda arriba: la clase necesita el ancho y el color es de Biok.
-  const showsSidebar = !isFirstUse && activeTab !== 'clase';
-
-  const handleSelectTab = (tab: ActiveTab) => setActiveTab(tab);
+  const handleSelectTab = (tab: ActiveTab) => {
+    setStudyLessonId(null);
+    setActiveTab(tab);
+  };
 
   const handleOpenLesson = (id: LessonId) => {
     setOpenLessonId(id);
@@ -473,38 +476,60 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-dvh print:min-h-0 bg-plat-surface print:bg-white text-[#1C1B1A] flex flex-col ${
-        showsSidebar ? 'xl:flex-row print:block' : ''
-      } font-sans selection:bg-[#E4DFD5]`}>
+    <div className="min-h-dvh print:min-h-0 bg-plat-surface print:bg-white text-[#1C1B1A] flex flex-col print:block font-sans selection:bg-[#E4DFD5]">
       {/* Cabecera general de navegación */}
-      {!isFirstUse && (
-        <Header activeTab={activeTab} onSelectTab={handleSelectTab} studentName={profile.name} />
-      )}
+      <Header
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        onBackToStudyList={activeTab === 'estudiar' && studyLessonId ? () => setStudyLessonId(null) : undefined}
+      />
 
       <div className="flex-1 min-w-0 flex flex-col print:block">
         {/* Contenido principal por pestañas */}
         <main
           className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 ${
-            activeTab === 'dashboard' ? 'flex flex-col' : 'pt-8'
+            activeTab === 'dashboard' || activeTab === 'aula' ? 'flex flex-col' : 'pt-8'
           } ${printableSheetId ? 'no-print' : ''}`}
         >
           {activeTab === 'dashboard' && (
-            <TodayView
+            <DashboardView
               studentName={profile.name}
               plan={todayPlan}
               review={reviewSummary}
-              achievedObjectives={unitProgress.achievedCount}
-              totalObjectives={unitProgress.objectives.length}
-              tutorId={tutorId}
-              onSelectTutor={setTutorId}
+              unitProgress={unitProgress}
+              hasCompletedLessons={completedLessons.length > 0}
+              savedWords={personalGlossary.length}
               onAction={handleTodayAction}
+              onSelectTab={handleSelectTab}
               onOpenHomework={() => {
                 const pending = todayPlan.pendingTasks;
                 setOpenTaskId(pending.length === 1 ? pending[0].id : null);
                 handleSelectTab('tareas');
               }}
+            />
+          )}
+
+          {activeTab === 'aula' && (
+            <ClassroomEntryView
+              card={todayPlan.classroom}
+              tutorId={tutorId}
+              onSelectTutor={setTutorId}
+              completedLessons={completedLessons}
+              lessonsInProgress={getLessonsInProgress(classSessions)}
+              onOpenLesson={handleOpenLesson}
+            />
+          )}
+
+          {activeTab === 'estudiar' && (
+            <StudyView
+              completedLessons={completedLessons}
+              selectedLessonId={studyLessonId}
+              onSelectLesson={setStudyLessonId}
+              review={reviewSummary}
               onStartReview={handleStartReview}
-              onOpenProgress={() => handleSelectTab('progreso')}
+              onOpenSheet={(id) => setPrintableSheetId(theorySheetId(id))}
+              onRepeatLesson={handleOpenLesson}
+              onOpenClassroom={() => handleSelectTab('aula')}
             />
           )}
 
@@ -516,13 +541,8 @@ export default function App() {
               rewards={rewards}
               unitProgress={unitProgress}
               objectiveActions={objectiveActions}
-              completedLessons={completedLessons}
-              lessonsInProgress={getLessonsInProgress(classSessions)}
-              onOpenLesson={handleOpenLesson}
-              onOpenTheory={(id) => setPrintableSheetId(theorySheetId(id))}
               onPracticeObjective={handlePracticeObjective}
               onSelfAssessObjective={handleSelfAssess}
-              onBack={() => handleSelectTab('dashboard')}
             />
           )}
 
@@ -532,7 +552,6 @@ export default function App() {
               setProfile={setProfile}
               rewards={rewards}
               onChangeRewards={setRewards}
-              onBack={() => handleSelectTab('dashboard')}
             />
           )}
 
@@ -618,8 +637,8 @@ export default function App() {
           )}
         </main>
 
-        {/* Pie de página; en Hoy no aparece, para que todo quepa sin desplazarse */}
-        {activeTab !== 'dashboard' && (
+        {/* Pie de página; en el dashboard y la entrada del aula no aparece, para que todo quepa sin desplazarse */}
+        {activeTab !== 'dashboard' && activeTab !== 'aula' && (
           <footer className="border-t border-[#E4DFD5] py-8 text-center text-xs text-[#66625C] no-print">
             <div className="max-w-7xl mx-auto px-4 space-y-1">
               <div className="font-display text-sm font-semibold text-[#1C1B1A]">

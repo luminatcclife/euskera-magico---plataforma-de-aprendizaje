@@ -118,6 +118,19 @@ test('con la clase de hoy hecha se puede seguir con la siguiente', () => {
   assert.deepEqual(card.action, { type: 'clase', lessonId: 'c2' });
 });
 
+test('la entrada del aula propone siempre una clase, aunque hoy toque repaso o deberes', () => {
+  const session = { ...createClassSession(today, 'c12'), phaseId: 'forma' as const };
+  assert.equal(planToday(input({ session })).classroom?.buttonLabel, 'Continuar');
+
+  const afterClass = planToday(input({ classDays: finishedToday }));
+  assert.equal(afterClass.card.kind, 'repaso');
+  assert.deepEqual(afterClass.classroom?.action, { type: 'clase', lessonId: 'c2' });
+
+  const all = input({ completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5'] });
+  assert.equal(planToday(all).classroom, null);
+  assert.deepEqual(planToday({ ...all, lessonsToRepeat: ['c2'] }).classroom?.action, { type: 'clase', lessonId: 'c2' });
+});
+
 test('con la unidad terminada no se vuelve a proponer la clase', () => {
   const finished: Partial<TodayInput> = { achievedObjectives: 5, completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5', 'c12'] };
   assert.equal(planToday(input(finished)).card.kind, 'repaso');

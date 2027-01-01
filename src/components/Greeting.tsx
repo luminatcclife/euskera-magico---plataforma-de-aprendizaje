@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Saludo de Hoy, según la hora, con las mismas expresiones y horas que enseña la clase 1 (regla estilo-saludos).
+ * Saludo del dashboard, según la hora, con las mismas expresiones y horas que enseña la clase 1 (regla estilo-saludos).
  */
 
 import React from 'react';

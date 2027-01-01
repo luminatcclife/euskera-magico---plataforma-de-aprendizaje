@@ -109,7 +109,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
 ## Decisiones tomadas
 
 - **La base es la fuente de verdad:** el tutor IA consulta la base y no explica reglas de memoria.
-- **Diseño visual:** nada hasta validar los wireframes (hechos para Hoy, Aula y Deberes; los de Hoy, validados el 24-12-2026, y con el diseño «C2 · Más viva» desde el 01-01-2027: §16 de su documento; el resto, pendientes de revisión).
+- **Diseño visual:** nada hasta validar los wireframes (hechos para Hoy, Aula y Deberes; los de Hoy, validados el 24-12-2026; desde el 01-01-2027, dashboard de entrada, Estudiar y aula solo para la clase, validados por Sol: §16 de su documento, y los colores de la gramática, en §7 del código de colores; el resto, pendientes de revisión).
 - **Recursos externos:** se enlazan, no se copian.
 - **Norma:** euskera batua según Euskaltzaindia. Las dudas se marcan «⚠ comprobar» hasta verificarlas con la fuente.
 - **Perfil:** adultos con TDAH y altas capacidades. Baja carga cognitiva y «el porqué» a mano.
