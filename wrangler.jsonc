@@ -4,6 +4,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "euskera-magico---plataforma-de-aprendizaje",
   "compatibility_date": "2026-12-17",
-  "build": { "command": "npm run build" },
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  // Sin este bloque, aunque esté vacío, falla la vista previa de cada pull request.
+  "previews": {}
 }
