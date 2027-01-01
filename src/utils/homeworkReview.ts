@@ -551,6 +551,58 @@ const SPECS: Record<string, Record<string, FieldSpec>> = {
       alongside: ['Ez', 'Kaixo', 'Kaixo Ane'],
     }),
   },
+  'c6-deber': {
+    a: negation({
+      model: 'Bilbokoa naiz.',
+      usual: ['Ni Bilbokoa naiz'],
+      okEs: 'De Bilbo, «Bilbokoa», y el verbo al final.',
+      nuances: {
+        ...both(['Bilbotarra naiz', 'Ni bilbotarra naiz'], 'También se dice: es «bilbaíno, bilbaína». En clase usamos «Bilbokoa naiz.»'),
+        ...both(['Bilbaokoa naiz', 'Ni Bilbaokoa naiz'], 'Se entiende. En euskera, el nombre oficial es «Bilbo»: «Bilbokoa naiz.»'),
+        ...both(['Ni naiz Bilbokoa', 'Naiz Bilbokoa'], OTHER_ORDER('Bilbokoa naiz.')),
+        ...both(['Bilbokoa', 'Ni Bilbokoa'], 'Se entiende. Con la frase entera: «Bilbokoa naiz.»'),
+        ...both(['Bilbo', 'Bilbao'], 'Es solo el nombre del sitio. Para «de Bilbao» cambia el final: «Bilbokoa naiz.»'),
+        ...both(['Bilbotik naiz', 'Bilbotik'], 'El final -tik es «desde». Para decir de dónde eres: «Bilbokoa naiz.»'),
+      },
+      alongside: ['Kaixo', 'Eta zu'],
+    }),
+    b: expression({
+      model: 'Barkatu, ez dut ulertzen.',
+      usual: ['Ez dut ulertzen', 'Nik ez dut ulertzen', 'Ez dizut ulertzen', 'Ez dizut ulertu', 'Ez dut ulertu'],
+      okEs: '«Ez» va pegado al verbo, y «barkatu» lo hace más amable.',
+      nuances: {
+        'Ni ez dut ulertzen': 'Se entiende, pero ahí «ni» sobra: «Ez dut ulertzen.» Con «dut» se dice «nik», que verás más adelante.',
+        'Ez ulertzen dut': 'Las palabras son esas, pero «ez» va pegado al verbo: «Ez dut ulertzen.»',
+        'Ez naiz ulertzen': '«Naiz» es «soy». Aquí el verbo es «dut»: «Ez dut ulertzen.»',
+        'Poliki, mesedez': 'También sirve, pero eso pide que hable despacio. «No entiendo» es «Ez dut ulertzen.»',
+        Barkatu: 'Buen comienzo. Falta decir que no entiendes: «Barkatu, ez dut ulertzen.»',
+      },
+      alongside: ['Barkatu', 'Poliki', 'Mesedez', 'Errepikatu', 'Kaixo'],
+    }),
+    c: negation({
+      model: 'Kafe bat, mesedez.',
+      usual: ['Mesedez, kafe bat', 'Kafe bat nahi dut, mesedez', 'Kafesne bat, mesedez'],
+      okEs: '«Bat» va detrás de «kafe», y «mesedez» acompaña a lo que pides.',
+      nuances: {
+        'Kafea, mesedez': 'También se pide así. Para «un café», con «bat»: «Kafe bat, mesedez.»',
+        ...both(['Kafe bat', 'Kafe bat nahi dut'], 'Se entiende. Falta el «por favor»: «Kafe bat, mesedez.»'),
+        'Bat kafe, mesedez': '«Bat» va detrás del nombre: «Kafe bat, mesedez.»',
+        'Kafea bat, mesedez': 'Con «bat», el nombre va sin la -a: «Kafe bat, mesedez.»',
+      },
+      alongside: ['Kaixo', 'Egun on', 'Barkatu'],
+    }),
+    d: expression({
+      model: 'Eskerrik asko!',
+      usual: ['Mila esker', 'Eskerrik asko zuri', 'Milesker'],
+      okEs: 'Es «muchas gracias». Te contestarán «Ez horregatik».',
+      nuances: {
+        'Ez horregatik': 'Eso es «de nada»: lo dice quien recibe las gracias. Aquí las das tú: «Eskerrik asko!»',
+        Mesedez: '«Mesedez» es «por favor», para pedir. Para agradecer: «Eskerrik asko!»',
+        Eskerrak: 'Se entiende. La fórmula entera es «Eskerrik asko!»',
+      },
+      alongside: ['Bai', 'Agur'],
+    }),
+  },
   'hw-1': Object.fromEntries(['a', 'b', 'c', 'd', 'e'].map((id) => [id, { review: reviewErgative }])),
 };
 

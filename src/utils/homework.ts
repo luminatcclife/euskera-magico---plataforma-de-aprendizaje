@@ -166,6 +166,26 @@ export const INITIAL_HOMEWORK_LIST: HomeworkTask[] = [
   },
   {
     ...blank,
+    id: 'c6-deber',
+    titleEu: 'Nire lehen elkarrizketa',
+    titleEs: 'Presentarte, pedir y dar las gracias',
+    lessonId: 'c6',
+    steps: [
+      {
+        titleEs: 'Lo justo para conversar',
+        introEs: 'Escribe en euskera lo que dirías en cada situación.',
+        minutes: 5,
+        fields: [
+          text('a', 'Te preguntan «Nongoa zara?». Eres de Bilbao.'),
+          text('b', 'Te hablan muy rápido. Di que no entiendes.'),
+          text('c', 'En un bar, pide un café por favor.'),
+          text('d', 'Te lo traen. Da las gracias.'),
+        ],
+      },
+    ],
+  },
+  {
+    ...blank,
     id: 'hw-1',
     titleEu: 'NORK ariketa',
     titleEs: 'Ejercicio de NORK: 5 frases con la marca -k',

@@ -1,7 +1,7 @@
 # Plan de A1, clase a clase · 26-12-2026
 
 **Estado:** propuesta. Decidido por la usuaria el 26-12-2026: la hora pasa al bloque 3. Decidido el 01-01-2027: la v1 son los tres primeros bloques, las clases 1 a 16. El resto, por revisar. Copia del [documento de trabajo](https://claude.ai/artifact/8ce23ekpGfpMqN3enAGknH).
-**Clases escritas:** la 1 y la 2, en [clases 1 y 2](2026-12-26_clases_1_y_2.md); la 3, en [clase 3](2026-12-26_clase_3.md); la 4, en [clase 4](2026-12-29_clase_4.md); la 5, en [clase 5](2027-01-01_clase_5.md); la 12 ya está en la aplicación.
+**Clases escritas:** la 1 y la 2, en [clases 1 y 2](2026-12-26_clases_1_y_2.md); la 3, en [clase 3](2026-12-26_clase_3.md); la 4, en [clase 4](2026-12-29_clase_4.md); la 5, en [clase 5](2027-01-01_clase_5.md); la 6, en [clase 6](2027-01-01_clase_6.md); la 12 ya está en la aplicación.
 
 A1 queda en **28 clases, repartidas en 6 bloques**. Se empieza por saludar y presentarse, y *Gaur zer egin dut?*, la única clase escrita en la app, pasa a ser la **clase 12**. Es una propuesta para corregir: la app no se ha tocado.
 
@@ -111,7 +111,7 @@ La clase 16 presenta una regla, la diferencia entre etorri da y etortzen da, y l
 
 ## Lo que decides tú
 
-1. **Qué entra en la v1. Decidido el 01-01-2027: los tres primeros bloques,** las clases 1 a 16. Están hechas la 1, la 2, la 3, la 4, la 5 y la 12; faltan diez: de la 6 a la 11 y de la 13 a la 16.
+1. **Qué entra en la v1. Decidido el 01-01-2027: los tres primeros bloques,** las clases 1 a 16. Están hechas la 1, la 2, la 3, la 4, la 5, la 6 y la 12; faltan nueve: de la 7 a la 11 y de la 13 a la 16. El bloque 1 está completo.
 2. **Mover la hora al bloque 3. Decidido el 26-12-2026.** Sustituye a la decisión del 22-11-2026.
 3. **Pasar `sint-izan-egon` de A2 a A1. Hecho el 31-12-2026,** con el visto bueno del especialista. Sin *nago* no se puede decir «estoy en casa», y el mapa del curso ya pone *egon* en A1.
 4. **Incluir la familia en el bloque 6.** Recomendación: dejarla para A2. «Hermano» y «hermana» cambian según quién habla (*anaia / neba*, *arreba / ahizpa*) y cargarían mucho el bloque.

@@ -83,7 +83,7 @@ test('el primer uso solo aparece sin ningún dato', () => {
   assert.equal(planToday({ ...empty, classDays: recordClassDay(NO_DAYS, today, false) }).card.kind, 'siguiente');
 });
 
-test('propone las clases en orden y no salta de la 5 a la 12', () => {
+test('propone las clases en orden y no salta de la 6 a la 12', () => {
   const first = planToday(input({ completedLessons: [] })).card;
   assert.equal(first.kicker, 'Clase 1 · unos 25 min');
   assert.equal(first.title, LESSON_1.titleEs);
@@ -96,15 +96,16 @@ test('propone las clases en orden y no salta de la 5 a la 12', () => {
 
   assert.deepEqual(planToday(input({ completedLessons: ['c1', 'c2', 'c3'] })).card.action, { type: 'clase', lessonId: 'c4' });
   assert.deepEqual(planToday(input({ completedLessons: ['c1', 'c2', 'c3', 'c4'] })).card.action, { type: 'clase', lessonId: 'c5' });
+  assert.deepEqual(planToday(input({ completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5'] })).card.action, { type: 'clase', lessonId: 'c6' });
 
-  const upToDate = input({ completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5'], review: review(0), tasks: allDelivered });
+  const upToDate = input({ completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'], review: review(0), tasks: allDelivered });
   assert.equal(planToday(upToDate).card.kind, 'clases-al-dia');
   // Quien hizo la clase antigua, la 12, empieza ahora por la 1
   assert.deepEqual(planToday(input({ completedLessons: ['c12'] })).card.action, { type: 'clase', lessonId: 'c1' });
 });
 
 test('sin clase nueva, primero el repaso y los deberes, y después repetir lo que falta por confirmar', () => {
-  const all = input({ completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5'], lessonsToRepeat: ['c2'] });
+  const all = input({ completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'], lessonsToRepeat: ['c2'] });
   assert.equal(planToday(all).card.kind, 'repaso');
   assert.equal(planToday({ ...all, review: review(0) }).card.kind, 'deberes');
   const repeated = planToday({ ...all, review: review(0), tasks: allDelivered });
@@ -120,7 +121,7 @@ test('con la clase de hoy hecha se puede seguir con la siguiente', () => {
 });
 
 test('con la unidad terminada no se vuelve a proponer la clase', () => {
-  const finished: Partial<TodayInput> = { achievedObjectives: 5, completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5', 'c12'] };
+  const finished: Partial<TodayInput> = { achievedObjectives: 5, completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c12'] };
   assert.equal(planToday(input(finished)).card.kind, 'repaso');
   assert.equal(
     planToday(input({ ...finished, review: review(0), tasks: allDelivered })).card.kind,

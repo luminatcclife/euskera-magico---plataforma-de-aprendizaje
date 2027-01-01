@@ -36,7 +36,7 @@ const GAME_KEYS = ['vigesimal', 'ergatibo:0', 'ergatibo:1', 'ergatibo:2'];
 test('unit 1 objectives are can-do statements with correct Batua examples', () => {
   assert.equal(COURSE_UNITS.length, 1);
   assert.equal(COURSE_UNITS[0].level, 'A1');
-  assert.equal(ALL_OBJECTIVES.length, 8);
+  assert.equal(ALL_OBJECTIVES.length, 9);
   for (const objective of ALL_OBJECTIVES) {
     assert.match(objective.canDoEs, /^Puedo /, objective.id);
     assert.ok(objective.cefrReference.endsWith('A1'), objective.id);
@@ -159,7 +159,7 @@ test('self-assessment is shown next to the evidence but does not change the stat
     ev(OBJECTIVE_IDS.zenbakiak, 'correcta', '2026-11-16'),
   ]);
   assert.equal(unit.achievedCount, 1);
-  assert.equal(unit.objectives.length, 8);
+  assert.equal(unit.objectives.length, 9);
 });
 
 test('the next action is a review when cards are due, otherwise the usual practice', () => {

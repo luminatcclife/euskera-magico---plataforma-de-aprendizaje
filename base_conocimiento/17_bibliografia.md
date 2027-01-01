@@ -143,4 +143,5 @@ Respaldo de las reglas de A1 que faltaban. Se leyó en los PDF de Euskaltzaindia
 - **[EGLU] II**, §6.7.4, págs. 143-144: con objeto plural, el verbo lleva marca de plural. Con número y sin artículo (*Hiru liburu erosi dut / ditut*), [EG2021] §15.3c, [EGLU] I, pág. 82, y [EGLB], pág. 101, describen las dos concordancias.
 - **Matices que cambian el texto de la base:** el atributo lleva artículo «normalmente», no siempre; en las negativas el verbo principal no va obligatoriamente al final; en los topónimos acabados en consonante se aceptan *-tik* y *-etik*.
 - **Interrogativo pegado al verbo:** es la regla general, pero [EG2021], nota 446 del §41.4.1, recoge ejemplos literarios que no la siguen. No se puede marcar como error.
-- **Sin respaldo en lo leído:** que la *tx* suene como la «ch» castellana, *Barkatu* suelto como fórmula ([EH] solo da el verbo) y el truco «la pregunta te da la terminación».
+- ***Barkatu* suelto:** [EGLU] II, §3.1.1, pág. 68, ej. (3)a, lo da como participio con valor de imperativo, propio de los dialectos occidentales. El [EH] solo recoge el verbo (*Barka, jauna*).
+- **Sin respaldo en lo leído:** que la *tx* suene como la «ch» castellana y el truco «la pregunta te da la terminación».
