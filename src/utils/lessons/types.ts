@@ -86,12 +86,16 @@ export interface ModelSentence {
 export interface PracticeChoiceItem extends ChoiceItem {
   /** Sprint con guion «Pensarlo paso a paso», si lo tiene. */
   sprintId?: string;
+  /** «Pensarlo paso a paso»: preguntas para razonar antes de contestar, sin dar la respuesta. */
+  thinkStepsEs?: string[];
 }
 
 /** Práctica controlada de producción: escribir la frase. */
 export interface ProductionItem {
   id: string;
   promptEs: string;
+  /** «Pensarlo paso a paso»: preguntas para razonar antes de contestar, sin dar la respuesta. */
+  thinkStepsEs?: string[];
   /** Respuestas aceptadas; la primera es la que se muestra como solución. */
   accepted: string[];
   /** Dos pistas graduadas antes de la solución. */

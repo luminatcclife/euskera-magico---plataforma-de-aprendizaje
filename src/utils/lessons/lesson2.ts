@@ -211,6 +211,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c2-prod-1',
     promptEs: 'Escribe en euskera: «Yo soy Ane».',
+    thinkStepsEs: [
+      '¿De quién hablo? Busco la palabra para esa persona.',
+      '¿Qué verbo hace pareja con ella?',
+      '¿Dónde va el verbo en euskera?',
+    ],
     accepted: ['Ni Ane naiz', 'Ane naiz'],
     marked: [{ forms: ['Ni naiz Ane'], commentEs: markedOrder('Ni Ane naiz.') }],
     hintsEs: ['El verbo va al final.', '«Soy» es «naiz».'],
@@ -219,6 +224,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c2-prod-2',
     promptEs: 'Escribe en euskera: «¿Tú eres Miren?».',
+    thinkStepsEs: [
+      '¿De quién hablo ahora? Busco la persona y su verbo.',
+      'Al preguntar, ¿cambia el orden de la frase?',
+      'Reviso el signo de la pregunta.',
+    ],
     accepted: ['Zu Miren zara', 'Miren zara'],
     marked: [{ forms: ['Zu zara Miren'], commentEs: markedOrder('Zu Miren zara?') }],
     hintsEs: ['Es el mismo orden que «Yo soy Ane».', '«Tú» y «eres» empiezan por la misma letra: zu – zara.'],
@@ -227,6 +237,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c2-prod-3',
     promptEs: 'Escribe en euskera: «Él es Ander».',
+    thinkStepsEs: [
+      '¿Ander participa en la conversación o hablo de él?',
+      'Busco la palabra para esa persona y su verbo.',
+      'Reviso dónde queda el verbo.',
+    ],
     accepted: ['Hura Ander da', 'Ander da'],
     marked: [{ forms: ['Hura da Ander'], commentEs: markedOrder('Hura Ander da.') }],
     hintsEs: ['«Él» y «ella» se dicen igual.', 'La pareja es hura – da.'],
@@ -485,6 +500,10 @@ export const LESSON_2: ClassLesson = {
     {
       id: 'c2-p1',
       promptEs: 'Completa: «Ni Miren ___.»',
+      thinkStepsEs: [
+        'La primera palabra dice de quién se habla. ¿Quién es aquí?',
+        '¿Qué verbo hacía pareja con esa palabra?',
+      ],
       options: [
         { id: 'a', label: 'naiz', isCorrect: true },
         { id: 'b', label: 'zara', isCorrect: false },
@@ -496,6 +515,10 @@ export const LESSON_2: ClassLesson = {
     {
       id: 'c2-p2',
       promptEs: 'Completa: «Zu Ane ___?»',
+      thinkStepsEs: [
+        'Miro la primera palabra. ¿De quién se habla ahora?',
+        'Busco su verbo. Que sea una pregunta no cambia la pareja.',
+      ],
       options: [
         { id: 'a', label: 'naiz', isCorrect: false },
         { id: 'b', label: 'zara', isCorrect: true },
@@ -507,6 +530,10 @@ export const LESSON_2: ClassLesson = {
     {
       id: 'c2-p3',
       promptEs: 'Hablas de Miren, que está lejos: «Ella es Miren».',
+      thinkStepsEs: [
+        'Me fijo en dónde está Miren: ¿participa en la conversación?',
+        'Elijo primero la palabra para esa persona y después compruebo el verbo.',
+      ],
       options: [
         { id: 'a', label: 'Hura Miren da.', isCorrect: true },
         { id: 'b', label: 'Zu Miren zara.', isCorrect: false },
@@ -518,6 +545,10 @@ export const LESSON_2: ClassLesson = {
     {
       id: 'c2-p4',
       promptEs: 'Hablas con una médica que no conoces. ¿Cómo le dices «usted»?',
+      thinkStepsEs: [
+        '¿Qué papel tiene la médica: habla, me escucha o hablo de ella?',
+        'En euskera, ¿cambia la palabra según la confianza? Recuerdo la regla.',
+      ],
       options: [
         { id: 'a', label: 'hura', isCorrect: false },
         { id: 'b', label: 'zu', isCorrect: true },

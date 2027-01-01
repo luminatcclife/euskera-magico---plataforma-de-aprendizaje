@@ -294,6 +294,10 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c1-prod-1',
     promptEs: 'Escribe en euskera: «Buenos días».',
+    thinkStepsEs: [
+      'Intento decirlo en voz alta antes de escribirlo.',
+      '¿Qué va primero en euskera: «bueno» o el momento del día?',
+    ],
     accepted: ['Egun on'],
     hintsEs: ['Primero «día», después «bueno».', '«Día» es «egun».'],
     explanationEs: 'Egun on!: literalmente, «día bueno».',
@@ -301,6 +305,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c1-prod-2',
     promptEs: 'Escribe en euskera: «¿Qué tal?».',
+    thinkStepsEs: [
+      '¿Dónde he visto esa pregunta en la clase? Intento oírla.',
+      'La digo en voz alta y después la escribo.',
+      'Reviso el signo de la pregunta: ¿dónde va en euskera?',
+    ],
     accepted: ['Zer moduz'],
     hintsEs: ['Son dos palabras. La primera empieza por «z».', '«Zer m…»'],
     explanationEs: 'Zer moduz? es «¿qué tal?», y el signo va solo al final.',
@@ -308,6 +317,10 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c1-prod-3',
     promptEs: 'Escribe en euskera: «Bien, ¿y tú?».',
+    thinkStepsEs: [
+      'Son dos partes: primero contesto, después devuelvo la pregunta.',
+      'Busco cada parte por separado y luego las junto.',
+    ],
     accepted: ['Ondo, eta zu'],
     hintsEs: ['«Bien» es «ondo».', '«Y» es «eta»; «tú» es «zu».'],
     explanationEs: 'Ondo, eta zu?: respondes y devuelves la pregunta.',
@@ -527,6 +540,10 @@ export const LESSON_1: ClassLesson = {
     {
       id: 'c1-p1',
       promptEs: '¿Qué significa «Arratsalde on!»?',
+      thinkStepsEs: [
+        '«On» sale en más de un saludo: no es la palabra que decide.',
+        'Me quedo con la otra palabra. ¿En qué momento del día la he visto?',
+      ],
       options: [
         { id: 'a', label: 'Buenos días', isCorrect: false },
         { id: 'b', label: 'Buenas tardes', isCorrect: true },
@@ -538,6 +555,10 @@ export const LESSON_1: ClassLesson = {
     {
       id: 'c1-p2',
       promptEs: 'Ane te dice: «Zer moduz?». ¿Qué respondes?',
+      thinkStepsEs: [
+        '¿Qué hace Ane: saluda, pregunta o se despide?',
+        'Paso cada opción al castellano. ¿Cuál contesta a eso?',
+      ],
       options: [
         { id: 'a', label: 'Gero arte!', isCorrect: false },
         { id: 'b', label: 'Ondo, eta zu?', isCorrect: true },
@@ -549,6 +570,10 @@ export const LESSON_1: ClassLesson = {
     {
       id: 'c1-p3',
       promptEs: '¿Cuál está bien escrita?',
+      thinkStepsEs: [
+        'Las palabras son las mismas. ¿En qué se diferencian las dos opciones?',
+        'Recuerdo cómo estaban escritos los saludos de la conversación.',
+      ],
       options: [
         { id: 'a', label: '¡Egun on!', isCorrect: false },
         { id: 'b', label: 'Egun on!', isCorrect: true },
@@ -559,6 +584,10 @@ export const LESSON_1: ClassLesson = {
     {
       id: 'c1-p4',
       promptEs: '¿Cómo suena la x de «kaixo»?',
+      thinkStepsEs: [
+        'Recuerdo cómo sonaba «kaixo» en la clase y lo digo en voz alta.',
+        'Comparo ese sonido con cada opción, sin fiarme de cómo se lee en castellano.',
+      ],
       options: [
         { id: 'a', label: 'Como en «taxi»', isCorrect: false },
         { id: 'b', label: 'Como «sh»', isCorrect: true },

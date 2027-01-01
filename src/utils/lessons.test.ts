@@ -73,6 +73,28 @@ test('las clases están en orden y no repiten identificadores', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
+test('«Pensarlo paso a paso» está en todos los ejercicios de las clases 1 a 5 y no da la respuesta', () => {
+  const has = (text: string, answer: string) => ` ${normalizeAnswer(text)} `.includes(` ${normalizeAnswer(answer)} `);
+  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 5)) {
+    for (const item of [...lesson.practice, ...lesson.production]) {
+      const steps = item.thinkStepsEs ?? [];
+      assert.ok(steps.length >= 2 && steps.length <= 3, item.id);
+      // Los pasos de una en una y cortos: salen abiertos en cada ejercicio
+      steps.forEach((step) => assert.ok(step.length <= 90, `${item.id}: ${step}`));
+      const text = steps.join(' ');
+      if ('options' in item) {
+        const correct = item.options.find((o) => o.isCorrect)!.label;
+        assert.ok(!has(text, correct), `${item.id}: ${correct}`);
+      } else {
+        // Ni la frase ni ninguna de sus palabras, salvo las que ya están en el enunciado
+        tokenize(item.accepted[0])
+          .filter((word) => !has(item.promptEs, word))
+          .forEach((word) => assert.ok(!has(text, word), `${item.id}: «${word}»`));
+      }
+    }
+  }
+});
+
 test('cada pregunta tiene una sola respuesta buena y su pista no la da', () => {
   for (const item of CLASS_LESSONS.flatMap(choicesOf)) {
     const correct = item.options.filter((o) => o.isCorrect);

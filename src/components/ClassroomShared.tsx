@@ -280,9 +280,10 @@ interface ProductionCardProps {
   state?: ItemAttemptState;
   onSubmit: (answer: string) => void;
   number?: number;
+  children?: React.ReactNode;
 }
 
-export const ProductionCard: React.FC<ProductionCardProps> = ({ item, state, onSubmit, number }) => {
+export const ProductionCard: React.FC<ProductionCardProps> = ({ item, state, onSubmit, number, children }) => {
   const [answer, setAnswer] = useState(state?.lastAnswer ?? '');
   const finished = isItemFinished(state);
   const tone = toneFromState(state);
@@ -293,6 +294,7 @@ export const ProductionCard: React.FC<ProductionCardProps> = ({ item, state, onS
         {number !== undefined && <span className="text-plat-muted mr-1.5 tabular-nums">{number}.</span>}
         {item.promptEs}
       </label>
+      {children}
       <form
         onSubmit={(e) => {
           e.preventDefault();

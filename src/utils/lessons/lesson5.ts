@@ -379,6 +379,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c5-prod-1',
     promptEs: 'Escribe en euskera: «No soy profesora».',
+    thinkStepsEs: [
+      '¿Qué verbo me toca a mí?',
+      '¿Dónde va el «no» respecto al verbo?',
+      'Coloco la profesión y reviso cómo termina.',
+    ],
     accepted: ['Ez naiz irakaslea', 'Ni ez naiz irakaslea'],
     marked: [
       { forms: ['Ez naiz irakasle', 'Ni ez naiz irakasle'], commentEs: noArticle('Ez naiz irakaslea.') },
@@ -394,6 +399,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c5-prod-2',
     promptEs: 'Ane dice «Ikaslea naiz». Tú también eres estudiante. Escribe en euskera: «Yo también».',
+    thinkStepsEs: [
+      '¿Ane ha dicho un sí o un no? De eso depende el final.',
+      '¿Quién contesta? Busco la palabra para esa persona.',
+      '¿Dónde va «también»: delante o detrás de ella?',
+    ],
     accepted: ['Ni ere bai'],
     marked: [
       { forms: ['Baita ni ere', 'Bai ni ere', 'Ni ere'], commentEs: 'También se dice. En la clase usamos «Ni ere bai.»' },
@@ -405,6 +415,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c5-prod-3',
     promptEs: 'Escribe en euskera: «Ane no es médica».',
+    thinkStepsEs: [
+      '¿De quién hablo? ¿Qué verbo le toca?',
+      '¿Dónde va el «no» respecto al verbo?',
+      'Coloco la profesión y reviso cómo termina.',
+    ],
     accepted: ['Ane ez da medikua'],
     marked: [
       { forms: ['Ane ez da sendagilea'], commentEs: '«Sendagile» también es «médica». En la clase usamos «mediku»: «Ane ez da medikua.»' },
@@ -640,6 +655,10 @@ export const LESSON_5: ClassLesson = {
     {
       id: 'c5-p1',
       promptEs: '¿Cómo se dice «no soy médico»?',
+      thinkStepsEs: [
+        'Busco en cada opción el «no» y el verbo.',
+        '¿Van juntos o separados? ¿Cuál de los dos va antes?',
+      ],
       options: [
         { id: 'a', label: 'Naiz ez medikua.', isCorrect: false },
         { id: 'b', label: 'Medikua naiz ez.', isCorrect: false },
@@ -651,6 +670,10 @@ export const LESSON_5: ClassLesson = {
     {
       id: 'c5-p2',
       promptEs: 'Completa: «Ane ez ___ medikua».',
+      thinkStepsEs: [
+        '¿De quién habla la frase?',
+        'Al decir que no, ¿cambia el verbo o es el de siempre?',
+      ],
       options: [
         { id: 'a', label: 'naiz', isCorrect: false },
         { id: 'b', label: 'da', isCorrect: true },
@@ -662,6 +685,11 @@ export const LESSON_5: ClassLesson = {
     {
       id: 'c5-p3',
       promptEs: 'Miren dice: «Ni irakaslea naiz.» Tú también lo eres. ¿Qué contestas?',
+      thinkStepsEs: [
+        '¿Miren ha dicho un sí o un no?',
+        '¿Con qué palabra termino para decir lo mismo que Miren?',
+        '¿En qué sitio va «ere»?',
+      ],
       options: [
         { id: 'a', label: 'Ni ere bai.', isCorrect: true },
         { id: 'b', label: 'Ni ere ez.', isCorrect: false },
@@ -673,6 +701,11 @@ export const LESSON_5: ClassLesson = {
     {
       id: 'c5-p4',
       promptEs: 'Ander dice: «Ni ez naiz ikaslea.» Tú tampoco lo eres. ¿Qué contestas?',
+      thinkStepsEs: [
+        '¿Ander ha dicho un sí o un no?',
+        'Estoy en su mismo caso. ¿Con qué palabra termino?',
+        '¿Detrás de qué palabra va «ere»?',
+      ],
       options: [
         { id: 'a', label: 'Ni ere bai.', isCorrect: false },
         { id: 'b', label: 'Ni ere ez.', isCorrect: true },
