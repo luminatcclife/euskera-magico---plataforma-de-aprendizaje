@@ -287,6 +287,7 @@ Diferencia con la forma compuesta: *nator* (estoy viniendo) / *etortzen naiz* (v
 ### El tiempo atmosférico y las frases impersonales
 
 - *Euria ari du.* (Está lloviendo.) · *Elurra egin du.* (Ha nevado.) · *Bero egiten du.* / *Bero dago.* (Hace calor.) · *Hotz dago.* · *Eguraldi ona dago.*
+- Con estos verbos no hay *-k*, aunque el auxiliar sea *du*: *Euria ari du*, no *Euriak* [EBE, «eguraldiaren eta argi-orduen iraupenaren gertakariei loturiko aditzak»].
 - **Impersonal** con auxiliar NOR: *Hemen euskaraz hitz egiten da.* (Aquí se habla euskera.) · *Liburu asko saltzen dira.* (Se venden muchos libros.)
 - **Sujeto indeterminado** con tercera persona del plural: *Esan didate.* (Me han dicho.)
 
