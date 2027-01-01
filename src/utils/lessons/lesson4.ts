@@ -355,6 +355,10 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c4-prod-1',
     promptEs: 'Escribe en euskera: «Diez casas».',
+    thinkStepsEs: [
+      'Busco el número y decido dónde va.',
+      '«Casas» es plural en castellano. ¿Se nota eso aquí en euskera?',
+    ],
     accepted: ['Hamar etxe'],
     hintsEs: ['El número va delante, y el nombre, como en el diccionario.', '«Diez» es «hamar», y «etxe» va tal cual, sin la -a.'],
     explanationEs: 'Hamar etxe. El nombre no cambia: ni -a ni marca de plural.',
@@ -362,6 +366,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c4-prod-2',
     promptEs: 'Escribe en euskera: «Una profesora».',
+    thinkStepsEs: [
+      '¿Qué número hay detrás de «una»?',
+      '¿Va en el mismo sitio que los demás números?',
+      '¿Cómo queda el nombre cuando lleva un número?',
+    ],
     accepted: ['Irakasle bat'],
     hintsEs: ['«Bat» no va en el sitio de los demás números, y el nombre va como en el diccionario.', 'Primero «irakasle», sin la -a, y después «bat».'],
     explanationEs: 'Irakasle bat. Vale para «un profesor» y para «una profesora».',
@@ -369,6 +378,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c4-prod-3',
     promptEs: 'Escribe en euskera: «¿Cuántos médicos?».',
+    thinkStepsEs: [
+      '¿Qué palabra pregunta por una cantidad?',
+      'Hace el trabajo de un número. ¿Dónde la pongo?',
+      '¿Cómo queda entonces el nombre?',
+    ],
     accepted: ['Zenbat mediku'],
     marked: [
       { forms: ['Zenbat sendagile'], commentEs: '«Sendagile» también es «médico». En la clase usamos «mediku»: «Zenbat mediku?»' },
@@ -634,6 +648,10 @@ export const LESSON_4: ClassLesson = {
     {
       id: 'c4-p1',
       promptEs: 'Sigue la cuenta: «sei, zazpi, zortzi, ___».',
+      thinkStepsEs: [
+        'Digo la cuenta en voz alta desde el principio, sin saltarme ninguno.',
+        '¿Cuál es el último que leo? Busco el que viene después.',
+      ],
       options: [
         { id: 'a', label: 'hamar', isCorrect: false },
         { id: 'b', label: 'bederatzi', isCorrect: true },
@@ -645,6 +663,10 @@ export const LESSON_4: ClassLesson = {
     {
       id: 'c4-p2',
       promptEs: '¿Cómo se dice «una casa»?',
+      thinkStepsEs: [
+        '«Una casa» y «la casa» no son lo mismo. ¿Cuál me piden?',
+        'Ese número, ¿va delante o detrás del nombre? Recuerdo la tabla.',
+      ],
       options: [
         { id: 'a', label: 'bat etxe', isCorrect: false },
         { id: 'b', label: 'etxea', isCorrect: false },
@@ -656,6 +678,10 @@ export const LESSON_4: ClassLesson = {
     {
       id: 'c4-p3',
       promptEs: '¿Cómo se dice «cuatro médicos»?',
+      thinkStepsEs: [
+        'Este número, ¿va delante o detrás del nombre?',
+        'Miro el final del nombre: ¿cambia cuando lleva un número?',
+      ],
       options: [
         { id: 'a', label: 'lau mediku', isCorrect: true },
         { id: 'b', label: 'mediku lau', isCorrect: false },
@@ -667,6 +693,10 @@ export const LESSON_4: ClassLesson = {
     {
       id: 'c4-p4',
       promptEs: '¿Cómo suena la tz de «zortzi»?',
+      thinkStepsEs: [
+        'Recuerdo cómo sonaba «zortzi» en la clase y lo digo en voz alta.',
+        '¿La z del euskera suena como la del castellano?',
+      ],
       options: [
         { id: 'a', label: 'Como la z de «zapato»', isCorrect: false },
         { id: 'b', label: 'Como una t sola', isCorrect: false },

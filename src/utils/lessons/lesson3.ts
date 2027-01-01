@@ -276,6 +276,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c3-prod-1',
     promptEs: 'Escribe en euskera: «Yo soy estudiante».',
+    thinkStepsEs: [
+      '¿De quién hablo? Busco la persona y su verbo.',
+      'Busco la palabra para «estudiante». ¿Cómo termina en la frase?',
+      'Ordeno las piezas: ¿cuál va la última?',
+    ],
     accepted: ['Ni ikaslea naiz', 'Ikaslea naiz'],
     marked: [
       { forms: ['Ni ikasle naiz', 'Ikasle naiz'], commentEs: noArticle('Ni ikaslea naiz.') },
@@ -287,6 +292,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c3-prod-2',
     promptEs: 'Escribe en euskera: «¿Tú eres profesora?».',
+    thinkStepsEs: [
+      'Cambia la persona. ¿Qué verbo le toca?',
+      'Busco la palabra para «profesora» y reviso cómo termina.',
+      'Al preguntar, ¿cambia el orden?',
+    ],
     accepted: ['Zu irakaslea zara', 'Irakaslea zara'],
     marked: [
       { forms: ['Zu irakaslea al zara', 'Irakaslea al zara'], commentEs: 'Con «al» también se pregunta. Hoy basta con «Zu irakaslea zara?»' },
@@ -299,6 +309,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c3-prod-3',
     promptEs: 'Escribe en euskera: «Ander es médico».',
+    thinkStepsEs: [
+      'Ander es otra persona, ni yo ni tú. ¿Qué verbo le toca?',
+      'Ander es un hombre. ¿Cambia eso el final de la profesión?',
+      'Reviso dónde queda el verbo.',
+    ],
     accepted: ['Ander medikua da'],
     marked: [
       { forms: ['Ander sendagilea da'], commentEs: '«Sendagile» también es «médico». En la clase usamos «mediku»: «Ander medikua da.»' },
@@ -552,6 +567,10 @@ export const LESSON_3: ClassLesson = {
     {
       id: 'c3-p1',
       promptEs: '«Etxe» es «casa». ¿Cómo se dice «la casa»?',
+      thinkStepsEs: [
+        'El artículo «la»: ¿va delante o detrás en euskera?',
+        '¿Va suelto o pegado a la palabra?',
+      ],
       options: [
         { id: 'a', label: 'a etxe', isCorrect: false },
         { id: 'b', label: 'etxea', isCorrect: true },
@@ -563,6 +582,10 @@ export const LESSON_3: ClassLesson = {
     {
       id: 'c3-p2',
       promptEs: 'Completa: «Ane ___ da.» (Ane es estudiante)',
+      thinkStepsEs: [
+        'Leo el paréntesis: ¿qué profesión u ocupación busco?',
+        'Dos opciones se parecen mucho: las leo despacio, letra a letra.',
+      ],
       options: [
         { id: 'a', label: 'irakaslea', isCorrect: false },
         { id: 'b', label: 'medikua', isCorrect: false },
@@ -574,6 +597,10 @@ export const LESSON_3: ClassLesson = {
     {
       id: 'c3-p3',
       promptEs: 'Ander es un hombre: «Ander medikua da». ¿Por qué lleva -a?',
+      thinkStepsEs: [
+        '¿Qué añadía la -a final a las palabras de la tabla?',
+        'Pienso en una palabra que no sea una persona. ¿Me sirve la misma idea?',
+      ],
       options: [
         { id: 'a', label: 'Está mal: sería solo para una mujer', isCorrect: false },
         { id: 'b', label: 'Porque la -a es el artículo, no el femenino', isCorrect: true },
@@ -584,6 +611,10 @@ export const LESSON_3: ClassLesson = {
     {
       id: 'c3-p4',
       promptEs: '¿Cómo suena la tx de «etxe»?',
+      thinkStepsEs: [
+        'Recuerdo cómo sonaba «etxe» en la clase y lo digo en voz alta.',
+        'Comparo ese sonido con cada opción.',
+      ],
       options: [
         { id: 'a', label: 'Como la «ch» de «chico»', isCorrect: true },
         { id: 'b', label: 'Como la x de «taxi»', isCorrect: false },

@@ -621,6 +621,17 @@ const DiscoveryText: React.FC<{ cell: DiscoveryCell }> = ({ cell }) => {
   );
 };
 
+/** Preguntas para razonar antes de contestar. Desaparecen al resolver el ejercicio. */
+const ThinkSteps: React.FC<{ steps: string[]; defaultOpen: boolean }> = ({ steps, defaultOpen }) => (
+  <Disclosure summary="Pensarlo paso a paso" defaultOpen={defaultOpen}>
+    <ol className="space-y-1 list-decimal pl-5">
+      {steps.map((step) => (
+        <li key={step}>{step}</li>
+      ))}
+    </ol>
+  </Disclosure>
+);
+
 export const FormaPhase: React.FC<FormaPhaseProps> = ({
   lesson,
   items,
@@ -734,7 +745,9 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
         <section aria-label="Practica" className="space-y-3">
           <SectionTitle>2. Practica</SectionTitle>
           {practice.slice(0, visible).map((item, index) => {
-            const protocol = item.sprintId ? getInternalSpeechProtocol(item.sprintId) : null;
+            const steps =
+              item.thinkStepsEs ??
+              (item.sprintId ? getInternalSpeechProtocol(item.sprintId).steps.map((s) => s.privateSpeechPhrase) : undefined);
             return (
               <ChoiceQuestionCard
                 key={item.id}
@@ -743,15 +756,7 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
                 state={items[item.id]}
                 onAnswer={(optionId) => onAnswer(item, optionId)}
               >
-                {protocol && !isItemFinished(items[item.id]) && (
-                  <Disclosure summary="Pensarlo paso a paso" defaultOpen={thinkAloudOpen}>
-                    <ol className="space-y-1 list-decimal pl-5">
-                      {protocol.steps.map((step) => (
-                        <li key={step.id}>{step.privateSpeechPhrase}</li>
-                      ))}
-                    </ol>
-                  </Disclosure>
-                )}
+                {steps && !isItemFinished(items[item.id]) && <ThinkSteps steps={steps} defaultOpen={thinkAloudOpen} />}
               </ChoiceQuestionCard>
             );
           })}
@@ -762,7 +767,11 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
               number={practice.length + index + 1}
               state={items[item.id]}
               onSubmit={(answer) => onProduce(item, answer)}
-            />
+            >
+              {item.thinkStepsEs && !isItemFinished(items[item.id]) && (
+                <ThinkSteps steps={item.thinkStepsEs} defaultOpen={thinkAloudOpen} />
+              )}
+            </ProductionCard>
           ))}
         </section>
       )}
