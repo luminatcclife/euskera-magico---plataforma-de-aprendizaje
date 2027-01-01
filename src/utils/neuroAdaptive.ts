@@ -26,23 +26,23 @@ export interface LearningProfileConfig {
 export const LEARNING_PROFILES: Record<LearningProfileMode, LearningProfileConfig> = {
   estandar: {
     id: 'estandar',
-    label: 'Estándar completo',
-    shortLabel: 'Estándar',
-    summary: 'Vista completa con todas las herramientas laterales abiertas simultáneamente.',
+    label: 'Sin ayudas abiertas',
+    shortLabel: 'Sin ayudas abiertas',
+    summary: 'Las ayudas y el reto final salen cerrados; los abres si quieres.',
     focusDefaultsToMinimal: false,
   },
   tdah_ejecutivo: {
     id: 'tdah_ejecutivo',
-    label: 'Foco TDAH y Función Ejecutiva',
-    shortLabel: 'Foco TDAH',
-    summary: 'Ruta pre-decidida de un solo paso, micro-sprints de 2 a 4 min, tarjetas de memoria externa y cero ruido visual.',
+    label: 'Paso a paso',
+    shortLabel: 'Paso a paso',
+    summary: 'La ayuda «Pensarlo paso a paso» sale abierta en los ejercicios que la tienen. Orientado a TDAH.',
     focusDefaultsToMinimal: true,
   },
   tdah_altas_capacidades: {
     id: 'tdah_altas_capacidades',
-    label: 'TDAH + Altas Capacidades',
-    shortLabel: 'TDAH + AACC',
-    summary: 'Retos conceptuales (lingüística, ciencia, mitología) divididos en pasos cortos y sencillos.',
+    label: 'Paso a paso y con retos',
+    shortLabel: 'Paso a paso y con retos',
+    summary: 'Además, al terminar la práctica sale abierto un reto sobre cómo funciona el euskera. Orientado a TDAH con altas capacidades.',
     focusDefaultsToMinimal: true,
   },
 };
