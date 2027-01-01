@@ -113,13 +113,13 @@ La clase 16 presenta una regla, la diferencia entre etorri da y etortzen da, y l
 
 1. **Qué entra en la v1.** Recomendación: las clases 1 y 2, nuevas, y la 12, que ya existe y cumple el hito de *Ane ura edan du*. Sirve para probar la plataforma. Para aprender de verdad desde cero hacen falta los bloques 1 y 2 enteros.
 2. **Mover la hora al bloque 3. Decidido el 26-12-2026.** Sustituye a la decisión del 22-11-2026.
-3. **Pasar `sint-izan-egon` de A2 a A1.** Recomendación: sí. Sin *nago* no se puede decir «estoy en casa», y el mapa del curso ya pone *egon* en A1.
+3. **Pasar `sint-izan-egon` de A2 a A1. Hecho el 31-12-2026,** con el visto bueno del especialista. Sin *nago* no se puede decir «estoy en casa», y el mapa del curso ya pone *egon* en A1.
 4. **Incluir la familia en el bloque 6.** Recomendación: dejarla para A2. «Hermano» y «hermana» cambian según quién habla (*anaia / neba*, *arreba / ahizpa*) y cargarían mucho el bloque.
 
 ## Qué falta para que sea un curso
 
 - **Escribir las clases.** Hay una completa. El borrador de saludos y números se reparte entre las clases 1, 4, 7 y 13, y hay que quitarle la corrección inicial de deberes.
-- **Verificar reglas.** El plan usa 44: las 42 de A1 y dos de A2 (`orto-r-final` y `sint-izan-egon`). Solo 10 figuran como verificadas.
+- **Verificar reglas.** El plan usa 44: las 43 de A1 y una de A2 (`orto-r-final`). Solo 10 figuran como verificadas.
 - **Revisión humana.** El orden sale del mapa del curso y de los prerrequisitos de la base. No está contrastado con el currículo de HABE ni con un docente de euskera.
 
 ## Fuentes

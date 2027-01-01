@@ -18,8 +18,8 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 
 ## Lo que se ha dejado fuera
 
-- El sonido *tx*: ninguna obra leída lo compara con la «ch» castellana.
-- La *-a* propia de algunas palabras: la regla tiene «⚠ comprobar».
+- El sonido *tx*: se explica en la clase 3, pero la comparación con la «ch» castellana solo tiene el visto bueno del especialista (31-12-2026), no una obra que la haga.
+- La *-a* propia de algunas palabras: aún no se ha visto en clase.
 - La pregunta de sí o no (*Zu irakaslea zara?*): está en el capítulo 10, pero no tiene regla propia en la base.
 
 ## Textos
@@ -29,12 +29,12 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 | Apartado | Punto | Texto | Ejemplo | Regla |
 | :--- | :--- | :--- | :--- | :--- |
 | Gramática | «zu» vale para todo el mundo | Con «zu» te diriges a una persona, la conozcas o no. No hay que elegir entre «tú» y «usted». | *Eta zu?* ¿Y tú? / ¿Y usted? | `pronom-zu-trato` |
-| Sintaxis | Primero el nombre, después cómo es | El adjetivo va detrás del nombre: «egun» es «día» y «on», «bueno». | *Egun on!* ¡Buenos días! (día bueno) | `sint-adjetivo-detras` |
+| Sintaxis | Primero el nombre, después cómo es | El adjetivo va detrás del nombre: «egun» es «día» y «on», «bueno». | *Egun on!* ¡Buenos días! (literalmente, «día bueno») | `sint-adjetivo-detras` |
 | Escritura y pronunciación | «?» y «!», solo al final | No existen los signos de apertura: ni «¿» ni «¡». | *Zer moduz?* ¿Qué tal? | `orto-signos-final` |
 | Escritura y pronunciación | La «x» suena como «sh» | Es el sonido de «sh» en inglés. | *Kaixo!* ¡Hola! | `pron-x` |
 | Escritura y pronunciación | La «z» es una s suave | Con la lengua plana, detrás de los dientes. Nunca como la z de «zapato». | *zu* tú, usted | `pron-z` |
 | Uso | El saludo depende de la hora | «Egun on» por la mañana, «Arratsalde on» por la tarde y «Gabon» por la noche. «Kaixo» vale a cualquier hora, con confianza. | *Arratsalde on!* ¡Buenas tardes! | `estilo-saludos` |
-| Uso | «Agur», para despedirte | También puede servir de saludo, pero sobre todo se usa al irse. | *Agur!* ¡Adiós! | `estilo-saludos` |
+| Uso | «Agur», para despedirte | Es «adiós»: se dice al irse. | *Agur!* ¡Adiós! | `estilo-saludos` |
 
 ### Clase 2
 
@@ -46,7 +46,7 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 | Gramática | Dos palabras para preguntar | «nor» es «quién» y «nola» es «cómo». | *Nola duzu izena?* ¿Cómo te llamas? | `pronom-interrogativos` |
 | Sintaxis | El verbo, al final | El orden neutro es: quién, lo que dices de esa persona y, al final, el verbo. | *Ni Miren naiz.* Yo soy Miren. | `orac-verbo-al-final` |
 | Sintaxis | La palabra de pregunta, delante del verbo | «nor» y «nola» van, en general, justo delante del verbo. | *Nor da hura?* ¿Quién es él? / ¿Quién es ella? | `orac-interrogativo-pegado` |
-| Escritura y pronunciación | La «h» puede sonar o no | Al sur de los Pirineos no se pronuncia; al norte se aspira. Las dos formas son correctas. | *hura* él, ella | `pron-h` |
+| Escritura y pronunciación | La «h» puede sonar o no | En el sur (Hegoalde) no se pronuncia; en el norte (Iparralde) se aspira. Las dos formas son correctas, y la «h» se escribe siempre. | *hura* él, ella | `pron-h` |
 
 ### Clase 3
 

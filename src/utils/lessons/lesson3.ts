@@ -547,7 +547,7 @@ export const LESSON_3: ClassLesson = {
       'En el diccionario, las palabras están sin la -a: busca «irakasle», no «irakaslea».',
     ],
   },
-  sounds: [{ letter: 'tx', howEs: 'Una t y la x de «kaixo», en un solo golpe.', words: ['etxe', 'etxea'] }],
+  sounds: [{ letter: 'tx', howEs: 'Como la «ch» castellana. Truco para verlo escrito: t + x.', words: ['etxe', 'etxea'] }],
   practice: [
     {
       id: 'c3-p1',
@@ -585,7 +585,7 @@ export const LESSON_3: ClassLesson = {
       id: 'c3-p4',
       promptEs: '¿Cómo suena la tx de «etxe»?',
       options: [
-        { id: 'a', label: 'Como una t y la x de «kaixo», juntas', isCorrect: true },
+        { id: 'a', label: 'Como la «ch» de «chico»', isCorrect: true },
         { id: 'b', label: 'Como la x de «taxi»', isCorrect: false },
         { id: 'c', label: 'Como una t sola', isCorrect: false },
       ],

@@ -689,7 +689,7 @@ export function answerDoubtLocally(question: string): { eu: string; es: string; 
   if (hasAny('-ak', 'ikasleak') || lower.includes('común') || lower.includes('comun')) {
     return {
       eu: 'Ikasleak liburua erosi du.',
-      es: 'Con nombres comunes en singular, la marca es -ak: ikaslea → ikasleak. Ojo: «ikasleak» también puede significar «los estudiantes».',
+      es: 'Con nombres comunes en singular, la marca es -ak: ikaslea → ikasleak. Ojo: «ikasleak» también puede significar «los estudiantes». El verbo lo aclara: en «Ikasleak liburua erosi du», uno compra; en «Ikasleak joan dira», se van varios.',
       isKnown: true,
     };
   }

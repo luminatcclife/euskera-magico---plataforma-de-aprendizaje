@@ -184,7 +184,7 @@ El auxiliar habitual es *izan*: *ari naiz*, *ari zara*, *ari da*… La tabla de 
 
 **Con el tiempo atmosférico** (*euria*, *elurra*, *haizea*…), *ari du* es lo habitual: *Euria ari du.* (Está lloviendo.) [EBE, «ari izan ≠ egon»]. Con los verbos del tiempo es muy habitual en el oeste [EGLB, pág. 412]. El sujeto sigue sin *-k*.
 
-Se admite también *ari da* (*Euria ari da.*), aunque es menos habitual. ⚠ comprobar: el EBE dice que *ari izan* toma normalmente *da*, pero ningún texto consultado da un ejemplo de *ari da* con estos sujetos.
+También es correcto *ari da* (*Euria ari da.*): el EBE da, en lugar de *Euria dago*, «Euria (haizea, elurra...) ari du / dihardu / da» [EBE, «ari izan ≠ egon»]. Lo habitual es *ari du*.
 
 Para las formas de aspecto (*aritu da* o *ari izan da*; *ariko*, *arituko* o *ari izango da*…), EGLU II dice que no se pueden dar reglas estrictas, porque todas son buenas (pág. 158). No se ha encontrado ninguna norma numerada de Euskaltzaindia que prohíba *ari du*: EGLU describe el uso. Comprobado por la usuaria el 22-11-2026 en EGLU II, págs. 158, 161, 437 y 438.
 

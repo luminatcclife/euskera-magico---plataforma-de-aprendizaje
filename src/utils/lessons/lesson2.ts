@@ -256,7 +256,7 @@ export const LESSON_2: ClassLesson = {
     },
     {
       id: 'c2-rec-2',
-      promptEs: '¿Cómo devuelves la pregunta «¿y tú?»?',
+      promptEs: 'Te han preguntado qué tal y ya has contestado. ¿Cómo preguntas «¿y tú?»?',
       options: [
         { id: 'a', label: 'Eta zu?', isCorrect: true },
         { id: 'b', label: 'Zer moduz?', isCorrect: false },
@@ -304,8 +304,8 @@ export const LESSON_2: ClassLesson = {
           { eu: 'duzu', es: 'tienes' },
           { eu: 'izena?', es: 'el nombre' },
         ],
-        explainEs: 'Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice «¿cómo tienes el nombre?».',
-        whyEs: 'No hace falta decir «zu», «tú»: ya está en el final de «duzu».',
+        explainEs: 'Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice, literalmente, «¿cómo tienes el nombre?».',
+        whyEs: 'No hace falta decir «zu», «tú»: ya está en el final de «duzu». Y «izena» es «izen», «nombre», más una -a que hace de «el»: la verás en la clase 3.',
       },
       {
         id: 'c2-t2',
@@ -480,7 +480,7 @@ export const LESSON_2: ClassLesson = {
       '«Hura» también es «aquel» y «aquella».',
     ],
   },
-  sounds: [{ letter: 'h', howEs: 'Muda en el sur; aspirada en el norte. Las dos valen.', words: ['hura'] }],
+  sounds: [{ letter: 'h', howEs: 'Muda en el sur (Hegoalde); aspirada en el norte (Iparralde). Las dos valen, y siempre se escribe.', words: ['hura'] }],
   practice: [
     {
       id: 'c2-p1',
@@ -658,7 +658,7 @@ export const LESSON_2: ClassLesson = {
         {
           ruleId: 'pron-h',
           titleEs: 'La «h» puede sonar o no',
-          textEs: 'Al sur de los Pirineos no se pronuncia; al norte se aspira. Las dos formas son correctas.',
+          textEs: 'En el sur (Hegoalde) no se pronuncia; en el norte (Iparralde) se aspira. Las dos formas son correctas, y la «h» se escribe siempre.',
           example: { eu: 'hura', es: 'él, ella' },
         },
       ],

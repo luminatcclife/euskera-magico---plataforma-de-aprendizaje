@@ -22,7 +22,7 @@
       "variantes": [
         {
           "forma": "Gau on!",
-          "nota": "Otra forma de Gabon!, que el EH marca como del sur (Heg.).",
+          "nota": "Otra forma de Gabon!, con el mismo significado.",
           "fuente": "[EH] «gabon»"
         }
       ],
@@ -40,18 +40,21 @@
     },
     {
       "id": "estilo-saludos-informales",
-      "titulo": "Saludos informales: Aupa y Epa",
+      "titulo": "Saludos informales: Aupa y Hepa",
       "nivel": "A2",
       "capa": "norma",
       "prerrequisitos": ["estilo-saludos"],
       "etiquetas": ["saludos", "registro", "cortesia"],
-      "regla": "Aupa y Epa son saludos informales, para usar entre conocidos. Con desconocidos o en un contexto formal, mejor Kaixo o el saludo según la hora.",
-      "comprobar": "⚠ comprobar: el registro informal de aupa y epa no lo tratan las gramáticas de Euskaltzaindia que se han revisado. Falta confirmarlo en el diccionario (EH). Se separó de estilo-saludos el 22-11-2026 para que esa duda no bloquee la Unidad 1.",
+      "regla": "Aupa y Hepa son saludos informales, para usar entre conocidos. Con desconocidos o en un contexto formal, mejor Kaixo o el saludo según la hora.",
+      "porque": "Se oye «epa», pero en batua se escribe hepa: Euskaltzaindia recomienda no usar la forma epa.",
       "ejemplos": [
         { "eu": "Aupa!", "es": "¡Hola! (entre conocidos)" },
-        { "eu": "Epa!", "es": "¡Hola! (entre conocidos)" }
+        { "eu": "Hepa!", "es": "¡Hola! (entre conocidos)" }
       ],
-      "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Saludar y despedirse" }],
+      "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Saludar y despedirse", "norma": "[EH] «aupa» (acepción 3, lgart.: a un amigo, al verlo), «hepa» (acepción 2: saludo) y «epa» (no se recomienda; ik. hepa)" }],
+      "consultadas": [
+        { "clave": "EH", "ubicacion": "«aupa», «hepa» y «epa»", "dice": "aupa es un saludo coloquial a un amigo; hepa, un saludo al ver a alguien, sin marca de registro. Recomienda no usar la forma epa y remite a hepa.", "postura": "describe" }
+      ],
       "estado": "pendiente-especialista"
     },
     {

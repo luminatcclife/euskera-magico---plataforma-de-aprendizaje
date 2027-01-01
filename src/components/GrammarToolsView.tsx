@@ -381,6 +381,10 @@ export const GrammarToolsView: React.FC = () => {
               </tbody>
             </table>
           </div>
+          <p className="text-xs sm:text-sm text-[#66625C]">
+            La segunda forma va tras consonante: <span lang="eu">etxean</span>, pero <span lang="eu">lanean</span>. En los
+            nombres de lugar cambia un poco: <span lang="eu">Bilbon, Gasteizen · Bilbora, Gasteizera · Bilbotik, Gasteiztik</span>.
+          </p>
         </section>
       )}
 

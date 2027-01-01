@@ -47,7 +47,7 @@ const GOALS: ClassLesson['task']['goals'] = [
     id: 'c1-g3',
     labelEs: 'Despedirte',
     question: { eu: 'Ondo. Agur!', es: 'Bien. ¡Adiós!' },
-    exampleEu: 'Agur! Gero arte!',
+    exampleEu: 'Agur!',
   },
 ];
 
@@ -67,7 +67,7 @@ const FROM_SPANISH: [es: string, eu: string][] = [
 const withoutAccents = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '');
 
 /* Lo que contesta a cada paso. Incluye formas correctas que la clase no enseña. */
-const HELLO = ['kaixo', 'aupa', 'epa', 'baita zuri ere', 'zuri ere bai'];
+const HELLO = ['kaixo', 'aupa', 'hepa', 'epa', 'baita zuri ere', 'zuri ere bai'];
 const HOW_ARE_YOU = ['ondo', 'ongi', 'gaizki', 'txarto', 'primeran', 'ederki', 'bikain', 'pozik', 'nekatuta', 'nago'];
 const GOODBYE = ['agur', 'gero arte', 'bihar arte', 'laster arte', 'ikusi arte'];
 const ASK_BACK = ['eta zu', 'ta zu', 'zer moduz'];
@@ -133,16 +133,19 @@ function findMisspelling(tokens: string[]): { distance: number; taught: string; 
 }
 
 const HALF_EXPRESSIONS = new Set(['egun', 'gau', 'arratsalde']);
+
+/** Desde las cinco de la tarde, «gabon» ya se dice aunque sea de día (Azkue, citado en el OEH). */
+const GABON_FROM_HOUR = 17;
+const isGabonTime = (hour: number, openingEu?: string) => hour >= GABON_FROM_HOUR || hour < 6 || openingEu === GABON.eu;
+
 const isRealWord = (word: string) => isCommonWord(word) || isKnownProperName(word) || isCourseWord(word);
 
 const quote = (form: string) => `«${form.charAt(0).toUpperCase()}${form.slice(1)}»`;
 
-/** Desde las cinco de la tarde, «gabon» ya se dice aunque sea de día (Azkue, citado en el OEH). */
-const GABON_FROM_HOUR = 17;
-
 /**
  * Los saludos con hora también despiden: el EH da «Elkarri gabon esanda abiatu ziren», y el OEH
- * recoge «egun on» como despedida, aunque menos. Aquí cuenta la hora real, no el saludo de apertura.
+ * recoge «egun on» como despedida, aunque menos. Cada uno vale solo a su hora: la real o la del saludo
+ * de apertura. «Gabon» y «gau on» no valen de día, por indicación del especialista (31-12-2026).
  */
 function findTimedFarewell(
   said: string,
@@ -155,8 +158,7 @@ function findTimedFarewell(
     const isAfterAnswer =
       coveredGoalIds.includes('c1-g1') && !!feeling && said.lastIndexOf(` ${night} `) > said.indexOf(` ${feeling} `);
     if (!isGoodbyeStep && !isAfterAnswer) return null;
-    const isEarly = hour >= 6 && hour < GABON_FROM_HOUR;
-    return { noteEs: isEarly ? `${quote(night)} sirve para despedirse, pero es «buenas noches»: a esta hora es más natural «Agur!»` : undefined };
+    return isGabonTime(hour, openingEu) ? {} : null;
   }
   if (!isGoodbyeStep) return null;
   const day = TIMED.find(
@@ -226,7 +228,7 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
       expected: 'Te pregunta qué tal estás. «Ondo, eta zu?» es «bien, ¿y tú?».',
       answers: ['ondo', 'eta zu'],
     },
-    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte', 'gabon', 'gau on'] },
+    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte', ...(isGabonTime(hour, openingEu) ? ['gabon', 'gau on'] : [])] },
   }[step]!;
 
   /** Una expresión correcta que no contesta a lo que ha dicho la profesora: qué significa. */
@@ -477,7 +479,7 @@ export const LESSON_1: ClassLesson = {
           { text: 'Buenas tardes', lang: 'es' },
         ],
         [
-          { text: 'Gau on!', lang: 'eu', strong: 'on' },
+          { text: 'Gabon!', lang: 'eu', strong: 'on' },
           { text: 'Buenas noches', lang: 'es' },
         ],
       ],
@@ -489,7 +491,7 @@ export const LESSON_1: ClassLesson = {
     ],
     hintEs: 'Si «egun» es «día», ¿qué parte de «buenos días» queda para «on»? Mira también qué palabra va primero.',
     explanationEs:
-      'En euskera, «bueno» va detrás. «Egun on!» es, palabra por palabra, «día bueno».',
+      'En euskera, «bueno» va detrás. «Egun on!» es, palabra por palabra, «día bueno». En «Gabon!» va todo junto; en su otra forma, «Gau on!», se ven las dos palabras.',
     noticeEs: 'Responder es fácil: repite el mismo saludo. Al escribir, el signo va solo al final.',
   },
   ruleCard: {
@@ -509,8 +511,8 @@ export const LESSON_1: ClassLesson = {
     ],
     extendedEs: [
       'Al escribir, los signos ? y ! van solo al final: «Zer moduz?», sin el signo de apertura.',
-      '«Gabon!» es la forma del sur, y «Gau on!» significa lo mismo. Por la noche, las dos sirven también para despedirse.',
-      '«Agur!» sirve sobre todo para despedirse, aunque también puede ser un saludo.',
+      '«Gau on!» significa lo mismo que «Gabon!». Por la noche, las dos sirven también para despedirse.',
+      '«Agur!» es «adiós»: se dice al despedirse.',
     ],
   },
   sounds: [
@@ -665,7 +667,7 @@ export const LESSON_1: ClassLesson = {
           ruleId: 'sint-adjetivo-detras',
           titleEs: 'Primero el nombre, después cómo es',
           textEs: 'El adjetivo va detrás del nombre: «egun» es «día» y «on», «bueno».',
-          example: { eu: 'Egun on!', es: '¡Buenos días! (día bueno)' },
+          example: { eu: 'Egun on!', es: '¡Buenos días! (literalmente, «día bueno»)' },
         },
       ],
     },
@@ -704,7 +706,7 @@ export const LESSON_1: ClassLesson = {
         {
           ruleId: 'estilo-saludos',
           titleEs: '«Agur», para despedirte',
-          textEs: 'También puede servir de saludo, pero sobre todo se usa al irse.',
+          textEs: 'Es «adiós»: se dice al irse.',
           example: { eu: 'Agur!', es: '¡Adiós!' },
         },
       ],
