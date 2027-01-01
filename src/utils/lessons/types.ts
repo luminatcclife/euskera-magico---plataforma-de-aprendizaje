@@ -183,7 +183,7 @@ export interface SentenceCheck {
 /* La clase                                                            */
 /* ------------------------------------------------------------------ */
 
-export type LessonId = 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c12';
+export type LessonId = 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6' | 'c12';
 
 export type TheoryArea = 'Gramática' | 'Sintaxis' | 'Escritura y pronunciación' | 'Uso';
 

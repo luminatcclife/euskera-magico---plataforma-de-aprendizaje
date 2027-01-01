@@ -31,7 +31,7 @@ Qué dicen las obras de Euskaltzaindia sobre las 34 reglas del plan de A1 que se
 ## Lo que no se encontró
 
 - **`pron-tx`:** la norma 87 (regla V) dice que *tx* se pronuncia como se escribe. La comparación con la «ch» castellana no aparece en ninguna obra leída, tampoco en las consultadas para la [clase 3](2026-12-26_clase_3.md), que por eso no la enseña. Regla sin tocar.
-- **`estilo-formulas`:** el diccionario recoge *mesedez*, *eskerrik asko*, *mila esker* y *ez horregatik*. *Barkatu* solo está como verbo (*Barka, jauna*); no figura suelto como «perdón». No significa que esté mal: solo que esa parte sigue sin cita.
+- **`estilo-formulas`:** el diccionario recoge *mesedez*, *eskerrik asko*, *mila esker* y *ez horregatik*. *Barkatu* solo está como verbo (*Barka, jauna*); no figura suelto como «perdón». No significa que esté mal: solo que esa parte sigue sin cita. **Añadido el 01-01-2027:** EGLU II, §3.1.1, pág. 68, sí da «Barkatu!» suelto, como participio con valor de imperativo en los dialectos occidentales.
 - **`decl-pregunta-terminacion`:** es un truco para recordar. Las obras asocian cada caso con su pregunta (EGLB §21.6.2, pág. 480; EGLU I, §1.4.7.2, pág. 273), pero ninguna lo enuncia como regla. Regla sin tocar.
 - **`pronom-declinacion-personales`:** la norma 5 cubre *nire* y *niri*, no el resto de los casos.
 

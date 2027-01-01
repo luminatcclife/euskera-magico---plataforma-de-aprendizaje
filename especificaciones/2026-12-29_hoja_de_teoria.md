@@ -1,6 +1,6 @@
 # Hoja de teoría al final de cada clase
 
-**29-12-2026** · Hecho en las clases 1, 2, 3, 4, 5 y 12.
+**29-12-2026** · Hecho en las clases 1 a 6 y 12.
 
 ## Qué es
 
@@ -74,6 +74,15 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 | Sintaxis | «ez», justo delante del verbo | Al decir que sí, el verbo va al final. Al decir que no, va pegado a «ez», y la profesión pasa detrás. | *Ane ez da medikua.* Ane no es médica. | `orac-negacion` |
 | Sintaxis | «ere», detrás de la palabra que amplía | «ni ere» es «yo también». Nunca empieza la frase. | *Ni ere bai.* Yo también. | `orac-ere-detras` |
 | Escritura y pronunciación | Se escribe separado y suena junto | «ez da» se dice «ezta», y «ez naiz», «enaiz» o «eznaiz». Al escribir, siempre dos palabras. | *Ez da ikaslea.* No es estudiante. | `pron-ez-verbo` |
+
+### Clase 6
+
+| Apartado | Punto | Texto | Ejemplo | Regla |
+| :--- | :--- | :--- | :--- | :--- |
+| Uso | Fórmulas para pedir, agradecer y disculparse | «mesedez» es «por favor»; «eskerrik asko», «muchas gracias»; «ez horregatik», «de nada»; «barkatu», «perdona». | *Kafe bat, mesedez.* Un café, por favor. | `estilo-formulas` |
+| Gramática | Sin «ni» se entiende igual | «naiz» ya dice que hablas de ti. Por eso basta con la ciudad y el verbo. | *Bilbokoa naiz.* Soy de Bilbao. | `pronom-sujeto-omitido` |
+| Sintaxis | «ez», pegado también a «dut» | Es lo mismo que en «ez naiz»: primero «ez», justo detrás el verbo y después lo demás. | *Ez dut ulertzen.* No entiendo. | `orac-negacion` |
+| Escritura y pronunciación | La s, con la punta de la lengua hacia arriba | La z va con la lengua plana detrás de los dientes. Si las cambias, cambia la palabra: «su» es «fuego» y «zu», «tú». | *Eta zu?* ¿Y tú? | `pron-s` |
 
 ### Clase 12
 

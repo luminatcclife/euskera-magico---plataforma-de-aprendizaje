@@ -34,6 +34,8 @@ import { LESSON_2 } from './lessons/lesson2';
 import { LESSON_3 } from './lessons/lesson3';
 import { LESSON_4 } from './lessons/lesson4';
 import { LESSON_5 } from './lessons/lesson5';
+import { LESSON_6 } from './lessons/lesson6';
+import { SURPRISE } from './lessons/conversation6';
 import { LESSON_12 } from './lessons/lesson12';
 import { isKnownProperName } from './euskeraGrammar';
 import { checkPersonVerb } from './personAgreement';
@@ -85,7 +87,7 @@ test('cada pregunta tiene una sola respuesta buena y su pista no la da', () => {
   }
 });
 
-test('las clases 1 a 5 no preguntan ninguna palabra que no se haya enseñado antes', () => {
+test('las clases 1 a 6 no preguntan ninguna palabra que no se haya enseñado antes', () => {
   // Lo que cada pregunta enseña ella misma en su enunciado también cuenta.
   const basque = (text: string) => [...text.matchAll(/«([^»]+)»/g)].map((m) => m[1]).join(' ');
   const taught = new Set<string>();
@@ -93,7 +95,7 @@ test('las clases 1 a 5 no preguntan ninguna palabra que no se haya enseñado ant
   const assertTaught = (id: string, text: string) =>
     tokenize(text).forEach((word) => assert.ok(taught.has(word), `${id}: «${word}» no se ha enseñado antes`));
 
-  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 5)) {
+  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 6)) {
     assert.ok(lesson.keyExpressions.length > 0, lesson.id);
     lesson.keyExpressions.flatMap((g) => g.items).forEach((item) => {
       learn(item.eu);
@@ -109,7 +111,9 @@ test('las clases 1 a 5 no preguntan ninguna palabra que no se haya enseñado ant
     tokenize(lesson.task.instructionsEs).filter(isKnownProperName).forEach((name) => taught.add(name));
     lesson.discovery.table.rows.flat().filter((c) => c.lang === 'eu').forEach((c) => assertTaught(lesson.discovery.id, c.text));
     lesson.production.forEach((p) => assertTaught(p.id, p.accepted.join(' ')));
-    lesson.task.goals.forEach((g) => assertTaught(g.id, `${g.question.eu} ${g.exampleEu}`.replace('…', '')));
+    // La frase sorpresa de la clase 6 no se enseña a propósito: es la ocasión de decir «Ez dut ulertzen»
+    const isSurprise = (g: { question: { eu: string } }) => g.question.eu === SURPRISE.eu;
+    lesson.task.goals.forEach((g) => assertTaught(g.id, `${isSurprise(g) ? '' : g.question.eu} ${g.exampleEu}`.replace('…', '')));
     lesson.phrases.forEach((p) => assertTaught(p.eu, p.eu.replace('…', '')));
   }
 });
@@ -182,7 +186,8 @@ test('la siguiente clase va en orden y nunca salta un hueco', () => {
   assert.equal(getNextLesson(['c1', 'c2'])?.id, 'c3');
   assert.equal(getNextLesson(['c1', 'c2', 'c3'])?.id, 'c4');
   assert.equal(getNextLesson(['c1', 'c2', 'c3', 'c4'])?.id, 'c5');
-  assert.equal(getNextLesson(['c1', 'c2', 'c3', 'c4', 'c5']), null);
+  assert.equal(getNextLesson(['c1', 'c2', 'c3', 'c4', 'c5'])?.id, 'c6');
+  assert.equal(getNextLesson(['c1', 'c2', 'c3', 'c4', 'c5', 'c6']), null);
 });
 
 test('quien ya había hecho clases antes de haber varias hizo la 12', () => {
@@ -991,6 +996,135 @@ test('clase 5: al reformular vale también la frase sin «ni»', () => {
   const [correction] = collectCorrections([], 'Ni ez irakaslea naiz', String, LESSON_5.checkSentence);
   assert.equal(evaluateReformulation(correction, 'Ni ez irakaslea naiz').outcome, 'pista');
   assert.equal(evaluateReformulation(correction, 'Ez naiz irakaslea').outcome, 'correcta');
+});
+
+/* Clase 6 */
+
+const IDS6 = LESSON_6.task.goals.map((g) => g.id);
+/** Contesta al paso `step`, con los anteriores hechos. */
+const at6 = (text: string, step: number, hour = 10) =>
+  LESSON_6.task.respond({ text, coveredGoalIds: IDS6.slice(0, step - 1), turnIndex: 0, hour, openingEu: LESSON_6.task.opening(hour).eu, tutorName: 'Markel' });
+const gained = (text: string, step: number, hour?: number) => at6(text, step, hour).coveredGoalIds.length - (step - 1);
+
+test('clase 6: la conversación completa, de principio a fin', () => {
+  assert.equal(LESSON_6.task.opening(10).eu, 'Egun on! Zer moduz?');
+  const turns = talk(LESSON_6, ['Ondo, eta zu?', 'Ni Ane naiz.', 'Bilbokoa naiz. Eta zu?', 'Ni ikaslea naiz.', 'Barkatu, ez dut ulertzen.', 'Bai, eskerrik asko!', 'Agur!']);
+  assert.deepEqual(turns.map((t) => t.eu), [
+    'Ni ere ondo. Ni Markel naiz. Nola duzu izena?',
+    'Kaixo, Ane! Nongoa zara?',
+    'Zu Bilbokoa zara. Ni Donostiakoa naiz. Ni irakaslea naiz. Eta zu?',
+    'Zu ikaslea zara. Zerbait hartuko dugu?',
+    'Barkatu! Poliki: kafe bat nahi duzu?',
+    'Ez horregatik! Bi kafe, mesedez! Agur!',
+    'Gero arte!',
+  ]);
+  assert.ok(turns.every((t) => t.noteKind === undefined));
+  assert.equal(turns[4].speakSlowly, true);
+  assert.equal(turns[6].isComplete, true);
+  const no = talk(LESSON_6, ['Ondo', 'Ane naiz', 'Donostiakoa naiz, eta zu?', 'Ni ere bai', 'Poliki, mesedez', 'Ez, eskerrik asko', 'Gero arte!']);
+  assert.match(no[2].eu, /^Ni ere bai! Ni irakaslea/);
+  assert.match(no[3].eu, /^Zu ere bai!/);
+  assert.equal(no[5].eu, 'Ez horregatik! Ondo. Agur!');
+  assert.equal(no[6].isComplete, true);
+});
+
+test('clase 6: lo que ya se ha dicho no se vuelve a preguntar, y «Ez dut ulertzen» vale en cualquier momento', () => {
+  const turns = talk(LESSON_6, ['Ez dut ulertzen', 'Ondo. Ni Ane naiz, Bilbokoa naiz eta medikua naiz', 'Kafe bat, mesedez', 'Agur']);
+  assert.equal(turns[0].eu, 'Zer moduz?');
+  assert.equal(turns[0].speakSlowly, true);
+  assert.match(turns[0].noteEs!, /«¿Qué tal\?»/);
+  assert.match(turns[1].eu, /Kafe bat nahi duzu\?$/);
+  assert.equal(turns[3].isComplete, true);
+});
+
+test('clase 6: ninguna respuesta válida se rechaza, aunque no se haya enseñado', () => {
+  const valid: [number, string[]][] = [
+    [1, ['Ondo', 'Egun on! Ondo, eta zu?', 'Oso ondo', 'Primeran', 'Gaizki', 'Nekatuta nago']],
+    [2, ['Ni Ane naiz', 'Ane naiz', 'Sol', 'Ane dut izena', 'Nire izena Ane da', 'Ni Irune naiz']],
+    [3, ['Bilbokoa naiz', 'Ni Bilbokoa naiz', 'Bilbokoa', 'Bilboko naiz', 'Bilbotarra naiz', 'Donostiarra naiz', 'Madrilgoa naiz', 'Madrilekoa naiz', 'Irungoa naiz', 'Irunekoa naiz', 'Iruñekoa naiz', 'Buenos Aireskoa naiz', 'Teruelgoa naiz', 'Hemengoa naiz', 'Ni naiz Bilbokoa']],
+    [4, ['Ikaslea naiz', 'Ni irakaslea naiz', 'Ni ere bai', 'Ni ere irakaslea naiz', 'Ez naiz irakaslea', 'Ni ez', 'Erretiratuta nago']],
+    [5, ['Ez dut ulertzen', 'Nik ez dut ulertzen', 'Ez dizut ulertu', 'Barka, ez dut ulertzen', 'Errepikatu, mesedez', 'Zer?', 'Bai', 'Ez, eskerrik asko', 'Bai, kafe bat']],
+    [6, ['Bai', 'Ez', 'Bai, mesedez', 'Kafe bat', 'Kafea, mesedez', 'Nahi dut', 'Ez dut nahi', 'Nik ez dut nahi', 'Ez, mila esker', 'Ura, mesedez', 'Kafesne bat, mesedez']],
+    [7, ['Agur', 'Gero arte', 'Bihar arte', 'Eskerrik asko, agur']],
+  ];
+  for (const [step, texts] of valid) for (const text of texts) {
+    assert.ok(gained(text, step) >= 1, `paso ${step}: ${text}`);
+    assert.equal(at6(text, step).noteKind, undefined, `paso ${step}: ${text}`);
+  }
+  assert.equal(gained('Gabon!', 7, 21), 1);
+});
+
+test('clase 6: lo que no vale no cumple el objetivo, se dice por qué y lleva su clase de aviso', () => {
+  const cases: [number, string, RegExp, string | undefined][] = [
+    [1, 'Kaixo', /Falta contestar qué tal/, undefined],
+    [1, 'Ni Ane naiz', /«soy Ane»/, 'no-contesta'],
+    [1, 'Gabon', /buenas noches/, 'no-contesta'],
+    [2, 'Bilbokoa naiz', /de dónde eres/, 'no-contesta'],
+    [2, 'Ikaslea naiz', /a qué te dedicas/, 'no-contesta'],
+    [2, 'me llamo Ane', /«Ni Ane naiz\.»/, 'en-castellano'],
+    [2, 'Mesedez', /por favor/, 'no-contesta'],
+    [3, 'Ni Ane naiz', /«soy Ane»/, 'no-contesta'],
+    [3, 'Bilbo', /solo el nombre/, 'revisa'],
+    [3, 'Bilbotik', /«desde»/, 'revisa'],
+    [3, 'Bilbon bizi naiz', /«en Bilbao»/, 'no-contesta'],
+    [3, 'Ez naiz Bilbokoa', /de dónde no eres/, 'no-contesta'],
+    [3, 'Zu Bilbokoa zara', /de dónde soy yo/, 'no-contesta'],
+    [3, 'Nongoa naiz', /sirve para preguntar/, 'no-contesta'],
+    [3, 'Bilbokoa naiz?', /sin «\?»/, 'no-contesta'],
+    [3, 'soy de Bilbao', /«Bilbokoa naiz\.»/, 'en-castellano'],
+    [3, 'soy de Cuenca', /no lo tengo en la lista/, 'en-castellano'],
+    [3, 'blabla', /No reconozco/, 'no-reconocido'],
+    [4, 'Ni ere ez', /«yo tampoco»/, 'no-contesta'],
+    [4, 'Bilbokoa naiz', /de dónde eres/, 'no-contesta'],
+    [5, 'Barkatu', /falta decir qué pasa/, 'no-contesta'],
+    [5, 'Ez ulertzen dut', /pegado al verbo/, 'revisa'],
+    [5, 'Ez ulertzen', /Falta «dut»/, 'revisa'],
+    [5, 'Ulertzen dut', /sí lo entiendes/, 'no-contesta'],
+    [5, 'Ez naiz ulertzen', /«naiz» es «soy»/, 'revisa'],
+    [5, 'Ez dakit', /«no lo sé»/, 'no-contesta'],
+    [5, 'no entiendo', /«Ez dut ulertzen\.»/, 'en-castellano'],
+    [5, 'Agur', /«adiós»/, 'no-contesta'],
+    [6, 'Eskerrik asko', /no se sabe si es que sí o que no/, 'no-contesta'],
+    [6, 'Bai, ez dut nahi', /sí y que no/, 'no-contesta'],
+    [6, 'Ez nahi dut', /pegado al verbo/, 'revisa'],
+    [6, 'Kafe bat nahi duzu?', /es la pregunta/, 'no-contesta'],
+    [6, 'no, gracias', /«Ez, eskerrik asko\.»/, 'en-castellano'],
+    [6, 'Ni Ane naiz', /«soy Ane»/, 'no-contesta'],
+    [6, 'Ez dut ulertzen', /«¿Quieres un café\?»/, undefined],
+    [7, 'Kaixo', /es un saludo/, 'no-contesta'],
+  ];
+  for (const [step, text, note, kind] of cases) {
+    const turn = at6(text, step);
+    assert.equal(turn.coveredGoalIds.length, step - 1, text);
+    assert.match(turn.noteEs ?? '', note, text);
+    assert.equal(turn.noteKind, kind, text);
+  }
+});
+
+test('clase 6: una errata se entiende y se dice qué letra falla', () => {
+  const cases: [number, string, RegExp][] = [
+    [2, 'Ni Sol nais', /Se escribe «naiz»/],
+    [3, 'Bilvokoa naiz', /una «b», no una «v»/],
+    [3, 'Bilbokua naiz', /se escribe «Bilbokoa»/],
+    [5, 'es dut ulertzen', /Se escribe «ez»/],
+    [5, 'Ezdut ulertzen', /dos palabras: «ez dut»/],
+    [5, 'Ez dut ulertsen', /Se escribe «ulertzen»/],
+    [6, 'Cafe bat, mesedes', /«kafe».*«mesedez»/],
+    [6, 'Bai, eskerrikasko', /«eskerrik asko»/],
+  ];
+  for (const [step, text, note] of cases) {
+    const turn = at6(text, step);
+    assert.equal(turn.coveredGoalIds.length, step, text);
+    assert.match(turn.noteEs!, note, text);
+    assert.equal(turn.noteKind, 'revisa', text);
+  }
+  assert.match(at6('Ni Sol nais', 2).eu, /^Kaixo, Sol!/);
+});
+
+test('clase 6: si se le devuelve la pregunta, contesta y vuelve a preguntar', () => {
+  assert.equal(at6('Eta zu?', 1).eu, 'Ni ondo. Eta zu?');
+  assert.equal(at6('Nola duzu izena?', 2).eu, 'Ni Markel naiz. Eta zu?');
+  assert.equal(at6('Nongoa zara?', 3).eu, 'Ni Donostiakoa naiz. Eta zu?');
 });
 
 test('la hoja de teoría solo usa reglas con respaldo y lo que ha salido en la clase', () => {

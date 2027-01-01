@@ -242,6 +242,18 @@ test('clase 5: decir que no, «yo también» y «yo tampoco»', () => {
   [/«naiz»/, /«irakaslea»/, /«ere»/, /«ez»/].forEach((m, i) => assert.match(typos.fields[i].noteEs, m, typos.fields[i].noteEs));
 });
 
+test('clase 6: de dónde eres, no entender, pedir y dar las gracias', () => {
+  for (const answers of [
+    ['Bilbokoa naiz.', 'Barkatu, ez dut ulertzen.', 'Kafe bat, mesedez.', 'Eskerrik asko!'],
+    ['Ni Bilbokoa naiz', 'Ez dut ulertzen', 'Mesedez, kafe bat', 'Mila esker'],
+  ]) assert.deepEqual(verdicts(deliver('c6-deber', answers)), Array(4).fill('bien'));
+  const nuance = deliver('c6-deber', ['Bilbotarra naiz', 'Poliki, mesedez', 'Bat kafe, mesedez', 'Ez horregatik']);
+  assert.deepEqual(verdicts(nuance), Array(4).fill('matiz'));
+  const typos = reviewHomework(deliver('c6-deber', ['Bilbokoa nais', 'Ez dut ulertsen', 'Kafe bat, mesedes', 'Eskerrik azko']));
+  [/«naiz»/, /«ulertzen»/, /«mesedez»/, /«asko»/].forEach((m, i) => assert.match(typos.fields[i].noteEs, m, typos.fields[i].noteEs));
+  assert.deepEqual(verdicts(deliver('c6-deber', ['Ni Bilbokoa da', 'Nire etxea', 'Etxea', 'Kaixo'])).filter((v) => v === 'bien' || v === 'matiz'), []);
+});
+
 test('clase 12: la falta de -k se corrige con su regla, y lo demás no se da por comprobado', () => {
   const task = deliver('hw-1', ['Ane ura edan du', 'Mirenek liburua irakurri du', 'Hola qué tal', 'Ane etorri da', '']);
   const review = reviewHomework(task);
