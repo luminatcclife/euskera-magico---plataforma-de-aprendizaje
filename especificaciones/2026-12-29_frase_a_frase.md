@@ -2,7 +2,7 @@
 
 **Qué es:** el paso de la fase «Texto» que explica cada frase antes de la conversación y de sus preguntas. Lo pidió la usuaria tras probar las clases: sin saber qué es *hura* o *nola duzu*, contestar era adivinar.
 
-**Estado:** programado en las clases 1, 2, 3, 4 y 12. El contenido vive en `explainEs` y `whyEs` de cada frase (`src/utils/lessons/`). Falta la revisión del especialista.
+**Estado:** programado en las clases 1, 2, 3, 4, 5 y 12. El contenido vive en `explainEs` y `whyEs` de cada frase (`src/utils/lessons/`). Falta la revisión del especialista.
 
 ## Cómo funciona
 
@@ -65,6 +65,16 @@ Quien ya lo sabe salta a cualquier paso desde la barra de arriba.
 | `c4-t4` | *Ane ikaslea da?* | Ander no sabía que Ane es estudiante. Fíjate: al decir qué es Ane, «ikaslea» lleva la -a. Al contar, no la llevaba. |  |
 | `c4-t5` | *Bai. Zortzi ikasle.* | Con Ane son uno más: de «zazpi», siete, a «zortzi», ocho. |  |
 | `c4-t6` | *Eta irakasle bat: zu!* | «Bat» es «uno», y también «un» y «una». ¿Has visto dónde está? Lo descubrirás en «La regla». |  |
+
+### Clase 5
+
+| Id | Frase | Explicación | El porqué (plegado) |
+| :--- | :--- | :--- | :--- |
+| `c5-t1` | *Kaixo! Zu irakaslea zara?* | Iker se lo pregunta a Ander. Es la pregunta de la clase 3, con «zu» y «zara». |  |
+| `c5-t2` | *Ez, ez naiz irakaslea.* | Dos veces «ez», igual que en castellano: «no, no soy profesor». El primero contesta y el segundo va con el verbo. | La coma importa. «Ez, irakaslea naiz» querría decir «no, soy profesor»: lo contrario. |
+| `c5-t3` | *Ni ere ez. Ikaslea naiz.* | Ander ha dicho que no es profesor, y Ane tampoco lo es. Por eso termina con «ez». Después dice lo que sí es. |  |
+| `c5-t4` | *Ni ere bai! Nor da irakaslea?* | Ane acaba de decir que es estudiante, e Iker también lo es: por eso termina con «bai». «Nor da» es de la clase 2. |  |
+| `c5-t5` | *Miren. Ni medikua naiz.* | La profesora es Miren. Fíjate: al decir lo que es, Ander pone el verbo al final. Al decir lo que no era, no estaba ahí. |  |
 
 ### Clase 12
 

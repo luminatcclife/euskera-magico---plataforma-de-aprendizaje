@@ -68,6 +68,7 @@ export const OBJECTIVE_IDS = {
   aurkezpena: 'obj-aurkezpena',
   lanbidea: 'obj-lanbidea',
   zenbat: 'obj-zenbat',
+  ukatu: 'obj-ukatu',
   nork: 'obj-nork',
   nor: 'obj-nor',
   zenbakiak: 'obj-zenbakiak',
@@ -137,7 +138,7 @@ export const COURSE_UNITS: CourseUnit[] = [
         exampleEs: 'Yo soy profesora · Ander es médico',
         cefrReference: 'Dar información personal: la ocupación · A1',
         evidence: {
-          classItemIds: ['c3-p1', 'c3-p2', 'c3-prod-1', 'c3-prod-2', 'c3-prod-3', 'c4-rec-1', 'c4-rec-2'],
+          classItemIds: ['c3-p1', 'c3-p2', 'c3-prod-1', 'c3-prod-2', 'c3-prod-3', 'c4-rec-1', 'c4-rec-2', 'c5-rec-2'],
           reviewCardIds: [
             'estructura:irakaslea-naiz',
             'estructura:ikaslea-zara',
@@ -158,7 +159,7 @@ export const COURSE_UNITS: CourseUnit[] = [
         exampleEs: '¿Cuántos estudiantes? · Ocho estudiantes · Una profesora',
         cefrReference: 'Números y cantidades · A1',
         evidence: {
-          classItemIds: ['c4-p1', 'c4-p2', 'c4-p3', 'c4-prod-1', 'c4-prod-2', 'c4-prod-3'],
+          classItemIds: ['c4-p1', 'c4-p2', 'c4-p3', 'c4-prod-1', 'c4-prod-2', 'c4-prod-3', 'c5-rec-1'],
           reviewCardIds: [
             'estructura:etxe-bat',
             'estructura:bi-etxe',
@@ -176,6 +177,21 @@ export const COURSE_UNITS: CourseUnit[] = [
         },
         practice: { target: 'clase', label: 'Ir a la clase 4', lessonId: 'c4' },
         howToStart: 'Se practica en la clase 4 y sigue en tu repaso.',
+      },
+      {
+        id: OBJECTIVE_IDS.ukatu,
+        unitId: UNIT_1_ID,
+        canDoEs: 'Puedo decir que no soy algo y contestar «yo también» o «yo tampoco».',
+        exampleEu: 'Ez naiz irakaslea. · Ni ere bai. · Ni ere ez.',
+        exampleEs: 'No soy profesora · Yo también · Yo tampoco',
+        cefrReference: 'Negar y decir que se coincide con otra persona · A1',
+        evidence: {
+          classItemIds: ['c5-p1', 'c5-p2', 'c5-p3', 'c5-p4', 'c5-prod-1', 'c5-prod-2', 'c5-prod-3'],
+          reviewCardIds: ['estructura:ez-naiz', 'estructura:ez-da', 'expresion:ni-ere-bai', 'expresion:ni-ere-ez'],
+          taskIds: ['c5-deber'],
+        },
+        practice: { target: 'clase', label: 'Ir a la clase 5', lessonId: 'c5' },
+        howToStart: 'Se practica en la clase 5 y sigue en tu repaso.',
       },
       {
         id: OBJECTIVE_IDS.nork,

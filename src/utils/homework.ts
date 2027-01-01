@@ -146,6 +146,26 @@ export const INITIAL_HOMEWORK_LIST: HomeworkTask[] = [
   },
   {
     ...blank,
+    id: 'c5-deber',
+    titleEu: 'Ez eta ere',
+    titleEs: 'Decir que no y «yo también»',
+    lessonId: 'c5',
+    steps: [
+      {
+        titleEs: 'Negar y coincidir',
+        introEs: 'Escribe en euskera. En las dos últimas, contesta a lo que te dicen.',
+        minutes: 5,
+        fields: [
+          text('a', 'No soy médico.'),
+          text('b', 'Ander no es profesor.'),
+          text('c', 'Miren dice: «Ni irakaslea naiz.» Tú también lo eres. ¿Qué contestas?'),
+          text('d', 'Ane dice: «Ni ez naiz idazlea.» Tú tampoco lo eres. ¿Qué contestas?'),
+        ],
+      },
+    ],
+  },
+  {
+    ...blank,
     id: 'hw-1',
     titleEu: 'NORK ariketa',
     titleEs: 'Ejercicio de NORK: 5 frases con la marca -k',

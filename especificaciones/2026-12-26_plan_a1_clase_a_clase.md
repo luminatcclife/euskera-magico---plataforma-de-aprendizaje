@@ -1,7 +1,7 @@
 # Plan de A1, clase a clase · 26-12-2026
 
-**Estado:** propuesta. Decidido por la usuaria el 26-12-2026: la hora pasa al bloque 3. El resto, por revisar. Copia del [documento de trabajo](https://claude.ai/artifact/8ce23ekpGfpMqN3enAGknH).
-**Clases escritas:** la 1 y la 2, en [clases 1 y 2](2026-12-26_clases_1_y_2.md); la 3, en [clase 3](2026-12-26_clase_3.md); la 4, en [clase 4](2026-12-29_clase_4.md); la 12 ya está en la aplicación.
+**Estado:** propuesta. Decidido por la usuaria el 26-12-2026: la hora pasa al bloque 3. Decidido el 01-01-2027: la v1 son los tres primeros bloques, las clases 1 a 16. El resto, por revisar. Copia del [documento de trabajo](https://claude.ai/artifact/8ce23ekpGfpMqN3enAGknH).
+**Clases escritas:** la 1 y la 2, en [clases 1 y 2](2026-12-26_clases_1_y_2.md); la 3, en [clase 3](2026-12-26_clase_3.md); la 4, en [clase 4](2026-12-29_clase_4.md); la 5, en [clase 5](2027-01-01_clase_5.md); la 12 ya está en la aplicación.
 
 A1 queda en **28 clases, repartidas en 6 bloques**. Se empieza por saludar y presentarse, y *Gaur zer egin dut?*, la única clase escrita en la app, pasa a ser la **clase 12**. Es una propuesta para corregir: la app no se ha tocado.
 
@@ -11,7 +11,7 @@ A1 queda en **28 clases, repartidas en 6 bloques**. Se empieza por saludar y pre
 | --- | --- | --- |
 | La Unidad 1 junta saludos, *-k* y números del 0 al 100 | Se reparte entre los bloques 1, 2 y 3 | Son tres temas distintos, y la *-k* necesita base previa |
 | **La hora va justo después de la Unidad 1** | **Decidido el 26-12-2026: la hora es el bloque 3, después de presentarse y de la *-k*** | *Ni Miren naiz* se necesita antes que *Ordu bata da* |
-| La v1 es la Unidad 1, con dos clases | Hay que volver a definir la v1 (decisión 1, al final) | La *-k*, que es el hito de la v1, ya no está en la primera unidad |
+| La v1 es la Unidad 1, con dos clases | **Decidido el 01-01-2027: la v1 son los bloques 1 a 3, las clases 1 a 16** | La *-k*, que es el hito de la v1, ya no está en la primera unidad: está en el bloque 2 |
 
 ## El curso de un vistazo
 
@@ -42,7 +42,7 @@ A1 queda en **28 clases, repartidas en 6 bloques**. Se empieza por saludar y pre
 | 5 | Decir que no y «yo también» | *Ez naiz irakaslea.* ⚠ *· Ni ere bai. · Ni ere ez.* | — |
 | 6 | **Tarea: mi primera conversación** | *Mesedez · Eskerrik asko · Barkatu · Ez dut ulertzen. · Bilbokoa naiz.* | *s* frente a *z* (*su / zu*) |
 
-⚠ Esta frase no está todavía en la base; hay que añadirla y verificarla. *Bilbokoa naiz* se aprende como frase hecha: su regla (*-ko*) es de A2.
+⚠ Confirmada por el especialista el 31-12-2026 y usada en la clase 5. *Bilbokoa naiz* se aprende como frase hecha: su regla (*-ko*) es de A2.
 
 **Reglas.** 1: `estilo-saludos`, `orto-signos-final`, `pron-x`, `pron-z` · 2: `orac-verbo-al-final`, `pronom-zu-trato`, `pronom-hura-sin-genero`, `pron-h` · 3: `sint-articulo-final`, `sint-atributo-articulo`, `pron-tx` · 4: `num-bat-detras`, `pron-tz` · 5: `orac-negacion`, `orac-ere-detras`, `pronom-sujeto-omitido` · 6: `estilo-formulas`, `pron-s`
 
@@ -111,7 +111,7 @@ La clase 16 presenta una regla, la diferencia entre etorri da y etortzen da, y l
 
 ## Lo que decides tú
 
-1. **Qué entra en la v1.** Recomendación: las clases 1 y 2, nuevas, y la 12, que ya existe y cumple el hito de *Ane ura edan du*. Sirve para probar la plataforma. Para aprender de verdad desde cero hacen falta los bloques 1 y 2 enteros.
+1. **Qué entra en la v1. Decidido el 01-01-2027: los tres primeros bloques,** las clases 1 a 16. Están hechas la 1, la 2, la 3, la 4, la 5 y la 12; faltan diez: de la 6 a la 11 y de la 13 a la 16.
 2. **Mover la hora al bloque 3. Decidido el 26-12-2026.** Sustituye a la decisión del 22-11-2026.
 3. **Pasar `sint-izan-egon` de A2 a A1. Hecho el 31-12-2026,** con el visto bueno del especialista. Sin *nago* no se puede decir «estoy en casa», y el mapa del curso ya pone *egon* en A1.
 4. **Incluir la familia en el bloque 6.** Recomendación: dejarla para A2. «Hermano» y «hermana» cambian según quién habla (*anaia / neba*, *arreba / ahizpa*) y cargarían mucho el bloque.

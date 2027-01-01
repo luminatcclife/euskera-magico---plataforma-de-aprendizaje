@@ -20,6 +20,7 @@ import { DONE_ANSWER, HomeworkField, HomeworkTask, getFields, isAnswered, shortT
 import { FILLERS, PERSON_RULE, checkPersonVerb, VERB_OF, type Person } from './personAgreement';
 import { diagnoseAnswer, readThroughTypos } from './answerDiagnosis';
 import { describeTypo, findResemblance } from './lessons/spelling';
+import { ERE_RULE, EZ_RULE, checkEreOrder, checkEzOrder } from './negation';
 import { BAT_RULE, NUMBER_NAMES, checkBatOrder } from './quantities';
 import { findProfession, findSpanishProfession, professionEs, withArticle } from './professions';
 import { readJobClause } from './lessons/jobs';
@@ -114,15 +115,18 @@ function reviewExpression(answer: string, expected: Expected): ContentReview {
     .filter((form) => nuanceOf.has(form) && !(hasUsual && alongside.includes(form)))
     .map((form) => nuanceOf.get(form)!);
 
+  // Qué letra falla, qué palabra falta o si cambia el orden
+  const diagnosis = hasUsual || unknown.length === 0 ? null : diagnoseAnswer(answer, [model, ...(expected.usual ?? [])], true);
+  const diagnosed = (): ContentReview => ({ verdict: 'sin-comprobar', noteEs: `${diagnosis!.textEs} En clase vimos «${model}»` });
+  // «Ni ere bay»: una letra, no «Ni ere» y una palabra más
+  if (diagnosis?.isOnlySpelling) return diagnosed();
   if (notes.length > 0) return { verdict: 'matiz', noteEs: notes.join(' ') };
   if (hasUsual && unknown.length === 0) return { verdict: 'bien', noteEs: okEs };
   if (hasUsual) {
     return { verdict: 'en-parte', noteEs: `${okEs} El resto no lo puedo comprobar: «${unknown.join(' ')}».` };
   }
   const squeezed = tokenize(answer).join('');
-  // Qué letra falla, qué palabra falta o si cambia el orden
-  const diagnosis = diagnoseAnswer(answer, [model, ...(expected.usual ?? [])], true);
-  if (diagnosis && !diagnosis.hasOtherWords) return { verdict: 'sin-comprobar', noteEs: `${diagnosis.textEs} En clase vimos «${model}»` };
+  if (diagnosis && !diagnosis.hasOtherWords) return diagnosed();
   const isTypo = usual.some((form) => {
     const distance = editDistance(squeezed, form.replace(/ /g, ''));
     return distance <= MAX_TYPO_DISTANCE && squeezed.length > MAX_TYPO_DISTANCE * 2;
@@ -315,6 +319,24 @@ function reviewQuantity(answer: string, expected: Expected): ContentReview {
 }
 
 /* ------------------------------------------------------------------ */
+/* Decir que no, «yo también» y «yo tampoco»                           */
+/* ------------------------------------------------------------------ */
+
+/** La persona y el verbo, el sitio de «ere» y el de «ez» se ajustan con su regla; lo demás se compara con lo previsto. */
+function reviewNegation(answer: string, expected: Expected): ContentReview {
+  const adjustment = findBackedAdjustment(
+    removeOpeningSigns(answer),
+    (sentence) => checkPersonVerb(sentence) ?? checkEreOrder(sentence) ?? checkEzOrder(sentence)
+  );
+  return adjustment ? { verdict: 'ajuste', noteEs: adjustment.explanationEs, adjustment } : reviewExpression(answer, expected);
+}
+
+const negation = (expected: Expected): FieldSpec => ({
+  modelEu: expected.model,
+  review: (answer) => reviewNegation(answer, expected),
+});
+
+/* ------------------------------------------------------------------ */
 /* Frases libres con la marca -k                                       */
 /* ------------------------------------------------------------------ */
 
@@ -351,6 +373,11 @@ const expression = (expected: Expected, isQuestion = false): FieldSpec => ({
   isQuestion,
   review: (answer) => reviewExpression(answer, expected),
 });
+
+const WITHOUT_ARTICLE = (usual: string) => `Sin la -a también existe, sobre todo en el norte y el este. Lo más habitual es «${usual}».`;
+const OTHER_ORDER = (usual: string) => `Ese orden existe, pero destaca otra cosa. El de la clase es «${usual}»`;
+/** El mismo comentario para varias formas. */
+const both = (forms: string[], noteEs: string) => Object.fromEntries(forms.map((form) => [form, noteEs]));
 
 const SPECS: Record<string, Record<string, FieldSpec>> = {
   'c1-deber': {
@@ -472,6 +499,58 @@ const SPECS: Record<string, Record<string, FieldSpec>> = {
       true
     ),
   },
+  'c5-deber': {
+    a: negation({
+      model: 'Ez naiz medikua.',
+      usual: ['Ni ez naiz medikua', 'Ez naiz sendagilea', 'Ni ez naiz sendagilea'],
+      okEs: '«Ez» y «naiz» van juntos, y la profesión, detrás con su -a.',
+      nuances: {
+        ...both(['Ez naiz mediku', 'Ni ez naiz mediku'], WITHOUT_ARTICLE('medikua')),
+        ...both(['Medikua ez naiz', 'Ni medikua ez naiz'], OTHER_ORDER('Ez naiz medikua.')),
+        ...both(['Medikua naiz', 'Ni medikua naiz'], 'La frase está bien hecha, pero dice que sí lo eres. Para decir que no: «Ez naiz medikua.»'),
+        'Ez medikua naiz': 'Puede leerse como «no, soy médico». Para decir que no lo eres, «ez» va junto al verbo: «Ez naiz medikua.»',
+      },
+      alongside: ['Ez', 'Kaixo'],
+    }),
+    b: negation({
+      model: 'Ander ez da irakaslea.',
+      usual: ['Hura ez da irakaslea'],
+      okEs: '«Ez» y «da» van juntos, y la profesión, detrás con su -a.',
+      nuances: {
+        'Ander ez da irakasle': WITHOUT_ARTICLE('irakaslea'),
+        ...both(['Ander irakaslea ez da', 'Ez da irakaslea Ander', 'Ez da Ander irakaslea'], OTHER_ORDER('Ander ez da irakaslea.')),
+        'Ander irakaslea da': 'La frase está bien hecha, pero dice que sí lo es. Para decir que no: «Ander ez da irakaslea.»',
+        'Ez da irakaslea': 'Está bien. Con su nombre se sabe de quién hablas: «Ander ez da irakaslea.»',
+      },
+      alongside: ['Ez'],
+    }),
+    c: negation({
+      model: 'Ni ere bai.',
+      usual: ['Baita ni ere', 'Bai ni ere', 'Ni ere irakaslea naiz'],
+      okEs: '«Ere» va detrás de «ni». Es «yo también».',
+      nuances: {
+        'Ni ere': 'También se dice. Con «bai» queda más claro: «Ni ere bai.»',
+        'Ni ere ez': 'Eso es «yo tampoco». Miren ha dicho que sí, así que va con «bai»: «Ni ere bai.»',
+        'Ni bai ere': 'Las palabras son esas, pero «ere» va justo detrás de «ni»: «Ni ere bai.»',
+        'Nik ere bai': 'Con «naiz» se dice «ni», sin la -k: «Ni ere bai.»',
+        ...both(['Irakaslea naiz', 'Ni irakaslea naiz'], 'Eso también contesta. Para decir «yo también»: «Ni ere bai.»'),
+      },
+      alongside: ['Bai', 'Kaixo', 'Kaixo Miren'],
+    }),
+    d: negation({
+      model: 'Ni ere ez.',
+      usual: ['Ezta ni ere', 'Ez ni ere', 'Ni ere ez naiz idazlea'],
+      okEs: '«Ere» va detrás de «ni», y como Ane ha dicho que no, se termina con «ez». Es «yo tampoco».',
+      nuances: {
+        'Ni ere bai': 'Eso es «yo también». Ane ha dicho que no, así que va con «ez»: «Ni ere ez.»',
+        'Ni ere': 'Falta el «no» del final: «Ni ere ez.»',
+        'Ni ez ere': 'Las palabras son esas, pero «ere» va justo detrás de «ni»: «Ni ere ez.»',
+        'Nik ere ez': 'Con «naiz» se dice «ni», sin la -k: «Ni ere ez.»',
+        ...both(['Ez naiz idazlea', 'Ni ez naiz idazlea'], 'Eso también contesta. Para decir «yo tampoco»: «Ni ere ez.»'),
+      },
+      alongside: ['Ez', 'Kaixo', 'Kaixo Ane'],
+    }),
+  },
   'hw-1': Object.fromEntries(['a', 'b', 'c', 'd', 'e'].map((id) => [id, { review: reviewErgative }])),
 };
 
@@ -486,6 +565,8 @@ const RULE_TOPICS: Record<string, { topicEs: string; lessonId: LessonId }> = {
   [SIGNS_RULE]: { topicEs: 'El signo del principio', lessonId: 'c1' },
   [PERSON_RULE]: { topicEs: 'La pareja de persona y verbo', lessonId: 'c2' },
   [BAT_RULE]: { topicEs: 'El sitio de «bat»', lessonId: 'c4' },
+  [EZ_RULE]: { topicEs: 'El sitio de «ez»', lessonId: 'c5' },
+  [ERE_RULE]: { topicEs: 'El sitio de «ere»', lessonId: 'c5' },
   'decl-nork': { topicEs: 'La marca -k', lessonId: 'c12' },
 };
 

@@ -33,6 +33,7 @@ import { LESSON_1, greetingForHour } from './lessons/lesson1';
 import { LESSON_2 } from './lessons/lesson2';
 import { LESSON_3 } from './lessons/lesson3';
 import { LESSON_4 } from './lessons/lesson4';
+import { LESSON_5 } from './lessons/lesson5';
 import { LESSON_12 } from './lessons/lesson12';
 import { isKnownProperName } from './euskeraGrammar';
 import { checkPersonVerb } from './personAgreement';
@@ -84,7 +85,7 @@ test('cada pregunta tiene una sola respuesta buena y su pista no la da', () => {
   }
 });
 
-test('las clases 1 a 4 no preguntan ninguna palabra que no se haya enseñado antes', () => {
+test('las clases 1 a 5 no preguntan ninguna palabra que no se haya enseñado antes', () => {
   // Lo que cada pregunta enseña ella misma en su enunciado también cuenta.
   const basque = (text: string) => [...text.matchAll(/«([^»]+)»/g)].map((m) => m[1]).join(' ');
   const taught = new Set<string>();
@@ -92,7 +93,7 @@ test('las clases 1 a 4 no preguntan ninguna palabra que no se haya enseñado ant
   const assertTaught = (id: string, text: string) =>
     tokenize(text).forEach((word) => assert.ok(taught.has(word), `${id}: «${word}» no se ha enseñado antes`));
 
-  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 4)) {
+  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 5)) {
     assert.ok(lesson.keyExpressions.length > 0, lesson.id);
     lesson.keyExpressions.flatMap((g) => g.items).forEach((item) => {
       learn(item.eu);
@@ -180,7 +181,8 @@ test('la siguiente clase va en orden y nunca salta un hueco', () => {
   assert.equal(getNextLesson(['c1'])?.id, 'c2');
   assert.equal(getNextLesson(['c1', 'c2'])?.id, 'c3');
   assert.equal(getNextLesson(['c1', 'c2', 'c3'])?.id, 'c4');
-  assert.equal(getNextLesson(['c1', 'c2', 'c3', 'c4']), null);
+  assert.equal(getNextLesson(['c1', 'c2', 'c3', 'c4'])?.id, 'c5');
+  assert.equal(getNextLesson(['c1', 'c2', 'c3', 'c4', 'c5']), null);
 });
 
 test('quien ya había hecho clases antes de haber varias hizo la 12', () => {
@@ -863,6 +865,132 @@ test('clase 4: «bat» delante se ajusta con su regla, y lo correcto o dudoso no
     'Bat, bi, hiru', 'Hogeita bat ikasle', '«Bat etxe»', 'Bakar bat ikasle da', 'Hamar bat ikasle',
   ]) assert.deepEqual(collectCorrections([], text, String, LESSON_4.checkSentence), [], text);
   assert.equal(evaluateProduction(LESSON_4.production[1], undefined, 'Irakasle bat', false)?.outcome, 'correcta');
+});
+
+/* Clase 5 */
+
+const N1 = ['c5-g1'];
+const N2 = ['c5-g1', 'c5-g2'];
+const at5 = (text: string, coveredGoalIds: string[] = []) =>
+  LESSON_5.task.respond({ text, coveredGoalIds, turnIndex: 0, hour: 10, tutorName: 'Markel' });
+
+test('clase 5: la conversación completa', () => {
+  const turns = talk(LESSON_5, ['Ez naiz irakaslea.', 'Ni ere bai.', 'Ni ere ez.']);
+  assert.deepEqual(turns.map((t) => t.eu), [
+    'Ondo, ez zara irakaslea. Ane ikaslea da. Eta zu?',
+    'Ondo, zu ere bai! Ni ez naiz medikua. Eta zu?',
+    'Zu ere ez! Agur! Gero arte!',
+  ]);
+  assert.ok(turns.every((t) => t.noteEs === undefined && t.noteKind === undefined));
+  assert.equal(turns[2].isComplete, true);
+  assert.match(at5('Ez naiz irakaslea. Eta zu?').eu, /Ni irakaslea naiz\./);
+});
+
+test('clase 5: ninguna respuesta válida se rechaza, aunque no sea la de la clase', () => {
+  for (const text of [
+    'Ez', 'Ni ez', 'Ez naiz', 'Ez, ez naiz irakaslea', 'Ni ez naiz irakaslea', 'Ez naiz irakasle', 'Irakaslea ez naiz', 'Ez, ikaslea naiz',
+    'Ez naiz irakaslea, ikaslea naiz', 'Ez naiz maisua', 'Ez, medikua naiz', 'EZ NAIZ IRAKASLEA!',
+  ]) assert.deepEqual(at5(text).coveredGoalIds, N1, text);
+  for (const text of [
+    'Bai, ni ere bai', 'Ni ere', 'Bai, ni ere', 'Baita ni ere', 'Ni ere ikaslea naiz', 'Ikaslea naiz', 'Bai, ikaslea naiz', 'Neu ere bai', 'Ikaslea naiz ni ere', 'Kaixo, ni ere bai',
+  ]) assert.deepEqual(at5(text, N1).coveredGoalIds, N2, text);
+  for (const text of ['Ez, ni ere ez', 'Ezta ni ere', 'Ni ere ez naiz medikua', 'Ni ez naiz medikua', 'Ez naiz sendagilea', 'Ni ere ez, ikaslea naiz'])
+    assert.equal(at5(text, N2).isComplete, true, text);
+});
+
+test('clase 5: lo que no vale no cumple el objetivo, se dice por qué y lleva su clase de aviso', () => {
+  const cases: [string, string[], RegExp, string | undefined][] = [
+    ['Ikaslea naiz', [], /falta el «no»/, 'no-contesta'],
+    ['Bai', [], /di que no/, 'no-contesta'],
+    ['Irakaslea naiz', [], /sí lo eres/, 'no-contesta'],
+    // La coma cambia el sentido; sin ella no se sabe cuál de los dos es
+    ['Ez, irakaslea naiz', [], /Con la coma dices «no, soy/, 'no-contesta'],
+    ['Ez irakaslea naiz', [], /dos cosas/, 'revisa'],
+    ['Irakaslea naiz ez', [], /delante del verbo, no detrás/, 'revisa'],
+    ['Ni ez irakaslea', [], /Falta el verbo/, 'revisa'],
+    ['Ez nago irakaslea', [], /ese verbo no es «ser»/, 'revisa'],
+    ['Ez naiz medikua', [], /otra profesión: «médico/, 'no-contesta'],
+    ['Ez da irakaslea', [], /te pregunta por ti/, 'no-contesta'],
+    ['Ni ere ez', [], /aún no hay con quién coincidir/, 'no-contesta'],
+    ['Zortzi ikasle', [], /te pregunta por ti/, 'no-contesta'],
+    ['Gabon', [], /buenas noches/, 'no-contesta'],
+    ['no soy profesora', [], /«Ez naiz irakaslea\.»/, 'en-castellano'],
+    ['blabla', [], /No reconozco «blabla»/, 'no-reconocido'],
+    ['Ez dakit', [], /hoy no lo eres/, undefined],
+    ['Ez naiz irakaslea?', [], /sin «\?»/, 'no-contesta'],
+    ['Ni ere ez', N1, /«yo tampoco»/, 'no-contesta'],
+    ['Bai', N1, /falta decir «yo también»/, 'no-contesta'],
+    ['Ni bai', N1, /«yo sí»/, 'no-contesta'],
+    ['Ni bai ere', N1, /Cambia el orden/, 'revisa'],
+    ['Nik ere bai', N1, /sin la -k/, 'revisa'],
+    ['Zu ere bai', N1, /«tú también»/, 'no-contesta'],
+    ['Ni ere irakaslea naiz', N1, /otra profesión/, 'no-contesta'],
+    ['Ni ikaslea ere naiz', N1, /amplía la profesión/, 'revisa'],
+    ['Ni ere ikaslea da', N1, /el verbo es «naiz»/, 'revisa'],
+    ['ni ere bay', N1, /una «i», no una «y»/, 'revisa'],
+    ['Zortzi ikasle', N1, /te pregunta por ti/, 'no-contesta'],
+    ['yo también', N1, /«Ni ere bai\.»/, 'en-castellano'],
+    ['Ni ere bai', N2, /«yo también»/, 'no-contesta'],
+    ['Ni ere', N2, /Falta el «no»/, 'revisa'],
+    ['Ez, ni ere', N2, /Falta el «no»/, 'revisa'],
+    ['Ni ez', N2, /«yo no»/, 'no-contesta'],
+    ['Ere ez', N2, /Falta decir quién/, 'revisa'],
+    ['Ni ikaslea naiz', N2, /no dice si eres médico/, 'no-contesta'],
+    ['yo tampoco', N2, /«Ni ere ez\.»/, 'en-castellano'],
+  ];
+  for (const [text, covered, note, kind] of cases) {
+    const turn = at5(text, covered);
+    assert.deepEqual(turn.coveredGoalIds, covered, text);
+    assert.match(turn.noteEs ?? '', note, text);
+    assert.equal(turn.noteKind, kind, text);
+  }
+});
+
+test('clase 5: una errata se entiende y se dice qué letra falla', () => {
+  const cases: [string, string[], RegExp][] = [
+    ['es naiz irakaslea', [], /En «es» va una «z»/],
+    ['Es, es naiz irakaslea', [], /En «es» va una «z»/],
+    ['ez nais irakaslea', [], /Se escribe «naiz»/],
+    ['eznaiz irakaslea', [], /se escribe separado: «ez naiz»/],
+    ['Ez naiz irakazlea', [], /Se escribe «irakaslea»/],
+    ['niere bai', N1, /dos palabras: «ni ere»/],
+    ['ni here bai', N1, /sobra una «h»/],
+    ['ni ere es', N2, /Se escribe «ez»/],
+  ];
+  for (const [text, covered, note] of cases) {
+    const turn = at5(text, covered);
+    assert.equal(turn.coveredGoalIds.length, covered.length + 1, text);
+    assert.match(turn.noteEs!, note, text);
+    assert.equal(turn.noteKind, 'revisa', text);
+  }
+});
+
+test('clase 5: «ere» delante y «ez» lejos del verbo se ajustan con su regla; lo dudoso no se toca', () => {
+  const live = (text: string) => findLiveAdjustment(text, [], LESSON_5.checkSentence);
+  const cases: [string, string, string][] = [
+    ['Ere ni bai', 'orac-ere-detras', 'Ni ere bai.'],
+    ['Ere bai ni', 'orac-ere-detras', 'Ni ere bai.'],
+    ['Bai, ere ni', 'orac-ere-detras', 'Ni ere.'],
+    ['Ere Ane ez da medikua', 'orac-ere-detras', 'Ane ere ez da medikua.'],
+    ['Ni ez irakaslea naiz', 'orac-negacion', 'Ni ez naiz irakaslea.'],
+    ['Ane ez medikua da', 'orac-negacion', 'Ane ez da medikua.'],
+    ['Ni ere ez medikua naiz', 'orac-negacion', 'Ni ere ez naiz medikua.'],
+    ['Ni ez da irakaslea', 'verbo-concordancia-persona', 'Ni ez naiz irakaslea.'],
+  ];
+  for (const [text, ruleId, suggested] of cases) {
+    assert.equal(live(text)?.ruleId, ruleId, text);
+    assert.equal(live(text)?.suggested, suggested, text);
+  }
+  for (const text of [
+    'Ni ere bai', 'Ni ere ez', 'Ni ere', 'Baita ni ere', 'Baita ere ni', 'Bai ere ni', 'Eta ere ni', 'Ezta Ane ere', 'Ez ni ere', 'Ere bai', 'Ez irakaslea naiz',
+    'Ez, irakaslea naiz', 'Ni irakaslea ez naiz', 'Ni ez naiz irakaslea', 'Ni ez, irakaslea naiz', 'Ni ikaslea ere naiz', '«Ere ni bai»', 'Ni ez irakaslea',
+  ]) assert.deepEqual(collectCorrections([], text, String, LESSON_5.checkSentence), [], text);
+});
+
+test('clase 5: al reformular vale también la frase sin «ni»', () => {
+  const [correction] = collectCorrections([], 'Ni ez irakaslea naiz', String, LESSON_5.checkSentence);
+  assert.equal(evaluateReformulation(correction, 'Ni ez irakaslea naiz').outcome, 'pista');
+  assert.equal(evaluateReformulation(correction, 'Ez naiz irakaslea').outcome, 'correcta');
 });
 
 test('la hoja de teoría solo usa reglas con respaldo y lo que ha salido en la clase', () => {
