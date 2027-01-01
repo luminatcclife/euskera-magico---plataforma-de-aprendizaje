@@ -1,22 +1,15 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Práctica corta: elegir cómo se dice un número o qué marca falta en una frase.
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { numberToEuskera } from '../utils/euskeraGrammar';
 import { PracticeGame } from '../utils/today';
-import { speakBasque, isSpeechSupported } from '../utils/speechSynthesis';
-import { 
-  Gamepad2, 
-  Volume2, 
-  Sparkles, 
-  Check, 
-  RefreshCw, 
-  Trophy,
-  HelpCircle,
-  Play
-} from 'lucide-react';
+import { SpeakButton } from './ClassroomShared';
+import { PRIMARY_BUTTON, SPEAK_BUTTON, filterPill } from './platStyles';
 
 interface OralGamesViewProps {
   /** Juego con el que se abre. */
@@ -25,291 +18,203 @@ interface OralGamesViewProps {
   onGameAnswer?: (gameKey: string, isCorrect: boolean) => void;
 }
 
+interface Question {
+  /** Clave con la que se guarda la respuesta. */
+  key: string;
+  promptEs: string;
+  /** Lo que se ve en grande. */
+  shown: string;
+  isBasque?: boolean;
+  detailEs?: string;
+  options: string[];
+  correct: string;
+  explanationEs: string;
+  /** Lo que se escucha al contestar. */
+  solutionEu: string;
+}
+
+const PRACTICE_NUMBERS = [35, 57, 20, 75, 40, 97, 25, 60, 47, 80, 30, 65, 50, 85, 70, 90];
+const NO_MARK = 'sin marca';
+
+/** La respuesta y tres números parecidos: los que solo cambian la veintena o lo que se suma. */
+function numberQuestion(n: number): Question {
+  const { text, breakdown } = numberToEuskera(n);
+  const near = [n + 20, n - 20, n + 10, n - 10, n + 1].filter((x) => x >= 20 && x < 100).slice(0, 3);
+  return {
+    key: 'vigesimal',
+    promptEs: '¿Cómo se dice?',
+    shown: String(n),
+    options: [n, ...near].sort((a, b) => a - b).map((x) => numberToEuskera(x).text),
+    correct: text,
+    explanationEs: `${n} es ${breakdown}.`,
+    solutionEu: text,
+  };
+}
+
+export const MARK_QUESTIONS: Question[] = [
+  {
+    key: 'ergatibo:0',
+    promptEs: '¿Qué le falta al nombre?',
+    shown: 'Ander___ liburu bat irakurri du.',
+    detailEs: 'Ander ha leído un libro.',
+    options: ['-rek', '-k', '-ak', NO_MARK],
+    correct: '-rek',
+    explanationEs:
+      'Ander lee un libro: actúa sobre algo y lleva la marca. Acaba en consonante, así que es -ek, y la r final se escribe doble: Anderrek.',
+    solutionEu: 'Anderrek liburu bat irakurri du.',
+  },
+  {
+    key: 'ergatibo:1',
+    promptEs: '¿Qué le falta al nombre?',
+    shown: 'Amaia___ mendira joan da.',
+    detailEs: 'Amaia ha ido al monte.',
+    options: ['-k', '-ek', '-ak', NO_MARK],
+    correct: NO_MARK,
+    explanationEs: 'Con «joan da» nadie actúa sobre un objeto, así que el nombre va sin -k: Amaia mendira joan da.',
+    solutionEu: 'Amaia mendira joan da.',
+  },
+  {
+    key: 'ergatibo:2',
+    promptEs: '¿Qué verbo falta?',
+    shown: 'Neskak kafesnea edan ___.',
+    detailEs: 'La chica ha bebido el café con leche.',
+    options: ['du', 'da', 'dute', 'gara'],
+    correct: 'du',
+    explanationEs: 'Es una sola chica y actúa sobre una cosa, el café con leche: le toca «du».',
+    solutionEu: 'Neskak kafesnea edan du.',
+  },
+].map((question) => ({ ...question, isBasque: true }));
+
+const GAMES: Record<PracticeGame, { label: string; count: number; question: (round: number) => Question }> = {
+  vigesimal: {
+    label: 'Números',
+    count: PRACTICE_NUMBERS.length,
+    question: (round) => numberQuestion(PRACTICE_NUMBERS[round]),
+  },
+  ergatibo: { label: 'La marca \u2011k', count: MARK_QUESTIONS.length, question: (round) => MARK_QUESTIONS[round] },
+};
+
 export const OralGamesView: React.FC<OralGamesViewProps> = ({ initialGame = 'vigesimal', onGameAnswer }) => {
-  const [activeGame, setActiveGame] = useState<PracticeGame>(initialGame);
-  // Rondas ya registradas: solo cuenta el primer intento de cada una
-  const [vigesimalRound, setVigesimalRound] = useState(0);
-  const [ergRound, setErgRound] = useState(0);
-  const recordedVigesimalRoundRef = useRef<number | null>(null);
-  const recordedErgRoundRef = useRef<number | null>(null);
+  const [game, setGame] = useState<PracticeGame>(initialGame);
+  const [rounds, setRounds] = useState<Record<PracticeGame, number>>(() => ({
+    vigesimal: Math.floor(Math.random() * PRACTICE_NUMBERS.length),
+    ergatibo: 0,
+  }));
+  const [choice, setChoice] = useState<string | null>(null);
+  // Solo cuenta el primer intento de cada pregunta
+  const isRecordedRef = useRef(false);
 
-  // --- JUEGO 1: DESAFÍO VIGESIMAL ---
-  const [currentNum, setCurrentNum] = useState<number>(35);
-  const [userNumChoice, setUserNumChoice] = useState<string>('');
-  const [numFeedback, setNumFeedback] = useState<string | null>(null);
-  const [scoreVigesimal, setScoreVigesimal] = useState<number>(0);
+  const round = rounds[game];
+  const question = useMemo(() => GAMES[game].question(round), [game, round]);
+  const isCorrect = choice === question.correct;
 
-  const generateNewNumber = () => {
-    const list = [20, 25, 30, 35, 40, 47, 50, 57, 60, 65, 70, 75, 80, 85, 90, 97];
-    const next = list[Math.floor(Math.random() * list.length)];
-    setCurrentNum(next);
-    setUserNumChoice('');
-    setNumFeedback(null);
-    setVigesimalRound(prev => prev + 1);
+  const startQuestion = () => {
+    setChoice(null);
+    isRecordedRef.current = false;
   };
-
-  const currentNumInfo = numberToEuskera(currentNum);
-
-  // Opciones para selección múltiple
-  const vigesimalOptions = React.useMemo(() => {
-    const correct = currentNumInfo.text;
-    const pool = [
-      'hogeita hamabost',
-      'berrogeita hamazazpi',
-      'berrogei',
-      'hirurogei',
-      'laurogei',
-      'hogeita bost',
-      'berrogeita hamar',
-      'hirurogeita hamabost',
-      'laurogeita hamazazpi'
-    ];
-    const wrongs = pool.filter(p => p !== correct).slice(0, 3);
-    return [correct, ...wrongs].sort(() => Math.random() - 0.5);
-  }, [currentNum]);
-
-  const handleSelectNumOption = (opt: string) => {
-    if (recordedVigesimalRoundRef.current !== vigesimalRound) {
-      recordedVigesimalRoundRef.current = vigesimalRound;
-      onGameAnswer?.('vigesimal', opt === currentNumInfo.text);
+  const choose = (option: string) => {
+    if (!isRecordedRef.current) {
+      isRecordedRef.current = true;
+      onGameAnswer?.(question.key, option === question.correct);
     }
-    setUserNumChoice(opt);
-    if (opt === currentNumInfo.text) {
-      setNumFeedback('Bikain! Oso ondo egina.');
-      setScoreVigesimal(prev => prev + 10);
-    } else {
-      setNumFeedback(`Casi: ${currentNum} se dice «${currentNumInfo.text}» (${currentNumInfo.breakdown}).`);
-    }
-  };
-
-  // --- JUEGO 2: PUZZLE DEL ERGATIVO (-K) ---
-  const [ergIndex, setErgIndex] = useState(0);
-  const [ergFeedback, setErgFeedback] = useState<string | null>(null);
-  const [scoreErg, setScoreErg] = useState(0);
-
-  const ergativeChallenges = [
-    {
-      sentenceEu: 'Ander___ liburu bat irakurri du.',
-      options: ['rek', 'k', 'ak', '— (inork ez)'],
-      correct: 'rek',
-      explanation: 'Ander es nombre propio terminado en consonante: añade -ek (Mirenek bezala) y la -r final se escribe doble: Anderrek.',
-      translation: 'Ander ha leído un libro.'
-    },
-    {
-      sentenceEu: 'Amaia___ mendira joan da.',
-      options: ['k', 'ek', '— (inork ez)', 'ak'],
-      correct: '— (inork ez)',
-      explanation: '¡Atención! "Joan da" es intransitivo (NOR kasua). El sujeto NO lleva marca de ergativo.',
-      translation: 'Amaia ha ido al monte.'
-    },
-    {
-      sentenceEu: 'Neskak kafesnea edan ___ .',
-      options: ['du', 'da', 'dute', 'gara'],
-      correct: 'du',
-      explanation: 'El sujeto es singular (neskak) y el verbo ukan en 3.ª persona singular es "du".',
-      translation: 'La chica ha bebido el café con leche.'
-    }
-  ];
-
-  const currentErg = ergativeChallenges[ergIndex];
-
-  const handleSelectErg = (choice: string) => {
-    if (recordedErgRoundRef.current !== ergRound) {
-      recordedErgRoundRef.current = ergRound;
-      onGameAnswer?.(`ergatibo:${ergIndex}`, choice === currentErg.correct);
-    }
-    if (choice === currentErg.correct) {
-      setErgFeedback('Oso ondo! Ezin hobea.');
-      setScoreErg(prev => prev + 10);
-    } else {
-      setErgFeedback(`Revisa la función: ${currentErg.explanation}`);
-    }
-  };
-
-  const handleNextErg = () => {
-    setErgIndex((ergIndex + 1) % ergativeChallenges.length);
-    setErgFeedback(null);
-    setErgRound(prev => prev + 1);
+    setChoice(option);
   };
 
   return (
-    <div className="space-y-8 pb-16">
-      {/* CABECERA DE JUEGOS Y PRÁCTICA ORAL */}
-      <section className="bg-white border border-[#E4DFD5] rounded-xl p-6 sm:p-8 space-y-4 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="text-xs font-semibold text-[#2B6CB0] uppercase tracking-wider">
-              Ahozko Jolasak & Ekoizpen Praktikoa
-            </div>
-            <h2 className="font-display text-3xl font-semibold text-[#1C1B1A]">
-              Juegos didácticos y agilidad oral
-            </h2>
-            <p className="text-xs sm:text-sm text-[#66625C]">
-              Pierde el miedo al error a través de dinámicas lúdicas de reconocimiento auditivo y automatización sintáctica.
-            </p>
-          </div>
+    <div className="plat w-full max-w-2xl mx-auto space-y-4 lg:space-y-6 pb-16">
+      <div>
+        <h1 className="font-rounded font-semibold text-4xl">Práctica corta</h1>
+        <p className="text-[17px] leading-[26px] lg:text-[19px] lg:leading-[30px]">
+          Una pregunta cada vez. Para cuando quieras.
+        </p>
+      </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setActiveGame('vigesimal')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                activeGame === 'vigesimal'
-                  ? 'bg-[#D9822B] text-white shadow-xs'
-                  : 'bg-[#EFECE4] text-[#1C1B1A] hover:bg-[#E4DFD5]'
-              }`}
-            >
-              1. Números vigesimales
-            </button>
-            <button
-              onClick={() => setActiveGame('ergatibo')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                activeGame === 'ergatibo'
-                  ? 'bg-[#C04A38] text-white shadow-xs'
-                  : 'bg-[#EFECE4] text-[#1C1B1A] hover:bg-[#E4DFD5]'
-              }`}
-            >
-              2. Reto del Ergativo (-k)
-            </button>
-          </div>
+      <div role="group" aria-label="Qué practicar" className="flex flex-wrap gap-2">
+        {(Object.keys(GAMES) as PracticeGame[]).map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === game}
+            onClick={() => {
+              setGame(id);
+              startQuestion();
+            }}
+            className={filterPill(id === game)}
+          >
+            {GAMES[id].label}
+          </button>
+        ))}
+      </div>
+
+      <section
+        aria-label={question.promptEs}
+        className="bg-plat-raised rounded-[20px] lg:rounded-[28px] shadow-plat-card p-4 lg:p-6 space-y-5"
+      >
+        <div className="space-y-1">
+          <h2 className="text-[17px] leading-6">{question.promptEs}</h2>
+          <p
+            lang={question.isBasque ? 'eu' : undefined}
+            className={`font-rounded font-semibold ${
+              question.isBasque ? 'text-[28px] leading-9' : 'text-6xl tabular-nums'
+            }`}
+          >
+            {question.shown}
+          </p>
+          {question.detailEs && <p className="text-[17px] leading-6 text-plat-muted">{question.detailEs}</p>}
         </div>
-      </section>
 
-      {/* JUEGO 1: DESAFÍO DE NÚMEROS VIGESIMALES */}
-      {activeGame === 'vigesimal' && (
-        <section className="bg-white border-2 border-[#D9822B] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#D9822B] uppercase tracking-wide flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4" />
-              Zenbaki Vigesimalen Jolasa
-            </span>
-
-            <div className="text-xs font-semibold text-[#1C1B1A] flex items-center gap-1">
-              <Trophy className="w-4 h-4 text-[#D9822B]" />
-              Puntuazioa: <span className="font-mono text-sm">{scoreVigesimal} pt</span>
-            </div>
-          </div>
-
-          <div className="p-8 bg-[#FFFBEB] rounded-xl border border-[#FDE68A] text-center space-y-3">
-            <div className="text-xs text-[#66625C] uppercase tracking-wider font-semibold">
-              ¿Cómo se dice en euskera el número...?
-            </div>
-            <div className="font-display text-6xl sm:text-7xl font-bold text-[#1C1B1A]">
-              {currentNum}
-            </div>
-
-            <div className="flex items-center justify-center gap-2 pt-2">
-              {isSpeechSupported() && (
-                <button
-                  onClick={() => speakBasque(currentNumInfo.text)}
-                  className="px-3 py-1 bg-white text-xs text-[#D9822B] font-medium rounded border border-[#FDE68A] hover:bg-[#FDFBF7] flex items-center gap-1"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  Escuchar solución al oído
-                </button>
-              )}
+        <div className="grid gap-2 sm:grid-cols-2">
+          {question.options.map((option) => {
+            const isChosen = option === choice;
+            return (
               <button
-                onClick={generateNewNumber}
-                className="px-3 py-1 bg-white text-xs text-[#66625C] font-medium rounded border border-[#C4BCAD] hover:bg-[#EFECE4] flex items-center gap-1"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                Otro número
-              </button>
-            </div>
-          </div>
-
-          {/* Opciones */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {vigesimalOptions.map((opt, i) => (
-              <button
-                key={i}
-                onClick={() => handleSelectNumOption(opt)}
-                className={`p-4 rounded-xl border text-left text-sm font-serif font-semibold transition-all ${
-                  userNumChoice === opt
-                    ? opt === currentNumInfo.text
-                      ? 'bg-[#EBF4FF] border-[#2B6CB0] text-[#2B6CB0]'
-                      : 'bg-[#FEF2F2] border-[#C04A38] text-[#C04A38]'
-                    : 'bg-white border-[#E4DFD5] hover:border-[#ADA493] text-[#1C1B1A]'
+                key={option}
+                type="button"
+                lang={option === NO_MARK ? undefined : 'eu'}
+                aria-pressed={isChosen}
+                onClick={() => choose(option)}
+                className={`min-h-14 px-4 rounded-2xl border-2 text-left text-[19px] font-bold ${
+                  isChosen && isCorrect
+                    ? 'border-plat-menta-strong bg-plat-menta-tint'
+                    : isChosen
+                      ? 'border-plat-warning border-dashed bg-plat-sun-tint'
+                      : 'border-plat-line-strong bg-plat-raised hover:bg-plat-menta-tint'
                 }`}
               >
-                {opt}
+                {option}
               </button>
-            ))}
-          </div>
+            );
+          })}
+        </div>
 
-          {numFeedback && (
-            <div className={`p-4 rounded-xl text-xs sm:text-sm font-medium ${
-              numFeedback.includes('Bikain')
-                ? 'bg-[#F0FDF4] text-[#2D5D46] border border-[#86EFAC]'
-                : 'bg-[#FFFBEB] text-[#D9822B] border border-[#FDE68A]'
-            }`}>
-              {numFeedback}
+        <div role="status">
+          {choice && (
+            <div className={`rounded-[20px] p-4 space-y-2 ${isCorrect ? 'bg-plat-menta-tint' : 'bg-plat-sun-tint'}`}>
+              <p className="text-[17px] leading-6 font-bold">{isCorrect ? 'Eso es.' : 'Revisa: no es esa.'}</p>
+              <p className="text-[17px] leading-[26px]">{question.explanationEs}</p>
+              <div className="flex items-center gap-3">
+                <SpeakButton text={question.solutionEu} className={`${SPEAK_BUTTON} bg-plat-raised!`} />
+                <p lang="eu" className="text-[19px] leading-7 font-bold">
+                  {question.solutionEu}
+                </p>
+              </div>
             </div>
           )}
-        </section>
-      )}
+        </div>
 
-      {/* JUEGO 2: RETO DEL ERGATIVO */}
-      {activeGame === 'ergatibo' && (
-        <section className="bg-white border-2 border-[#C04A38] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#C04A38] uppercase tracking-wide flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4" />
-              Ergatiboaren Erronka
-            </span>
-
-            <div className="text-xs font-semibold text-[#1C1B1A] flex items-center gap-1">
-              <Trophy className="w-4 h-4 text-[#C04A38]" />
-              Puntuazioa: <span className="font-mono text-sm">{scoreErg} pt</span>
-            </div>
-          </div>
-
-          <div className="p-8 bg-[#FEF2F2] rounded-xl border border-[#FCA5A5] text-center space-y-3">
-            <div className="text-xs text-[#66625C] uppercase tracking-wider font-semibold">
-              Completa la frase con la marca gramatical adecuada:
-            </div>
-
-            <div className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1B1A]">
-              {currentErg.sentenceEu}
-            </div>
-
-            <div className="text-xs text-[#66625C] italic">
-              «{currentErg.translation}»
-            </div>
-          </div>
-
-          {/* Opciones */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {currentErg.options.map((opt, i) => (
-              <button
-                key={i}
-                onClick={() => handleSelectErg(opt)}
-                className="p-3.5 rounded-xl border border-[#E4DFD5] hover:border-[#C04A38] bg-white text-sm font-bold text-[#1C1B1A] text-center transition-all"
-              >
-                {opt}
-              </button>
-            ))}
-          </div>
-
-          {ergFeedback && (
-            <div className={`p-4 rounded-xl text-xs sm:text-sm font-medium ${
-              ergFeedback.includes('Oso ondo')
-                ? 'bg-[#F0FDF4] text-[#2D5D46] border border-[#86EFAC]'
-                : 'bg-[#FFFBEB] text-[#D9822B] border border-[#FDE68A]'
-            }`}>
-              {ergFeedback}
-            </div>
-          )}
-
-          <div className="flex justify-end pt-2">
-            <button
-              onClick={handleNextErg}
-              className="px-4 py-2 bg-[#1C1B1A] text-white text-xs font-semibold rounded-lg hover:bg-[#33312E] transition-colors"
-            >
-              Hurrengo galdera (Siguiente reto) →
-            </button>
-          </div>
-        </section>
-      )}
+        {choice && (
+          <button
+            type="button"
+            onClick={() => {
+              setRounds((prev) => ({ ...prev, [game]: (prev[game] + 1) % GAMES[game].count }));
+              startQuestion();
+            }}
+            className={PRIMARY_BUTTON}
+          >
+            Otra pregunta
+          </button>
+        )}
+      </section>
     </div>
   );
 };

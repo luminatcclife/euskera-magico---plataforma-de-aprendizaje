@@ -166,7 +166,7 @@ test('the next action is a review when cards are due, otherwise the usual practi
   const zenbakiak = byId(OBJECTIVE_IDS.zenbakiak);
   assert.deepEqual(getObjectiveAction(zenbakiak, 3), { target: 'repaso', label: 'Repasar 3 tarjetas' });
   assert.deepEqual(getObjectiveAction(zenbakiak, 1), { target: 'repaso', label: 'Repasar 1 tarjeta' });
-  assert.deepEqual(getObjectiveAction(zenbakiak, 0), { target: 'juegos', label: 'Jugar al desafío vigesimal' });
+  assert.deepEqual(getObjectiveAction(zenbakiak, 0), { target: 'juegos', label: 'Practicar los números' });
   assert.equal(getObjectiveAction(byId(OBJECTIVE_IDS.nork), 0).target, 'clase');
 });
 

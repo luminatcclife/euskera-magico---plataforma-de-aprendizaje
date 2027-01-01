@@ -13,7 +13,9 @@ export const SPANISH = new Set(
     ' '
   )
 );
-const NOT_A_NAME = new Set([...FILLERS, ...SPANISH, 'nor', 'izena', 'dut', 'duzu', 'nola', 'zein', 'nire', 'zure', 'dakit']);
+/** Lo que se dice en el café o para pedir ayuda: «Eskerrik asko» no es nadie que se llame Eskerrik. */
+const SET_PHRASES = 'eskerrik asko kafe kafea kafesne mesedez barkatu horregatik poliki errepikatu ulertzen nahi'.split(' ');
+const NOT_A_NAME = new Set([...FILLERS, ...SPANISH, ...SET_PHRASES, 'nor', 'izena', 'dut', 'duzu', 'nola', 'zein', 'nire', 'zure', 'dakit']);
 
 const hasLetters = (token: string) => /\p{L}/u.test(token);
 

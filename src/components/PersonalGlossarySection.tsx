@@ -10,34 +10,31 @@ import {
   filterPersonalGlossary,
   getGlossaryTagCounts,
 } from '../utils/personalGlossary';
-import {
-  isSpeechSupported,
-  speakBasque,
-  stopBasqueSpeech,
-} from '../utils/speechSynthesis';
+import { stopBasqueSpeech } from '../utils/speechSynthesis';
 import {
   MAX_VOICE_NOTE_SECONDS,
   blobToDataUrl,
   buildVoiceNoteEntry,
-  countTotalVoiceNotes,
   formatRecordingDuration,
   formatVoiceNoteTimestamp,
   isVoiceRecordingSupported,
   mapMicrophoneErrorEs,
   pickSupportedAudioMimeType,
 } from '../utils/voiceNotes';
-import {
-  Bookmark,
-  Mic,
-  Play,
-  Plus,
-  Printer,
-  Search,
-  Square,
-  Tag,
-  Trash2,
-  Volume2,
-} from 'lucide-react';
+import { Mic, Play, Printer, Search, Square, Trash2 } from 'lucide-react';
+import { Disclosure, SpeakButton } from './ClassroomShared';
+import { LINK_BUTTON, PRIMARY_BUTTON, SPEAK_BUTTON, filterPill } from './platStyles';
+
+/** Las etiquetas de la app se guardan en euskera; aquí se dicen en castellano. Las propias, tal cual. */
+const TAG_LABELS: Record<string, string> = {
+  ergatibo: 'marca -k',
+  aditza: 'verbos',
+  agurrak: 'saludos',
+  zenbakiak: 'números',
+  egunerokoa: 'día a día',
+  klasea: 'de clase',
+};
+const tagLabel = (tag: string) => TAG_LABELS[tag] ?? tag;
 
 interface PersonalGlossarySectionProps {
   entries: PersonalGlossaryEntry[];
@@ -45,6 +42,7 @@ interface PersonalGlossarySectionProps {
   onRemoveEntry: (entryId: string) => void;
   onAddVoiceNote?: (entryId: string, voiceNote: VoiceNoteEntry) => void;
   onRemoveVoiceNote?: (entryId: string, voiceNoteId: string) => void;
+  onOpenStudy: () => void;
   onExportPdf?: (
     filteredEntries: PersonalGlossaryEntry[],
     activeTag: string | null,
@@ -58,6 +56,7 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
   onRemoveEntry,
   onAddVoiceNote,
   onRemoveVoiceNote,
+  onOpenStudy,
   onExportPdf,
 }) => {
   const [activeTag, setActiveTag] = useState<string | null>(null);
@@ -65,7 +64,6 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
   const [searchQuery, setSearchQuery] = useState('');
   const [editingEntryId, setEditingEntryId] = useState<string | null>(null);
   const [customTagInput, setCustomTagInput] = useState('');
-  const [speakingKey, setSpeakingKey] = useState<string | null>(null);
 
   // Estado de grabación de micrófono y reproducción histórica
   const [recordingEntryId, setRecordingEntryId] = useState<string | null>(null);
@@ -74,7 +72,6 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
   const [micError, setMicError] = useState<string | null>(null);
   const [playingVoiceNoteId, setPlayingVoiceNoteId] = useState<string | null>(null);
 
-  const speechFallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioChunksRef = useRef<BlobPart[]>([]);
@@ -82,7 +79,6 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
   const recordingStartedAtRef = useRef<number>(0);
   const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
 
-  const speechSupported = isSpeechSupported();
   const micSupported = isVoiceRecordingSupported();
 
   const stopAudioPlayback = () => {
@@ -109,9 +105,6 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
 
   useEffect(() => {
     return () => {
-      if (speechFallbackTimerRef.current) {
-        clearTimeout(speechFallbackTimerRef.current);
-      }
       stopBasqueSpeech();
       stopAudioPlayback();
       if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
@@ -125,40 +118,6 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
       cleanupRecorderResources();
     };
   }, []);
-
-  const handlePlayWord = (key: string, textToSpeak: string) => {
-    stopAudioPlayback();
-
-    if (speechFallbackTimerRef.current) {
-      clearTimeout(speechFallbackTimerRef.current);
-      speechFallbackTimerRef.current = null;
-    }
-
-    if (speakingKey === key) {
-      stopBasqueSpeech();
-      setSpeakingKey(null);
-      return;
-    }
-
-    setSpeakingKey(key);
-    const started = speakBasque(textToSpeak, () => {
-      if (speechFallbackTimerRef.current) {
-        clearTimeout(speechFallbackTimerRef.current);
-        speechFallbackTimerRef.current = null;
-      }
-      setSpeakingKey((prev) => (prev === key ? null : prev));
-    });
-
-    if (!started) {
-      setSpeakingKey(null);
-      return;
-    }
-
-    // Respaldo por si el motor de voz del navegador no dispara onend en entornos sin audio
-    speechFallbackTimerRef.current = setTimeout(() => {
-      setSpeakingKey((prev) => (prev === key ? null : prev));
-    }, 5000);
-  };
 
   const handleStopRecording = () => {
     const recorder = mediaRecorderRef.current;
@@ -178,7 +137,6 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
 
     setMicError(null);
     stopBasqueSpeech();
-    setSpeakingKey(null);
     stopAudioPlayback();
 
     try {
@@ -261,7 +219,6 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
 
   const handleTogglePlayVoiceNote = (note: VoiceNoteEntry) => {
     stopBasqueSpeech();
-    setSpeakingKey(null);
 
     if (playingVoiceNoteId === note.id) {
       stopAudioPlayback();
@@ -301,7 +258,6 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
   };
 
   const tagCounts = useMemo(() => getGlossaryTagCounts(entries), [entries]);
-  const totalVoiceNotes = useMemo(() => countTotalVoiceNotes(entries), [entries]);
   const entriesWithVoiceNotesCount = useMemo(
     () => entries.filter((e) => (e.voiceNotes?.length || 0) > 0).length,
     [entries]
@@ -322,439 +278,263 @@ export const PersonalGlossarySection: React.FC<PersonalGlossarySectionProps> = (
     setEditingEntryId(null);
   };
 
+  if (entries.length === 0) {
+    return (
+      <section className="bg-plat-raised rounded-[28px] shadow-plat-card p-6 space-y-4 max-w-xl">
+        <p className="text-[17px] leading-[26px]">
+          Todavía no has guardado ninguna palabra. En la clase, pulsa «Guardar» junto a la que quieras tener a mano y la
+          encontrarás aquí.
+        </p>
+        <p className="text-[17px] leading-[26px]">Las palabras de cada clase terminada están también en Estudiar.</p>
+        <button type="button" onClick={onOpenStudy} className={PRIMARY_BUTTON}>
+          Ir a Estudiar
+        </button>
+      </section>
+    );
+  }
+
   return (
-    <section
-      aria-label="Glosario personal guardado desde clase"
-      className="bg-white border border-[#E4DFD5] rounded-xl p-6 space-y-5 shadow-xs"
-    >
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2D5D46] flex items-center gap-1.5">
-            <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Hiztegi pertsonala · Capturado en clase</span>
-          </div>
-          <h3 className="font-display text-xl font-bold text-[#1C1B1A] tabular-nums">
-            Glosario Personal ({entries.length} palabras guardadas
-            {totalVoiceNotes > 0 ? ` · ${totalVoiceNotes} notas de voz` : ''})
-          </h3>
-          <p className="text-xs text-[#66625C]">
-            Filtra por etiqueta temática, escucha el modelo en euskera, graba tu propia pronunciación con el micrófono o exporta tu ficha A4.
-          </p>
-        </div>
+    <section aria-label="Palabras guardadas" className="space-y-4 lg:space-y-6">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <label className="relative w-full sm:w-80">
+          <span className="sr-only">Buscar en tus palabras</span>
+          <Search className="w-5 h-5 text-plat-muted absolute left-4 top-3.5" aria-hidden="true" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Buscar una palabra"
+            className="w-full min-h-12 pl-12 pr-4 text-[17px] bg-plat-raised border-2 border-plat-line-strong rounded-2xl focus:outline-none focus:border-plat-menta-strong"
+          />
+        </label>
+        {onExportPdf && (
+          <button
+            type="button"
+            onClick={() => onExportPdf(filteredEntries, activeTag, searchQuery)}
+            className={`${LINK_BUTTON} inline-flex items-center gap-2`}
+          >
+            <Printer className="w-5 h-5" aria-hidden="true" />
+            {filteredEntries.length === entries.length
+              ? 'Hoja para imprimir'
+              : `Imprimir las ${filteredEntries.length} que ves`}
+          </button>
+        )}
+      </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full md:w-auto">
-          <div className="relative w-full sm:w-64">
-            <Search className="w-3.5 h-3.5 text-[#66625C] absolute left-3 top-2.5" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filtrar palabras guardadas..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#FBF9F4] border border-[#C4BCAD] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2D5D46] text-[#1C1B1A]"
-            />
-          </div>
-
-          {onExportPdf && (
-            <button
-              type="button"
-              onClick={() => onExportPdf(filteredEntries, activeTag, searchQuery)}
-              aria-label="Exportar glosario personal a ficha de estudio PDF A4"
-              title="Abrir vista previa A4 para imprimir o guardar como PDF"
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#1C1B1A] hover:bg-[#2D5D46] text-white text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>
-                Exportar ficha PDF (A4)
-                {filteredEntries.length !== entries.length ? ` (${filteredEntries.length})` : ''}
-              </span>
-            </button>
-          )}
-        </div>
+      <div role="group" aria-label="Qué palabras ver" className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          aria-pressed={activeTag === null && !onlyWithVoiceNotes}
+          onClick={() => {
+            setActiveTag(null);
+            setOnlyWithVoiceNotes(false);
+          }}
+          className={filterPill(activeTag === null && !onlyWithVoiceNotes)}
+        >
+          Todas ({entries.length})
+        </button>
+        {tagCounts.map(({ tag, count }) => (
+          <button
+            key={tag}
+            type="button"
+            aria-pressed={activeTag === tag}
+            onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+            className={filterPill(activeTag === tag)}
+          >
+            {tagLabel(tag)} ({count})
+          </button>
+        ))}
+        {entriesWithVoiceNotesCount > 0 && (
+          <button
+            type="button"
+            aria-pressed={onlyWithVoiceNotes}
+            onClick={() => setOnlyWithVoiceNotes((prev) => !prev)}
+            className={filterPill(onlyWithVoiceNotes)}
+          >
+            Con tu voz ({entriesWithVoiceNotesCount})
+          </button>
+        )}
       </div>
 
       {micError && (
         <div
           role="alert"
-          className="p-3 bg-[#FEF2F2] border border-[#FCA5A5] rounded-lg flex items-center justify-between gap-3 text-xs text-[#C04A38]"
+          className="p-4 bg-plat-sun-tint border-2 border-dashed border-plat-warning rounded-[20px] flex items-center justify-between gap-3 text-[17px]"
         >
           <span>{micError}</span>
-          <button
-            type="button"
-            onClick={() => setMicError(null)}
-            className="text-[11px] font-semibold underline shrink-0"
-          >
+          <button type="button" onClick={() => setMicError(null)} className={LINK_BUTTON}>
             Cerrar
           </button>
         </div>
       )}
 
-      {/* Filtros por etiqueta del Glosario Personal */}
-      <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#E4DFD5]">
-        <span className="text-xs font-medium text-[#66625C] flex items-center gap-1 mr-1">
-          <Tag className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Etiquetas:</span>
-        </span>
-
-        <button
-          type="button"
-          onClick={() => {
-            setActiveTag(null);
-            setOnlyWithVoiceNotes(false);
-          }}
-          className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
-            activeTag === null && !onlyWithVoiceNotes
-              ? 'bg-[#1C1B1A] text-white font-semibold'
-              : 'bg-[#EFECE4] text-[#1C1B1A] hover:bg-[#E4DFD5]'
-          }`}
-        >
-          Todas ({entries.length})
-        </button>
-
-        {tagCounts.map(({ tag, count }) => {
-          const isSelected = activeTag === tag;
-          return (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => setActiveTag(isSelected ? null : tag)}
-              aria-pressed={isSelected}
-              className={`px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
-                isSelected
-                  ? 'bg-[#2D5D46] text-white font-semibold'
-                  : 'bg-[#FBF9F4] border border-[#C4BCAD] text-[#1C1B1A] hover:border-[#2D5D46]'
-              }`}
-            >
-              #{tag} ({count})
-            </button>
-          );
-        })}
-
-        <button
-          type="button"
-          onClick={() => setOnlyWithVoiceNotes((prev) => !prev)}
-          aria-pressed={onlyWithVoiceNotes}
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ml-auto sm:ml-1 tabular-nums ${
-            onlyWithVoiceNotes
-              ? 'bg-[#C04A38] text-white font-semibold'
-              : 'bg-[#FBF9F4] border border-[#C4BCAD] text-[#1C1B1A] hover:border-[#C04A38]'
-          }`}
-        >
-          <Mic className="w-3 h-3" aria-hidden="true" />
-          <span>Con grabaciones ({entriesWithVoiceNotesCount})</span>
-        </button>
-      </div>
-
-      {/* Rejilla de palabras del Glosario Personal */}
       {filteredEntries.length === 0 ? (
-        <div className="p-6 bg-[#FBF9F4] border border-dashed border-[#C4BCAD] rounded-xl text-center space-y-1 text-xs text-[#66625C]">
-          <p className="font-semibold text-[#1C1B1A]">
-            {entries.length === 0
-              ? 'Tu glosario está vacío por ahora.'
-              : 'No hay palabras en tu glosario para este filtro.'}
-          </p>
-          <p>
-            {entries.length === 0
-              ? 'Guarda palabras con 1 clic desde el chat del aula y aparecerán aquí.'
-              : 'Guarda palabras con 1 clic desde el chat del aula o limpia la etiqueta seleccionada.'}
-          </p>
-        </div>
+        <p className="text-[17px] leading-[26px]">Ninguna de tus palabras coincide con lo que buscas.</p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ul className="grid gap-3 lg:gap-5 md:grid-cols-2 xl:grid-cols-3 items-start">
           {filteredEntries.map((entry) => {
-            const wordSpeechKey = `word-${entry.id}`;
-            const exampleSpeechKey = `example-${entry.id}`;
-            const isSpeakingWord = speakingKey === wordSpeechKey;
-            const isSpeakingExample = speakingKey === exampleSpeechKey;
             const isRecordingThis = recordingEntryId === entry.id;
-            const isAnotherRecording = Boolean(recordingEntryId && recordingEntryId !== entry.id);
             const voiceNotes = entry.voiceNotes || [];
-
             return (
-              <article
+              <li
                 key={entry.id}
-                className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl flex flex-col justify-between space-y-3"
+                className="bg-plat-raised rounded-[20px] lg:rounded-[28px] shadow-plat-card p-4 lg:p-5 space-y-3"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <h4 className="font-serif text-lg font-bold text-[#1C1B1A] leading-snug">
-                        {entry.wordEu}
-                      </h4>
-                      {entry.pronunciation && (
-                        <div className="text-[11px] font-mono text-[#66625C]">
-                          {entry.pronunciation}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        disabled={!speechSupported}
-                        onClick={() => handlePlayWord(wordSpeechKey, entry.wordEu)}
-                        aria-pressed={isSpeakingWord}
-                        aria-label={`Escuchar pronunciación de ${entry.wordEu}`}
-                        title={
-                          speechSupported
-                            ? isSpeakingWord
-                              ? 'Detener reproducción'
-                              : 'Escuchar pronunciación con síntesis de voz'
-                            : 'Síntesis de voz no disponible en este navegador'
-                        }
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed ${
-                          isSpeakingWord
-                            ? 'bg-[#C04A38] border-[#C04A38] text-white'
-                            : 'bg-white border-[#C4BCAD] text-[#1C1B1A] hover:border-[#C04A38] hover:text-[#C04A38]'
-                        }`}
-                      >
-                        {isSpeakingWord ? (
-                          <Square className="w-3 h-3 fill-current" aria-hidden="true" />
-                        ) : (
-                          <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        )}
-                        <span>{isSpeakingWord ? 'Detener' : 'Escuchar'}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => onRemoveEntry(entry.id)}
-                        className="p-1.5 rounded-lg text-[#66625C] hover:text-[#C04A38] hover:bg-white transition-colors"
-                        title="Eliminar de mi glosario"
-                        aria-label={`Eliminar ${entry.wordEu}`}
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <SpeakButton text={entry.wordEu} className={SPEAK_BUTTON} />
+                  <div className="min-w-0 flex-1">
+                    <h2 lang="eu" className="font-rounded font-medium text-[22px] leading-7 break-words">
+                      {entry.wordEu}
+                    </h2>
+                    <p className="text-[17px] leading-6">{entry.translationEs}</p>
+                    {entry.pronunciation && (
+                      <p className="text-[15px] leading-[22px] text-plat-muted">Se lee {entry.pronunciation}</p>
+                    )}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveEntry(entry.id)}
+                    className="w-11 h-11 -mr-2 -mt-1 shrink-0 flex items-center justify-center rounded-full text-plat-muted hover:bg-plat-sunken hover:text-plat-ink"
+                    aria-label={`Quitar «${entry.wordEu}» de tus palabras`}
+                  >
+                    <Trash2 className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                </div>
 
-                  <p className="text-xs font-medium text-[#C04A38]">{entry.translationEs}</p>
+                {entry.exampleEu && (
+                  <div className="flex items-center gap-1 text-[17px] leading-6">
+                    <p lang="eu" className="min-w-0 flex-1 italic">
+                      {entry.exampleEu}
+                    </p>
+                    <SpeakButton text={entry.exampleEu} className="w-11 h-11" />
+                  </div>
+                )}
 
-                  {entry.exampleEu && (
-                    <div className="text-xs text-[#1C1B1A] bg-white border border-[#E4DFD5] rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
-                      <p className="italic leading-relaxed">«{entry.exampleEu}»</p>
-                      {speechSupported && (
-                        <button
-                          type="button"
-                          onClick={() => handlePlayWord(exampleSpeechKey, entry.exampleEu!)}
-                          aria-label={`Escuchar ejemplo: ${entry.exampleEu}`}
-                          title={isSpeakingExample ? 'Detener ejemplo' : 'Escuchar frase de ejemplo'}
-                          className={`p-1 rounded transition-colors shrink-0 ${
-                            isSpeakingExample
-                              ? 'text-[#C04A38] bg-[#FEF2F2]'
-                              : 'text-[#66625C] hover:text-[#C04A38]'
-                          }`}
-                        >
-                          <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        </button>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Grabador de notas de voz e historial de pronunciación */}
-                  <div className="p-2.5 bg-white border border-[#E4DFD5] rounded-lg space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-[#1C1B1A] flex items-center gap-1.5 tabular-nums">
-                        <Mic className="w-3.5 h-3.5 text-[#2D5D46]" aria-hidden="true" />
-                        <span>
-                          Notas de voz {voiceNotes.length > 0 ? `(${voiceNotes.length})` : ''}
-                        </span>
-                      </span>
-
-                      {isRecordingThis ? (
-                        <button
-                          type="button"
-                          onClick={handleStopRecording}
-                          aria-label={`Detener grabación de voz para ${entry.wordEu}`}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#C04A38] hover:bg-[#A83827] text-white text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums"
-                        >
-                          <span className="w-2 h-2 rounded-full bg-white animate-pulse" aria-hidden="true" />
-                          <Square className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
-                          <span>
-                            Detener ({formatRecordingDuration(recordingSeconds)} /{' '}
-                            {formatRecordingDuration(MAX_VOICE_NOTE_SECONDS)})
-                          </span>
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          disabled={!micSupported || isAnotherRecording || isSavingRecording}
-                          onClick={() => handleStartRecording(entry.id)}
-                          aria-label={`Grabar nota de voz para ${entry.wordEu}`}
-                          title={
-                            !micSupported
-                              ? 'Grabación de micrófono no disponible en este navegador'
-                              : isAnotherRecording
-                                ? 'Detén la grabación activa antes de iniciar otra'
-                                : 'Grabar breve nota de voz (máx. 15 s) para practicar pronunciación'
-                          }
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#C4BCAD] bg-[#FBF9F4] hover:border-[#2D5D46] hover:text-[#2D5D46] text-[11px] font-semibold text-[#1C1B1A] transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                          <Mic className="w-3 h-3" aria-hidden="true" />
-                          <span>Grabar voz</span>
-                        </button>
-                      )}
-                    </div>
-
-                    {voiceNotes.length > 0 ? (
-                      <ul
-                        aria-label={`Grabaciones históricas de ${entry.wordEu}`}
-                        className="space-y-1.5 max-h-36 overflow-y-auto pr-0.5"
+                {micSupported && (
+                  <Disclosure summary={voiceNotes.length > 0 ? `Tu voz (${voiceNotes.length})` : 'Grabar tu voz'}>
+                    <p className="text-[15px] leading-[22px]">
+                      Grábate diciéndola y compárate con el audio. Se guarda solo en este navegador.
+                    </p>
+                    {isRecordingThis ? (
+                      <button
+                        type="button"
+                        onClick={handleStopRecording}
+                        className="inline-flex items-center gap-2 min-h-11 px-4 rounded-2xl bg-plat-menta text-plat-ink text-[15px] font-bold tabular-nums"
                       >
-                        {voiceNotes.map((note, idx) => {
+                        <Square className="w-4 h-4 fill-current" aria-hidden="true" />
+                        Parar · {formatRecordingDuration(recordingSeconds)}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={recordingEntryId !== null || isSavingRecording}
+                        onClick={() => handleStartRecording(entry.id)}
+                        className="inline-flex items-center gap-2 min-h-11 px-4 rounded-2xl border-2 border-plat-line-strong bg-plat-raised text-[15px] font-bold disabled:opacity-50"
+                      >
+                        <Mic className="w-4 h-4" aria-hidden="true" />
+                        Grabarme
+                      </button>
+                    )}
+                    {voiceNotes.length > 0 && (
+                      <ul aria-label={`Tus grabaciones de «${entry.wordEu}»`} className="divide-y divide-plat-line">
+                        {voiceNotes.map((note, index) => {
                           const isPlaying = playingVoiceNoteId === note.id;
-                          const attemptNumber = voiceNotes.length - idx;
+                          const attempt = voiceNotes.length - index;
                           return (
-                            <li
-                              key={note.id}
-                              className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-md bg-[#FBF9F4] border border-[#E4DFD5] text-[11px]"
-                            >
+                            <li key={note.id} className="flex items-center justify-between gap-2">
                               <button
                                 type="button"
                                 onClick={() => handleTogglePlayVoiceNote(note)}
-                                aria-pressed={isPlaying}
-                                aria-label={
-                                  isPlaying
-                                    ? `Detener grabación ${attemptNumber} de ${entry.wordEu}`
-                                    : `Reproducir grabación ${attemptNumber} de ${entry.wordEu}`
-                                }
-                                className="flex items-center gap-1.5 min-w-0 flex-1 text-left group"
+                                aria-label={`${isPlaying ? 'Parar' : 'Escuchar'} la grabación ${attempt}`}
+                                className="min-h-11 flex-1 flex items-center gap-2 text-left text-[15px]"
                               >
-                                <span
-                                  className={`w-5 h-5 rounded flex items-center justify-center shrink-0 transition-colors ${
-                                    isPlaying
-                                      ? 'bg-[#C04A38] text-white'
-                                      : 'bg-white border border-[#C4BCAD] text-[#1C1B1A] group-hover:border-[#2D5D46] group-hover:text-[#2D5D46]'
-                                  }`}
-                                >
-                                  {isPlaying ? (
-                                    <Square className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
-                                  ) : (
-                                    <Play className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
-                                  )}
-                                </span>
-
-                                <span className="truncate text-[#1C1B1A] font-medium">
-                                  Intento #{attemptNumber} ·{' '}
-                                  <span className="text-[#66625C] font-normal">
-                                    {formatVoiceNoteTimestamp(note.recordedAt)}
-                                  </span>
-                                </span>
+                                {isPlaying ? (
+                                  <Square className="w-4 h-4 fill-current" aria-hidden="true" />
+                                ) : (
+                                  <Play className="w-4 h-4" aria-hidden="true" />
+                                )}
+                                {formatVoiceNoteTimestamp(note.recordedAt)}
+                                <span className="text-plat-muted">{formatRecordingDuration(note.durationSeconds)}</span>
                               </button>
-
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <span className="font-mono text-[10px] text-[#66625C] tabular-nums">
-                                  {formatRecordingDuration(note.durationSeconds)}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    if (playingVoiceNoteId === note.id) {
-                                      stopAudioPlayback();
-                                    }
-                                    onRemoveVoiceNote?.(entry.id, note.id);
-                                  }}
-                                  aria-label={`Eliminar grabación ${attemptNumber} de ${entry.wordEu}`}
-                                  title="Eliminar nota de voz"
-                                  className="p-0.5 text-[#66625C] hover:text-[#C04A38] transition-colors"
-                                >
-                                  <Trash2 className="w-3 h-3" />
-                                </button>
-                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (isPlaying) stopAudioPlayback();
+                                  onRemoveVoiceNote?.(entry.id, note.id);
+                                }}
+                                aria-label={`Borrar la grabación ${attempt}`}
+                                className="w-11 h-11 flex items-center justify-center text-plat-muted hover:text-plat-ink"
+                              >
+                                <Trash2 className="w-4 h-4" aria-hidden="true" />
+                              </button>
                             </li>
                           );
                         })}
                       </ul>
-                    ) : (
-                      <p className="text-[11px] text-[#66625C]">
-                        Graba tu voz para guardar un historial de práctica y compararlo con la pronunciación guía.
-                      </p>
                     )}
-                  </div>
-                </div>
+                  </Disclosure>
+                )}
 
-                {/* Etiquetas editables */}
-                <div className="pt-2 border-t border-[#E4DFD5] space-y-2">
-                  <div className="flex flex-wrap items-center gap-1">
-                    {entry.tags.map((t) => (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => setActiveTag((prev) => (prev === t ? null : t))}
-                        className="px-2 py-0.5 rounded bg-[#EFECE4] hover:bg-[#E4DFD5] text-[11px] font-mono text-[#1C1B1A] transition-colors"
-                        title={`Filtrar por #${t}`}
-                      >
-                        #{t}
-                      </button>
-                    ))}
-
+                <div>
+                  <p className="text-[15px] leading-[22px] text-plat-muted">
+                    {entry.tags.map(tagLabel).join(', ') || 'Sin etiquetas'}{' '}
                     <button
                       type="button"
-                      onClick={() =>
-                        setEditingEntryId((prev) => (prev === entry.id ? null : entry.id))
-                      }
-                      className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-[#C4BCAD] bg-white hover:border-[#2D5D46] text-[10px] font-medium text-[#66625C] hover:text-[#2D5D46]"
-                      title="Editar etiquetas"
+                      aria-expanded={editingEntryId === entry.id}
+                      onClick={() => {
+                        setCustomTagInput('');
+                        setEditingEntryId((prev) => (prev === entry.id ? null : entry.id));
+                      }}
+                      className={LINK_BUTTON}
                     >
-                      <Plus className="w-3 h-3" />
-                      <span>Etiqueta</span>
+                      {editingEntryId === entry.id ? 'Listo' : 'Cambiar'}
                     </button>
-                  </div>
-
+                  </p>
                   {editingEntryId === entry.id && (
-                    <div className="p-2 bg-white border border-[#C4BCAD] rounded-lg space-y-2">
-                      <div className="flex flex-wrap gap-1">
-                        {PRESET_GLOSSARY_TAGS.map((preset) => {
-                          const has = entry.tags.includes(preset);
-                          return (
-                            <button
-                              key={preset}
-                              type="button"
-                              onClick={() => onToggleTag(entry.id, preset)}
-                              className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
-                                has
-                                  ? 'bg-[#2D5D46] text-white font-semibold'
-                                  : 'bg-[#FBF9F4] border border-[#E4DFD5] text-[#66625C]'
-                              }`}
-                            >
-                              {has ? '✓ ' : '+ '}#{preset}
-                            </button>
-                          );
-                        })}
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap gap-2">
+                        {[...new Set([...PRESET_GLOSSARY_TAGS, ...entry.tags])].map((tag) => (
+                          <button
+                            key={tag}
+                            type="button"
+                            aria-pressed={entry.tags.includes(tag)}
+                            onClick={() => onToggleTag(entry.id, tag)}
+                            className={filterPill(entry.tags.includes(tag))}
+                          >
+                            {tagLabel(tag)}
+                          </button>
+                        ))}
                       </div>
                       <form
                         onSubmit={(e) => {
                           e.preventDefault();
                           handleAddCustomTag(entry.id);
                         }}
-                        className="flex items-center gap-1"
+                        className="flex gap-2"
                       >
                         <input
                           type="text"
+                          aria-label="Etiqueta nueva"
                           value={customTagInput}
                           onChange={(e) => setCustomTagInput(e.target.value)}
-                          placeholder="Etiqueta nueva..."
-                          className="flex-1 px-2 py-1 text-[11px] bg-[#FBF9F4] border border-[#C4BCAD] rounded focus:outline-none"
+                          placeholder="Etiqueta nueva"
+                          className="min-w-0 flex-1 min-h-11 px-3 text-base bg-plat-raised border-2 border-plat-line-strong rounded-xl focus:outline-none focus:border-plat-menta-strong"
                         />
                         <button
                           type="submit"
-                          className="px-2 py-1 text-[11px] font-semibold bg-[#1C1B1A] text-white rounded"
+                          className="min-h-11 px-4 rounded-xl border-2 border-plat-line-strong text-[15px] font-bold"
                         >
                           Añadir
                         </button>
                       </form>
                     </div>
                   )}
-
-                  <div className="text-[10px] text-[#66625C] truncate">
-                    Origen: {entry.lessonTopic}
-                  </div>
                 </div>
-              </article>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </section>
   );
 };
-

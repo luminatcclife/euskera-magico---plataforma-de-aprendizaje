@@ -35,11 +35,11 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   onPracticeObjective,
   onSelfAssessObjective,
 }) => (
-  <div className="space-y-6 pb-16">
-    <div className="plat space-y-1">
+  <div className="plat w-full max-w-6xl mx-auto space-y-6 lg:space-y-8 pb-16">
+    <div className="space-y-1">
       <h1 className="font-rounded font-semibold text-4xl">Progreso</h1>
       <p className="text-[17px]">
-        {profile.completedLessons} {profile.completedLessons === 1 ? 'clase completada' : 'clases completadas'} ·{' '}
+        {profile.completedLessons} {profile.completedLessons === 1 ? 'clase terminada' : 'clases terminadas'} ·{' '}
         {savedWords} {savedWords === 1 ? 'palabra guardada' : 'palabras guardadas'}
       </p>
     </div>

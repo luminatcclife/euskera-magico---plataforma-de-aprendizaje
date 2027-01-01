@@ -1,0 +1,10 @@
+{
+  // Publica en Cloudflare la app compilada (`npm run build` deja los archivos en dist/).
+  // `name` tiene que ser igual que el nombre del Worker en el panel de Cloudflare.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "euskera-magico---plataforma-de-aprendizaje",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./dist" },
+  // Sin este bloque, aunque esté vacío, falla la vista previa de cada pull request.
+  "previews": {}
+}

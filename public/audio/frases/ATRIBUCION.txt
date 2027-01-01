@@ -1,0 +1,12 @@
+Audio de las frases de Euskera mágico (clases, tutor, números, reglas y repaso)
+
+Voz sintética generada con Pocket TTS en euskera (itzune/pocket-tts-basque-onnx, licencia CC BY 4.0),
+basado en Pocket TTS de Kyutai. Voz: Maider, del corpus de estudio de HiTZ-Aholab (CC BY 4.0).
+El modelo se entrenó con el corpus BSSD (itzune/bssd, CC BY-SA 4.0).
+
+Modelo: https://huggingface.co/itzune/pocket-tts-basque-onnx (versión 96344d1)
+Generado el 1-1-2027 con scripts/generar_audio_frases.py. Convertido a MP3.
+
+Es voz sintética: puede tener errores. Se ha comprobado con un reconocedor de euskera
+(itzune/faster-whisper-small-eu-cv22.0-int8), no con una persona: falta que alguien lo escuche.
+Informe: evaluacion/audio_frases/informe.tsv.

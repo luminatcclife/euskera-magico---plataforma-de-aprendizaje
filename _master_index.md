@@ -642,3 +642,9 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
   - *Ez dut ulertzen* y *Poliki* funcionan en cualquier paso: el tutor repite despacio y dice qué significa.
   - *Barkatu* suelto ya tiene respaldo: EGLU II, §3.1.1, pág. 68. Queda anotado en `estilo-formulas`.
   - Faltan nueve clases de la v1: de la 7 a la 11 y de la 13 a la 16.
+- **01-01-2027 · Ajustes para que la pruebe el profesor:**
+  - **Audio grabado en euskera:** la app lee las clases, lo que contesta el tutor, los números, las reglas y el repaso con archivos propios (`public/audio/frases/`, voz Maider de Pocket TTS, CC BY 4.0), y no depende de la voz del equipo. Ya no se lee nunca con una voz castellana: si no hay grabación ni voz vasca, no sale el botón.
+  - Los archivos se generan con `scripts/frases_con_audio.ts` y `scripts/generar_audio_frases.py`. `audioKey.test.ts` falla si se añade euskera sin audio. Comprobados con un reconocedor de euskera (`evaluacion/audio_frases/informe.tsv`); **falta que los escuche una persona**.
+  - Sin grabación: lo que escribe el propio estudiante y los nombres poco frecuentes cuando el tutor los repite.
+  - Vocabulario se queda con las palabras guardadas; se quita el cuaderno antiguo y su propuesta de jerarquía. Vocabulario, Reglas, Progreso, la práctica corta, el repaso y el final de la clase llevan ya el estilo «Plataforma».
+  - En «Tarea», el sitio donde se escribe queda siempre a la vista. El tutor ya no toma por nombres *Eskerrik* ni *Kafe*.

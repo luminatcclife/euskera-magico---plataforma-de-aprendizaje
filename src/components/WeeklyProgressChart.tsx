@@ -17,9 +17,22 @@ import {
 } from 'recharts';
 import { WeeklyLessonRecord } from '../types';
 import { calculateWeeklyProgressStats } from '../utils/weeklyProgress';
-import { BarChart3 } from 'lucide-react';
+import { filterPill } from './platStyles';
 
 type ChartMetricView = 'ambas' | 'palabras' | 'lecciones';
+
+const METRIC_VIEWS: { id: ChartMetricView; label: string }[] = [
+  { id: 'ambas', label: 'Las dos cosas' },
+  { id: 'lecciones', label: 'Clases' },
+  { id: 'palabras', label: 'Palabras' },
+];
+
+/** Colores del sistema «Plataforma»: Recharts los necesita como texto. */
+const LINE = '#dcd3c5';
+const MUTED = '#55625c';
+const UR = '#2a6788';
+const MENTA = '#92bc9f';
+const MENTA_STRONG = '#2e6a4b';
 
 interface WeeklyProgressChartProps {
   weeklyLessons: WeeklyLessonRecord[];
@@ -38,69 +51,37 @@ export const WeeklyProgressChart: React.FC<WeeklyProgressChartProps> = ({ weekly
 
   return (
     <section
-      aria-label="Gráfico de evolución de palabras aprendidas y lecciones completadas"
-      className="bg-white border border-[#E4DFD5] rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-5"
+      aria-label="Clases y palabras por semana"
+      className="bg-plat-raised rounded-[20px] lg:rounded-[28px] shadow-plat-card p-4 lg:p-6 space-y-5"
     >
-      {/* Cabecera */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-        <div className="space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2D5D46] flex items-center gap-1.5">
-            <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Asteko jarraipena · Evolución semanal</span>
-          </div>
-          <h3 className="font-display text-xl font-semibold text-[#1C1B1A] leading-snug">
-            Palabras aprendidas y lecciones completadas
-          </h3>
-          <p className="text-xs text-[#66625C]">
-            Cada palabra guardada en tu glosario y cada clase cerrada actualizan tu histórico semanal.
-          </p>
-        </div>
-
-        {/* Selector de vista (Ambas / Palabras / Lecciones) */}
-        <div
-          role="group"
-          aria-label="Métricas visibles en el gráfico"
-          className="inline-flex items-center p-1 bg-[#EFECE4] rounded-lg text-[11px] self-start shrink-0"
-        >
-          {(
-            [
-              { id: 'ambas', label: 'Ambas' },
-              { id: 'palabras', label: 'Palabras' },
-              { id: 'lecciones', label: 'Lecciones' },
-            ] as { id: ChartMetricView; label: string }[]
-          ).map((tab) => {
-            const isActive = metricView === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setMetricView(tab.id)}
-                aria-pressed={isActive}
-                className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'bg-white text-[#1C1B1A] shadow-2xs font-semibold'
-                    : 'text-[#66625C] hover:text-[#1C1B1A]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+      <div className="space-y-3">
+        <h2 className="font-rounded font-semibold text-[28px] leading-[34px]">Semana a semana</h2>
+        <div role="group" aria-label="Qué ver en el gráfico" className="flex flex-wrap gap-2">
+          {METRIC_VIEWS.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setMetricView(id)}
+              aria-pressed={metricView === id}
+              className={filterPill(metricView === id)}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Leyenda discreta sin cápsulas */}
-      <div className="flex flex-wrap items-center gap-4 text-xs text-[#66625C]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] leading-[22px]">
         {showLessons && (
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-xs bg-[#D9822B] inline-block" aria-hidden="true" />
-            <span>Lecciones completadas (barras · esta semana en verde)</span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-3 h-3 rounded-sm bg-plat-menta" aria-hidden="true" />
+            Clases (esta semana, más oscura)
           </span>
         )}
         {showWords && (
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-3.5 h-0.5 bg-[#2B6CB0] inline-block" aria-hidden="true" />
-            <span>Palabras aprendidas (línea azul)</span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-4 h-1 rounded-full bg-plat-ur" aria-hidden="true" />
+            Palabras guardadas
           </span>
         )}
       </div>
@@ -117,11 +98,11 @@ export const WeeklyProgressChart: React.FC<WeeklyProgressChartProps> = ({ weekly
               bottom: 0,
             }}
           >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4DFD5" />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={LINE} />
             <XAxis
               dataKey="weekLabel"
-              tick={{ fill: '#66625C', fontSize: 11 }}
-              axisLine={{ stroke: '#E4DFD5' }}
+              tick={{ fill: MUTED, fontSize: 14 }}
+              axisLine={{ stroke: LINE }}
               tickLine={false}
             />
             {showLessons && (
@@ -129,7 +110,7 @@ export const WeeklyProgressChart: React.FC<WeeklyProgressChartProps> = ({ weekly
                 yAxisId="lessons"
                 orientation="left"
                 allowDecimals={false}
-                tick={{ fill: '#66625C', fontSize: 11 }}
+                tick={{ fill: MUTED, fontSize: 14 }}
                 axisLine={false}
                 tickLine={false}
                 domain={[0, 'dataMax + 1']}
@@ -140,36 +121,36 @@ export const WeeklyProgressChart: React.FC<WeeklyProgressChartProps> = ({ weekly
                 yAxisId="words"
                 orientation={showLessons ? 'right' : 'left'}
                 allowDecimals={false}
-                tick={{ fill: '#2B6CB0', fontSize: 11 }}
+                tick={{ fill: UR, fontSize: 14 }}
                 axisLine={false}
                 tickLine={false}
                 domain={[0, 'dataMax + 4']}
               />
             )}
             <Tooltip
-              cursor={{ fill: '#FBF9F4' }}
+              cursor={{ fill: '#f7f3ec' }}
               content={({ active, payload }) => {
                 if (!active || !payload || payload.length === 0) return null;
                 const record = payload[0].payload as WeeklyLessonRecord;
                 return (
-                  <div className="bg-white border border-[#1C1B1A] rounded-lg px-3 py-2 shadow-sm text-xs space-y-1">
-                    <div className="font-semibold text-[#1C1B1A]">
+                  <div className="bg-plat-raised border border-plat-line-strong rounded-xl px-3 py-2 shadow-plat-float text-[15px] leading-[22px]">
+                    <div className="font-bold">
                       {record.weekLabel} ({record.dateRange})
                     </div>
                     {showLessons && (
-                      <div className="text-[#2D5D46] font-bold tabular-nums">
+                      <div className="tabular-nums">
                         {record.lessonsCompleted}{' '}
                         {record.lessonsCompleted === 1
-                          ? 'lección completada'
-                          : 'lecciones completadas'}
+                          ? 'clase'
+                          : 'clases'}
                       </div>
                     )}
                     {showWords && (
-                      <div className="text-[#2B6CB0] font-bold tabular-nums">
+                      <div className="text-plat-ur tabular-nums">
                         {record.wordsLearned}{' '}
                         {record.wordsLearned === 1
-                          ? 'palabra aprendida'
-                          : 'palabras aprendidas'}
+                          ? 'palabra guardada'
+                          : 'palabras guardadas'}
                       </div>
                     )}
                   </div>
@@ -180,7 +161,7 @@ export const WeeklyProgressChart: React.FC<WeeklyProgressChartProps> = ({ weekly
               <Bar
                 yAxisId="lessons"
                 dataKey="lessonsCompleted"
-                name="Lecciones completadas"
+                name="Clases"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={30}
                 isAnimationActive={false}
@@ -188,7 +169,7 @@ export const WeeklyProgressChart: React.FC<WeeklyProgressChartProps> = ({ weekly
                 {weeklyLessons.map((entry) => (
                   <Cell
                     key={entry.weekId}
-                    fill={entry.isCurrentWeek ? '#2D5D46' : '#D9822B'}
+                    fill={entry.isCurrentWeek ? MENTA_STRONG : MENTA}
                   />
                 ))}
               </Bar>
@@ -198,11 +179,11 @@ export const WeeklyProgressChart: React.FC<WeeklyProgressChartProps> = ({ weekly
                 yAxisId="words"
                 type="monotone"
                 dataKey="wordsLearned"
-                name="Palabras aprendidas"
-                stroke="#2B6CB0"
+                name="Palabras guardadas"
+                stroke={UR}
                 strokeWidth={2.5}
-                dot={{ r: 4, fill: '#2B6CB0', stroke: '#FFFFFF', strokeWidth: 1.5 }}
-                activeDot={{ r: 6, fill: '#1C1B1A', stroke: '#FFFFFF', strokeWidth: 2 }}
+                dot={{ r: 4, fill: UR, stroke: '#fffdf9', strokeWidth: 1.5 }}
+                activeDot={{ r: 6, fill: '#22302b', stroke: '#fffdf9', strokeWidth: 2 }}
                 isAnimationActive={false}
               />
             )}
@@ -210,40 +191,25 @@ export const WeeklyProgressChart: React.FC<WeeklyProgressChartProps> = ({ weekly
         </ResponsiveContainer>
       </div>
 
-      {/* Resumen numérico */}
-      <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#E4DFD5] text-xs">
-        <div className="p-2.5 bg-[#FBF9F4] rounded-lg border border-[#E4DFD5]">
-          <div className="text-[10px] uppercase tracking-wide text-[#66625C]">
-            Lecciones (periodo)
+      <dl className="grid gap-3 sm:grid-cols-3 pt-4 border-t border-plat-line text-[17px] leading-6">
+        {[
+          ['Clases', `${stats.totalLessons}`, `Esta semana: ${stats.currentWeekCount}`],
+          ['Palabras guardadas', `${stats.totalWordsLearned}`, `Esta semana: ${stats.currentWeekWords}`],
+          [
+            'Tu mejor semana',
+            stats.bestWeekLabel,
+            `${stats.bestWeekCount} ${stats.bestWeekCount === 1 ? 'clase' : 'clases'} y ${stats.bestWeekWords} ${
+              stats.bestWeekWords === 1 ? 'palabra' : 'palabras'
+            }`,
+          ],
+        ].map(([label, value, detail]) => (
+          <div key={label}>
+            <dt className="text-[15px] text-plat-muted">{label}</dt>
+            <dd className="font-rounded font-semibold text-[22px] leading-7 tabular-nums">{value}</dd>
+            <dd className="text-[15px] text-plat-muted tabular-nums">{detail}</dd>
           </div>
-          <div className="font-display text-base font-bold text-[#1C1B1A] tabular-nums">
-            {stats.totalLessons} {stats.totalLessons === 1 ? 'clase' : 'clases'}
-          </div>
-          <div className="text-[11px] text-[#2D5D46] tabular-nums">
-            Esta sem.: {stats.currentWeekCount}
-          </div>
-        </div>
-        <div className="p-2.5 bg-[#FBF9F4] rounded-lg border border-[#E4DFD5]">
-          <div className="text-[10px] uppercase tracking-wide text-[#66625C]">
-            Palabras aprendidas
-          </div>
-          <div className="font-display text-base font-bold text-[#2B6CB0] tabular-nums">
-            {stats.totalWordsLearned} {stats.totalWordsLearned === 1 ? 'palabra' : 'palabras'}
-          </div>
-          <div className="text-[11px] text-[#66625C] tabular-nums">
-            Esta sem.: {stats.currentWeekWords} ({stats.averageWordsPerWeek}/sem)
-          </div>
-        </div>
-        <div className="p-2.5 bg-[#FBF9F4] rounded-lg border border-[#E4DFD5]">
-          <div className="text-[10px] uppercase tracking-wide text-[#66625C]">Mejor semana</div>
-          <div className="font-display text-base font-bold text-[#2D5D46] tabular-nums">
-            {stats.bestWeekLabel}
-          </div>
-          <div className="text-[11px] text-[#66625C] tabular-nums">
-            {stats.bestWeekCount} {stats.bestWeekCount === 1 ? 'clase' : 'clases'} · {stats.bestWeekWords} pal.
-          </div>
-        </div>
-      </div>
+        ))}
+      </dl>
     </section>
   );
 };

@@ -20,7 +20,7 @@ import { NoteKind } from '../types';
 import { ItemAttemptState, isItemFinished } from '../utils/classSession';
 import { markChangedWords } from '../utils/lessons/text';
 import { ChoiceItem, ProductionItem } from '../utils/lessons/types';
-import { isSpeechSupported, speakBasque } from '../utils/speechSynthesis';
+import { speakBasque, useCanSpeakBasque } from '../utils/speechSynthesis';
 
 /**
  * Reconocimiento de voz en euskera con la API del navegador, si existe (eu-ES).
@@ -77,7 +77,7 @@ export const SpeakButton: React.FC<{ text: string; slow?: boolean; label?: strin
   label = 'Escuchar',
   className = '',
 }) => {
-  if (!isSpeechSupported()) return null;
+  if (!useCanSpeakBasque(text)) return null;
   return (
     <button
       type="button"

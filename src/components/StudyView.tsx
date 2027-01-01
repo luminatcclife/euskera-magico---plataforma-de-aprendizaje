@@ -14,7 +14,7 @@ import { describeReviewWithTime } from '../utils/today';
 import { BiokLegend, BiokText } from './BiokText';
 import { Disclosure, SpeakButton } from './ClassroomShared';
 import { SourceList } from './LessonTheory';
-import { LINK_BUTTON, PRIMARY_BUTTON } from './platStyles';
+import { LINK_BUTTON, PRIMARY_BUTTON, SPEAK_BUTTON, filterPill } from './platStyles';
 
 interface StudyViewProps {
   completedLessons: LessonId[];
@@ -36,8 +36,6 @@ const SECTION_LABELS: Record<StudySection, string> = {
   Uso: 'Uso',
   Palabras: 'Palabras',
 };
-
-const SPEAK = 'w-11 h-11 rounded-full! bg-plat-menta-tint text-plat-menta-strong!';
 
 export const StudyView: React.FC<StudyViewProps> = ({
   completedLessons,
@@ -186,11 +184,7 @@ const LessonStudy: React.FC<{ lesson: ClassLesson; onOpenSheet: () => void; onRe
             type="button"
             aria-pressed={name === section}
             onClick={() => setSection(name)}
-            className={`min-h-11 px-4 rounded-full border-2 text-base ${
-              name === section
-                ? 'border-plat-ink bg-plat-sun-tint font-bold'
-                : 'border-plat-line-strong bg-plat-raised hover:bg-plat-menta-tint'
-            }`}
+            className={filterPill(name === section)}
           >
             {SECTION_LABELS[name]}
           </button>
@@ -206,7 +200,7 @@ const LessonStudy: React.FC<{ lesson: ClassLesson; onOpenSheet: () => void; onRe
                 className="bg-plat-raised rounded-[20px] lg:rounded-[28px] shadow-plat-card p-4 lg:p-6 space-y-2"
               >
                 <div className="flex items-center gap-3">
-                  <SpeakButton text={point.example.eu} className={SPEAK} />
+                  <SpeakButton text={point.example.eu} className={SPEAK_BUTTON} />
                   <p className="min-w-0">
                     <span lang="eu" className="block font-rounded font-medium text-[22px] leading-7">
                       <BiokText text={point.example.eu} />
@@ -228,7 +222,7 @@ const LessonStudy: React.FC<{ lesson: ClassLesson; onOpenSheet: () => void; onRe
         <ul className="bg-plat-raised rounded-[20px] lg:rounded-[28px] shadow-plat-card px-4 lg:px-6 py-2 divide-y divide-plat-line">
           {lesson.vocabulary.map((word) => (
             <li key={word.eu} className="flex items-center gap-3 py-2">
-              <SpeakButton text={word.eu} className={SPEAK} />
+              <SpeakButton text={word.eu} className={SPEAK_BUTTON} />
               <span lang="eu" className="font-rounded font-medium text-xl">
                 {word.eu}
               </span>
