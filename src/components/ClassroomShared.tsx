@@ -82,7 +82,7 @@ export const SpeakButton: React.FC<{ text: string; slow?: boolean; label?: strin
     <button
       type="button"
       onClick={() => speakBasque(text, undefined, { slow })}
-      className={`inline-flex items-center justify-center p-1.5 rounded-lg text-[#66625C] hover:text-[#C04A38] hover:bg-[#FBF9F4] transition-colors shrink-0 ${className}`}
+      className={`inline-flex items-center justify-center p-1.5 rounded-lg text-plat-muted hover:text-plat-menta-strong hover:bg-plat-surface transition-colors shrink-0 ${className}`}
       title={`${label}: ${text}`}
       aria-label={`${label}: ${text}`}
     >
@@ -169,9 +169,9 @@ const FEEDBACK_NOTICES: Record<Exclude<FeedbackTone, 'correcta'>, { kind: NoteKi
 export const FeedbackBox: React.FC<{ tone: FeedbackTone; children: React.ReactNode }> = ({ tone, children }) => (
   <div role="status">
     {tone === 'correcta' ? (
-      <div className="p-3 rounded-xl border text-sm text-[#1C1B1A] space-y-1 bg-[#F0FDF4] border-[#86EFAC]">
+      <div className="p-3 rounded-xl border text-sm text-plat-ink space-y-1 bg-plat-menta-tint border-plat-menta-strong">
         <div className="font-semibold flex items-center gap-1.5">
-          <Check className="w-4 h-4 text-[#2D5D46]" aria-hidden="true" />
+          <Check className="w-4 h-4 text-plat-menta-strong" aria-hidden="true" />
           Bien
         </div>
         <div className="leading-relaxed">{children}</div>
@@ -193,9 +193,9 @@ export function toneFromState(state: ItemAttemptState | undefined): FeedbackTone
 export const PhraseLine: React.FC<{ eu: string; es?: string }> = ({ eu, es }) => {
   const [showEs, setShowEs] = useState(false);
   return (
-    <div className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-1">
+    <div className="p-3 bg-plat-surface border border-plat-line rounded-xl space-y-1">
       <div className="flex items-start justify-between gap-2">
-        <p className="font-serif text-lg font-semibold text-[#1C1B1A]" lang="eu">
+        <p className="font-serif text-lg font-semibold text-plat-ink" lang="eu">
           {eu}
         </p>
         <SpeakButton text={eu} />
@@ -204,7 +204,7 @@ export const PhraseLine: React.FC<{ eu: string; es?: string }> = ({ eu, es }) =>
         <button
           type="button"
           onClick={() => setShowEs((v) => !v)}
-          className="text-sm text-[#2B6CB0] hover:underline"
+          className="text-sm text-plat-ur hover:underline"
           aria-expanded={showEs}
         >
           {showEs ? es : 'Traducir'}
@@ -227,10 +227,10 @@ export const ChoiceQuestionCard: React.FC<ChoiceQuestionCardProps> = ({ item, st
   const tone = toneFromState(state);
   const correct = item.options.find((o) => o.isCorrect);
   return (
-    <fieldset className="p-4 bg-white border border-[#E4DFD5] rounded-2xl space-y-3">
+    <fieldset className="p-4 bg-plat-raised border border-plat-line rounded-2xl space-y-3">
       <legend className="sr-only">{item.promptEs}</legend>
-      <p className="text-base font-medium text-[#1C1B1A]" aria-hidden="true">
-        {number !== undefined && <span className="text-[#66625C] mr-1.5 tabular-nums">{number}.</span>}
+      <p className="text-base font-medium text-plat-ink" aria-hidden="true">
+        {number !== undefined && <span className="text-plat-muted mr-1.5 tabular-nums">{number}.</span>}
         {item.promptEs}
       </p>
       {item.phraseEu && <PhraseLine eu={item.phraseEu} es={item.phraseEs} />}
@@ -247,12 +247,12 @@ export const ChoiceQuestionCard: React.FC<ChoiceQuestionCardProps> = ({ item, st
               onClick={() => onAnswer(option.id)}
               className={`px-3.5 py-2 text-sm rounded-xl border text-left transition-colors ${
                 isAnswer
-                  ? 'bg-[#F0FDF4] border-[#2D5D46] text-[#2D5D46] font-semibold'
+                  ? 'bg-plat-menta-tint border-plat-menta-strong text-plat-menta-strong font-semibold'
                   : discarded
                     ? 'bg-plat-sun-tint border-dashed border-plat-warning text-plat-ink line-through'
                     : finished
-                      ? 'bg-white border-[#E4DFD5] text-[#8A857C]'
-                      : 'bg-white border-[#C4BCAD] text-[#1C1B1A] hover:border-[#2D5D46] hover:text-[#2D5D46]'
+                      ? 'bg-plat-raised border-plat-line text-plat-muted'
+                      : 'bg-plat-raised border-plat-line-strong text-plat-ink hover:border-plat-menta-strong hover:text-plat-menta-strong'
               }`}
             >
               {option.label}
@@ -288,9 +288,9 @@ export const ProductionCard: React.FC<ProductionCardProps> = ({ item, state, onS
   const tone = toneFromState(state);
   const inputId = `prod-${item.id}`;
   return (
-    <div className="p-4 bg-white border border-[#E4DFD5] rounded-2xl space-y-3">
-      <label htmlFor={inputId} className="block text-base font-medium text-[#1C1B1A]">
-        {number !== undefined && <span className="text-[#66625C] mr-1.5 tabular-nums">{number}.</span>}
+    <div className="p-4 bg-plat-raised border border-plat-line rounded-2xl space-y-3">
+      <label htmlFor={inputId} className="block text-base font-medium text-plat-ink">
+        {number !== undefined && <span className="text-plat-muted mr-1.5 tabular-nums">{number}.</span>}
         {item.promptEs}
       </label>
       <form
@@ -309,12 +309,12 @@ export const ProductionCard: React.FC<ProductionCardProps> = ({ item, state, onS
           onChange={(e) => setAnswer(e.target.value)}
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 px-3 py-2 text-base font-serif bg-white border border-[#C4BCAD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2B6CB0] disabled:bg-[#FBF9F4]"
+          className="flex-1 px-3 py-2 text-base font-serif bg-plat-raised border border-plat-line-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-plat-menta-strong disabled:bg-plat-surface"
         />
         <button
           type="submit"
           disabled={finished || !answer.trim()}
-          className="px-4 py-2 text-sm font-semibold bg-[#2D5D46] disabled:bg-[#C4BCAD] text-white rounded-xl hover:bg-[#23503B] transition-colors"
+          className="px-4 py-2 text-sm font-semibold bg-plat-menta disabled:bg-plat-line disabled:text-plat-muted disabled:hover:brightness-100 text-plat-ink rounded-xl hover:brightness-95 transition-colors"
         >
           Comprobar
         </button>
@@ -341,19 +341,19 @@ export const Disclosure: React.FC<{
 }> = ({ summary, defaultOpen = false, children }) => {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border border-[#E4DFD5] rounded-xl bg-[#FBF9F4]">
+    <div className="border border-plat-line rounded-xl bg-plat-surface">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="w-full px-3 py-2 text-sm font-semibold text-left text-[#1C1B1A] flex items-center justify-between gap-2"
+        className="w-full px-3 py-2 text-sm font-semibold text-left text-plat-ink flex items-center justify-between gap-2"
       >
         <span>{summary}</span>
-        <span className="text-[#66625C]" aria-hidden="true">
+        <span className="text-plat-muted" aria-hidden="true">
           {open ? '−' : '+'}
         </span>
       </button>
-      {open && <div className="px-3 pb-3 text-sm text-[#1C1B1A] space-y-2">{children}</div>}
+      {open && <div className="px-3 pb-3 text-sm text-plat-ink space-y-2">{children}</div>}
     </div>
   );
 };

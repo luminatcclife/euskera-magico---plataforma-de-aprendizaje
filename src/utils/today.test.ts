@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { INITIAL_HOMEWORK_LIST } from './homework';
 import { createClassSession } from './classSession';
+import { CLASS_LESSONS } from './lessons';
 import { LESSON_1 } from './lessons/lesson1';
 import { LESSON_2 } from './lessons/lesson2';
 import { LESSON_12 } from './lessons/lesson12';
@@ -15,7 +16,6 @@ import {
   normalizeVisibleRewards,
   planToday,
   recordClassDay,
-  summarizeClassWeek,
 } from './today';
 
 // Jueves
@@ -120,6 +120,19 @@ test('con la clase de hoy hecha se puede seguir con la siguiente', () => {
   assert.deepEqual(card.action, { type: 'clase', lessonId: 'c2' });
 });
 
+test('la entrada del aula propone siempre una clase, aunque hoy toque repaso o deberes', () => {
+  const session = { ...createClassSession(today, 'c12'), phaseId: 'forma' as const };
+  assert.equal(planToday(input({ session })).classroom?.buttonLabel, 'Continuar');
+
+  const afterClass = planToday(input({ classDays: finishedToday }));
+  assert.equal(afterClass.card.kind, 'repaso');
+  assert.deepEqual(afterClass.classroom?.action, { type: 'clase', lessonId: 'c2' });
+
+  const all = input({ completedLessons: CLASS_LESSONS.map((l) => l.id) });
+  assert.equal(planToday(all).classroom, null);
+  assert.deepEqual(planToday({ ...all, lessonsToRepeat: ['c2'] }).classroom?.action, { type: 'clase', lessonId: 'c2' });
+});
+
 test('con la unidad terminada no se vuelve a proponer la clase', () => {
   const finished: Partial<TodayInput> = { achievedObjectives: 5, completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c12'] };
   assert.equal(planToday(input(finished)).card.kind, 'repaso');
@@ -175,7 +188,7 @@ test('los minutos salen de las partes de la clase', () => {
   assert.equal(estimateMinutesFrom(LESSON_12, 'cierre'), 5);
 });
 
-test('la semana suma días, de lunes a domingo, sin contar dos veces el mismo', () => {
+test('los días con clase se guardan en orden y sin repetir', () => {
   let days = NO_DAYS;
   days = recordClassDay(days, new Date(2026, 11, 20, 23, 30), true); // domingo anterior
   days = recordClassDay(days, new Date(2026, 11, 21, 9), false); // lunes
@@ -185,14 +198,8 @@ test('la semana suma días, de lunes a domingo, sin contar dos veces el mismo', 
   days = recordClassDay(days, today, true);
   days = recordClassDay(days, new Date(2026, 10, 30), true); // mes anterior
 
-  const summary = summarizeClassWeek(days, today);
-  assert.deepEqual(summary.days.map((d) => d.done), [true, false, false, true, false, false, false]);
-  assert.equal(summary.days.findIndex((d) => d.isToday), 3);
-  assert.equal(summary.weekCount, 2);
-  assert.equal(summary.monthCount, 3);
-
-  // En domingo la semana sigue siendo la que empezó el lunes
-  assert.equal(summarizeClassWeek(days, new Date(2026, 11, 27)).weekCount, 2);
+  assert.deepEqual(days.studied, ['2026-11-30', '2026-12-20', '2026-12-21', '2026-12-24']);
+  assert.deepEqual(days.finished, ['2026-11-30', '2026-12-20', '2026-12-24']);
 });
 
 test('lo guardado se recupera aunque esté dañado', () => {

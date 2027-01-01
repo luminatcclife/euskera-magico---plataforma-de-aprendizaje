@@ -19,7 +19,7 @@
   --color-sun: #D9822B;
   --color-mar: #2B6CB0;
 
-  /* Sistema de diseño «Euskera mágico — Plataforma» (tema claro). Lo usan Hoy, Progreso, Ajustes
+  /* Sistema de diseño «Euskera mágico — Plataforma» (tema claro). Lo usan el dashboard, Estudiar, el Aula, Progreso, Ajustes
      y la barra de áreas; las demás pantallas pasarán a él cuando se rehagan. */
   --font-rounded: "Fredoka", "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
   --font-legible: "Atkinson Hyperlegible", "Source Sans 3", system-ui, -apple-system, sans-serif;
@@ -39,15 +39,35 @@
   --color-plat-warning: #7a4f00;
   --color-plat-ur: #2a6788;
   --color-plat-ur-tint: #dbe9f1;
+  --color-plat-madera: #5b442c;
+  /* Rojo txapela: el acceso a Fonética y las marcas de ukan. En el aula, para nada más */
+  --color-plat-txapela: #93272a;
+  /* Patrón de Biok con nuestros colores (utils/biokCode.ts dice qué se marca). -ko y -tzen, reservados */
+  --color-biok-izan: #2e6a4b;
+  --color-biok-izan-tint: #dcebe1;
+  --color-biok-ukan: #93272a;
+  --color-biok-ukan-tint: #f4dedb;
+  --color-biok-ko: #1d4866;
+  --color-biok-ko-tint: #cfe0ea;
+  --color-biok-tzen: #5b442c;
+  --color-biok-tzen-tint: #ece5da;
+  --shadow-plat-card: 0 1px 2px rgba(34, 48, 43, 0.08), 0 4px 12px rgba(91, 68, 44, 0.08);
+  --shadow-plat-float: 0 8px 24px rgba(91, 68, 44, 0.16);
 }
 
-/* Móvil con poca altura (barras del navegador incluidas): Hoy se aprieta para caber sin desplazarse */
+/* Móvil con poca altura (barras del navegador incluidas): el dashboard se aprieta para caber sin desplazarse */
 @custom-variant short (@media (max-height: 760px) and (max-width: 1023px));
 
 /* Pantallas del sistema «Plataforma»: letra, color y anillo de foco */
 .plat {
   font-family: var(--font-legible);
   color: var(--color-plat-ink);
+}
+
+/* Aula: los estilos de letra de la clase pasan a las dos familias del sistema */
+.aula {
+  --font-serif: var(--font-rounded);
+  --font-sans: var(--font-legible);
 }
 
 .plat :focus-visible {

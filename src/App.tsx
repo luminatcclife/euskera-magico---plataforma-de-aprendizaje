@@ -13,7 +13,9 @@ import {
   WeeklyLessonRecord,
 } from './types';
 import { Header } from './components/Header';
-import { TodayView } from './components/TodayView';
+import { DashboardView } from './components/DashboardView';
+import { ClassroomEntryView } from './components/ClassroomEntryView';
+import { StudyView } from './components/StudyView';
 import { ProgressView } from './components/ProgressView';
 import { SettingsView } from './components/SettingsView';
 import { PendingAreaView } from './components/PendingAreaView';
@@ -129,7 +131,6 @@ import {
   normalizeVisibleRewards,
   planToday,
   recordClassDay,
-  summarizeClassWeek,
 } from './utils/today';
 
 const WEEKLY_LESSONS_STORAGE_KEY = 'euskera_weekly_lessons';
@@ -167,6 +168,8 @@ export default function App() {
     writeStoredJson(COMPLETED_LESSONS_STORAGE_KEY, completedLessons);
   }, [completedLessons]);
   const [openLessonId, setOpenLessonId] = useState<LessonId>('c1');
+  // Clase elegida en Estudiar; sin elegir, el móvil enseña la lista y el escritorio, la última clase hecha.
+  const [studyLessonId, setStudyLessonId] = useState<LessonId | null>(null);
   const [moodHistory, setMoodHistory] = useState<MoodCheckInEntry[]>(() => {
     try {
       const saved = localStorage.getItem('euskera_mood_history');
@@ -249,7 +252,7 @@ export default function App() {
     setObjectiveEvidence(prev => appendEvidence(prev, createEvidence(objectiveIds, result, source, new Date())));
   };
 
-  // «Hoy»: días con clase, tutor elegido y recompensas que se quieren ver.
+  // Dashboard: días con clase, tutor elegido y recompensas que se quieren ver.
   const [classDays, setClassDays] = useState<ClassDays>(() =>
     normalizeClassDays(readStoredJson(CLASS_DAYS_STORAGE_KEY))
   );
@@ -285,9 +288,11 @@ export default function App() {
     hasOtherActivity:
       personalGlossary.length > 0 || objectiveEvidence.length > 0 || tasks.some(t => t.status === 'entregada'),
   });
-  const isFirstUse = activeTab === 'dashboard' && todayPlan.card.kind === 'primer-uso';
 
-  const handleSelectTab = (tab: ActiveTab) => setActiveTab(tab);
+  const handleSelectTab = (tab: ActiveTab) => {
+    setStudyLessonId(null);
+    setActiveTab(tab);
+  };
 
   const handleOpenLesson = (id: LessonId) => {
     setOpenLessonId(id);
@@ -471,165 +476,184 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh print:min-h-0 bg-plat-surface print:bg-white text-[#1C1B1A] flex flex-col font-sans selection:bg-[#E4DFD5]">
+    <div className="min-h-dvh print:min-h-0 bg-plat-surface print:bg-white text-[#1C1B1A] flex flex-col print:block font-sans selection:bg-[#E4DFD5]">
       {/* Cabecera general de navegación */}
-      {!isFirstUse && (
-        <Header activeTab={activeTab} onSelectTab={handleSelectTab} studentName={profile.name} />
-      )}
+      <Header
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        onBackToStudyList={activeTab === 'estudiar' && studyLessonId ? () => setStudyLessonId(null) : undefined}
+      />
 
-      {/* Contenido principal por pestañas */}
-      <main
-        className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 ${
-          activeTab === 'dashboard' ? 'flex flex-col' : 'pt-8'
-        } ${printableSheetId ? 'no-print' : ''}`}
-      >
-        {activeTab === 'dashboard' && (
-          <TodayView
-            studentName={profile.name}
-            plan={todayPlan}
-            week={summarizeClassWeek(classDays, new Date())}
-            review={reviewSummary}
-            achievedObjectives={unitProgress.achievedCount}
-            totalObjectives={unitProgress.objectives.length}
-            tutorId={tutorId}
-            onSelectTutor={setTutorId}
-            onAction={handleTodayAction}
-            onOpenHomework={() => {
-              const pending = todayPlan.pendingTasks;
-              setOpenTaskId(pending.length === 1 ? pending[0].id : null);
-              handleSelectTab('tareas');
-            }}
-            onStartReview={handleStartReview}
-            onOpenProgress={() => handleSelectTab('progreso')}
-          />
-        )}
+      <div className="flex-1 min-w-0 flex flex-col print:block">
+        {/* Contenido principal por pestañas */}
+        <main
+          className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 ${
+            activeTab === 'dashboard' || activeTab === 'aula' ? 'flex flex-col' : 'pt-8'
+          } ${printableSheetId ? 'no-print' : ''}`}
+        >
+          {activeTab === 'dashboard' && (
+            <DashboardView
+              studentName={profile.name}
+              plan={todayPlan}
+              review={reviewSummary}
+              unitProgress={unitProgress}
+              hasCompletedLessons={completedLessons.length > 0}
+              savedWords={personalGlossary.length}
+              onAction={handleTodayAction}
+              onSelectTab={handleSelectTab}
+              onOpenHomework={() => {
+                const pending = todayPlan.pendingTasks;
+                setOpenTaskId(pending.length === 1 ? pending[0].id : null);
+                handleSelectTab('tareas');
+              }}
+            />
+          )}
 
-        {activeTab === 'progreso' && (
-          <ProgressView
-            profile={profile}
-            savedWords={personalGlossary.length}
-            weeklyLessons={getRecentWeeks(weeklyLessons)}
-            rewards={rewards}
-            unitProgress={unitProgress}
-            objectiveActions={objectiveActions}
-            completedLessons={completedLessons}
-            lessonsInProgress={getLessonsInProgress(classSessions)}
-            onOpenLesson={handleOpenLesson}
-            onOpenTheory={(id) => setPrintableSheetId(theorySheetId(id))}
-            onPracticeObjective={handlePracticeObjective}
-            onSelfAssessObjective={handleSelfAssess}
-            onBack={() => handleSelectTab('dashboard')}
-          />
-        )}
+          {activeTab === 'aula' && (
+            <ClassroomEntryView
+              card={todayPlan.classroom}
+              tutorId={tutorId}
+              onSelectTutor={setTutorId}
+              completedLessons={completedLessons}
+              lessonsInProgress={getLessonsInProgress(classSessions)}
+              onOpenLesson={handleOpenLesson}
+            />
+          )}
 
-        {activeTab === 'ajustes' && (
-          <SettingsView
-            profile={profile}
-            setProfile={setProfile}
-            rewards={rewards}
-            onChangeRewards={setRewards}
-            onBack={() => handleSelectTab('dashboard')}
-          />
-        )}
+          {activeTab === 'estudiar' && (
+            <StudyView
+              completedLessons={completedLessons}
+              selectedLessonId={studyLessonId}
+              onSelectLesson={setStudyLessonId}
+              review={reviewSummary}
+              onStartReview={handleStartReview}
+              onOpenSheet={(id) => setPrintableSheetId(theorySheetId(id))}
+              onRepeatLesson={handleOpenLesson}
+              onOpenClassroom={() => handleSelectTab('aula')}
+            />
+          )}
 
-        {activeTab === 'fonetica' && (
-          <PendingAreaView
-            title="Fonética"
-            meanwhileLabel="Ir a la práctica oral"
-            onMeanwhile={() => handleSelectTab('juegos')}
-          />
-        )}
+          {activeTab === 'progreso' && (
+            <ProgressView
+              profile={profile}
+              savedWords={personalGlossary.length}
+              weeklyLessons={getRecentWeeks(weeklyLessons)}
+              rewards={rewards}
+              unitProgress={unitProgress}
+              objectiveActions={objectiveActions}
+              onPracticeObjective={handlePracticeObjective}
+              onSelfAssessObjective={handleSelfAssess}
+            />
+          )}
 
-        {activeTab === 'trucos' && (
-          <PendingAreaView
-            title="Trucos"
-            meanwhileLabel="Ir a las reglas"
-            onMeanwhile={() => handleSelectTab('gramatica')}
-          />
-        )}
+          {activeTab === 'ajustes' && (
+            <SettingsView
+              profile={profile}
+              setProfile={setProfile}
+              rewards={rewards}
+              onChangeRewards={setRewards}
+            />
+          )}
 
-        {activeTab === 'clase' && (
-          <ClassroomView
-            key={openLessonId}
-            lesson={getLesson(openLessonId)}
-            isRepeat={completedLessons.includes(openLessonId)}
-            currentPlan={currentPlan}
-            profile={profile}
-            latestMood={latestMood}
-            personalGlossary={personalGlossary}
-            sessionObjectives={lessonObjectives(openLessonId)}
-            homework={homework}
-            lessonHomework={homeworkOfLesson(tasks, openLessonId).filter(t => t.status === 'pendiente')}
-            onHomeworkTold={(ids) => setTasks(prev => markTold(prev, ids, new Date()))}
-            onOpenHomework={handleOpenHomework}
-            onMoveHomework={(ids) => setTasks(prev => markTold(moveDueDate(prev, ids, new Date()), ids, new Date()))}
-            onArchiveHomework={(ids) => setTasks(prev => archiveHomework(prev, ids))}
-            onSaveToPersonalGlossary={handleSaveToPersonalGlossary}
-            onSprintAnswer={handleSprintAnswer}
-            onClassItemAnswer={handleClassItemAnswer}
-            onStudied={() => setClassDays(prev => recordClassDay(prev, new Date(), false))}
-            tutorName={tutor.name}
-            onSelfAssess={handleSelfAssess}
-            onBackToDashboard={() => setActiveTab('dashboard')}
-            onFinishClass={handleFinishClass}
-            onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
-          />
-        )}
+          {activeTab === 'fonetica' && (
+            <PendingAreaView
+              title="Fonética"
+              meanwhileLabel="Ir a la práctica oral"
+              onMeanwhile={() => handleSelectTab('juegos')}
+            />
+          )}
 
-        {activeTab === 'cuaderno' && (
-          <NotebookView
-            personalGlossary={personalGlossary}
-            onToggleGlossaryTag={handleToggleGlossaryTag}
-            onRemoveGlossaryEntry={handleRemoveGlossaryEntry}
-            onAddVoiceNote={handleAddVoiceNote}
-            onRemoveVoiceNote={handleRemoveVoiceNote}
-            onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
-            onExportGlossaryPdf={(entries, activeTag, searchQuery) => {
-              setGlossaryPrintSnapshot({ entries, activeTag, searchQuery });
-              setPrintableSheetId('sheet-glosario-personal');
-            }}
-          />
-        )}
+          {activeTab === 'trucos' && (
+            <PendingAreaView
+              title="Trucos"
+              meanwhileLabel="Ir a las reglas"
+              onMeanwhile={() => handleSelectTab('gramatica')}
+            />
+          )}
 
-        {activeTab === 'gramatica' && (
-          <GrammarToolsView />
-        )}
+          {activeTab === 'clase' && (
+            <ClassroomView
+              key={openLessonId}
+              lesson={getLesson(openLessonId)}
+              isRepeat={completedLessons.includes(openLessonId)}
+              currentPlan={currentPlan}
+              profile={profile}
+              latestMood={latestMood}
+              personalGlossary={personalGlossary}
+              sessionObjectives={lessonObjectives(openLessonId)}
+              homework={homework}
+              lessonHomework={homeworkOfLesson(tasks, openLessonId).filter(t => t.status === 'pendiente')}
+              onHomeworkTold={(ids) => setTasks(prev => markTold(prev, ids, new Date()))}
+              onOpenHomework={handleOpenHomework}
+              onMoveHomework={(ids) => setTasks(prev => markTold(moveDueDate(prev, ids, new Date()), ids, new Date()))}
+              onArchiveHomework={(ids) => setTasks(prev => archiveHomework(prev, ids))}
+              onSaveToPersonalGlossary={handleSaveToPersonalGlossary}
+              onSprintAnswer={handleSprintAnswer}
+              onClassItemAnswer={handleClassItemAnswer}
+              onStudied={() => setClassDays(prev => recordClassDay(prev, new Date(), false))}
+              tutorName={tutor.name}
+              onSelfAssess={handleSelfAssess}
+              onBackToDashboard={() => setActiveTab('dashboard')}
+              onFinishClass={handleFinishClass}
+              onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
+            />
+          )}
 
-        {activeTab === 'tareas' && (
-          <HomeworkTasksView
-            tasks={homework}
-            tutorName={tutor.name}
-            openTaskId={openTaskId}
-            onOpenTask={setOpenTaskId}
-            onAnswer={(id, fieldId, value) => setTasks(prev => saveAnswer(prev, id, fieldId, value))}
-            onSubmit={handleSubmitHomework}
-            onMoveDate={(id) => setTasks(prev => moveDueDate(prev, [id], new Date()))}
-            onArchive={(id) => setTasks(prev => archiveHomework(prev, [id]))}
-            onResume={(id) => setTasks(prev => resumeHomework(prev, id, new Date()))}
-          />
-        )}
+          {activeTab === 'cuaderno' && (
+            <NotebookView
+              personalGlossary={personalGlossary}
+              onToggleGlossaryTag={handleToggleGlossaryTag}
+              onRemoveGlossaryEntry={handleRemoveGlossaryEntry}
+              onAddVoiceNote={handleAddVoiceNote}
+              onRemoveVoiceNote={handleRemoveVoiceNote}
+              onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
+              onExportGlossaryPdf={(entries, activeTag, searchQuery) => {
+                setGlossaryPrintSnapshot({ entries, activeTag, searchQuery });
+                setPrintableSheetId('sheet-glosario-personal');
+              }}
+            />
+          )}
 
-        {activeTab === 'juegos' && (
-          <OralGamesView initialGame={practiceGame} onGameAnswer={handleGameAnswer} />
-        )}
-      </main>
+          {activeTab === 'gramatica' && (
+            <GrammarToolsView />
+          )}
 
-      {/* Pie de página; en Hoy no aparece, para que todo quepa sin desplazarse */}
-      {activeTab !== 'dashboard' && (
-        <footer className="border-t border-[#E4DFD5] py-8 text-center text-xs text-[#66625C] no-print">
-          <div className="max-w-7xl mx-auto px-4 space-y-1">
-            <div className="font-display text-sm font-semibold text-[#1C1B1A]">
-              Euskera mágico
+          {activeTab === 'tareas' && (
+            <HomeworkTasksView
+              tasks={homework}
+              tutorName={tutor.name}
+              openTaskId={openTaskId}
+              onOpenTask={setOpenTaskId}
+              onAnswer={(id, fieldId, value) => setTasks(prev => saveAnswer(prev, id, fieldId, value))}
+              onSubmit={handleSubmitHomework}
+              onMoveDate={(id) => setTasks(prev => moveDueDate(prev, [id], new Date()))}
+              onArchive={(id) => setTasks(prev => archiveHomework(prev, [id]))}
+              onResume={(id) => setTasks(prev => resumeHomework(prev, id, new Date()))}
+            />
+          )}
+
+          {activeTab === 'juegos' && (
+            <OralGamesView initialGame={practiceGame} onGameAnswer={handleGameAnswer} />
+          )}
+        </main>
+
+        {/* Pie de página; en el dashboard y la entrada del aula no aparece, para que todo quepa sin desplazarse */}
+        {activeTab !== 'dashboard' && activeTab !== 'aula' && (
+          <footer className="border-t border-[#E4DFD5] py-8 text-center text-xs text-[#66625C] no-print">
+            <div className="max-w-7xl mx-auto px-4 space-y-1">
+              <div className="font-display text-sm font-semibold text-[#1C1B1A]">
+                Euskera mágico
+              </div>
+              <p>
+                Sistema pedagógico para el aprendizaje del euskera desde cero · Euskera batua eta metodologia aktiboa
+              </p>
+              <p className="text-[11px] text-[#ADA493] pt-2">
+                Material descargable e imprimible adaptado a norma A4 · Papel crema y tinta oscura
+              </p>
             </div>
-            <p>
-              Sistema pedagógico para el aprendizaje del euskera desde cero · Euskera batua eta metodologia aktiboa
-            </p>
-            <p className="text-[11px] text-[#ADA493] pt-2">
-              Material descargable e imprimible adaptado a norma A4 · Papel crema y tinta oscura
-            </p>
-          </div>
-        </footer>
-      )}
+          </footer>
+        )}
+      </div>
 
       {/* Modal de impresión A4 */}
       <PrintableSheetModal

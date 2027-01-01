@@ -41,6 +41,7 @@ import {
   pickSupportedAudioMimeType,
 } from '../utils/voiceNotes';
 import { comparePronunciation, findTrickySounds, toReadingGuide, transcribeText } from '../utils/euskeraPhonetics';
+import { BiokLegend, BiokText } from './BiokText';
 import { Disclosure, Notice, NoticeChip, SpeakButton, useBasqueDictation } from './ClassroomShared';
 
 export type ClassToolId =
@@ -101,7 +102,7 @@ const SaveWordButton: React.FC<{ saved: boolean; onSave: () => void; word: strin
     onClick={onSave}
     disabled={saved}
     className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-sm transition-colors shrink-0 ${
-      saved ? 'text-[#2D5D46] font-semibold' : 'text-[#66625C] hover:text-[#2D5D46] hover:bg-[#F0FDF4]'
+      saved ? 'text-plat-menta-strong font-semibold' : 'text-plat-muted hover:text-plat-menta-strong hover:bg-plat-menta-tint'
     }`}
     aria-label={saved ? `${word}: guardada en el glosario` : `Guardar ${word} en el glosario`}
   >
@@ -128,24 +129,24 @@ const VocabularyTool: React.FC<Pick<ClassroomToolsProps, 'lesson' | 'isWordSaved
   return (
     <div className="space-y-3">
       <div className="relative">
-        <Search className="w-4 h-4 text-[#66625C] absolute left-3 top-2.5" aria-hidden="true" />
+        <Search className="w-4 h-4 text-plat-muted absolute left-3 top-2.5" aria-hidden="true" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar en la lección y el diccionario"
           aria-label="Buscar palabra"
-          className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#C4BCAD] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
+          className="w-full pl-9 pr-3 py-2 text-sm bg-plat-raised border border-plat-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-plat-menta-strong"
         />
       </div>
-      <ul className="divide-y divide-[#E4DFD5]">
+      <ul className="divide-y divide-plat-line">
         {lesson.map((w) => (
           <li key={w.eu} className="py-1.5 flex items-center justify-between gap-2">
             <span className="min-w-0">
-              <span className="font-serif font-semibold text-[#1C1B1A]" lang="eu">
+              <span className="font-serif font-semibold text-plat-ink" lang="eu">
                 {w.eu}
               </span>{' '}
-              <span className="text-sm text-[#66625C]">· {w.es}</span>
+              <span className="text-sm text-plat-muted">· {w.es}</span>
             </span>
             <span className="flex items-center">
               <SpeakButton text={w.eu} />
@@ -160,11 +161,11 @@ const VocabularyTool: React.FC<Pick<ClassroomToolsProps, 'lesson' | 'isWordSaved
         {dictionary.map((d) => (
           <li key={d.id} className="py-1.5 flex items-center justify-between gap-2">
             <span className="min-w-0">
-              <span className="font-serif font-semibold text-[#1C1B1A]" lang="eu">
+              <span className="font-serif font-semibold text-plat-ink" lang="eu">
                 {d.wordEu}
               </span>{' '}
-              <span className="text-sm text-[#66625C]">· {d.wordEs}</span>
-              <span className="block text-sm text-[#66625C] italic" lang="eu">
+              <span className="text-sm text-plat-muted">· {d.wordEs}</span>
+              <span className="block text-sm text-plat-muted italic" lang="eu">
                 {d.exampleEu}
               </span>
             </span>
@@ -188,7 +189,7 @@ const VocabularyTool: React.FC<Pick<ClassroomToolsProps, 'lesson' | 'isWordSaved
         ))}
       </ul>
       {q && lesson.length === 0 && dictionary.length === 0 && (
-        <p className="text-sm text-[#66625C]">No hay resultados para «{query}».</p>
+        <p className="text-sm text-plat-muted">No hay resultados para «{query}».</p>
       )}
     </div>
   );
@@ -198,28 +199,30 @@ const VocabularyTool: React.FC<Pick<ClassroomToolsProps, 'lesson' | 'isWordSaved
 
 export const RuleTool: React.FC<{ card: RuleCard }> = ({ card }) => (
   <div className="space-y-3">
-    <p className="text-sm font-semibold text-[#1C1B1A]">{card.titleEs}</p>
+    <p className="text-sm font-semibold text-plat-ink">{card.titleEs}</p>
     <ul className="space-y-2">
       {card.points.map((point) => (
-        <li key={point.labelEs} className="p-3 bg-white border border-[#E4DFD5] rounded-xl space-y-1">
-          <p className="text-sm font-semibold text-[#1C1B1A]">{point.labelEs}</p>
-          <p className="font-serif text-base text-[#1C1B1A] flex items-center justify-between gap-2" lang="eu">
-            {point.exampleEu}
+        <li key={point.labelEs} className="p-3 bg-plat-raised border border-plat-line rounded-xl space-y-1">
+          <p className="text-sm font-semibold text-plat-ink">{point.labelEs}</p>
+          <p className="font-serif text-base text-plat-ink flex items-center justify-between gap-2" lang="eu">
+            <span>
+              <BiokText text={point.exampleEu} />
+            </span>
             <SpeakButton text={point.exampleEu} />
           </p>
-          <p className="text-sm text-[#66625C]">{point.detailEs}</p>
+          <p className="text-sm text-plat-muted">{point.detailEs}</p>
         </li>
       ))}
     </ul>
     <table className="w-full text-sm">
       <caption className="sr-only">{card.formsCaptionEs}</caption>
-      <tbody className="divide-y divide-[#E4DFD5]">
+      <tbody className="divide-y divide-plat-line">
         {card.forms.map((form) => (
           <tr key={form.caseEs}>
-            <th scope="row" className="py-1.5 pr-2 text-left font-normal text-[#66625C]">
+            <th scope="row" className="py-1.5 pr-2 text-left font-normal text-plat-muted">
               {form.caseEs}
             </th>
-            <td className="py-1.5 font-serif text-[#1C1B1A]" lang="eu">
+            <td className="py-1.5 font-serif text-plat-ink" lang="eu">
               {form.exampleEu}
             </td>
           </tr>
@@ -268,7 +271,7 @@ const TablesTool: React.FC = () => {
   ];
   return (
     <div className="space-y-3">
-      <div role="tablist" aria-label="Tablas de consulta" className="flex gap-1 p-1 bg-[#EFECE4] rounded-lg">
+      <div role="tablist" aria-label="Tablas de consulta" className="flex gap-1 p-1 bg-plat-sunken rounded-lg">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -277,7 +280,7 @@ const TablesTool: React.FC = () => {
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
             className={`flex-1 px-2 py-1.5 text-sm rounded-md transition-colors ${
-              tab === t.id ? 'bg-white font-semibold text-[#1C1B1A] shadow-xs' : 'text-[#66625C] hover:text-[#1C1B1A]'
+              tab === t.id ? 'bg-plat-raised font-semibold text-plat-ink shadow-xs' : 'text-plat-muted hover:text-plat-ink'
             }`}
           >
             {t.label}
@@ -288,13 +291,13 @@ const TablesTool: React.FC = () => {
       {tab === 'marca' && (
         <table className="w-full text-sm">
           <caption className="sr-only">Cómo se forma la marca de quien actúa</caption>
-          <tbody className="divide-y divide-[#E4DFD5]">
+          <tbody className="divide-y divide-plat-line">
             {ERGATIVE_FORMS.map((row) => (
               <tr key={row.es}>
-                <th scope="row" className="py-1.5 pr-2 text-left font-normal text-[#66625C] align-top">
+                <th scope="row" className="py-1.5 pr-2 text-left font-normal text-plat-muted align-top">
                   {row.es}
                 </th>
-                <td className="py-1.5 font-serif text-[#1C1B1A]" lang="eu">
+                <td className="py-1.5 font-serif text-plat-ink" lang="eu">
                   {row.eu}
                 </td>
               </tr>
@@ -305,33 +308,33 @@ const TablesTool: React.FC = () => {
 
       {tab === 'auxiliares' && (
         <table className="w-full text-sm">
-          <caption className="text-left text-[#66625C] pb-2">
+          <caption className="text-left text-plat-muted pb-2">
             Presente de los auxiliares: sin objeto (izan) y con un objeto (ukan).
           </caption>
           <thead>
-            <tr className="text-left text-[#66625C]">
+            <tr className="text-left text-plat-muted">
               <th scope="col" className="py-1 font-normal">
                 Persona
               </th>
-              <th scope="col" className="py-1 font-semibold text-[#1C1B1A]">
+              <th scope="col" className="py-1 font-semibold text-plat-ink">
                 Sin objeto
               </th>
-              <th scope="col" className="py-1 font-semibold text-[#1C1B1A]">
+              <th scope="col" className="py-1 font-semibold text-plat-ink">
                 Con objeto
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E4DFD5]">
+          <tbody className="divide-y divide-plat-line">
             {PERSONS.map((p) => (
               <tr key={p.es}>
-                <th scope="row" className="py-1.5 pr-2 text-left font-normal text-[#66625C]">
+                <th scope="row" className="py-1.5 pr-2 text-left font-normal text-plat-muted">
                   {p.es}
                 </th>
                 <td className="py-1.5 font-serif" lang="eu">
-                  {p.nor}
+                  <BiokText text={p.nor} />
                 </td>
                 <td className="py-1.5 font-serif" lang="eu">
-                  {p.nork}
+                  <BiokText text={p.nork} />
                 </td>
               </tr>
             ))}
@@ -341,7 +344,7 @@ const TablesTool: React.FC = () => {
 
       {tab === 'numeros' && (
         <div className="space-y-2">
-          <label htmlFor="tool-number" className="text-sm text-[#66625C]">
+          <label htmlFor="tool-number" className="text-sm text-plat-muted">
             Elige un número (0–100). Del 20 al 99 se cuenta por veintenas.
           </label>
           <div className="flex items-center gap-3">
@@ -352,16 +355,16 @@ const TablesTool: React.FC = () => {
               max={100}
               value={num}
               onChange={(e) => setNum(parseInt(e.target.value, 10) || 0)}
-              className="flex-1 accent-[#D9822B]"
+              className="flex-1 accent-plat-menta-strong"
             />
             <span className="font-mono text-base font-semibold w-10 text-center tabular-nums">{num}</span>
           </div>
-          <div className="p-3 bg-white border border-[#E4DFD5] rounded-xl">
+          <div className="p-3 bg-plat-raised border border-plat-line rounded-xl">
             <p className="font-serif text-lg font-semibold flex items-center justify-between gap-2" lang="eu">
               {result.text}
               <SpeakButton text={result.text} />
             </p>
-            <p className="text-sm text-[#66625C]">{result.breakdown}</p>
+            <p className="text-sm text-plat-muted">{result.breakdown}</p>
           </div>
         </div>
       )}
@@ -391,7 +394,7 @@ const CheckSentenceTool: React.FC<{ draft: string }> = ({ draft }) => {
         }}
         className="space-y-2"
       >
-        <label htmlFor="tool-check" className="text-sm text-[#66625C]">
+        <label htmlFor="tool-check" className="text-sm text-plat-muted">
           Escribe una frase antes de usarla. Se revisa la marca -k y la r doble.
         </label>
         <input
@@ -403,13 +406,13 @@ const CheckSentenceTool: React.FC<{ draft: string }> = ({ draft }) => {
           placeholder="Ej.: Mirenek liburua irakurri du"
           autoComplete="off"
           spellCheck={false}
-          className="w-full px-3 py-2 text-base font-serif bg-white border border-[#C4BCAD] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
+          className="w-full px-3 py-2 text-base font-serif bg-plat-raised border border-plat-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-plat-menta-strong"
         />
         <div className="flex flex-wrap gap-2">
           <button
             type="submit"
             disabled={!sentence.trim()}
-            className="px-3 py-1.5 text-sm font-semibold bg-[#2D5D46] disabled:bg-[#C4BCAD] text-white rounded-lg hover:bg-[#23503B]"
+            className="px-3 py-1.5 text-sm font-semibold bg-plat-menta disabled:bg-plat-line disabled:text-plat-muted disabled:hover:brightness-100 text-plat-ink rounded-lg hover:brightness-95"
           >
             Comprobar
           </button>
@@ -417,7 +420,7 @@ const CheckSentenceTool: React.FC<{ draft: string }> = ({ draft }) => {
             <button
               type="button"
               onClick={() => check(draft)}
-              className="px-3 py-1.5 text-sm border border-[#C4BCAD] rounded-lg hover:border-[#2D5D46]"
+              className="px-3 py-1.5 text-sm border border-plat-line-strong rounded-lg hover:border-plat-menta-strong"
             >
               Comprobar mi respuesta de la tarea
             </button>
@@ -426,12 +429,12 @@ const CheckSentenceTool: React.FC<{ draft: string }> = ({ draft }) => {
       </form>
 
       {result && (
-        <div role="status" className="p-3 bg-white border border-[#E4DFD5] rounded-xl text-sm space-y-2">
+        <div role="status" className="p-3 bg-plat-raised border border-plat-line rounded-xl text-sm space-y-2">
           {!result.auxiliary ? (
             <p>No encuentro un verbo auxiliar (du, dut, da, naiz…). Prueba con una frase completa.</p>
           ) : result.isCorrect || !result.issue ? (
             <p>
-              <strong className="text-[#2D5D46]">No veo nada que ajustar.</strong> {result.explanation}
+              <strong className="text-plat-menta-strong">No veo nada que ajustar.</strong> {result.explanation}
             </p>
           ) : (
             <Notice kind="revisa">
@@ -458,14 +461,14 @@ const CheckSentenceTool: React.FC<{ draft: string }> = ({ draft }) => {
                 <button
                   type="button"
                   onClick={() => setLevel((l) => l + 1)}
-                  className="text-sm font-semibold text-[#2B6CB0] hover:underline"
+                  className="text-sm font-semibold text-plat-ur hover:underline"
                 >
                   {level === 0 ? 'Otra pista' : 'Ver la forma correcta'}
                 </button>
               )}
             </Notice>
           )}
-          <p className="text-[#66625C]">Es una comprobación automática y parcial: no sustituye la revisión de un docente.</p>
+          <p className="text-plat-muted">Es una comprobación automática y parcial: no sustituye la revisión de un docente.</p>
         </div>
       )}
     </div>
@@ -480,19 +483,19 @@ const PhrasesTool: React.FC<{ phrases: ClassLesson['phrases']; canInsert: boolea
   onInsert,
 }) => (
   <div className="space-y-2">
-    <p className="text-sm text-[#66625C]">
+    <p className="text-sm text-plat-muted">
       {canInsert
         ? 'Pulsa «Añadir» para llevar la frase a tu respuesta.'
         : 'Podrás añadirlas a tu respuesta en la fase «Tarea».'}
     </p>
-    <ul className="divide-y divide-[#E4DFD5]">
+    <ul className="divide-y divide-plat-line">
       {phrases.map((phrase) => (
         <li key={phrase.eu} className="py-1.5 flex items-center justify-between gap-2">
           <span className="min-w-0">
             <span className="font-serif font-semibold" lang="eu">
               {phrase.eu}
             </span>{' '}
-            <span className="text-sm text-[#66625C]">· {phrase.es}</span>
+            <span className="text-sm text-plat-muted">· {phrase.es}</span>
           </span>
           <span className="flex items-center gap-1">
             <SpeakButton text={phrase.eu.replace(/…/g, '')} />
@@ -500,7 +503,7 @@ const PhrasesTool: React.FC<{ phrases: ClassLesson['phrases']; canInsert: boolea
               <button
                 type="button"
                 onClick={() => onInsert(phrase.insert)}
-                className="px-2 py-1 text-sm border border-[#C4BCAD] rounded-lg hover:border-[#2D5D46] hover:text-[#2D5D46]"
+                className="px-2 py-1 text-sm border border-plat-line-strong rounded-lg hover:border-plat-menta-strong hover:text-plat-menta-strong"
               >
                 Añadir
               </button>
@@ -594,7 +597,7 @@ const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
 
   return (
     <div className="space-y-3">
-      <label htmlFor="tool-recorder-model" className="text-sm text-[#66625C]">
+      <label htmlFor="tool-recorder-model" className="text-sm text-plat-muted">
         Escucha el modelo, mira cómo se lee, grábate (hasta {MAX_VOICE_NOTE_SECONDS} s) y compara.
       </label>
       <select
@@ -604,7 +607,7 @@ const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
           setModel(e.target.value);
           setHeard(null);
         }}
-        className="w-full px-2 py-2 text-sm font-serif bg-white border border-[#C4BCAD] rounded-lg"
+        className="w-full px-2 py-2 text-sm font-serif bg-plat-raised border border-plat-line-strong rounded-lg"
       >
         {models.map((m) => (
           <option key={m} value={m}>
@@ -613,15 +616,15 @@ const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
         ))}
       </select>
 
-      <div className="p-3 bg-white border border-[#E4DFD5] rounded-xl space-y-1 text-sm">
+      <div className="p-3 bg-plat-raised border border-plat-line rounded-xl space-y-1 text-sm">
         <p>
           Se lee: <span className="font-semibold">{toReadingGuide(model)}</span>
         </p>
-        <p className="font-mono text-[#66625C]" aria-label="Transcripción fonética">
+        <p className="font-mono text-plat-muted" aria-label="Transcripción fonética">
           {transcribeText(model)}
         </p>
         {trickySounds.length > 0 && (
-          <ul className="pt-1 space-y-0.5 text-[#1C1B1A]">
+          <ul className="pt-1 space-y-0.5 text-plat-ink">
             {trickySounds.map((sound) => (
               <li key={sound.graph}>
                 <strong className="font-serif">{sound.graph}</strong>: {sound.tipEs}.
@@ -636,12 +639,12 @@ const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
           Modelo <SpeakButton text={model} /> <SpeakButton text={model} slow label="Más despacio" />
         </span>
         {!canRecord ? (
-          <span className="text-sm text-[#66625C]">Este navegador no permite grabar audio.</span>
+          <span className="text-sm text-plat-muted">Este navegador no permite grabar audio.</span>
         ) : isRecording ? (
           <button
             type="button"
             onClick={stop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold bg-[#C04A38] text-white rounded-lg"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold bg-plat-menta text-plat-ink rounded-lg"
           >
             <Square className="w-3.5 h-3.5" aria-hidden="true" />
             Parar · {formatRecordingDuration(seconds)}
@@ -650,7 +653,7 @@ const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
           <button
             type="button"
             onClick={start}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold border border-[#C4BCAD] rounded-lg hover:border-[#C04A38] hover:text-[#C04A38]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold border border-plat-line-strong rounded-lg hover:border-plat-menta-strong hover:text-plat-menta-strong"
           >
             <Mic className="w-4 h-4" aria-hidden="true" />
             Grabarme
@@ -659,14 +662,14 @@ const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
       </div>
       {audioUrl && !isRecording && <audio controls src={audioUrl} className="w-full" aria-label="Tu grabación" />}
       {error && (
-        <p role="alert" className="text-sm text-[#C04A38]">
+        <p role="alert" className="text-sm text-plat-warning">
           {error}
         </p>
       )}
-      <p className="text-sm text-[#66625C]">La grabación no se guarda: solo sirve para escucharte ahora.</p>
+      <p className="text-sm text-plat-muted">La grabación no se guarda: solo sirve para escucharte ahora.</p>
 
-      <div className="pt-3 border-t border-[#E4DFD5] space-y-2">
-        <p className="text-sm font-semibold text-[#1C1B1A]">¿Se me entiende?</p>
+      <div className="pt-3 border-t border-plat-line space-y-2">
+        <p className="text-sm font-semibold text-plat-ink">¿Se me entiende?</p>
         {recognition.isSupported ? (
           <>
             <button
@@ -678,28 +681,28 @@ const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
               aria-pressed={recognition.isListening}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold rounded-lg border ${
                 recognition.isListening
-                  ? 'bg-[#FEF2F2] border-[#C04A38] text-[#C04A38]'
-                  : 'border-[#C4BCAD] hover:border-[#2B6CB0] hover:text-[#2B6CB0]'
+                  ? 'bg-plat-sun-tint border-plat-warning text-plat-warning'
+                  : 'border-plat-line-strong hover:border-plat-ur hover:text-plat-ur'
               }`}
             >
               <Mic className="w-4 h-4" aria-hidden="true" />
               {recognition.isListening ? 'Escuchando… pulsa para parar' : 'Decir la frase al reconocedor'}
             </button>
             {comparison && (
-              <div role="status" className="p-3 bg-white border border-[#E4DFD5] rounded-xl text-sm space-y-1.5">
-                <p className="font-semibold text-[#1C1B1A]">{comparison.messageEs}</p>
+              <div role="status" className="p-3 bg-plat-raised border border-plat-line rounded-xl text-sm space-y-1.5">
+                <p className="font-semibold text-plat-ink">{comparison.messageEs}</p>
                 <p className="font-serif text-base" lang="eu">
                   {comparison.words.map((word, index) => (
                     <React.Fragment key={index}>
                       <span
                         className={
                           word.status === 'igual'
-                            ? 'text-[#2D5D46]'
+                            ? 'text-plat-menta-strong'
                             : word.status === 'distinta'
-                              ? 'text-[#B45309] underline decoration-dotted'
+                              ? 'text-plat-warning underline decoration-dotted'
                               : word.status === 'omitida'
-                                ? 'text-[#8A857C] line-through'
-                                : 'text-[#8A857C] italic'
+                                ? 'text-plat-muted line-through'
+                                : 'text-plat-muted italic'
                         }
                         title={
                           word.status === 'distinta'
@@ -716,16 +719,16 @@ const RecorderTool: React.FC<{ lesson: ClassLesson }> = ({ lesson }) => {
                     </React.Fragment>
                   ))}
                 </p>
-                <p className="text-[#66625C]">Ha entendido: «{heard}»</p>
+                <p className="text-plat-muted">Ha entendido: «{heard}»</p>
               </div>
             )}
-            <p className="text-sm text-[#66625C]">
+            <p className="text-sm text-plat-muted">
               Mide si se entiende la frase, no cada sonido, y el reconocedor también se equivoca. El navegador puede
               enviar el audio a un servicio externo para reconocerlo.
             </p>
           </>
         ) : (
-          <p className="text-sm text-[#66625C]">
+          <p className="text-sm text-plat-muted">
             Este navegador no ofrece reconocimiento de voz. Grábate y compara de oído con el modelo.
           </p>
         )}
@@ -742,7 +745,7 @@ const NotesTool: React.FC<{ notes: string; onChange: (v: string) => void; onPrin
   onPrint,
 }) => (
   <div className="space-y-2">
-    <label htmlFor="tool-notes" className="text-sm text-[#66625C]">
+    <label htmlFor="tool-notes" className="text-sm text-plat-muted">
       Tus apuntes de esta clase. Se guardan solos.
     </label>
     <textarea
@@ -751,12 +754,12 @@ const NotesTool: React.FC<{ notes: string; onChange: (v: string) => void; onPrin
       onChange={(e) => onChange(e.target.value)}
       rows={7}
       placeholder="Reglas, ejemplos propios, palabras que te cuestan…"
-      className="w-full p-3 text-sm leading-relaxed border border-[#C4BCAD] rounded-xl bg-white resize-y focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
+      className="w-full p-3 text-sm leading-relaxed border border-plat-line-strong rounded-xl bg-plat-raised resize-y focus:outline-none focus:ring-2 focus:ring-plat-menta-strong"
     />
     <button
       type="button"
       onClick={onPrint}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#C4BCAD] rounded-lg hover:border-[#1C1B1A]"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border border-plat-line-strong rounded-lg hover:border-plat-ink"
     >
       <Printer className="w-4 h-4" aria-hidden="true" />
       Imprimir el diario de clase (A4)
@@ -779,7 +782,7 @@ const DoubtTool: React.FC<{ doubts: ClassDoubt[]; onAdd: (text: string) => void 
         }}
         className="space-y-2"
       >
-        <label htmlFor="tool-doubt" className="text-sm text-[#66625C]">
+        <label htmlFor="tool-doubt" className="text-sm text-plat-muted">
           Apúntala y sigue con la clase. La verás al final, en «Correcciones», y queda en tus apuntes.
         </label>
         <div className="flex gap-2">
@@ -789,12 +792,12 @@ const DoubtTool: React.FC<{ doubts: ClassDoubt[]; onAdd: (text: string) => void 
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="¿Por qué…?"
-            className="flex-1 px-3 py-2 text-sm bg-white border border-[#C4BCAD] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
+            className="flex-1 px-3 py-2 text-sm bg-plat-raised border border-plat-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-plat-menta-strong"
           />
           <button
             type="submit"
             disabled={!text.trim()}
-            className="px-3 py-2 text-sm font-semibold bg-[#1C1B1A] disabled:bg-[#C4BCAD] text-white rounded-lg"
+            className="px-3 py-2 text-sm font-semibold bg-plat-menta disabled:bg-plat-line disabled:text-plat-muted disabled:hover:brightness-100 text-plat-ink rounded-lg"
           >
             Guardar
           </button>
@@ -804,7 +807,7 @@ const DoubtTool: React.FC<{ doubts: ClassDoubt[]; onAdd: (text: string) => void 
         <ul className="space-y-1 text-sm">
           {doubts.map((d) => (
             <li key={d.id} className="flex items-start gap-2">
-              <span className="text-[#66625C]">{d.answerEs ? '✓' : '·'}</span>
+              <span className="text-plat-muted">{d.answerEs ? '✓' : '·'}</span>
               <span>{d.text}</span>
             </li>
           ))}
@@ -828,7 +831,7 @@ const CorrectionsTool: React.FC<{
 }> = ({ corrections, practiceReview }) => {
   if (corrections.length === 0 && practiceReview.length === 0) {
     return (
-      <p className="text-sm text-[#66625C]">
+      <p className="text-sm text-plat-muted">
         Todavía no hay correcciones. Los ajustes de la tarea se recogen aquí sin interrumpirte.
       </p>
     );
@@ -838,21 +841,21 @@ const CorrectionsTool: React.FC<{
       {corrections.length > 0 && (
         <ul className="space-y-2">
           {corrections.map((c) => (
-            <li key={c.id} className="p-2.5 bg-white border border-[#E4DFD5] rounded-lg space-y-0.5">
+            <li key={c.id} className="p-2.5 bg-plat-raised border border-plat-line rounded-lg space-y-0.5">
               <p className="font-serif" lang="eu">
                 {c.original}
               </p>
               {c.status === 'pendiente' && <NoticeChip kind="revisa" />}
-              <p className="text-[#66625C]">
+              <p className="text-plat-muted">
                 {CORRECTION_STATUS_LABEL[c.status]}
                 {c.status === 'reformulada' && c.lastAttempt && (
                   <>
-                    : <span className="font-serif text-[#2D5D46]">{c.lastAttempt}</span>
+                    : <span className="font-serif text-plat-menta-strong">{c.lastAttempt}</span>
                   </>
                 )}
                 {c.status === 'vista' && (
                   <>
-                    : <span className="font-serif text-[#1C1B1A]">{c.suggested}</span>
+                    : <span className="font-serif text-plat-ink">{c.suggested}</span>
                   </>
                 )}
               </p>
@@ -862,7 +865,7 @@ const CorrectionsTool: React.FC<{
       )}
       {practiceReview.length > 0 && (
         <div className="space-y-1">
-          <p className="font-semibold text-[#1C1B1A]">En la práctica necesitaste ayuda con:</p>
+          <p className="font-semibold text-plat-ink">En la práctica necesitaste ayuda con:</p>
           <ul className="space-y-1">
             {practiceReview.map((p) => (
               <li key={p.id}>
@@ -908,11 +911,11 @@ export const ClassroomTools: React.FC<ClassroomToolsProps> = (props) => {
   const pendingCorrections = props.corrections.filter((c) => c.status === 'pendiente').length;
 
   return (
-    <nav aria-label="Herramientas de la clase" className="bg-white border border-[#E4DFD5] rounded-2xl overflow-hidden">
-      <h2 className="px-4 py-3 text-sm font-semibold uppercase tracking-wide text-[#66625C] border-b border-[#E4DFD5] bg-[#FBF9F4]">
+    <nav aria-label="Herramientas de la clase" className="bg-plat-raised border border-plat-line rounded-2xl overflow-hidden">
+      <h2 className="px-4 py-3 text-sm font-semibold uppercase tracking-wide text-plat-ink border-b border-plat-line bg-plat-menta-tint">
         Herramientas
       </h2>
-      <ul className="divide-y divide-[#E4DFD5]">
+      <ul className="divide-y divide-plat-line">
         {tools.map((tool) => {
           const isOpen = openToolId === tool.id;
           const Icon = tool.icon;
@@ -930,26 +933,26 @@ export const ClassroomTools: React.FC<ClassroomToolsProps> = (props) => {
                 aria-expanded={isOpen}
                 aria-controls={`tool-panel-${tool.id}`}
                 className={`w-full px-4 py-2.5 flex items-center gap-2.5 text-left text-sm transition-colors ${
-                  isOpen ? 'bg-[#F0FDF4] text-[#2D5D46] font-semibold' : 'text-[#1C1B1A] hover:bg-[#FBF9F4]'
+                  isOpen ? 'bg-plat-menta-tint text-plat-menta-strong font-semibold' : 'text-plat-ink hover:bg-plat-surface'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Icon className="w-4 h-4 shrink-0 text-plat-menta-strong" aria-hidden="true" />
                 <span className="flex-1">{tool.label}</span>
                 {badge !== null && (
                   <span
                     className={`min-w-6 px-1.5 py-0.5 text-sm font-semibold text-center rounded-full tabular-nums ${
-                      tool.id === 'correcciones' ? 'bg-plat-sun text-plat-ink' : 'bg-[#EFECE4] text-[#1C1B1A]'
+                      tool.id === 'correcciones' ? 'bg-plat-sun text-plat-ink' : 'bg-plat-sunken text-plat-ink'
                     }`}
                   >
                     {badge}
                   </span>
                 )}
-                <span className="text-[#66625C]" aria-hidden="true">
+                <span className="text-plat-muted" aria-hidden="true">
                   {isOpen ? '−' : '+'}
                 </span>
               </button>
               {isOpen && (
-                <div id={`tool-panel-${tool.id}`} className="px-4 pb-4 pt-1 bg-[#FBF9F4]">
+                <div id={`tool-panel-${tool.id}`} className="px-4 pb-4 pt-1 bg-plat-surface">
                   {renderTool(tool.id)}
                 </div>
               )}

@@ -29,7 +29,7 @@
 6. **Lenguaje al alumno sobre conducta, no sobre el cerebro.** Se mantiene el criterio de `revision_evidencia.md`.
 7. **Guardar con un solo gesto.** Un único botón «Guardar» en toda la plataforma, que decide el destino: palabra al Vocabulario, apunte al Cuaderno, duda a «Dudas».
 8. **Todo se puede pausar y retomar** en el mismo punto.
-9. **El recibidor reparte.** Hoy es la entrada: desde su barra de áreas se llega a cada ambiente y desde «Empezar clase» al Aula.
+9. *(Desde el 01-01-2027 el recibidor es el dashboard, sin barra de áreas: [Hoy](hoy-pantalla-de-inicio.md) §16.)* **El recibidor reparte.** Hoy es la entrada: desde su barra de áreas se llega a cada ambiente y desde «Empezar clase» al Aula.
 
 ## Vista general
 

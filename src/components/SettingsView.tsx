@@ -15,7 +15,6 @@ interface SettingsViewProps {
   setProfile: React.Dispatch<React.SetStateAction<StudentProfile>>;
   rewards: VisibleRewards;
   onChangeRewards: (rewards: VisibleRewards) => void;
-  onBack: () => void;
 }
 
 const REWARD_OPTIONS: { key: keyof VisibleRewards; label: string }[] = [
@@ -31,13 +30,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   setProfile,
   rewards,
   onChangeRewards,
-  onBack,
 }) => (
   <div className="plat max-w-2xl space-y-8 pb-16">
     <div className="space-y-1">
-      <button type="button" onClick={onBack} className="min-h-11 text-[15px] underline underline-offset-2">
-        ← Volver a Hoy
-      </button>
       <h1 className="font-rounded font-semibold text-4xl">Ajustes</h1>
       <p className="text-[17px] text-plat-muted">Los cambios se guardan solos.</p>
     </div>

@@ -6,6 +6,8 @@
 
 > **Integrado el 23-11-2026** con «Decisiones 19-11»: Hoy es el recibidor, con barra de áreas; «Empezar clase» con tutor a elegir; tarjeta de Deberes; «Esta semana» como conteo que suma; «visibilidad sin castigo» en lugar de «sin culpa». Los móviles 2, 3 y 4 se rehicieron el 19-11 y se corrigieron el 24-12. Las decisiones posteriores viven en `_master_index.md`.
 
+> **Diseño nuevo, 01-01-2027** («C2 · Más viva», del lienzo [Prueba de estilos](https://claude.ai/artifact/4etmLK32V6qeive5FWT6CC)). Donde este documento diga otra cosa, vale §16.
+
 ## 1. Para qué sirve
 
 Decir qué toca ahora y dejar empezar con un clic. Hoy no enseña, no consulta y no mide: **orienta y arranca**.
@@ -224,3 +226,21 @@ Lo que la app todavía no permite cumplir del todo, y qué hace mientras tanto:
 - Perfil de aprendizaje en Ajustes (decisión 9 de la Matriz y 6 del alcance v2, 13-12-2026).
 - Poses de la mascota para Hoy.
 - Pantallas propias de Vocabulario, Fonética, Reglas y Trucos.
+
+## 16. Dashboard, Estudiar y aula por separado (01-01-2027)
+
+Sustituye a lo anterior donde no coincida: la barra de áreas, «Hoy» como nombre de la pantalla y la fila «Esta semana». Palabras de Sol: «que el dashboard sea la pantalla de entrada» y «que aula virtual sea solo para la clase y que luego para todo lo demas estudiar repasar consultar etc sea desde el dashboard». Wireframes aprobados el mismo día.
+
+| Pantalla | Qué tiene |
+| :--- | :--- |
+| Dashboard (entrada) | Kimu, saludo según la hora, lo que ya se consigue («Ya puedo»), objetivos logrados y lo que toca, con «Aula virtual» siempre a mano. Debajo, seis accesos: Estudiar, Deberes, Vocabulario, Reglas, Fonética y Trucos. Estas dos salen «En preparación» |
+| Estudiar | La teoría y las palabras de cada clase terminada, de `lesson.theory` y `lesson.vocabulary`, y el repaso de hoy |
+| Entrada del aula | La clase que toca, con quién, y «Elegir otra clase» |
+| Aula | Solo la clase. Sin barra de áreas: se sale con «Salir y guardar» |
+
+- **Una acción principal.** Con la clase de hoy hecha, lo principal pasa a ser el repaso o los deberes, y «Aula virtual» queda como botón secundario.
+- **Volver:** todas las pantallas menos el aula llevan «← Inicio» en la cabecera.
+- **La lista de clases** sale de Progreso y pasa a la entrada del aula.
+- **Fuera, confirmado por Sol:** los días de la semana, los minutos del día y las medallas. Los días con clase se siguen guardando, porque deciden qué propone el dashboard.
+- **Colores:** los del sistema «Plataforma», también en el aula. Los de la gramática, en [código de colores](codigo-de-colores-prototipo.md) §7.
+- **Sin desplazamiento:** el dashboard cabe entero en 1440 × 900, 1280 × 720, 390 × 844 y 390 × 664. En 360 × 640 sobran unos 30 px, y con la clase de hoy hecha, unos 20 en 390 × 844; el botón principal se ve siempre.

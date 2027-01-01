@@ -47,6 +47,7 @@ import {
   useBasqueDictation,
 } from './ClassroomShared';
 import { toReadingGuide, transcribeWord } from '../utils/euskeraPhonetics';
+import { BiokLegend, BiokText } from './BiokText';
 import { LessonTheorySection } from './LessonTheory';
 import { ObjectiveStatusChip, describeCalibration } from './ObjectivesPanel';
 import { SaveWordInput } from './ClassroomTools';
@@ -64,14 +65,14 @@ const PhaseIntro: React.FC<{ eyebrow: string; title: string; children?: React.Re
   children,
 }) => (
   <div className="space-y-1">
-    <p className="text-sm font-semibold uppercase tracking-wide text-[#2D5D46]">{eyebrow}</p>
-    <h3 className="font-display text-2xl text-[#1C1B1A] leading-snug">{title}</h3>
-    {children && <div className="text-base text-[#66625C] leading-relaxed">{children}</div>}
+    <p className="text-sm font-semibold uppercase tracking-wide text-plat-menta-strong">{eyebrow}</p>
+    <h3 className="font-display text-2xl text-plat-ink leading-snug">{title}</h3>
+    {children && <div className="text-base text-plat-muted leading-relaxed">{children}</div>}
   </div>
 );
 
 const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <h4 className="text-base font-semibold text-[#1C1B1A]">{children}</h4>
+  <h4 className="text-base font-semibold text-plat-ink">{children}</h4>
 );
 
 /* ================================================================== */
@@ -90,7 +91,7 @@ const PendingHomework: React.FC<PendingHomeworkProps> = ({ tasks, onOpen, onMove
   const [decisionEs, setDecisionEs] = useState<string | null>(null);
   if (decisionEs) {
     return (
-      <p role="status" className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl text-base text-[#1C1B1A]">
+      <p role="status" className="p-4 bg-plat-surface border border-plat-line rounded-2xl text-base text-plat-ink">
         {decisionEs}
       </p>
     );
@@ -99,10 +100,10 @@ const PendingHomework: React.FC<PendingHomeworkProps> = ({ tasks, onOpen, onMove
   const ids = tasks.map((t) => t.id);
   const isOne = tasks.length === 1;
   const buttonClass =
-    'px-4 py-2 text-sm font-semibold rounded-xl border border-[#C4BCAD] bg-white text-[#1C1B1A] hover:border-[#2D5D46]';
+    'px-4 py-2 text-sm font-semibold rounded-xl border border-plat-line-strong bg-plat-raised text-plat-ink hover:border-plat-menta-strong';
   return (
-    <section aria-label="Deberes sin entregar" className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-3">
-      <p className="text-base text-[#1C1B1A] leading-relaxed">
+    <section aria-label="Deberes sin entregar" className="p-4 bg-plat-surface border border-plat-line rounded-2xl space-y-3">
+      <p className="text-base text-plat-ink leading-relaxed">
         {isOne ? `Tienes sin entregar «${shortTaskTitle(tasks[0])}».` : `Tienes ${tasks.length} deberes sin entregar.`} Sin
         entregar no puedo corregirlos, y esos fallos no se repasan. ¿Qué prefieres?
       </p>
@@ -131,7 +132,7 @@ const PendingHomework: React.FC<PendingHomeworkProps> = ({ tasks, onOpen, onMove
           Dejarlos
         </button>
       </div>
-      <p className="text-sm text-[#66625C]">Solo te lo digo ahora. También puedes seguir con la clase sin decidir nada.</p>
+      <p className="text-sm text-plat-muted">Solo te lo digo ahora. También puedes seguir con la clase sin decidir nada.</p>
     </section>
   );
 };
@@ -184,7 +185,7 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
         <section
           key={task.id}
           aria-label={`Corrección de los deberes: ${shortTaskTitle(task)}`}
-          className="p-4 sm:p-5 bg-white border border-[#C4BCAD] rounded-2xl space-y-3"
+          className="p-4 sm:p-5 bg-plat-raised border border-plat-line-strong rounded-2xl space-y-3"
         >
           <SectionTitle>
             {tutorName}: antes de empezar, te cuento cómo te han salido los deberes «{shortTaskTitle(task)}»
@@ -204,14 +205,14 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
           <SectionTitle>Al terminar, podrás:</SectionTitle>
           <ul className="space-y-2">
             {sessionObjectives.map((progress) => (
-              <li key={progress.objective.id} className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-1">
+              <li key={progress.objective.id} className="p-3 bg-plat-surface border border-plat-line rounded-xl space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <ObjectiveStatusChip status={progress.status} />
-                  <span className="text-base text-[#1C1B1A]">{progress.objective.canDoEs}</span>
+                  <span className="text-base text-plat-ink">{progress.objective.canDoEs}</span>
                 </div>
-                <p className="font-serif text-base text-[#1C1B1A]" lang="eu">
+                <p className="font-serif text-base text-plat-ink" lang="eu">
                   {progress.objective.exampleEu}{' '}
-                  <span className="font-sans text-sm text-[#66625C]">· {progress.objective.exampleEs}</span>
+                  <span className="font-sans text-sm text-plat-muted">· {progress.objective.exampleEs}</span>
                 </p>
               </li>
             ))}
@@ -220,13 +221,13 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
       )}
 
       {needsCalm && (
-        <p className="p-3 bg-[#EBF4FF] border border-[#93C5FD] rounded-xl text-sm text-[#1C1B1A]">
+        <p className="p-3 bg-plat-ur-tint border border-plat-ur rounded-xl text-sm text-plat-ink">
           La última clase terminó con cansancio. Hoy no hay cuenta atrás: ve a tu ritmo y usa «Pausa» cuando lo necesites.
         </p>
       )}
 
       {lesson.number === 1 && !isRepeat && (
-        <p className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl text-sm text-[#1C1B1A]">
+        <p className="p-3 bg-plat-surface border border-plat-line rounded-xl text-sm text-plat-ink">
           Es tu primera clase: todavía no hay nada que recordar. En las próximas, aquí empezarás con dos o tres preguntas
           sobre la clase anterior.
         </p>
@@ -234,7 +235,7 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
       {questions.length > 0 && (
         <section aria-label="Recuerda la clase anterior" className="space-y-3">
           <SectionTitle>{lesson.retrievalOnlyOnRepeat ? 'Recuerda esta clase' : 'Recuerda la clase anterior'}</SectionTitle>
-          <p className="text-sm text-[#66625C]">
+          <p className="text-sm text-plat-muted">
             Intenta responder de memoria, sin mirar las herramientas: recordar es lo que más ayuda a retener.
           </p>
           {questions.slice(0, visible).map((q, index) => (
@@ -246,7 +247,7 @@ export const InicioPhase: React.FC<InicioPhaseProps> = ({
               onAnswer={(optionId) => onAnswer(q, optionId)}
             />
           ))}
-          {finishedAll && <p className="text-sm text-[#2D5D46] font-semibold">Hecho. Sigue con el texto.</p>}
+          {finishedAll && <p className="text-sm text-plat-menta-strong font-semibold">Hecho. Sigue con el texto.</p>}
         </section>
       )}
     </div>
@@ -263,20 +264,20 @@ const KeyExpressionList: React.FC<{ group: KeyExpressionGroup }> = ({ group }) =
       {group.items.map((item) => (
         <li
           key={item.eu}
-          className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl flex items-start justify-between gap-2"
+          className="p-3 bg-plat-surface border border-plat-line rounded-xl flex items-start justify-between gap-2"
         >
           <div>
-            <p className="font-serif text-xl text-[#1C1B1A]" lang="eu">
+            <p className="font-serif text-xl text-plat-ink" lang="eu">
               {item.eu}
             </p>
-            <p className="text-base text-[#1C1B1A]">{item.es}</p>
-            {item.useEs && <p className="text-sm text-[#66625C]">{item.useEs}</p>}
+            <p className="text-base text-plat-ink">{item.es}</p>
+            {item.useEs && <p className="text-sm text-plat-muted">{item.useEs}</p>}
           </div>
           <SpeakButton text={item.eu} />
         </li>
       ))}
     </ul>
-    {group.noteEs && <p className="text-sm text-[#1C1B1A]">{group.noteEs}</p>}
+    {group.noteEs && <p className="text-sm text-plat-ink">{group.noteEs}</p>}
   </>
 );
 
@@ -303,8 +304,8 @@ const TextStepsNav: React.FC<TextStepsNavProps> = ({ titles, step, onSelect }) =
               aria-current={isCurrent ? 'step' : undefined}
               className={`w-full px-3 py-2 text-sm text-left rounded-xl border ${
                 isCurrent
-                  ? 'bg-[#2D5D46] border-[#2D5D46] text-white font-semibold'
-                  : 'bg-white border-[#C4BCAD] text-[#1C1B1A] hover:border-[#2D5D46]'
+                  ? 'bg-plat-menta border-plat-menta-strong text-plat-ink font-semibold'
+                  : 'bg-plat-raised border-plat-line-strong text-plat-ink hover:border-plat-menta-strong'
               }`}
             >
               {index + 1}. {title}
@@ -333,16 +334,16 @@ const SentenceExplanation: React.FC<{ sentence: ModelSentence }> = ({ sentence }
     {sentence.words.length > 1 && (
       <dl className="flex flex-wrap gap-2">
         {sentence.words.map((word, index) => (
-          <div key={index} className="px-2.5 py-1.5 bg-white border border-[#E4DFD5] rounded-lg">
-            <dt className="font-serif text-lg leading-tight text-[#1C1B1A]" lang="eu">
-              {cleanWord(word.eu)}
+          <div key={index} className="px-2.5 py-1.5 bg-plat-raised border border-plat-line rounded-lg">
+            <dt className="font-serif text-lg leading-tight text-plat-ink" lang="eu">
+              <BiokText text={cleanWord(word.eu)} />
             </dt>
-            <dd className="text-sm text-[#66625C]">{word.es}</dd>
+            <dd className="text-sm text-plat-muted">{word.es}</dd>
           </div>
         ))}
       </dl>
     )}
-    <p className="text-base text-[#1C1B1A] leading-relaxed">{sentence.explainEs}</p>
+    <p className="text-base text-plat-ink leading-relaxed">{sentence.explainEs}</p>
     {sentence.whyEs && (
       <Disclosure summary="El porqué">
         <p>{sentence.whyEs}</p>
@@ -389,16 +390,16 @@ export const SentencesStep: React.FC<SentencesStepProps> = ({ sentences, lastOpe
               tabIndex={-1}
               aria-label={`Frase ${index + 1} de ${sentences.length}`}
               className={`rounded-xl border outline-none ${
-                isExpanded ? 'p-4 bg-[#FBF9F4] border-[#C4BCAD] space-y-3' : 'px-4 py-2 bg-white border-[#E4DFD5]'
+                isExpanded ? 'p-4 bg-plat-surface border-plat-line-strong space-y-3' : 'px-4 py-2 bg-plat-raised border-plat-line'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  {sentence.speaker && <p className="text-sm font-semibold text-[#66625C]">{sentence.speaker}</p>}
-                  <p className={`font-serif text-[#1C1B1A] ${isExpanded ? 'text-2xl' : 'text-lg'}`} lang="eu">
-                    {sentence.eu}
+                  {sentence.speaker && <p className="text-sm font-semibold text-plat-muted">{sentence.speaker}</p>}
+                  <p className={`font-serif text-plat-ink ${isExpanded ? 'text-2xl' : 'text-lg'}`} lang="eu">
+                    <BiokText text={sentence.eu} />
                   </p>
-                  <p className={isExpanded ? 'text-base text-[#1C1B1A]' : 'text-sm text-[#66625C]'}>{sentence.es}</p>
+                  <p className={isExpanded ? 'text-base text-plat-ink' : 'text-sm text-plat-muted'}>{sentence.es}</p>
                 </div>
                 <span className="flex items-center shrink-0">
                   {!isExpanded && (
@@ -406,7 +407,7 @@ export const SentencesStep: React.FC<SentencesStepProps> = ({ sentences, lastOpe
                       type="button"
                       onClick={() => setExpanded(index)}
                       aria-label={`Ver la explicación de «${sentence.eu}»`}
-                      className="px-2 py-1 text-sm text-[#2B6CB0] hover:underline"
+                      className="px-2 py-1 text-sm text-plat-ur hover:underline"
                     >
                       Ver
                     </button>
@@ -419,7 +420,8 @@ export const SentencesStep: React.FC<SentencesStepProps> = ({ sentences, lastOpe
           );
         })}
       </ol>
-      <p className="text-sm text-[#66625C]">
+      <BiokLegend texts={sentences.slice(0, lastOpen + 1).map((s) => s.eu)} />
+      <p className="text-sm text-plat-muted">
         {lastOpen + 1 < sentences.length
           ? `Frase ${lastOpen + 1} de ${sentences.length}`
           : 'Ya las tienes todas. Ahora, léelas seguidas.'}
@@ -479,18 +481,18 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
                 { slow }
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold border border-[#C4BCAD] rounded-xl hover:border-[#C04A38] hover:text-[#C04A38]"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold border border-plat-line-strong rounded-xl hover:border-plat-menta-strong hover:text-plat-menta-strong"
           >
             Escuchar todo el texto
           </button>
         )}
-        <label className="inline-flex items-center gap-2 text-sm text-[#1C1B1A] cursor-pointer">
+        <label className="inline-flex items-center gap-2 text-sm text-plat-ink cursor-pointer">
           <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />
           Más despacio
         </label>
       </div>
       {voiceNote && (
-        <p className="text-sm text-[#66625C]">
+        <p className="text-sm text-plat-muted">
           Este navegador no tiene voz en euskera: el audio usa una voz castellana y es solo orientativo.
         </p>
       )}
@@ -501,11 +503,11 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
             selected?.sentenceId === sentence.id ? sentence.words[selected.index] : null;
           const isTranslated = translated.includes(sentence.id);
           return (
-            <div key={sentence.id} className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-2">
+            <div key={sentence.id} className="p-3 bg-plat-surface border border-plat-line rounded-xl space-y-2">
               <div className="flex items-start justify-between gap-2">
-                <p className="font-serif text-xl leading-relaxed text-[#1C1B1A]">
+                <p className="font-serif text-xl leading-relaxed text-plat-ink">
                   {sentence.speaker && (
-                    <span className="block font-sans text-sm font-semibold text-[#66625C]">{sentence.speaker}</span>
+                    <span className="block font-sans text-sm font-semibold text-plat-muted">{sentence.speaker}</span>
                   )}
                   {sentence.words.map((word, index) => {
                     const isSelected = selected?.sentenceId === sentence.id && selected.index === index;
@@ -515,11 +517,11 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
                           type="button"
                           onClick={() => setSelected(isSelected ? null : { sentenceId: sentence.id, index })}
                           aria-pressed={isSelected}
-                          className={`rounded px-0.5 underline decoration-dotted decoration-[#C4BCAD] underline-offset-4 hover:bg-white ${
-                            isSelected ? 'bg-white text-[#2B6CB0]' : ''
+                          className={`rounded px-0.5 underline decoration-dotted decoration-plat-line-strong underline-offset-4 hover:bg-plat-raised ${
+                            isSelected ? 'bg-plat-raised text-plat-ur' : ''
                           }`}
                         >
-                          {word.eu}
+                          <BiokText text={word.eu} />
                         </button>{' '}
                       </React.Fragment>
                     );
@@ -532,9 +534,9 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
                   <span className="font-serif font-semibold" lang="eu">
                     {cleanWord(selectedWord.eu)}
                   </span>
-                  <span className="text-[#66625C]">· {selectedWord.es}</span>
+                  <span className="text-plat-muted">· {selectedWord.es}</span>
                   <span
-                    className="font-mono text-[#66625C]"
+                    className="font-mono text-plat-muted"
                     title={`Se lee: ${toReadingGuide(selectedWord.eu)}`}
                     aria-label={`Pronunciación: ${toReadingGuide(selectedWord.eu)}`}
                   >
@@ -551,7 +553,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
                         exampleEu: sentence.eu,
                       })
                     }
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-sm text-[#66625C] hover:text-[#2D5D46] disabled:text-[#2D5D46] disabled:font-semibold"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-sm text-plat-muted hover:text-plat-menta-strong disabled:text-plat-menta-strong disabled:font-semibold"
                   >
                     {isWordSaved(cleanWord(selectedWord.eu)) ? (
                       <>
@@ -570,7 +572,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
                 lang="es"
                 onClick={() => toggleTranslation(sentence.id)}
                 aria-expanded={isTranslated}
-                className="text-sm text-[#2B6CB0] hover:underline"
+                className="text-sm text-plat-ur hover:underline"
               >
                 {isTranslated ? sentence.es : 'Traducir'}
               </button>
@@ -578,6 +580,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
           );
         })}
       </article>
+      <BiokLegend texts={modelText.sentences.map((s) => s.eu)} />
 
       <section aria-label="Comprensión" className="space-y-3">
         <SectionTitle>¿Lo has entendido?</SectionTitle>
@@ -615,7 +618,7 @@ const DiscoveryText: React.FC<{ cell: DiscoveryCell }> = ({ cell }) => {
   return (
     <>
       {cell.text.slice(0, start)}
-      <strong className="text-[#2B6CB0]">{cell.strong}</strong>
+      <strong className="text-plat-ur">{cell.strong}</strong>
       {cell.text.slice(start + cell.strong.length)}
     </>
   );
@@ -645,9 +648,9 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
       <section aria-label="Descubre la regla" className="space-y-3">
         <SectionTitle>1. Descubre la regla</SectionTitle>
         <div className="overflow-x-auto">
-          <table className="w-full text-left border border-[#E4DFD5] rounded-xl overflow-hidden">
+          <table className="w-full text-left border border-plat-line rounded-xl overflow-hidden">
             <caption className="sr-only">{discovery.table.captionEs}</caption>
-            <thead className="bg-[#FBF9F4] text-sm text-[#66625C]">
+            <thead className="bg-plat-surface text-sm text-plat-muted">
               <tr>
                 {discovery.table.headersEs.map((header) => (
                   <th key={header} scope="col" className="px-3 py-2 font-semibold">
@@ -656,14 +659,14 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E4DFD5]">
+            <tbody className="divide-y divide-plat-line">
               {discovery.table.rows.map((row) => (
                 <tr key={row[0].text}>
                   {row.map((cell) => (
                     <td
                       key={cell.text}
                       lang={cell.lang}
-                      className={`px-3 py-2 ${cell.lang === 'eu' ? 'font-serif text-lg' : 'text-base text-[#66625C]'}`}
+                      className={`px-3 py-2 ${cell.lang === 'eu' ? 'font-serif text-lg' : 'text-base text-plat-muted'}`}
                     >
                       <DiscoveryText cell={cell} />
                     </td>
@@ -679,8 +682,8 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
           onAnswer={(optionId) => onAnswer(discovery, optionId)}
         />
         {discovered && (
-          <div className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-2">
-            {discovery.noticeEs && <p className="text-sm text-[#1C1B1A]">{discovery.noticeEs}</p>}
+          <div className="p-4 bg-plat-surface border border-plat-line rounded-2xl space-y-2">
+            {discovery.noticeEs && <p className="text-sm text-plat-ink">{discovery.noticeEs}</p>}
             <ul className="space-y-1">
               {ruleCard.points.map((point) => (
                 <li key={point.labelEs} className="text-base">
@@ -691,7 +694,7 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={onOpenRule} className="text-sm font-semibold text-[#2B6CB0] hover:underline">
+            <button type="button" onClick={onOpenRule} className="text-sm font-semibold text-plat-ur hover:underline">
               Abrir la ficha de la regla
             </button>
           </div>
@@ -701,7 +704,7 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
       {discovered && sounds.length > 0 && (
         <section aria-label="Los sonidos" className="space-y-3">
           <SectionTitle>{sounds.length === 1 ? 'Un sonido' : 'Los sonidos'}</SectionTitle>
-          <p className="text-sm text-[#66625C]">
+          <p className="text-sm text-plat-muted">
             Escucha y repite en voz alta. No se puntúa.
             {isSpeechSupported() &&
               !hasBasqueVoice() &&
@@ -709,9 +712,9 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
           </p>
           <ul className="space-y-2">
             {sounds.map((sound) => (
-              <li key={sound.letter} className="p-3 bg-[#FBF9F4] border border-[#E4DFD5] rounded-xl space-y-1">
-                <p className="text-base text-[#1C1B1A]">
-                  <strong className="font-serif text-lg text-[#2B6CB0]" lang="eu">
+              <li key={sound.letter} className="p-3 bg-plat-surface border border-plat-line rounded-xl space-y-1">
+                <p className="text-base text-plat-ink">
+                  <strong className="font-serif text-lg text-plat-ur" lang="eu">
                     {sound.letter}
                   </strong>{' '}
                   · {sound.howEs}
@@ -805,7 +808,7 @@ const AdjustmentNote: React.FC<{ adjustment: MessageAdjustment }> = ({ adjustmen
     <p>{adjustment.explanationEs}</p>
     <Disclosure summary="El porqué">
       <p>{adjustment.whyEs}</p>
-      <p className="text-sm text-[#66625C]">{adjustment.sourceLabel}</p>
+      <p className="text-sm text-plat-muted">{adjustment.sourceLabel}</p>
     </Disclosure>
   </Notice>
 );
@@ -818,7 +821,7 @@ const TutorBubble: React.FC<{
   const [showEs, setShowEs] = useState(false);
   return (
     <div className="flex flex-col items-start">
-      <div className="max-w-[92%] p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-1.5">
+      <div className="max-w-[92%] p-4 bg-plat-surface border border-plat-line rounded-2xl space-y-1.5">
         {message.adjustment && <AdjustmentNote adjustment={message.adjustment} />}
         {message.noteKind && message.noteEs && (
           <Notice kind={message.noteKind}>
@@ -826,8 +829,8 @@ const TutorBubble: React.FC<{
           </Notice>
         )}
         <div className="flex items-start justify-between gap-2">
-          <p className="font-serif text-lg font-semibold text-[#1C1B1A]" lang="eu">
-            {message.text}
+          <p className="font-serif text-lg font-semibold text-plat-ink" lang="eu">
+            <BiokText text={message.text} />
           </p>
           <span className="flex items-center shrink-0">
             <SpeakButton text={message.text} />
@@ -836,7 +839,7 @@ const TutorBubble: React.FC<{
               type="button"
               onClick={onSave}
               disabled={isSaved}
-              className="p-1.5 rounded-lg text-[#66625C] hover:text-[#2D5D46] disabled:text-[#2D5D46]"
+              className="p-1.5 rounded-lg text-plat-muted hover:text-plat-menta-strong disabled:text-plat-menta-strong"
               aria-label={isSaved ? 'Frase guardada en el glosario' : 'Guardar la frase en el glosario'}
               title={isSaved ? 'Guardada' : 'Guardar en el glosario'}
             >
@@ -849,13 +852,13 @@ const TutorBubble: React.FC<{
             type="button"
             onClick={() => setShowEs((v) => !v)}
             aria-expanded={showEs}
-            className="text-sm text-[#2B6CB0] hover:underline text-left"
+            className="text-sm text-plat-ur hover:underline text-left"
           >
             {showEs ? message.translation : 'Traducir'}
           </button>
         )}
         {message.noteEs && !message.noteKind && (
-          <p className="pt-1.5 border-t border-[#E4DFD5] text-sm text-[#1C1B1A]">{message.noteEs}</p>
+          <p className="pt-1.5 border-t border-plat-line text-sm text-plat-ink">{message.noteEs}</p>
         )}
       </div>
     </div>
@@ -922,13 +925,13 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
               <li key={goal.id} className="flex items-center gap-2 text-base">
                 <span
                   className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
-                    done ? 'bg-[#2D5D46] border-[#2D5D46] text-white' : 'border-[#C4BCAD]'
+                    done ? 'bg-plat-menta border-plat-menta-strong text-plat-ink' : 'border-plat-line-strong'
                   }`}
                   aria-hidden="true"
                 >
                   {done && <Check className="w-3.5 h-3.5" />}
                 </span>
-                <span className={done ? 'text-[#2D5D46]' : 'text-[#1C1B1A]'}>
+                <span className={done ? 'text-plat-menta-strong' : 'text-plat-ink'}>
                   {goal.labelEs}
                   <span className="sr-only">{done ? ' (hecho)' : ' (pendiente)'}</span>
                 </span>
@@ -940,7 +943,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
 
       <div
         ref={scrollRef}
-        className="h-[360px] overflow-y-auto p-4 bg-white border border-[#E4DFD5] rounded-2xl space-y-3"
+        className="h-[360px] overflow-y-auto p-4 bg-plat-raised border border-plat-line rounded-2xl space-y-3"
         aria-live="polite"
       >
         {messages.map((message) =>
@@ -953,21 +956,22 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
             />
           ) : (
             <div key={message.id} ref={lastAnswerRef} className="flex justify-end">
-              <p className="max-w-[85%] px-4 py-3 bg-[#1C1B1A] text-white rounded-2xl font-serif text-lg" lang="eu">
+              <p className="max-w-[85%] px-4 py-3 bg-plat-menta text-plat-ink rounded-2xl font-serif text-lg" lang="eu">
                 {message.text}
               </p>
             </div>
           )
         )}
       </div>
+      <BiokLegend texts={messages.filter((m) => m.sender === 'tutor').map((m) => m.text)} />
 
       {isComplete && (
-        <div className="p-3 bg-[#F0FDF4] border border-[#86EFAC] rounded-xl flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-[#1C1B1A]">{task.doneEs}</p>
+        <div className="p-3 bg-plat-menta-tint border border-plat-menta-strong rounded-xl flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-plat-ink">{task.doneEs}</p>
           <button
             type="button"
             onClick={onGoToRetro}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold bg-[#2D5D46] text-white rounded-xl hover:bg-[#23503B]"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold bg-plat-menta text-plat-ink rounded-xl hover:brightness-95"
           >
             Ir a correcciones
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -982,7 +986,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
         }}
         className="space-y-2"
       >
-        <label htmlFor="task-answer" className="text-sm text-[#66625C]">
+        <label htmlFor="task-answer" className="text-sm text-plat-muted">
           Tu respuesta en euskera
         </label>
         <div className="flex items-center gap-2">
@@ -995,7 +999,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
             placeholder={task.placeholder}
             autoComplete="off"
             spellCheck={false}
-            className="flex-1 min-w-0 px-4 py-3 text-base font-serif bg-white border border-[#C4BCAD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
+            className="flex-1 min-w-0 px-4 py-3 text-base font-serif bg-plat-raised border border-plat-line-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-plat-menta-strong"
           />
           {dictation.isSupported && (
             <button
@@ -1003,8 +1007,8 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
               onClick={dictation.toggle}
               className={`p-3 rounded-xl border transition-colors ${
                 dictation.isListening
-                  ? 'bg-[#FEF2F2] border-[#C04A38] text-[#C04A38]'
-                  : 'bg-white border-[#C4BCAD] text-[#66625C] hover:text-[#1C1B1A]'
+                  ? 'bg-plat-sun-tint border-plat-warning text-plat-warning'
+                  : 'bg-plat-raised border-plat-line-strong text-plat-muted hover:text-plat-ink'
               }`}
               aria-label={dictation.isListening ? 'Detener el dictado' : 'Dictar en euskera'}
               aria-pressed={dictation.isListening}
@@ -1015,13 +1019,13 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
           <button
             type="submit"
             disabled={!draft.trim()}
-            className="p-3 bg-[#C04A38] disabled:bg-[#C4BCAD] text-white rounded-xl hover:bg-[#A83827] transition-colors"
+            className="p-3 bg-plat-menta disabled:bg-plat-line disabled:text-plat-muted disabled:hover:brightness-100 text-plat-ink rounded-xl hover:brightness-95 transition-colors"
             aria-label="Enviar"
           >
             <Send className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
-        <button type="button" onClick={onOpenPhrases} className="text-sm font-semibold text-[#2B6CB0] hover:underline">
+        <button type="button" onClick={onOpenPhrases} className="text-sm font-semibold text-plat-ur hover:underline">
           ¿Te faltan palabras? Abre «Frases útiles»
         </button>
       </form>
@@ -1045,12 +1049,12 @@ const CorrectionCard: React.FC<{
     correction.lastAttempt !== undefined &&
     normalizeAnswer(correction.lastAttempt) !== normalizeAnswer(correction.suggested);
   return (
-    <div className="p-4 bg-white border border-[#E4DFD5] rounded-2xl space-y-3">
+    <div className="p-4 bg-plat-raised border border-plat-line rounded-2xl space-y-3">
       <div className="space-y-1">
-        <p className="text-sm text-[#66625C]">
+        <p className="text-sm text-plat-muted">
           <span className="tabular-nums">{number}.</span> Tu frase:
         </p>
-        <p className="font-serif text-lg text-[#1C1B1A]" lang="eu">
+        <p className="font-serif text-lg text-plat-ink" lang="eu">
           {correction.original}
         </p>
       </div>
@@ -1080,12 +1084,12 @@ const CorrectionCard: React.FC<{
               onChange={(e) => setAttempt(e.target.value)}
               autoComplete="off"
               spellCheck={false}
-              className="flex-1 px-3 py-2 text-base font-serif bg-white border border-[#C4BCAD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2B6CB0]"
+              className="flex-1 px-3 py-2 text-base font-serif bg-plat-raised border border-plat-line-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-plat-menta-strong"
             />
             <button
               type="submit"
               disabled={!attempt.trim()}
-              className="px-4 py-2 text-sm font-semibold bg-[#2D5D46] disabled:bg-[#C4BCAD] text-white rounded-xl hover:bg-[#23503B]"
+              className="px-4 py-2 text-sm font-semibold bg-plat-menta disabled:bg-plat-line disabled:text-plat-muted disabled:hover:brightness-100 text-plat-ink rounded-xl hover:brightness-95"
             >
               Comprobar
             </button>
@@ -1152,14 +1156,14 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
     </PhaseIntro>
 
     {!hasTaskMessages ? (
-      <div className="p-4 bg-[#FBF9F4] border border-[#E4DFD5] rounded-2xl space-y-2">
-        <p className="text-base text-[#1C1B1A]">Todavía no has escrito nada en la tarea.</p>
-        <button type="button" onClick={onGoToTask} className="text-sm font-semibold text-[#2B6CB0] hover:underline">
+      <div className="p-4 bg-plat-surface border border-plat-line rounded-2xl space-y-2">
+        <p className="text-base text-plat-ink">Todavía no has escrito nada en la tarea.</p>
+        <button type="button" onClick={onGoToTask} className="text-sm font-semibold text-plat-ur hover:underline">
           Volver a la tarea
         </button>
       </div>
     ) : corrections.length === 0 ? (
-      <p className="p-4 bg-[#F0FDF4] border border-[#86EFAC] rounded-2xl text-base text-[#1C1B1A]">
+      <p className="p-4 bg-plat-menta-tint border border-plat-menta-strong rounded-2xl text-base text-plat-ink">
         {noCorrectionsEs}
       </p>
     ) : (
@@ -1180,8 +1184,8 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
         <SectionTitle>Tus dudas de hoy</SectionTitle>
         <ul className="space-y-2">
           {doubts.map((doubt) => (
-            <li key={doubt.id} className="p-3 bg-white border border-[#E4DFD5] rounded-xl space-y-2">
-              <p className="text-base text-[#1C1B1A]">{doubt.text}</p>
+            <li key={doubt.id} className="p-3 bg-plat-raised border border-plat-line rounded-xl space-y-2">
+              <p className="text-base text-plat-ink">{doubt.text}</p>
               {doubt.answerEs ? (
                 <div className="text-sm space-y-1">
                   {doubt.answerEu && (
@@ -1190,11 +1194,11 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
                       <SpeakButton text={doubt.answerEu} />
                     </p>
                   )}
-                  <p className="text-[#1C1B1A]">{doubt.answerEs}</p>
+                  <p className="text-plat-ink">{doubt.answerEs}</p>
                   {doubt.rule && (
                     <Disclosure summary="La regla" defaultOpen>
                       <p>{doubt.rule.textEs}</p>
-                      <p className="text-[#66625C]">{doubt.rule.sourceLabel}</p>
+                      <p className="text-plat-muted">{doubt.rule.sourceLabel}</p>
                     </Disclosure>
                   )}
                 </div>
@@ -1203,7 +1207,7 @@ export const RetroPhase: React.FC<RetroPhaseProps> = ({
                   type="button"
                   onClick={() => onAskDoubt(doubt.id)}
                   disabled={askingDoubtId !== null}
-                  className="text-sm font-semibold text-[#2B6CB0] hover:underline disabled:text-[#8A857C]"
+                  className="text-sm font-semibold text-plat-ur hover:underline disabled:text-plat-muted"
                 >
                   {askingDoubtId === doubt.id ? 'Preguntando…' : 'Preguntar a la profesora'}
                 </button>
@@ -1264,12 +1268,12 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
           {sessionObjectives.map((progress) => {
             const calibration = describeCalibration(progress);
             return (
-              <li key={progress.objective.id} className="p-4 bg-white border border-[#E4DFD5] rounded-2xl space-y-2">
+              <li key={progress.objective.id} className="p-4 bg-plat-raised border border-plat-line rounded-2xl space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <ObjectiveStatusChip status={progress.status} />
-                  <span className="text-base text-[#1C1B1A]">{progress.objective.canDoEs}</span>
+                  <span className="text-base text-plat-ink">{progress.objective.canDoEs}</span>
                 </div>
-                <p className="text-sm text-[#66625C]">{progress.reasonEs}</p>
+                <p className="text-sm text-plat-muted">{progress.reasonEs}</p>
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Tu valoración: ${progress.objective.canDoEs}`}>
                   {SELF_ASSESSMENT_OPTIONS.map((option) => {
                     const isSelected = progress.selfAssessment === option.rating;
@@ -1281,8 +1285,8 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
                         onClick={() => onSelfAssess?.(progress.objective.id, option.rating)}
                         className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
                           isSelected
-                            ? 'bg-[#1C1B1A] border-[#1C1B1A] text-white'
-                            : 'bg-white border-[#E4DFD5] text-[#1C1B1A] hover:border-[#C4BCAD]'
+                            ? 'bg-plat-menta border-plat-menta-strong text-plat-ink'
+                            : 'bg-plat-raised border-plat-line text-plat-ink hover:border-plat-line-strong'
                         }`}
                       >
                         {option.label}
@@ -1290,7 +1294,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
                     );
                   })}
                 </div>
-                {calibration && <p className="text-sm text-[#66625C]">{calibration}</p>}
+                {calibration && <p className="text-sm text-plat-muted">{calibration}</p>}
               </li>
             );
           })}
@@ -1299,7 +1303,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
 
       <section aria-label="Lo que has hecho hoy" className="space-y-2">
         <SectionTitle>Lo que has hecho hoy</SectionTitle>
-        <ul className="text-base text-[#1C1B1A] space-y-1 list-disc pl-5">
+        <ul className="text-base text-plat-ink space-y-1 list-disc pl-5">
           <li>
             Comprensión del texto: {countLabel(summary.comprehension.solved, summary.comprehension.total)} preguntas.
           </li>
@@ -1321,13 +1325,13 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
             <button
               type="button"
               onClick={() => unsaved.forEach((w) => onSaveWord({ wordEu: w.eu, translationEs: w.es }))}
-              className="text-sm font-semibold text-[#2B6CB0] hover:underline"
+              className="text-sm font-semibold text-plat-ur hover:underline"
             >
               Guardar todas ({unsaved.length})
             </button>
           )}
         </div>
-        <p className="text-sm text-[#66625C]">Las palabras que guardes entran en tu repaso espaciado.</p>
+        <p className="text-sm text-plat-muted">Las palabras que guardes entran en tu repaso espaciado.</p>
         <div className="flex flex-wrap gap-1.5">
           {vocabulary.map((w) => {
             const saved = isWordSaved(w.eu);
@@ -1339,8 +1343,8 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
                 onClick={() => onSaveWord({ wordEu: w.eu, translationEs: w.es })}
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-sm ${
                   saved
-                    ? 'bg-[#F0FDF4] border-[#86EFAC] text-[#2D5D46]'
-                    : 'bg-white border-[#C4BCAD] text-[#1C1B1A] hover:border-[#2D5D46]'
+                    ? 'bg-plat-menta-tint border-plat-menta-strong text-plat-menta-strong'
+                    : 'bg-plat-raised border-plat-line-strong text-plat-ink hover:border-plat-menta-strong'
                 }`}
                 title={w.es}
               >
@@ -1348,7 +1352,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
                 <span className="font-serif" lang="eu">
                   {w.eu}
                 </span>
-                <span className="text-[#66625C]">· {w.es}</span>
+                <span className="text-plat-muted">· {w.es}</span>
               </button>
             );
           })}
@@ -1359,7 +1363,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
 
       <section aria-label="Lo que viene" className="space-y-2">
         <SectionTitle>Lo que viene</SectionTitle>
-        <ul className="text-base text-[#1C1B1A] space-y-1 list-disc pl-5">
+        <ul className="text-base text-plat-ink space-y-1 list-disc pl-5">
           <li>Lo esencial de esta clase entra en tu repaso espaciado al terminarla: volverá cuando toque.</li>
           {unansweredDoubts > 0 && (
             <li>
@@ -1371,16 +1375,16 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
       </section>
 
       {lessonHomework.length > 0 && (
-        <section aria-label="Deberes" className="p-4 sm:p-5 bg-[#FBF9F4] border border-[#2D5D46] rounded-2xl space-y-2">
+        <section aria-label="Deberes" className="p-4 sm:p-5 bg-plat-surface border border-plat-menta-strong rounded-2xl space-y-2">
           <SectionTitle>Tus deberes, para cuando quieras</SectionTitle>
-          <ul className="text-base text-[#1C1B1A] space-y-1 list-disc pl-5">
+          <ul className="text-base text-plat-ink space-y-1 list-disc pl-5">
             {lessonHomework.map((task) => (
               <li key={task.id}>
                 {task.titleEs}. Unos {getMinutes(task)} min.
               </li>
             ))}
           </ul>
-          <p className="text-sm text-[#66625C] leading-relaxed">
+          <p className="text-sm text-plat-muted leading-relaxed">
             Los tendrás en «Deberes». Se guardan solos, así que puedes dejarlos a medias. Cuando los entregues, {tutorName}{' '}
             los corrige y los comentáis al empezar la clase siguiente.
           </p>
@@ -1391,7 +1395,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
         <button
           type="button"
           onClick={() => onFinish(null)}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#2D5D46] hover:bg-[#23503B] text-white text-base font-semibold rounded-xl transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-plat-menta hover:brightness-95 text-plat-ink text-base font-semibold rounded-xl transition-colors"
         >
           <Check className="w-5 h-5" aria-hidden="true" />
           Terminar la clase
@@ -1400,7 +1404,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
           <button
             type="button"
             onClick={() => onFinish(lessonHomework[0].id)}
-            className="px-6 py-3 bg-white border border-[#2D5D46] text-[#2D5D46] text-base font-semibold rounded-xl hover:bg-[#F0FDF4] transition-colors"
+            className="px-6 py-3 bg-plat-raised border border-plat-menta-strong text-plat-menta-strong text-base font-semibold rounded-xl hover:bg-plat-menta-tint transition-colors"
           >
             Terminar y hacer los deberes ahora
           </button>

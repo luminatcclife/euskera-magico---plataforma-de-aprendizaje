@@ -2,81 +2,56 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Cabecera y barra de áreas. En Hoy saluda, con la mascota; en las demás pantallas se queda en una línea.
+ * Cabecera: el nombre en el dashboard y en la clase (de ella se sale con «Salir y guardar»), y la vuelta a
+ * Inicio en lo demás. A las áreas se entra desde el dashboard, así que no hay barra que atender.
  */
 
 import React from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { ActiveTab } from '../types';
 
 interface HeaderProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
-  studentName: string;
+  /** En el móvil, la teoría de una clase ocupa la pantalla y se vuelve antes a la lista. */
+  onBackToStudyList?: () => void;
 }
 
-const AREAS: { tab: ActiveTab; label: string }[] = [
-  { tab: 'dashboard', label: 'Hoy' },
-  { tab: 'tareas', label: 'Deberes' },
-  { tab: 'cuaderno', label: 'Vocabulario' },
-  { tab: 'fonetica', label: 'Fonética' },
-  { tab: 'gramatica', label: 'Reglas' },
-  { tab: 'trucos', label: 'Trucos' },
-];
-
-export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab, studentName }) => {
-  const isToday = activeTab === 'dashboard';
-
-  return (
-    <header className={`plat bg-plat-surface no-print ${isToday ? '' : 'sticky top-0 z-40'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 lg:pt-6 short:pt-2">
-        <div className="flex items-center justify-between gap-4">
-          {isToday ? (
-            <div className="flex items-center gap-3 lg:gap-5 min-w-0">
-              <img
-                src="/assets/mascota.webp"
-                alt=""
-                className="w-12 h-12 lg:w-[120px] lg:h-[120px] rounded-2xl lg:rounded-[28px] object-cover shrink-0"
-              />
-              <h1 className="font-rounded font-semibold text-[26px] leading-8 lg:text-4xl lg:leading-[42px] truncate">
-                <span lang="eu">Kaixo</span>
-                {studentName && `, ${studentName}`}
-              </h1>
-            </div>
-          ) : (
-            <p className="font-rounded font-semibold text-xl">Euskera mágico</p>
-          )}
-          <button
-            type="button"
-            aria-current={activeTab === 'ajustes' ? 'page' : undefined}
-            onClick={() => onSelectTab('ajustes')}
-            className="min-h-11 px-4 rounded-2xl border-[1.5px] border-plat-line-strong bg-plat-raised text-[15px] font-bold shrink-0"
-          >
-            Ajustes
-          </button>
-        </div>
-
-        <nav
-          aria-label="Áreas"
-          className="flex justify-between sm:justify-start gap-1.5 sm:gap-7 mt-4 lg:mt-6 short:mt-2 border-b border-plat-line overflow-x-auto"
+export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab, onBackToStudyList }) => (
+  <header className="plat no-print sticky top-0 z-40 bg-plat-menta">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 short:py-2 flex items-center justify-between gap-4">
+      {activeTab === 'dashboard' || activeTab === 'clase' ? (
+        <p className="font-rounded font-semibold text-[22px] leading-7">Euskera mágico</p>
+      ) : (
+        <>
+          {onBackToStudyList && <BackButton label="Estudiar" onClick={onBackToStudyList} className="flex lg:hidden" />}
+          <BackButton
+            label="Inicio"
+            onClick={() => onSelectTab('dashboard')}
+            className={onBackToStudyList ? 'hidden lg:flex' : 'flex'}
+          />
+        </>
+      )}
+      {activeTab !== 'ajustes' && (
+        <button
+          type="button"
+          onClick={() => onSelectTab('ajustes')}
+          className="min-h-11 px-4 rounded-2xl border-[1.5px] border-plat-line-strong bg-plat-raised text-[15px] font-bold shrink-0"
         >
-          {AREAS.map(({ tab, label }) => {
-            const isActive = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                aria-current={isActive ? 'page' : undefined}
-                onClick={() => onSelectTab(tab)}
-                className={`min-h-11 lg:min-h-12 border-b-[3px] text-sm sm:text-[17px] whitespace-nowrap -outline-offset-4! ${
-                  isActive ? 'border-plat-ink font-bold' : 'border-transparent text-plat-muted hover:text-plat-ink'
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-    </header>
-  );
-};
+          Ajustes
+        </button>
+      )}
+    </div>
+  </header>
+);
+
+const BackButton: React.FC<{ label: string; onClick: () => void; className: string }> = ({
+  label,
+  onClick,
+  className,
+}) => (
+  <button type="button" onClick={onClick} className={`items-center gap-2 min-h-11 pr-3 text-[17px] font-bold ${className}`}>
+    <ArrowLeft size={22} aria-hidden="true" />
+    {label}
+  </button>
+);

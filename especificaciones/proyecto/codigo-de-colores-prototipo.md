@@ -88,3 +88,23 @@ Los ejemplos (*Nik zuri liburuak eman dizkizut*, *Zuk niri giltzak eman zenizkid
 2. **Cuando se conecte la base:** actualizar `indice.json` y los capítulos 14 y 15, que hoy usan el otro código.
 3. **Derechos:** fuera de alcance mientras sea un prototipo de uso personal. Se retoma solo si hay opción de comercializar.
 4. **Opcional:** vista «Roles» con colores propios, si resulta útil.
+
+## 7. El patrón de Biok con nuestros colores (01-01-2027)
+
+Decisión de Sol: «utilizar el mismo patron pero con nuestros colores». **Sustituye a los tonos de la §3.** Qué se marca no cambia, y los roles NORK, NORI y NOR siguen sin color propio.
+
+| Pieza | En Biok | Nuestro color | Texto / fondo | Contraste | Forma |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| izan | Verde | Menta oscura | `#2e6a4b` / `#dcebe1` | 5,2 | Redondeada, sin borde |
+| ukan | Rojo | Txapela | `#93272a` / `#f4dedb` | 6,4 | Casi recta, con borde |
+| -ko | Azul | Azul profundo (tono nuevo) | `#1d4866` / `#cfe0ea` | 7,1 | Por definir |
+| -tzen | Naranja | Madera | `#5b442c` / `#ece5da` | 7,3 | Por definir |
+
+- **Dónde se ajusta:** los tonos, en `src/index.css` (`--color-biok-*`); qué se marca, en `src/utils/biokCode.ts`.
+- **Ahora se ve en la app.** Hasta hoy el código estaba definido, pero el aula no coloreaba ninguna frase; solo lo hacía la tabla de verbos de Reglas.
+- **Se marca** en las frases del texto, lo que dice la profesora, la teoría, la ficha de la regla y las tablas, con una leyenda debajo. **No se marca** en preguntas y respuestas, porque daría pistas, ni dentro de un aviso de corrección.
+- **Se reconoce por lista cerrada de formas** del presente (*naiz, zara, da…*; *dut, duzu, du…*), nunca por la terminación.
+- **Izan y ukan también como verbo principal** (*Ander da*, *Nola duzu izena?*), como en la hoja de práctica de Biok, que marca *da* y *naiz*.
+- **-ko y -tzen** no salen en ninguna clase escrita: el tono está reservado y se revisará con la primera que las use. El azul y el ocre del sistema no servían, porque son los de los avisos.
+- **Daltonismo:** verde y rojo siguen pudiendo confundirse; los distinguen la forma y la leyenda.
+- El menta es también el color de los botones: se distinguen porque la pieza es una palabra dentro de una frase.
