@@ -104,7 +104,7 @@ const SaveWordButton: React.FC<{ saved: boolean; onSave: () => void; word: strin
     className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-sm transition-colors shrink-0 ${
       saved ? 'text-plat-menta-strong font-semibold' : 'text-plat-muted hover:text-plat-menta-strong hover:bg-plat-menta-tint'
     }`}
-    aria-label={saved ? `${word}: guardada en el glosario` : `Guardar ${word} en el glosario`}
+    aria-label={saved ? `${word}: guardada en Vocabulario` : `Guardar ${word} en Vocabulario`}
   >
     {saved ? <Check className="w-4 h-4" aria-hidden="true" /> : <BookmarkPlus className="w-4 h-4" aria-hidden="true" />}
     <span>{saved ? 'Guardada' : 'Guardar'}</span>

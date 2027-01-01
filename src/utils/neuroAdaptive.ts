@@ -1069,7 +1069,7 @@ export interface SessionMoodConfig {
 export const SESSION_MOOD_OPTIONS: SessionMoodConfig[] = [
   {
     id: 'despejado',
-    labelEs: 'Despejado',
+    labelEs: 'Con la cabeza despejada',
     labelEu: 'Argi eta lasai',
     description: 'La sesión fluyó con claridad y ligereza.',
     iconKey: 'sun',
@@ -1083,7 +1083,7 @@ export const SESSION_MOOD_OPTIONS: SessionMoodConfig[] = [
   },
   {
     id: 'enfocado',
-    labelEs: 'Estable',
+    labelEs: 'Bien, con calma',
     labelEu: 'Orekatua',
     description: 'Atención sostenida y esfuerzo asumible.',
     iconKey: 'compass',
@@ -1097,7 +1097,7 @@ export const SESSION_MOOD_OPTIONS: SessionMoodConfig[] = [
   },
   {
     id: 'curioso',
-    labelEs: 'Estimulado',
+    labelEs: 'Con ganas de más',
     labelEu: 'Jakin-minez',
     description: 'Con energía mental para retos más profundos.',
     iconKey: 'flame',
@@ -1111,7 +1111,7 @@ export const SESSION_MOOD_OPTIONS: SessionMoodConfig[] = [
   },
   {
     id: 'cansado',
-    labelEs: 'Fatigado',
+    labelEs: 'Con cansancio',
     labelEu: 'Nekatuta',
     description: 'Costó sostener el hilo en el tramo final.',
     iconKey: 'battery-low',
@@ -1125,7 +1125,7 @@ export const SESSION_MOOD_OPTIONS: SessionMoodConfig[] = [
   },
   {
     id: 'saturado',
-    labelEs: 'Saturado',
+    labelEs: 'Con la cabeza llena',
     labelEu: 'Gainezka',
     description: 'Demasiada carga mental o mucha dificultad para mantener la atención.',
     iconKey: 'cloud-rain',

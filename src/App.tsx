@@ -20,7 +20,7 @@ import { ProgressView } from './components/ProgressView';
 import { SettingsView } from './components/SettingsView';
 import { PendingAreaView } from './components/PendingAreaView';
 import { ClassroomView } from './components/ClassroomView';
-import { NotebookView } from './components/NotebookView';
+import { VocabularyView } from './components/VocabularyView';
 import { GrammarToolsView } from './components/GrammarToolsView';
 import { HomeworkTasksView } from './components/HomeworkTasksView';
 import { OralGamesView } from './components/OralGamesView';
@@ -558,7 +558,7 @@ export default function App() {
           {activeTab === 'fonetica' && (
             <PendingAreaView
               title="Fonética"
-              meanwhileLabel="Ir a la práctica oral"
+              meanwhileLabel="Ir a la práctica corta"
               onMeanwhile={() => handleSelectTab('juegos')}
             />
           )}
@@ -600,13 +600,13 @@ export default function App() {
           )}
 
           {activeTab === 'cuaderno' && (
-            <NotebookView
+            <VocabularyView
               personalGlossary={personalGlossary}
               onToggleGlossaryTag={handleToggleGlossaryTag}
               onRemoveGlossaryEntry={handleRemoveGlossaryEntry}
               onAddVoiceNote={handleAddVoiceNote}
               onRemoveVoiceNote={handleRemoveVoiceNote}
-              onOpenPrintModal={(sheetId) => setPrintableSheetId(sheetId)}
+              onOpenStudy={() => handleSelectTab('estudiar')}
               onExportGlossaryPdf={(entries, activeTag, searchQuery) => {
                 setGlossaryPrintSnapshot({ entries, activeTag, searchQuery });
                 setPrintableSheetId('sheet-glosario-personal');
@@ -639,18 +639,8 @@ export default function App() {
 
         {/* Pie de página; en el dashboard y la entrada del aula no aparece, para que todo quepa sin desplazarse */}
         {activeTab !== 'dashboard' && activeTab !== 'aula' && (
-          <footer className="border-t border-[#E4DFD5] py-8 text-center text-xs text-[#66625C] no-print">
-            <div className="max-w-7xl mx-auto px-4 space-y-1">
-              <div className="font-display text-sm font-semibold text-[#1C1B1A]">
-                Euskera mágico
-              </div>
-              <p>
-                Sistema pedagógico para el aprendizaje del euskera desde cero · Euskera batua eta metodologia aktiboa
-              </p>
-              <p className="text-[11px] text-[#ADA493] pt-2">
-                Material descargable e imprimible adaptado a norma A4 · Papel crema y tinta oscura
-              </p>
-            </div>
+          <footer className="plat px-4 py-6 text-center text-[15px] text-plat-muted no-print">
+            Euskera mágico · Voz sintética: Maider, de Pocket TTS en euskera (itzune, CC BY 4.0)
           </footer>
         )}
       </div>

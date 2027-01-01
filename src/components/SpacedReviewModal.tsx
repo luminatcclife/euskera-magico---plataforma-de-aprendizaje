@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Lightbulb, Repeat, Volume2, X } from 'lucide-react';
+import { ArrowRight, Lightbulb, X } from 'lucide-react';
 import {
   AnswerCheck,
   REVIEW_SESSION_SIZE,
@@ -21,7 +21,8 @@ import {
   fillCloze,
   scheduleNextReview,
 } from '../utils/spacedReview';
-import { isSpeechSupported, speakBasque } from '../utils/speechSynthesis';
+import { SpeakButton } from './ClassroomShared';
+import { SPEAK_BUTTON } from './platStyles';
 
 interface SpacedReviewModalProps {
   cards: ReviewCard[];
@@ -42,7 +43,7 @@ interface AnsweredState {
 const plural = (n: number, singular: string, pluralForm: string) => `${n} ${n === 1 ? singular : pluralForm}`;
 
 const KIND_LABELS: Record<ReviewCard['kind'], string> = {
-  palabra: 'Palabra de tu glosario',
+  palabra: 'Palabra que has guardado',
   estructura: 'Estructura',
   expresion: 'Expresión de la unidad',
 };
@@ -122,40 +123,36 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="repaso-titulo"
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-center justify-center p-4 sm:p-6 no-print"
+      className="plat fixed inset-0 z-50 overflow-y-auto bg-plat-ink/70 flex items-center justify-center p-4 sm:p-6 no-print"
     >
-      <div className="bg-white border border-[#E4DFD5] rounded-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-xl relative">
+      <div className="bg-plat-surface rounded-[28px] max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-plat-float relative">
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar el repaso"
-          className="absolute top-5 right-5 p-1 text-[#66625C] hover:text-[#1C1B1A]"
+          className="absolute top-5 right-5 p-1 text-plat-muted hover:text-plat-ink"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
         <div className="space-y-2 pr-8">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#2D5D46] flex items-center gap-1.5">
-            <Repeat className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Errepasoa · Repaso espaciado</span>
-          </div>
-          <h2 id="repaso-titulo" className="font-display text-2xl text-[#1C1B1A]">
+          <h2 id="repaso-titulo" className="font-rounded font-semibold text-2xl text-plat-ink">
             {isFinished ? 'Repaso terminado' : 'Repaso de hoy'}
           </h2>
           {!isFinished && (
             <div className="space-y-1.5">
-              <div className="text-sm text-[#66625C] tabular-nums">
+              <div className="text-[15px] text-plat-muted tabular-nums">
                 Tarjeta {index + 1} de {cards.length}
               </div>
               <div
-                className="h-1.5 bg-[#EFECE4] rounded-full overflow-hidden"
+                className="h-1.5 bg-plat-sunken rounded-full overflow-hidden"
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={progressPercent}
                 aria-label="Progreso del repaso"
               >
-                <div className="h-full bg-[#2D5D46] transition-all" style={{ width: `${progressPercent}%` }} />
+                <div className="h-full bg-plat-menta-strong transition-all" style={{ width: `${progressPercent}%` }} />
               </div>
             </div>
           )}
@@ -163,11 +160,11 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
 
         {isFinished ? (
           <div className="space-y-5">
-            <p className="text-base text-[#1C1B1A] leading-relaxed">
+            <p className="text-base text-plat-ink leading-relaxed">
               {describeSessionResult(outcomes.length, firstTryCount)}
             </p>
             {remainingDueCount > 0 && (
-              <p className="text-sm text-[#66625C]">
+              <p className="text-[15px] text-plat-muted">
                 Quedan {plural(remainingDueCount, 'tarjeta', 'tarjetas')} para hoy. Puedes seguir ahora o dejarlas para luego.
               </p>
             )}
@@ -176,7 +173,7 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 text-sm text-[#66625C] hover:text-[#1C1B1A]"
+                  className="px-4 py-2.5 text-[15px] text-plat-muted hover:text-plat-ink"
                 >
                   Terminar
                 </button>
@@ -186,7 +183,7 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
                 ref={nextButtonRef}
                 onClick={remainingDueCount > 0 ? onContinue : onClose}
                 autoFocus
-                className="px-5 py-2.5 bg-[#2D5D46] hover:bg-[#23503B] text-white text-sm font-semibold rounded-xl transition-colors"
+                className="px-5 py-2.5 bg-plat-menta hover:brightness-95 text-plat-ink text-[15px] font-semibold rounded-xl transition-colors"
               >
                 {remainingDueCount > 0
                   ? `Repasar ${Math.min(remainingDueCount, REVIEW_SESSION_SIZE)} más`
@@ -198,29 +195,29 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
           card && (
             <div className="space-y-5">
               <div className="space-y-3">
-                <div className="text-xs font-medium text-[#66625C]">
+                <div className="text-[15px] text-plat-muted">
                   {KIND_LABELS[card.kind]} · {card.topic}
                 </div>
 
-                {card.promptEs && <p className="text-base text-[#1C1B1A] leading-relaxed">{card.promptEs}</p>}
+                {card.promptEs && <p className="text-base text-plat-ink leading-relaxed">{card.promptEs}</p>}
 
                 {card.clozeEu && (
-                  <p className="font-serif text-xl text-[#1C1B1A] leading-snug">
+                  <p className="font-rounded text-xl text-plat-ink leading-snug">
                     {answered ? fillCloze(card.clozeEu, card.answer) : card.clozeEu}
                   </p>
                 )}
 
                 {isDictation && (
                   <div className="space-y-1">
-                    <p className="text-base text-[#1C1B1A]">Escribe la palabra que se pronuncia así:</p>
-                    <p className="font-serif text-xl text-[#1C1B1A]">{card.pronunciation}</p>
+                    <p className="text-base text-plat-ink">Escribe la palabra que se pronuncia así:</p>
+                    <p className="font-rounded text-xl text-plat-ink">{card.pronunciation}</p>
                   </div>
                 )}
               </div>
 
               {!answered ? (
                 <form onSubmit={handleSubmit} className="space-y-3">
-                  <label htmlFor="repaso-respuesta" className="text-sm text-[#1C1B1A] block">
+                  <label htmlFor="repaso-respuesta" className="text-[15px] text-plat-ink block">
                     {card.clozeEu ? 'Escribe la palabra que falta:' : 'Escríbelo en euskera:'}
                   </label>
                   <input
@@ -234,12 +231,12 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
                     autoCorrect="off"
                     spellCheck={false}
                     lang="eu"
-                    className="w-full px-3 py-2.5 text-base border border-[#C4BCAD] rounded-xl bg-[#FDFBF7] text-[#1C1B1A] focus:outline-none focus:ring-2 focus:ring-[#2D5D46]"
+                    className="w-full px-3 py-2.5 text-base border border-plat-line-strong rounded-xl bg-plat-raised text-plat-ink focus:outline-none focus:ring-2 focus:ring-plat-menta-strong"
                   />
 
                   {usedHint && (
-                    <p className="text-sm text-[#66625C] flex items-center gap-1.5">
-                      <Lightbulb className="w-4 h-4 text-[#B45309]" aria-hidden="true" />
+                    <p className="text-[15px] text-plat-muted flex items-center gap-1.5">
+                      <Lightbulb className="w-4 h-4 text-plat-warning" aria-hidden="true" />
                       {buildAnswerHint(card.answer)}
                     </p>
                   )}
@@ -253,7 +250,7 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
                             setUsedHint(true);
                             inputRef.current?.focus();
                           }}
-                          className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A] rounded-lg border border-[#E4DFD5] hover:border-[#C4BCAD]"
+                          className="px-3 py-2 text-[15px] text-plat-muted hover:text-plat-ink rounded-lg border border-plat-line-strong hover:border-plat-line-strong"
                         >
                           Ver pista
                         </button>
@@ -261,7 +258,7 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
                       <button
                         type="button"
                         onClick={() => resolve('olvidada', null)}
-                        className="px-3 py-2 text-sm text-[#66625C] hover:text-[#1C1B1A] rounded-lg border border-[#E4DFD5] hover:border-[#C4BCAD]"
+                        className="px-3 py-2 text-[15px] text-plat-muted hover:text-plat-ink rounded-lg border border-plat-line-strong hover:border-plat-line-strong"
                       >
                         No me acuerdo
                       </button>
@@ -269,7 +266,7 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
                     <button
                       type="submit"
                       disabled={!input.trim()}
-                      className="px-5 py-2.5 bg-[#2D5D46] hover:bg-[#23503B] disabled:bg-[#C4BCAD] disabled:cursor-not-allowed text-white text-sm font-semibold rounded-xl transition-colors"
+                      className="px-5 py-2.5 bg-plat-menta hover:brightness-95 disabled:bg-plat-line disabled:text-plat-muted disabled:cursor-not-allowed text-plat-ink text-[15px] font-semibold rounded-xl transition-colors"
                     >
                       Comprobar
                     </button>
@@ -281,35 +278,24 @@ export const SpacedReviewModal: React.FC<SpacedReviewModalProps> = ({
                     aria-live="polite"
                     className={`p-4 rounded-xl border space-y-1.5 ${
                       answered.feedback.tone === 'acierto'
-                        ? 'bg-[#F0FDF4] border-[#86EFAC]'
-                        : 'bg-[#FFFBEB] border-[#FDE68A]'
+                        ? 'bg-plat-menta-tint border-plat-menta-strong'
+                        : 'bg-plat-sun-tint border-plat-warning'
                     }`}
                   >
-                    <p className="text-base font-semibold text-[#1C1B1A]">{answered.feedback.title}</p>
-                    <p className="text-sm text-[#1C1B1A]">{answered.feedback.detail}</p>
+                    <p className="text-base font-semibold text-plat-ink">{answered.feedback.title}</p>
+                    <p className="text-[15px] text-plat-ink">{answered.feedback.detail}</p>
                     {answered.given && answered.outcome !== 'correcta' && (
-                      <p className="text-sm text-[#66625C]">Has escrito: «{answered.given}»</p>
+                      <p className="text-[15px] text-plat-muted">Has escrito: «{answered.given}»</p>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    {isSpeechSupported() ? (
-                      <button
-                        type="button"
-                        onClick={() => speakBasque(speakText)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-[#1C1B1A] rounded-lg border border-[#E4DFD5] hover:border-[#C4BCAD]"
-                      >
-                        <Volume2 className="w-4 h-4" aria-hidden="true" />
-                        Escuchar
-                      </button>
-                    ) : (
-                      <span />
-                    )}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <SpeakButton text={speakText} className={SPEAK_BUTTON} />
                     <button
                       type="button"
                       ref={nextButtonRef}
                       onClick={handleNext}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#2D5D46] hover:bg-[#23503B] text-white text-sm font-semibold rounded-xl transition-colors"
+                      className="ml-auto inline-flex items-center gap-1.5 px-5 py-2.5 bg-plat-menta hover:brightness-95 text-plat-ink text-[15px] font-semibold rounded-xl transition-colors"
                     >
                       {index + 1 < cards.length ? 'Siguiente' : 'Ver resumen'}
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />

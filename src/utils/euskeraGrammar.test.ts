@@ -364,7 +364,7 @@ test('mood check-in calibrates future cognitive load and speed mode accurately',
   assert.equal(entry.moodId, 'saturado');
   assert.equal(entry.recommendedSpeedMode, 'relajado');
   assert.equal(entry.note, 'Me costaron los audios rápidos');
-  assert.equal(getMoodConfig('saturado').labelEs, 'Saturado');
+  assert.equal(getMoodConfig('saturado').labelEs, 'Con la cabeza llena');
   assert.ok(getMoodCalibrationForTutor(entry)?.includes('saturación'));
   assert.equal(getMoodCalibrationForTutor(null), null);
 });

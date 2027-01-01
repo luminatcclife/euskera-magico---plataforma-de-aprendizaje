@@ -35,7 +35,7 @@ import {
 } from '../utils/courseObjectives';
 import { ClassStartHomework, HomeworkTask, getMinutes, shortTaskTitle } from '../utils/homework';
 import { getInternalSpeechProtocol } from '../utils/neuroAdaptive';
-import { hasBasqueVoice, isSpeechSupported, speakBasque } from '../utils/speechSynthesis';
+import { speakBasque, useCanSpeakBasque } from '../utils/speechSynthesis';
 import {
   ChangedWords,
   ChoiceQuestionCard,
@@ -454,7 +454,8 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
   const [slow, setSlow] = useState(false);
   const [selected, setSelected] = useState<{ sentenceId: string; index: number } | null>(null);
   const [translated, setTranslated] = useState<string[]>([]);
-  const [voiceNote] = useState(() => isSpeechSupported() && !hasBasqueVoice());
+  const fullText = modelText.sentences.map((s) => s.eu).join(' ');
+  const canSpeakAll = useCanSpeakBasque(fullText);
   const visible = countVisible(
     comprehension.map((q) => q.id),
     items
@@ -471,16 +472,10 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
       </PhaseIntro>
 
       <div className="flex flex-wrap items-center gap-3">
-        {isSpeechSupported() && (
+        {canSpeakAll && (
           <button
             type="button"
-            onClick={() =>
-              speakBasque(
-                modelText.sentences.map((s) => s.eu).join(' '),
-                undefined,
-                { slow }
-              )
-            }
+            onClick={() => speakBasque(fullText, undefined, { slow })}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold border border-plat-line-strong rounded-xl hover:border-plat-menta-strong hover:text-plat-menta-strong"
           >
             Escuchar todo el texto
@@ -491,11 +486,6 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
           Más despacio
         </label>
       </div>
-      {voiceNote && (
-        <p className="text-sm text-plat-muted">
-          Este navegador no tiene voz en euskera: el audio usa una voz castellana y es solo orientativo.
-        </p>
-      )}
 
       <article lang="eu" className="space-y-3">
         {modelText.sentences.map((sentence) => {
@@ -561,7 +551,7 @@ export const InputPhase: React.FC<InputPhaseProps> = ({
                       </>
                     ) : (
                       <>
-                        <BookmarkPlus className="w-4 h-4" aria-hidden="true" /> Guardar en mi glosario
+                        <BookmarkPlus className="w-4 h-4" aria-hidden="true" /> Guardar en Vocabulario
                       </>
                     )}
                   </button>
@@ -717,9 +707,6 @@ export const FormaPhase: React.FC<FormaPhaseProps> = ({
           <SectionTitle>{sounds.length === 1 ? 'Un sonido' : 'Los sonidos'}</SectionTitle>
           <p className="text-sm text-plat-muted">
             Escucha y repite en voz alta. No se puntúa.
-            {isSpeechSupported() &&
-              !hasBasqueVoice() &&
-              ' Este navegador no tiene voz en euskera y la castellana no hace bien estos sonidos: fíate de la descripción.'}
           </p>
           <ul className="space-y-2">
             {sounds.map((sound) => (
@@ -849,8 +836,8 @@ const TutorBubble: React.FC<{
               onClick={onSave}
               disabled={isSaved}
               className="p-1.5 rounded-lg text-plat-muted hover:text-plat-menta-strong disabled:text-plat-menta-strong"
-              aria-label={isSaved ? 'Frase guardada en el glosario' : 'Guardar la frase en el glosario'}
-              title={isSaved ? 'Guardada' : 'Guardar en el glosario'}
+              aria-label={isSaved ? 'Frase guardada en Vocabulario' : 'Guardar la frase en Vocabulario'}
+              title={isSaved ? 'Guardada' : 'Guardar en Vocabulario'}
             >
               {isSaved ? <Check className="w-4 h-4" aria-hidden="true" /> : <BookmarkPlus className="w-4 h-4" aria-hidden="true" />}
             </button>
@@ -917,6 +904,8 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
       ? box.scrollTop + lastAnswer.getBoundingClientRect().top - box.getBoundingClientRect().top - 12
       : box.scrollHeight;
     box.scrollTo({ top, behavior: 'smooth' });
+    // Y la conversación entera queda a la vista, entre la cabecera y el sitio donde se escribe
+    if (lastAnswer) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [messages.length]);
 
   return (
@@ -952,7 +941,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
 
       <div
         ref={scrollRef}
-        className="h-[360px] overflow-y-auto p-4 bg-plat-raised border border-plat-line rounded-2xl space-y-3"
+        className="h-[50dvh] min-h-52 max-h-[440px] scroll-mt-20 overflow-y-auto p-3 sm:p-4 bg-plat-raised border border-plat-line rounded-2xl space-y-3"
         aria-live="polite"
       >
         {messages.map((message) =>
@@ -993,7 +982,7 @@ export const TareaPhase: React.FC<TareaPhaseProps> = ({
           e.preventDefault();
           onSend();
         }}
-        className="space-y-2"
+        className="sticky bottom-0 z-10 -mx-4 px-4 sm:-mx-6 sm:px-6 py-3 space-y-2 bg-plat-raised border-t border-plat-line"
       >
         <label htmlFor="task-answer" className="text-sm text-plat-muted">
           Tu respuesta en euskera
@@ -1329,7 +1318,7 @@ export const CierrePhase: React.FC<CierrePhaseProps> = ({
 
       <section aria-label="Vocabulario de la lección" className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <SectionTitle>Vocabulario para tu glosario</SectionTitle>
+          <SectionTitle>Palabras para guardar</SectionTitle>
           {unsaved.length > 0 && (
             <button
               type="button"

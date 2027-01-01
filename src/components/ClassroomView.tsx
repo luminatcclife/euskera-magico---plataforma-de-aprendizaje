@@ -823,7 +823,6 @@ export const ClassroomView: React.FC<ClassroomViewProps> = ({
         isOpen={isMoodOpen}
         lessonTopic={lesson.titleEs}
         completedSprintsCount={practiceChoices.filter((item) => isItemFinished(session.items[item.id])).length}
-        totalSprintsCount={practiceChoices.length}
         onCancel={() => setIsMoodOpen(false)}
         onConfirmFinish={handleConfirmFinish}
       />
