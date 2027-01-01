@@ -18,6 +18,8 @@ import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla, respaldo } from 
 import { findBackedAdjustment } from './classSession';
 import { DONE_ANSWER, HomeworkField, HomeworkTask, getFields, isAnswered, shortTaskTitle } from './homework';
 import { FILLERS, PERSON_RULE, checkPersonVerb, VERB_OF, type Person } from './personAgreement';
+import { diagnoseAnswer, readThroughTypos } from './answerDiagnosis';
+import { describeTypo, findResemblance } from './lessons/spelling';
 import { BAT_RULE, NUMBER_NAMES, checkBatOrder } from './quantities';
 import { findProfession, findSpanishProfession, professionEs, withArticle } from './professions';
 import { readJobClause } from './lessons/jobs';
@@ -118,6 +120,9 @@ function reviewExpression(answer: string, expected: Expected): ContentReview {
     return { verdict: 'en-parte', noteEs: `${okEs} El resto no lo puedo comprobar: «${unknown.join(' ')}».` };
   }
   const squeezed = tokenize(answer).join('');
+  // Qué letra falla, qué palabra falta o si cambia el orden
+  const diagnosis = diagnoseAnswer(answer, [model, ...(expected.usual ?? [])], true);
+  if (diagnosis && !diagnosis.hasOtherWords) return { verdict: 'sin-comprobar', noteEs: `${diagnosis.textEs} En clase vimos «${model}»` };
   const isTypo = usual.some((form) => {
     const distance = editDistance(squeezed, form.replace(/ /g, ''));
     return distance <= MAX_TYPO_DISTANCE && squeezed.length > MAX_TYPO_DISTANCE * 2;
@@ -139,6 +144,13 @@ const MEANS: Record<Person, string> = { ni: 'yo soy', zu: 'tú eres', hura: 'él
 const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
 function reviewWhoIs(answer: string, asked: Person, askedName?: string): ContentReview {
+  // «Ni Sol nais»: se señala la letra antes de mirar nada más
+  const { notes } = readThroughTypos(answer, [asked, VERB_OF[asked]]);
+  if (notes.length === 0) return reviewWhoIsWritten(answer, asked, askedName);
+  return { verdict: 'sin-comprobar', noteEs: notes.join(' ') };
+}
+
+function reviewWhoIsWritten(answer: string, asked: Person, askedName?: string): ContentReview {
   const isQuestion = asked === 'zu';
   const model = `${capitalize(asked)} ${askedName ?? '…'} ${VERB_OF[asked]}${isQuestion ? '?' : '.'}`;
   const cannotCheck = (reason = 'Esta frase no la puedo comprobar con lo que hemos visto.'): ContentReview => ({
@@ -241,7 +253,7 @@ function reviewJob(answer: string, asked: Person, askedJob?: string): ContentRev
       verdict: 'sin-comprobar',
       noteEs: job.misspelled.isPlural
         ? `«${job.misspelled.written}» lleva -ak. Para una sola persona, en clase vimos la -a: «${withArticle(job.misspelled.profession)}».`
-        : `«${job.misspelled.written}» se parece a «${withArticle(job.misspelled.profession)}», pero no está escrito igual. Compáralo letra por letra.`,
+        : describeTypo(job.misspelled.written, withArticle(job.misspelled.profession)),
     };
   }
   if (job.person && job.person !== asked && (job.profession || job.unlisted)) {
@@ -291,9 +303,9 @@ function reviewNumbers(answer: string, asked: number[]): ContentReview {
   if (written.every((w, i) => w === String(asked[i]))) {
     return { verdict: 'sin-comprobar', noteEs: `Son esos números, pero se pedían con letras: «${model.join(', ')}».` };
   }
-  const wrong = asked.flatMap((n, i) => ((OTHER_NAMES[written[i]] ?? written[i]) === NUMBER_NAMES[n] ? [] : [`${n} es «${NUMBER_NAMES[n]}», y has escrito «${written[i]}»`]));
+  const wrong = asked.flatMap((n, i) => ((OTHER_NAMES[written[i]] ?? written[i]) === NUMBER_NAMES[n] ? [] : [findResemblance(written[i], NUMBER_NAMES[n]) === 'typo' && !NUMBER_NAMES.includes(written[i]) ? describeTypo(written[i], NUMBER_NAMES[n]) : `${n} es «${NUMBER_NAMES[n]}», y has escrito «${written[i]}».`]));
   if (wrong.length === 0) return { verdict: 'bien', noteEs: 'Los números están bien escritos y en su orden.' };
-  return { verdict: wrong.length < asked.length ? 'en-parte' : 'sin-comprobar', noteEs: `${wrong.join('. ')}. Compáralo letra por letra.` };
+  return { verdict: wrong.length < asked.length ? 'en-parte' : 'sin-comprobar', noteEs: wrong.join(' ') };
 }
 
 /** Un nombre con su número: el sitio de «bat» se ajusta con su regla; lo demás se compara con lo previsto. */

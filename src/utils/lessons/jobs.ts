@@ -8,7 +8,7 @@
 import { isCommonWord, isKnownProperName } from '../euskeraGrammar';
 import { FILLERS, PERSONS, VERB_OF, type Person } from '../personAgreement';
 import { PROFESSIONS, findProfession, withArticle, type Profession } from '../professions';
-import { editDistance } from './text';
+import { findClosest } from './spelling';
 
 /** Terminaciones con las que se forman nombres de oficio. Con ellas, una palabra que no está en la lista puede serlo. */
 const JOB_ENDING = /(?:.{2}(?:tzaile|gile|lari|zain|logo|ista|grafo)|.{3}(?:ari|gin|le))a?$/;
@@ -43,14 +43,8 @@ function findMisspelled(words: string[]): JobClause['misspelled'] {
     const plural = written.endsWith('ak') ? findProfession(written.slice(0, -1)) : undefined;
     if (plural) return { written, profession: plural, isPlural: true };
     if (written.length < 5 || isCommonWord(written) || isKnownProperName(written)) continue;
-    const limit = written.length >= 8 ? 2 : 1;
-    const [best] = PROFESSIONS.map((profession) => ({
-      profession,
-      distance: Math.min(...[profession.eu, withArticle(profession)].map((form) => editDistance(written, form))),
-    }))
-      .filter(({ distance }) => distance <= limit)
-      .sort((a, b) => a.distance - b.distance);
-    if (best) return { written, profession: best.profession, isPlural: false };
+    const closest = findClosest(written, PROFESSIONS.flatMap((p) => [withArticle(p), p.eu]));
+    if (closest?.resemblance === 'typo') return { written, profession: findProfession(closest.good)!, isPlural: false };
   }
   return null;
 }

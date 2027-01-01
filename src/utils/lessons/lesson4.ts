@@ -11,6 +11,7 @@
 
 import type { NoteKind } from '../../types';
 import { describeMeaning, isCourseWord } from '../courseMeanings';
+import { findIntendedWord } from '../answerDiagnosis';
 import { isAuxiliary, isCommonWord } from '../euskeraGrammar';
 import { checkPersonVerb } from '../personAgreement';
 import {
@@ -29,7 +30,8 @@ import {
 } from '../quantities';
 import { SPANISH } from './names';
 import { checkOpeningSigns, removeOpeningSigns } from './signs';
-import { editDistance, splitSentences, tokenize } from './text';
+import { describeTypo } from './spelling';
+import { splitSentences, tokenize } from './text';
 import type { ClassLesson, TaskTurnInput, TaskTutorTurn } from './types';
 
 const noun = (eu: string): CountedNoun => findCountedNoun(eu)!.noun;
@@ -97,13 +99,14 @@ function findFormIssue(q: Quantity, asked: { value: number; noun: CountedNoun })
   }
   if (q.unknown) {
     const near = findMisspelledNoun(q.unknown);
-    return near
-      ? { noteEs: `«${q.unknown}» no está bien escrito. Casi: «${near.eu}»`, noteKind: 'revisa' }
+    const note = near ? describeTypo(q.unknown, near.eu) : findIntendedWord(q.unknown, [asked.noun.eu]);
+    return note
+      ? { noteEs: `El número está bien. ${note}`, noteKind: 'revisa' }
       : { noteEs: `El número está bien. No reconozco «${q.unknown}», así que no sé qué cuentas.`, noteKind: 'no-reconocido' };
   }
   if (q.hasExtraBat) return { noteEs: `«Bat» es «uno», y aquí sobra: «${good}»`, noteKind: 'revisa' };
   if (q.misspelled) {
-    return { noteEs: `«${q.misspelled.written}» no está bien escrito. Casi: «${q.misspelled.good}»`, noteKind: 'revisa' };
+    return { noteEs: describeTypo(q.misspelled.written, q.misspelled.good), noteKind: 'revisa' };
   }
   if (!q.noun) return null;
   if (q.value === 1) {
@@ -146,8 +149,8 @@ function readAsk(text: string): Ask | null {
   const isQuestion = text.includes('?');
   const at = words.findIndex((w) => w.startsWith('zenbat'));
   if (at === -1) {
-    const typo = words.find((w) => w.length >= 5 && !isCourseWord(w) && !isCommonWord(w) && editDistance(w, 'zenbat') <= 1);
-    if (typo) return { kind: 'issue', noteEs: `«${typo}» no está bien escrito. Casi: «zenbat»`, noteKind: 'revisa' };
+    const typo = findIntendedWord(text, ['zenbat']);
+    if (typo) return { kind: 'issue', noteEs: typo, noteKind: 'revisa' };
     const guess = isQuestion ? readQuantities(text).find((q) => q.noun && !q.isNegative) : undefined;
     if (guess?.noun && findFormIssue(guess, { value: guess.value, noun: guess.noun }) === null && checkBatOrder(removeOpeningSigns(text)) === null) {
       const real = IN_GROUP[guess.noun.eu]?.value ?? 0;
@@ -187,8 +190,12 @@ function readAsk(text: string): Ask | null {
     return { kind: 'asks', noun: found.noun, ...answerAbout(found.noun), noteEs: mark };
   }
   const other = rest.find((w) => !isVerb(w));
+  // «Zenbat medikuk?»
+  const marked = other?.endsWith('k') ? findCountedNoun(other.slice(0, -1)) : undefined;
+  if (marked) return { kind: 'issue', noteEs: `«Zenbat» está bien puesto. A «${other}» le sobra la -k: «Zenbat ${marked.noun.eu}?»`, noteKind: 'revisa' };
   const near = other === undefined ? undefined : findMisspelledNoun(other);
-  if (near) return { kind: 'issue', noteEs: `«${other}» no está bien escrito. Casi: «${near.eu}»`, noteKind: 'revisa' };
+  const typo = other === undefined ? null : near ? describeTypo(other, near.eu) : findIntendedWord(other, [MEDIKU.eu]);
+  if (typo) return { kind: 'issue', noteEs: `«Zenbat» está bien puesto. ${typo}`, noteKind: 'revisa' };
   if (other === undefined) return { kind: 'issue', noteEs: 'Falta decir qué cuentas: «Zenbat … ?», con «mediku».', noteKind: 'no-contesta' };
   if (isCourseWord(other) || isCommonWord(other)) return { kind: 'asks', noun: null, eu: 'Zero!', es: '¡Cero!', noteEs: mark };
   return { kind: 'issue', noteEs: `«Zenbat» está bien puesto. No reconozco «${other}», así que no sé qué cuentas.`, noteKind: 'no-reconocido' };
@@ -325,7 +332,7 @@ export function respondLesson4({ text, coveredGoalIds }: TaskTurnInput): TaskTut
   }
   const other = quantities.find((q) => !q.isNegative);
   if (count && other) {
-    if (other.misspelled) return repeat(`«${other.misspelled.written}» no está bien escrito. Casi: «${other.misspelled.good}». ${expected}`, 'revisa');
+    if (other.misspelled) return repeat(`${describeTypo(other.misspelled.written, other.misspelled.good)} ${expected}`, 'revisa');
     const unknown = tokenize(text).filter((w) => !isCourseWord(w) && !isCommonWord(w) && !isAuxiliary(w) && !/^\d+$/.test(w) && !findCountedNoun(w));
     if (!other.noun && unknown.length > 0) return repeat(`No reconozco «${unknown.join(' ')}», así que no sé qué cuentas. ${expected}`, 'no-reconocido');
     return repeat(`Eso dice «${quantityEs(other)}». ${expected}`, 'no-contesta');
@@ -335,6 +342,8 @@ export function respondLesson4({ text, coveredGoalIds }: TaskTurnInput): TaskTut
     return repeat(`Falta decir cuántos. ${expected}`, 'no-contesta');
   }
 
+  const intended = findIntendedWord(text, count ? [NUMBER_NAMES[count.value], count.noun.eu, 'dira', 'daude'] : ['zenbat', MEDIKU.eu]);
+  if (intended) return repeat(intended, 'revisa');
   const meaning = describeMeaning(text, pending.question.eu);
   // En el último objetivo pregunta el alumno: no hay nada que contestar
   const told = count ? meaning?.textEs : meaning?.textEs.replace(/,? pero no contestan? a «[^»]*»/, '');

@@ -18,6 +18,7 @@
 import { ChatMessage, MessageAdjustment, NOTE_KINDS } from '../types';
 import { analyzeSentence, ErgativeIssue, SentenceAnalysis } from './euskeraGrammar';
 import { etiquetaRespaldo, paraAlumno, puedeMarcarError, regla } from './gramatikaRepository';
+import { diagnoseAnswer } from './answerDiagnosis';
 import { BAT_RULE } from './quantities';
 import { PERSONS, PERSON_RULE, findPersonMismatch } from './personAgreement';
 import { reframeErrorNeutrally } from './neuroAdaptive';
@@ -157,6 +158,9 @@ export type AttemptOutcome = 'correcta' | 'pista' | 'solucion';
 
 /** Segunda pista de una corrección: el dato concreto, sin escribir la frase corregida. */
 export function getCorrectionSecondHint(correction: CollectedCorrection): string {
+  // Con una errata, el sitio o la persona ya están bien: se dice la letra, no otra vez la regla
+  const typo = correction.lastAttempt ? diagnoseAnswer(correction.lastAttempt, [correction.suggested]) : null;
+  if (typo?.isOnlySpelling) return typo.textEs;
   if (correction.issue === 'person-verb') return 'La primera letra ayuda: ni – naiz, zu – zara. Y «hura» va con «da».';
   if (correction.issue === 'bat-order') return 'Primero el nombre y después «bat».';
   if (correction.issue === 'opening-sign') return 'Quita el signo del principio y deja solo el del final.';
@@ -228,7 +232,7 @@ export function evaluateReformulation(
   return {
     next: { ...correction, attempts, lastAttempt: attempt },
     outcome: 'pista',
-    feedbackEs: getCorrectionSecondHint(correction),
+    feedbackEs: getCorrectionSecondHint({ ...correction, lastAttempt: attempt }),
   };
 }
 
@@ -301,8 +305,8 @@ export function evaluateChoice(
 }
 
 /**
- * Respuesta escrita: dos pistas graduadas y, al tercer fallo, la solución. La primera pista
- * aprovecha el tipo de ajuste que detecta el analizador.
+ * Respuesta escrita: dos pistas y, al tercer fallo, la solución. La pista dice qué falla en lo escrito
+ * (el analizador o diagnoseAnswer); la del ejercicio, `hintsEs`, solo sale si no se sabe.
  */
 export function evaluateProduction(
   item: ProductionItem,
@@ -329,15 +333,18 @@ export function evaluateProduction(
   if (attempts >= 3) {
     return { next: { ...base, revealed: true, feedbackEs: item.explanationEs }, outcome: 'solucion', isFirstAttempt };
   }
+  const diagnosis = diagnoseAnswer(answer, [...item.accepted, ...(item.marked ?? []).flatMap(({ forms }) => forms)], attempts > 1);
   let feedbackEs: string;
   let isOffTopic = false;
   if (attempts === 1 && analysis?.issue) {
     feedbackEs = ISSUE_PROMPTS[analysis.issue];
+  } else if (diagnosis?.isOnlySpelling) {
+    feedbackEs = diagnosis.textEs;
   } else if (analysis?.isCorrect && analysis.auxiliary) {
     isOffTopic = true;
     feedbackEs = `La frase está bien construida, pero no dice lo que se pide. ${item.hintsEs[attempts - 1]}`;
   } else {
-    feedbackEs = item.hintsEs[attempts - 1];
+    feedbackEs = diagnosis ? diagnosis.textEs : item.hintsEs[attempts - 1];
   }
   return { next: { ...base, feedbackEs, isOffTopic }, outcome: 'pista', isFirstAttempt };
 }

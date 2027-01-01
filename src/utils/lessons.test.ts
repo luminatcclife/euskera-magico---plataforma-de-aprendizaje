@@ -366,7 +366,7 @@ test('clase 2: el orden marcado se acepta con un comentario, y una mezcla no se 
   assert.match(marked.next.feedbackEs!, /orden neutro/);
   const mixed = evaluateProduction(ane, undefined, 'Ni Ane da', false)!;
   assert.equal(mixed.outcome, 'pista');
-  assert.equal(mixed.next.feedbackEs, ane.hintsEs[0]);
+  assert.equal(mixed.next.feedbackEs, '«da» es «es». Aquí va «soy».');
 });
 
 test('en la conversación: persona y verbo cruzados se ajustan al momento, con su regla y su fuente', () => {
@@ -653,7 +653,7 @@ test('clase 3: lo que no contesta no cumple el objetivo, y se dice por qué', ()
     ['Ni blabla naiz', [], /No reconozco «blabla».*castellano/],
     ['xyz', [], /No reconozco «xyz»/],
     ['Ni … naiz.', [], /a qué te dedicas/],
-    ['ni irakaslia naiz', [], /«irakaslia» no está bien escrito. Casi: «irakaslea»/],
+    ['ni irakaslia naiz', [], /En «irakaslia» va una «e», no una «i»\. Se escribe «irakaslea»/],
     ['Ni irakasleak naiz', [], /lleva -ak.*«irakaslea»/],
     ['Soy marinero', [], /no la tengo/],
     ['Jon etxea da?', G2, /«[Ee]txea» significa «la casa»/],
@@ -800,8 +800,8 @@ test('clase 4: lo que no vale no cumple el objetivo, se dice por qué y lleva su
     ['Zortzi ikasleak', [], /«los ocho estudiantes»/, 'no-contesta'],
     ['Ikasle zortzi', [], /va delante del nombre/, 'revisa'],
     ['Zortzi ikasle bat', [], /aquí sobra/, 'revisa'],
-    ['zortsi ikasle', [], /Casi: «zortzi»/, 'revisa'],
-    ['Zortzi ikazle', [], /Casi: «ikasle»/, 'revisa'],
+    ['zortsi ikasle', [], /En «zortsi» va una «z», no una «s»\. Se escribe «zortzi»/, 'revisa'],
+    ['Zortzi ikazle', [], /En «ikazle» va una «s», no una «z»\. Se escribe «ikasle»/, 'revisa'],
     ['Zortzi blabla', [], /No reconozco «blabla»/, 'no-reconocido'],
     ['Zortziak', [], /«los ocho».*«las ocho»/, 'no-contesta'],
     ['8', [], /con letras: 8 es «zortzi»/, 'revisa'],
@@ -818,7 +818,7 @@ test('clase 4: lo que no vale no cumple el objetivo, se dice por qué y lleva su
     ['Irakaslea', H1, /Falta decir cuántos/, 'no-contesta'],
     ['Irakaslea bat', H1, /sin la -a: «Irakasle bat\.»/, 'revisa'],
     ['Bat irakaslea', H1, /«Bat» va detrás/, 'revisa'],
-    ['Irakasle bad', H1, /Casi: «bat»/, 'revisa'],
+    ['Irakasle bad', H1, /En «bad» va una «t», no una «d»\. Se escribe «bat»/, 'revisa'],
     ['1 irakasle', H1, /«bat», y va detrás/, 'revisa'],
     ['Ikasle bat', H1, /un o una estudiante/, 'no-contesta'],
     ['Miren irakaslea da', H1, /cuántos profesores/, 'no-contesta'],
@@ -827,8 +827,8 @@ test('clase 4: lo que no vale no cumple el objetivo, se dice por qué y lleva su
     ['Zenbat medikua?', H2, /sin la -a/, 'revisa'],
     ['Zenbat medikuak dira?', H2, /sin -ak/, 'revisa'],
     ['Mediku zenbat?', H2, /«Zenbat» va delante/, 'revisa'],
-    ['senbat mediku?', H2, /Casi: «zenbat»/, 'revisa'],
-    ['Zenbat mediko?', H2, /Casi: «mediku»/, 'revisa'],
+    ['senbat mediku?', H2, /Se escribe «zenbat»/, 'revisa'],
+    ['Zenbat mediko?', H2, /Se escribe «mediku»/, 'revisa'],
     ['Zenbat blabla?', H2, /No reconozco «blabla»/, 'no-reconocido'],
     ['Zenbat ikasle?', H2, /eso ya lo sabemos/, 'no-contesta'],
     ['Zenbat lagun?', H2, /no hemos hablado/, 'no-contesta'],

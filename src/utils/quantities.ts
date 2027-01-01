@@ -10,7 +10,7 @@
 
 import { isCourseWord } from './courseMeanings';
 import { isAuxiliary, isCommonWord, isKnownProperName, numberToEuskera } from './euskeraGrammar';
-import { editDistance } from './lessons/text';
+import { findClosest } from './lessons/spelling';
 import type { SentenceCheck } from './lessons/types';
 import { PROFESSIONS } from './professions';
 
@@ -83,7 +83,8 @@ const withoutAccents = (text: string) => text.normalize('NFD').replace(/[\u0300\
 /** Un nombre con una errata: «ikazle», «mediko». */
 export function findMisspelledNoun(word: string): CountedNoun | undefined {
   if (word.length < 4 || findCountedNoun(word) || isCommonWord(word) || isKnownProperName(word)) return undefined;
-  return NOUNS.find(({ eu }) => editDistance(word, eu) <= 1);
+  const closest = findClosest(word, NOUNS.map(({ eu }) => eu));
+  return closest?.resemblance === 'typo' ? findCountedNoun(closest.good)?.noun : undefined;
 }
 
 export function findSpanishNumber(text: string): number | undefined {
@@ -135,15 +136,12 @@ const toSegments = (text: string): string[][] =>
     .filter((words) => words.length > 0);
 
 function findMisspelledNumber(word: string, isAfterNoun: boolean): number | null {
-  if (isAfterNoun && ['bad', 'bt', 'vat', 'pat'].includes(word)) return 1;
+  if (isAfterNoun && ['ba', 'bad', 'bt', 'vat', 'pat'].includes(word)) return 1;
   // «Zortziak» no es una errata: es «los ocho» y «las ocho»
   if (/^(?:bata|biak|hirurak|laurak|bostak|seiak|zazpiak|zortziak|bederatziak|hamarrak)$/.test(word)) return null;
-  if (word.length < 4 || VALUE_OF.has(word) || findCountedNoun(word) || isVerb(word) || isCommonWord(word) || isKnownProperName(word)) return null;
-  const limit = word.length >= 7 ? 2 : 1;
-  const [best] = NUMBER_NAMES.map((name, value) => ({ value, distance: editDistance(word, name) }))
-    .filter(({ distance }) => distance <= limit)
-    .sort((a, b) => a.distance - b.distance);
-  return best?.value ?? null;
+  if (word.length < 3 || VALUE_OF.has(word) || findCountedNoun(word) || isVerb(word) || isCommonWord(word) || isKnownProperName(word)) return null;
+  const closest = findClosest(word, NUMBER_NAMES);
+  return closest?.resemblance === 'typo' ? NUMBER_NAMES.indexOf(closest.good) : null;
 }
 
 function readSegment(words: string[]): Quantity | null {
@@ -159,7 +157,7 @@ function readSegment(words: string[]): Quantity | null {
     const after = words.slice(i + size).map(findCountedNoun).find(Boolean);
     const isNounFirst = value === 1 ? before !== undefined : before !== undefined && after === undefined;
     const found = isNounFirst ? before : after;
-    const beside = value === 1 ? words[i - 1] : words[i + size];
+    const beside = value === 1 ? (words[i - 1] ?? words[i + 1]) : words[i + size];
     const ez = words.indexOf('ez');
     return {
       value,

@@ -9,6 +9,9 @@
  * Persona y verbo cruzados («Ni irakaslea da») sí se ajustan, con su regla (personAgreement.ts).
  */
 
+import { findIntendedWord } from '../answerDiagnosis';
+import { answerThroughTypos } from './typos';
+import { describeTypo } from './spelling';
 import type { NoteKind } from '../../types';
 import { describeMeaning, isCourseWord } from '../courseMeanings';
 import { isCommonWord, isKnownProperName } from '../euskeraGrammar';
@@ -110,7 +113,22 @@ interface TurnOptions {
   speakSlowly?: boolean;
 }
 
-export function respondLesson3({ text, coveredGoalIds }: TaskTurnInput): TaskTutorTurn {
+/** Las palabras con las que se contesta a cada paso, para reconocerlas con una errata. */
+const EXPECTED_WORDS: Record<GoalId, string[]> = {
+  'c3-g1': ['ni', 'naiz', 'irakaslea', 'ikaslea', 'medikua', 'idazlea'],
+  'c3-g2': ['ander', 'medikua', 'da'],
+  'c3-g3': ['jon', 'irakaslea', 'ikaslea', 'medikua', 'idazlea', 'da'],
+};
+
+const VERBS_AND_NAMES: Record<GoalId, string[]> = { 'c3-g1': ['ni', 'naiz'], 'c3-g2': ['ander', 'da'], 'c3-g3': ['jon', 'da'] };
+
+/** Una errata en «naiz» o en «da» no impide entender la frase, pero se dice. */
+export function respondLesson3(input: TaskTurnInput): TaskTutorTurn {
+  const pending = GOALS.find((g) => !input.coveredGoalIds.includes(g.id)) ?? GOALS[2];
+  return answerThroughTypos(input, VERBS_AND_NAMES[pending.id as GoalId], respond);
+}
+
+function respond({ text, coveredGoalIds }: TaskTurnInput): TaskTutorTurn {
   const said = tokenize(text).join(' ');
   const covered = new Set(coveredGoalIds);
   const pending = GOALS.find((g) => !covered.has(g.id)) ?? GOALS[2];
@@ -210,9 +228,14 @@ export function respondLesson3({ text, coveredGoalIds }: TaskTurnInput): TaskTut
   const misspelled = jobs.find((job) => job.misspelled)?.misspelled;
   if (misspelled) {
     const good = `«${withArticle(misspelled.profession)}»`;
-    const note = misspelled.isPlural ? 'lleva -ak. Para una sola persona, basta la -a' : 'no está bien escrito. Casi';
-    return repeat(`«${misspelled.written}» ${note}: ${good}`, { noteKind: 'revisa' });
+    const note = misspelled.isPlural
+      ? `«${misspelled.written}» lleva -ak. Para una sola persona, basta la -a: ${good}`
+      : describeTypo(misspelled.written, withArticle(misspelled.profession));
+    return repeat(note, { noteKind: 'revisa' });
   }
+
+  const intended = findIntendedWord(text, EXPECTED_WORDS[pending.id as GoalId]);
+  if (intended) return repeat(intended, { noteKind: 'revisa' });
 
   const other = jobs.find((job) => job.profession);
   if (other?.isNegative) return doesNotAnswer(`La frase dice lo que no es. ${step.expected}`);

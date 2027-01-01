@@ -592,3 +592,7 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
   - Escrita y programada con «Frase a frase», hoja de teoría, repaso y deberes, para que la usuaria la pruebe. Enseña del 0 al 10, *zenbat* y el sitio del número.
   - `num-bat-detras` cumple el criterio para marcar error y ya lo hace: *bat etxe* → *etxe bat*. EG2021 (§16.2.2a) lo da sin excepciones; EGLB y EGLU I lo describen igual. *Etxe bi* es una variante y no se corrige.
   - Lo demás (*Ikasle zortzi*, *Zortzi ikaslea*) se explica en la conversación, sin ir a «Correcciones».
+- **01-01-2027 · La corrección dice qué falla:**
+  - La usuaria hizo la clase 4 y encontró correcciones que no explicaban su fallo: a *zenbat medicu?* le hablaban del orden. Cada ejercicio daba una pista fija, fuera cual fuera el error, en todas las clases.
+  - `src/utils/answerDiagnosis.ts` compara la respuesta, palabra por palabra, con la forma prevista y señala lo que falla: una letra, la *-a*, el orden, una palabra que falta u otra palabra. Si no puede asegurarlo, queda la pista del ejercicio. Vale para los ejercicios, la conversación de las clases 2 a 4 y los deberes.
+  - Una palabra solo parecida no se da por errata: «Si querías decir…». Así, *irakurle* («lector») no se corrige como si fuera *irakasle* mal escrito.

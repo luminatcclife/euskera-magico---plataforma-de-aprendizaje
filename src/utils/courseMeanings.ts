@@ -66,6 +66,9 @@ function getMeanings(): Map<string, Meaning> {
 /** ¿Es una palabra que aparece, con su significado, en el curso? */
 export const isCourseWord = (word: string): boolean => getMeanings().has(keyOf(word));
 
+/** Qué significa una palabra suelta, si el curso lo dice. */
+export const findWordMeaning = (word: string): string | undefined => getMeanings().get(keyOf(word))?.es;
+
 const MAX_LISTED = 3;
 
 /**
