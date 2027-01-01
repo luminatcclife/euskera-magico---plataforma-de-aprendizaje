@@ -344,7 +344,7 @@ export const TASK_INFO = {
   instructionsEs:
     'Escribe frases cortas en euskera. La profesora te irá preguntando. Si hay algún ajuste, te enseñará la forma habitual y seguiréis; lo repasas después, en «Correcciones».',
   opening: { eu: 'Kaixo! Zer egin duzu gaur?', es: '¡Hola! ¿Qué has hecho hoy?' },
-  closing: { eu: 'Eskerrik asko! Zure eguna kontatu duzu.', es: '¡Muchas gracias! Has contado tu día.' },
+  closing: { eu: 'Eskerrik asko! Zure eguna kontatu didazu.', es: '¡Muchas gracias! Me has contado tu día.' },
 };
 
 /** `verbs`: verbos que indican que el alumno ha cubierto el punto. */

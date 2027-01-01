@@ -60,7 +60,7 @@ export const OFFICIAL_BATUA_DICTIONARY: DictionaryEntry[] = [
     category: 'Adeitasuna / Cortesía',
     exampleEu: 'Eskerrik asko zure laguntzagatik.',
     exampleEs: 'Muchas gracias por tu ayuda.',
-    notes: '"Esker" (agradecimiento) en partitivo plural (-ik) + "asko" (mucho).',
+    notes: '"Esker" (agradecimiento) + partitivo "-ik" + "asko" (mucho): literalmente, «mucho de agradecimiento».',
     areaId: 3
   },
   {
@@ -132,12 +132,12 @@ export const OFFICIAL_BATUA_DICTIONARY: DictionaryEntry[] = [
   {
     id: 'dict-12',
     wordEu: 'Jan',
-    pron: 'yan / xan',
+    pron: 'yan',
     wordEs: 'Comer',
     category: 'Aditzak / Verbos',
     exampleEu: 'Zer jan duzu gaur bazkarian?',
     exampleEs: '¿Qué has comido hoy en el almuerzo?',
-    notes: 'La "j" en batua general se pronuncia como "y" suave (o "j" suave según dialecto).',
+    notes: 'La "j" suena como la "y" de «yo». En muchas zonas se dice como la jota castellana, y también vale.',
     areaId: 5
   },
   {
@@ -148,7 +148,7 @@ export const OFFICIAL_BATUA_DICTIONARY: DictionaryEntry[] = [
     category: 'Zenbakiak / Números',
     exampleEu: 'Hogei ikasle daude gelan.',
     exampleEs: 'Hay veinte alumnos en el aula.',
-    notes: 'Base del sistema vigesimal vasco. La h es muda en batua estándar.',
+    notes: 'Base del sistema vigesimal vasco. La h no suena en el sur; en el norte se aspira. Las dos valen en batua.',
     areaId: 4
   },
   {

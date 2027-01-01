@@ -133,16 +133,16 @@ function findMisspelling(tokens: string[]): { distance: number; taught: string; 
 }
 
 const HALF_EXPRESSIONS = new Set(['egun', 'gau', 'arratsalde']);
+const isNightTime = (hour: number, openingEu?: string) => greetingForHour(hour) === GABON || openingEu === GABON.eu;
+
 const isRealWord = (word: string) => isCommonWord(word) || isKnownProperName(word) || isCourseWord(word);
 
 const quote = (form: string) => `«${form.charAt(0).toUpperCase()}${form.slice(1)}»`;
 
-/** Desde las cinco de la tarde, «gabon» ya se dice aunque sea de día (Azkue, citado en el OEH). */
-const GABON_FROM_HOUR = 17;
-
 /**
  * Los saludos con hora también despiden: el EH da «Elkarri gabon esanda abiatu ziren», y el OEH
- * recoge «egun on» como despedida, aunque menos. Aquí cuenta la hora real, no el saludo de apertura.
+ * recoge «egun on» como despedida, aunque menos. Cada uno vale solo a su hora: la real o la del saludo
+ * de apertura. «Gabon» y «gau on», solo de noche, por indicación del especialista (31-12-2026).
  */
 function findTimedFarewell(
   said: string,
@@ -155,8 +155,7 @@ function findTimedFarewell(
     const isAfterAnswer =
       coveredGoalIds.includes('c1-g1') && !!feeling && said.lastIndexOf(` ${night} `) > said.indexOf(` ${feeling} `);
     if (!isGoodbyeStep && !isAfterAnswer) return null;
-    const isEarly = hour >= 6 && hour < GABON_FROM_HOUR;
-    return { noteEs: isEarly ? `${quote(night)} sirve para despedirse, pero es «buenas noches»: a esta hora es más natural «Agur!»` : undefined };
+    return isNightTime(hour, openingEu) ? {} : null;
   }
   if (!isGoodbyeStep) return null;
   const day = TIMED.find(
@@ -226,7 +225,7 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
       expected: 'Te pregunta qué tal estás. «Ondo, eta zu?» es «bien, ¿y tú?».',
       answers: ['ondo', 'eta zu'],
     },
-    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte', 'gabon', 'gau on'] },
+    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte', ...(isNightTime(hour, openingEu) ? ['gabon', 'gau on'] : [])] },
   }[step]!;
 
   /** Una expresión correcta que no contesta a lo que ha dicho la profesora: qué significa. */
@@ -509,7 +508,7 @@ export const LESSON_1: ClassLesson = {
     ],
     extendedEs: [
       'Al escribir, los signos ? y ! van solo al final: «Zer moduz?», sin el signo de apertura.',
-      '«Gabon!» es la forma del sur, y «Gau on!» significa lo mismo. Por la noche, las dos sirven también para despedirse.',
+      '«Gau on!» significa lo mismo que «Gabon!». Por la noche, las dos sirven también para despedirse.',
       '«Agur!» sirve sobre todo para despedirse, aunque también puede ser un saludo.',
     ],
   },
@@ -665,7 +664,7 @@ export const LESSON_1: ClassLesson = {
           ruleId: 'sint-adjetivo-detras',
           titleEs: 'Primero el nombre, después cómo es',
           textEs: 'El adjetivo va detrás del nombre: «egun» es «día» y «on», «bueno».',
-          example: { eu: 'Egun on!', es: '¡Buenos días! (día bueno)' },
+          example: { eu: 'Egun on!', es: '¡Buenos días! (literalmente, «día bueno»)' },
         },
       ],
     },

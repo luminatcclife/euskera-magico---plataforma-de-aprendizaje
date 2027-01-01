@@ -72,9 +72,8 @@
       "capa": "norma",
       "prerrequisitos": ["sint-articulo-final"],
       "etiquetas": ["a organica", "articulo", "mugagabe"],
-      "regla": "En algunas palabras la -a final es parte de la palabra, no el artículo, y se conserva al declinar: neska bat, bi gauza, alaba / alabak / alabaren.",
-      "porque": "Para saberlo, quita el artículo (con bat, con un número o con zein): si la -a se queda (neska bat), es de la palabra; si se va (etxe bat), era el artículo.",
-      "comprobar": "⚠ comprobar: EGLU I (págs. 426-428) lo confirma para la declinación (alaba, neska, ama, anaia, arreba…). No he comprobado la formación de palabras, donde la -a final puede perderse al derivar o componer.",
+      "regla": "En algunas palabras la -a final es parte de la palabra, no el artículo: neska, gauza, hizkuntza. No se quita al contar (bi gauza) ni con bat (neska bat), y se conserva al declinar en singular: alabak, alabaren.",
+      "porque": "Para saberlo, quita el artículo (con bat, con un número o con zein): si la -a se queda (neska bat), es de la palabra; si se va (etxe bat), era el artículo. En plural, la terminación ocupa su sitio: neskek, nesken, elizetan. Al formar palabras también puede caer (elizgizon): eso se ve más adelante.",
       "ejemplos": [
         { "eu": "neska bat", "es": "una chica" },
         { "eu": "bi gauza", "es": "dos cosas" },

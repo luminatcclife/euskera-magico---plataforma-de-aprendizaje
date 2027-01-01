@@ -12,7 +12,7 @@
       "prerrequisitos": [],
       "etiquetas": ["casos", "truco"],
       "regla": "El interrogativo lleva la misma terminación que la respuesta: Nork? → Mirenek; Nora? → Bilbora.",
-      "porque": "No hace falta recordar el nombre del caso: basta con hacer la pregunta y copiar su final.",
+      "porque": "No hace falta recordar el nombre del caso: basta con hacer la pregunta y copiar su final. A veces cambia una letra: Nondik? → Bilbotik, Nongo? → Bilboko.",
       "ejemplos": [
         { "eu": "Mirenek", "es": "Miren (quien actúa)" },
         { "eu": "Bilbora", "es": "a Bilbao" }

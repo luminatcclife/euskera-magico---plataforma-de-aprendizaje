@@ -36,7 +36,7 @@ Quien ya lo sabe salta a cualquier paso desde la barra de arriba.
 
 | Id | Frase | Explicación | El porqué (plegado) |
 | :--- | :--- | :--- | :--- |
-| `c2-t1` | *Kaixo! Nola duzu izena?* | Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice «¿cómo tienes el nombre?». | No hace falta decir «zu», «tú»: ya está en el final de «duzu». |
+| `c2-t1` | *Kaixo! Nola duzu izena?* | Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice, literalmente, «¿cómo tienes el nombre?». | No hace falta decir «zu», «tú»: ya está en el final de «duzu». |
 | `c2-t2` | *Ni Ane naiz. Eta zu?* | Ane dice quién es y devuelve la pregunta con «eta zu?», como en la clase 1. |  |
 | `c2-t3` | *Ni Miren naiz.* | Es la misma frase que la de Ane. Solo cambia el nombre. |  |
 | `c2-t4` | *Nor da hura?* | Ane pregunta por otra persona. «Hura» es alguien que está lejos de las dos: «él» o «ella». | «Hura» también es «aquel» y «aquella»: señala a quien no está cerca ni de quien habla ni de quien escucha. Y no distingue entre hombre y mujer. |

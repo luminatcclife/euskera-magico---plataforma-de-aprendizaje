@@ -283,7 +283,7 @@ export const LESSON_2: ClassLesson = {
           { eu: 'duzu', es: 'tienes' },
           { eu: 'izena?', es: 'el nombre' },
         ],
-        explainEs: 'Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice «¿cómo tienes el nombre?».',
+        explainEs: 'Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice, literalmente, «¿cómo tienes el nombre?».',
         whyEs: 'No hace falta decir «zu», «tú»: ya está en el final de «duzu».',
       },
       {

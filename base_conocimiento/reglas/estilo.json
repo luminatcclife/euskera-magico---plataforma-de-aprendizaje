@@ -22,7 +22,7 @@
       "variantes": [
         {
           "forma": "Gau on!",
-          "nota": "Otra forma de Gabon!, que el EH marca como del sur (Heg.).",
+          "nota": "Otra forma de Gabon!, con el mismo significado.",
           "fuente": "[EH] «gabon»"
         }
       ],
@@ -46,7 +46,6 @@
       "prerrequisitos": ["estilo-saludos"],
       "etiquetas": ["saludos", "registro", "cortesia"],
       "regla": "Aupa y Epa son saludos informales, para usar entre conocidos. Con desconocidos o en un contexto formal, mejor Kaixo o el saludo según la hora.",
-      "comprobar": "⚠ comprobar: el registro informal de aupa y epa no lo tratan las gramáticas de Euskaltzaindia que se han revisado. Falta confirmarlo en el diccionario (EH). Se separó de estilo-saludos el 22-11-2026 para que esa duda no bloquee la Unidad 1.",
       "ejemplos": [
         { "eu": "Aupa!", "es": "¡Hola! (entre conocidos)" },
         { "eu": "Epa!", "es": "¡Hola! (entre conocidos)" }

@@ -18,8 +18,8 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 
 ## Lo que se ha dejado fuera
 
-- El sonido *tx*: ninguna obra leída lo compara con la «ch» castellana.
-- La *-a* propia de algunas palabras: la regla tiene «⚠ comprobar».
+- El sonido *tx*: se explica en la clase 3, pero la comparación con la «ch» castellana solo tiene el visto bueno del especialista (31-12-2026), no una obra que la haga.
+- La *-a* propia de algunas palabras: aún no se ha visto en clase.
 - La pregunta de sí o no (*Zu irakaslea zara?*): está en el capítulo 10, pero no tiene regla propia en la base.
 
 ## Textos
@@ -29,7 +29,7 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 | Apartado | Punto | Texto | Ejemplo | Regla |
 | :--- | :--- | :--- | :--- | :--- |
 | Gramática | «zu» vale para todo el mundo | Con «zu» te diriges a una persona, la conozcas o no. No hay que elegir entre «tú» y «usted». | *Eta zu?* ¿Y tú? / ¿Y usted? | `pronom-zu-trato` |
-| Sintaxis | Primero el nombre, después cómo es | El adjetivo va detrás del nombre: «egun» es «día» y «on», «bueno». | *Egun on!* ¡Buenos días! (día bueno) | `sint-adjetivo-detras` |
+| Sintaxis | Primero el nombre, después cómo es | El adjetivo va detrás del nombre: «egun» es «día» y «on», «bueno». | *Egun on!* ¡Buenos días! (literalmente, «día bueno») | `sint-adjetivo-detras` |
 | Escritura y pronunciación | «?» y «!», solo al final | No existen los signos de apertura: ni «¿» ni «¡». | *Zer moduz?* ¿Qué tal? | `orto-signos-final` |
 | Escritura y pronunciación | La «x» suena como «sh» | Es el sonido de «sh» en inglés. | *Kaixo!* ¡Hola! | `pron-x` |
 | Escritura y pronunciación | La «z» es una s suave | Con la lengua plana, detrás de los dientes. Nunca como la z de «zapato». | *zu* tú, usted | `pron-z` |
