@@ -2,7 +2,7 @@
 
 **Qué es:** el paso de la fase «Texto» que explica cada frase antes de la conversación y de sus preguntas. Lo pidió la usuaria tras probar las clases: sin saber qué es *hura* o *nola duzu*, contestar era adivinar.
 
-**Estado:** programado en las clases 1, 2, 3 y 12. El contenido vive en `explainEs` y `whyEs` de cada frase (`src/utils/lessons/`). Falta la revisión del especialista.
+**Estado:** programado en las clases 1, 2, 3, 4 y 12. El contenido vive en `explainEs` y `whyEs` de cada frase (`src/utils/lessons/`). Falta la revisión del especialista.
 
 ## Cómo funciona
 
@@ -36,7 +36,7 @@ Quien ya lo sabe salta a cualquier paso desde la barra de arriba.
 
 | Id | Frase | Explicación | El porqué (plegado) |
 | :--- | :--- | :--- | :--- |
-| `c2-t1` | *Kaixo! Nola duzu izena?* | Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice, literalmente, «¿cómo tienes el nombre?». | No hace falta decir «zu», «tú»: ya está en el final de «duzu». |
+| `c2-t1` | *Kaixo! Nola duzu izena?* | Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice, literalmente, «¿cómo tienes el nombre?». | No hace falta decir «zu», «tú»: ya está en el final de «duzu». Y «izena» es «izen», «nombre», más una -a que hace de «el»: la verás en la clase 3. |
 | `c2-t2` | *Ni Ane naiz. Eta zu?* | Ane dice quién es y devuelve la pregunta con «eta zu?», como en la clase 1. |  |
 | `c2-t3` | *Ni Miren naiz.* | Es la misma frase que la de Ane. Solo cambia el nombre. |  |
 | `c2-t4` | *Nor da hura?* | Ane pregunta por otra persona. «Hura» es alguien que está lejos de las dos: «él» o «ella». | «Hura» también es «aquel» y «aquella»: señala a quien no está cerca ni de quien habla ni de quien escucha. Y no distingue entre hombre y mujer. |
@@ -54,6 +54,17 @@ Quien ya lo sabe salta a cualquier paso desde la barra de arriba.
 | `c3-t4` | *Eta Ane?* | «Eta» es «y». Ander pregunta lo mismo de otra persona: a qué se dedica Ane. |  |
 | `c3-t5` | *Ane ikaslea da.* | Miren habla de Ane, así que usa «da», «es». «Ikaslea» es «estudiante». |  |
 | `c3-t6` | *Bai, ni ikaslea naiz.* | Ane dice que sí, «bai», y habla de sí misma: por eso «da» pasa a «naiz». ¿Has visto que todas las profesiones acaban en -a? Lo descubrirás en «La regla». |  |
+
+### Clase 4
+
+| Id | Frase | Explicación | El porqué (plegado) |
+| :--- | :--- | :--- | :--- |
+| `c4-t1` | *Kaixo, Ander! Zenbat ikasle?* | Miren pregunta cuántos estudiantes hay. No hace falta un verbo, igual que en castellano: «¿cuántos estudiantes?». | «Zenbat» pregunta por una cantidad y va delante del nombre. Vale para «cuántos» y para «cuántas». |
+| `c4-t2` | *Bat, bi, hiru, lau, bost, sei, zazpi. Zazpi ikasle!* | Ander los cuenta uno a uno y da el total. Primero el número y después «ikasle». |  |
+| `c4-t3` | *Eta Ane?* | Miren ve que falta alguien. «Eta Ane?» es «¿y Ane?», como en la clase 3: aquí quiere decir «¿has contado a Ane?». |  |
+| `c4-t4` | *Ane ikaslea da?* | Ander no sabía que Ane es estudiante. Fíjate: al decir qué es Ane, «ikaslea» lleva la -a. Al contar, no la llevaba. |  |
+| `c4-t5` | *Bai. Zortzi ikasle.* | Con Ane son uno más: de «zazpi», siete, a «zortzi», ocho. |  |
+| `c4-t6` | *Eta irakasle bat: zu!* | «Bat» es «uno», y también «un» y «una». ¿Has visto dónde está? Lo descubrirás en «La regla». |  |
 
 ### Clase 12
 

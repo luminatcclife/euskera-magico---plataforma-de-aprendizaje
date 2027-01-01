@@ -40,7 +40,7 @@ Método: ¿cuántas veintenas caben? ¿Cuánto sobra? 57 = 2 veintenas (*berroge
 
 ### Dónde va el número
 
-- *bat* va **detrás** del nombre: *etxe bat*.
+- *bat* va **siempre detrás** del nombre: *etxe bat*, y no *bat etxe* (EG2021, §16.2.2a).
 - Los demás van **delante**, y el nombre no lleva artículo ni plural: *bi etxe*, *hamar urte*, *ehun lagun*.
 
 ### La hora en punto

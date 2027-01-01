@@ -47,7 +47,7 @@ const GOALS: ClassLesson['task']['goals'] = [
     id: 'c1-g3',
     labelEs: 'Despedirte',
     question: { eu: 'Ondo. Agur!', es: 'Bien. ¡Adiós!' },
-    exampleEu: 'Agur! Gero arte!',
+    exampleEu: 'Agur!',
   },
 ];
 
@@ -479,7 +479,7 @@ export const LESSON_1: ClassLesson = {
           { text: 'Buenas tardes', lang: 'es' },
         ],
         [
-          { text: 'Gau on!', lang: 'eu', strong: 'on' },
+          { text: 'Gabon!', lang: 'eu', strong: 'on' },
           { text: 'Buenas noches', lang: 'es' },
         ],
       ],
@@ -491,7 +491,7 @@ export const LESSON_1: ClassLesson = {
     ],
     hintEs: 'Si «egun» es «día», ¿qué parte de «buenos días» queda para «on»? Mira también qué palabra va primero.',
     explanationEs:
-      'En euskera, «bueno» va detrás. «Egun on!» es, palabra por palabra, «día bueno».',
+      'En euskera, «bueno» va detrás. «Egun on!» es, palabra por palabra, «día bueno». En «Gabon!» va todo junto; en su otra forma, «Gau on!», se ven las dos palabras.',
     noticeEs: 'Responder es fácil: repite el mismo saludo. Al escribir, el signo va solo al final.',
   },
   ruleCard: {
@@ -512,7 +512,7 @@ export const LESSON_1: ClassLesson = {
     extendedEs: [
       'Al escribir, los signos ? y ! van solo al final: «Zer moduz?», sin el signo de apertura.',
       '«Gau on!» significa lo mismo que «Gabon!». Por la noche, las dos sirven también para despedirse.',
-      '«Agur!» sirve sobre todo para despedirse, aunque también puede ser un saludo.',
+      '«Agur!» es «adiós»: se dice al despedirse.',
     ],
   },
   sounds: [
@@ -706,7 +706,7 @@ export const LESSON_1: ClassLesson = {
         {
           ruleId: 'estilo-saludos',
           titleEs: '«Agur», para despedirte',
-          textEs: 'También puede servir de saludo, pero sobre todo se usa al irse.',
+          textEs: 'Es «adiós»: se dice al irse.',
           example: { eu: 'Agur!', es: '¡Adiós!' },
         },
       ],

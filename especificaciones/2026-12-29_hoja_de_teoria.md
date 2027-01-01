@@ -1,6 +1,6 @@
 # Hoja de teoría al final de cada clase
 
-**29-12-2026** · Hecho en las clases 1, 2, 3 y 12.
+**29-12-2026** · Hecho en las clases 1, 2, 3, 4 y 12.
 
 ## Qué es
 
@@ -34,7 +34,7 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 | Escritura y pronunciación | La «x» suena como «sh» | Es el sonido de «sh» en inglés. | *Kaixo!* ¡Hola! | `pron-x` |
 | Escritura y pronunciación | La «z» es una s suave | Con la lengua plana, detrás de los dientes. Nunca como la z de «zapato». | *zu* tú, usted | `pron-z` |
 | Uso | El saludo depende de la hora | «Egun on» por la mañana, «Arratsalde on» por la tarde y «Gabon» por la noche. «Kaixo» vale a cualquier hora, con confianza. | *Arratsalde on!* ¡Buenas tardes! | `estilo-saludos` |
-| Uso | «Agur», para despedirte | También puede servir de saludo, pero sobre todo se usa al irse. | *Agur!* ¡Adiós! | `estilo-saludos` |
+| Uso | «Agur», para despedirte | Es «adiós»: se dice al irse. | *Agur!* ¡Adiós! | `estilo-saludos` |
 
 ### Clase 2
 
@@ -46,7 +46,7 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 | Gramática | Dos palabras para preguntar | «nor» es «quién» y «nola» es «cómo». | *Nola duzu izena?* ¿Cómo te llamas? | `pronom-interrogativos` |
 | Sintaxis | El verbo, al final | El orden neutro es: quién, lo que dices de esa persona y, al final, el verbo. | *Ni Miren naiz.* Yo soy Miren. | `orac-verbo-al-final` |
 | Sintaxis | La palabra de pregunta, delante del verbo | «nor» y «nola» van, en general, justo delante del verbo. | *Nor da hura?* ¿Quién es él? / ¿Quién es ella? | `orac-interrogativo-pegado` |
-| Escritura y pronunciación | La «h» puede sonar o no | Al sur de los Pirineos no se pronuncia; al norte se aspira. Las dos formas son correctas. | *hura* él, ella | `pron-h` |
+| Escritura y pronunciación | La «h» puede sonar o no | En el sur (Hegoalde) no se pronuncia; en el norte (Iparralde) se aspira. Las dos formas son correctas, y la «h» se escribe siempre. | *hura* él, ella | `pron-h` |
 
 ### Clase 3
 
@@ -56,6 +56,15 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 | Gramática | Con la profesión, lo habitual es la «-a» | En castellano dices «soy profesora», sin artículo. En euskera lo habitual es ponerlo. También oirás «irakasle naiz», y no es un error. | *Ni irakaslea naiz.* Yo soy profesora. | `sint-atributo-articulo` |
 | Gramática | Con un nombre propio, «da» | Si hablas de otra persona, el verbo es «da», igual que con «hura». | *Ane ikaslea da.* Ane es estudiante. | `verbo-concordancia-persona` |
 | Sintaxis | La profesión, delante del verbo | El orden neutro es: quién, qué es y, al final, el verbo. | *Ni medikua naiz.* Yo soy médico. | `orac-verbo-al-final` |
+
+### Clase 4
+
+| Apartado | Punto | Texto | Ejemplo | Regla |
+| :--- | :--- | :--- | :--- | :--- |
+| Gramática | Con un número, el nombre no cambia | Ni la «-a» del artículo ni marca de plural: «zortzi» ya dice cuántos son. | *Zortzi ikasle.* Ocho estudiantes. | `num-bat-detras` |
+| Gramática | La «-a» vuelve cuando no cuentas | «etxea» es «la casa» y «etxe bat», «una casa». La «-a» es «el» o «la»: con «bat» no se pone. | *Etxe bat* Una casa | `sint-articulo-final` |
+| Sintaxis | «bat», detrás; los demás, delante | «bat» va siempre después del nombre. Los otros números van antes. «bi» puede ir también detrás, sobre todo en el oeste. | *Irakasle bat* Una profesora | `num-bat-detras` |
+| Escritura y pronunciación | La «tz» es un solo sonido | Una t y la «z» de «zu», en un solo golpe. | *zortzi* ocho | `pron-tz` |
 
 ### Clase 12
 

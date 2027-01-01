@@ -9,6 +9,8 @@
  * habitual con su regla (personAgreement.ts) y la frase vuelve en «Correcciones».
  */
 
+import { diagnoseAnswer, findIntendedWord } from '../answerDiagnosis';
+import { answerThroughTypos } from './typos';
 import type { NoteKind } from '../../types';
 import { isKnownProperName } from '../euskeraGrammar';
 import { FILLERS, PERSONS, VERB_OF, checkPersonVerb, readClauses } from '../personAgreement';
@@ -83,7 +85,20 @@ const GOALS: ClassLesson['task']['goals'] = [
 const POINTS_AT_ANDER = 'Te señala a alguien que está lejos. Es Ander.';
 const ASK_BACK = '¿Quieres saber cómo se llama? Pregúntaselo: «Eta zu?»';
 
-export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInput): TaskTutorTurn {
+/** Las palabras con las que se contesta a cada paso, para reconocerlas con una errata. */
+const EXPECTED_WORDS: Record<string, string[]> = {
+  'c2-g1': ['ni', 'naiz', 'dut', 'izena'],
+  'c2-g2': ['eta', 'zu', 'nola', 'duzu', 'izena', 'nor', 'zara'],
+  'c2-g3': ['hura', 'ander', 'da'],
+};
+
+/** Una errata en «naiz» o en «hura» no impide entender la frase, pero se dice. */
+export function respondLesson2(input: TaskTurnInput): TaskTutorTurn {
+  const pending = GOALS.find((g) => !input.coveredGoalIds.includes(g.id));
+  return answerThroughTypos(input, EXPECTED_WORDS[pending?.id ?? ''] ?? [], respond);
+}
+
+function respond({ text, coveredGoalIds, tutorName }: TaskTurnInput): TaskTutorTurn {
   const said = ` ${tokenize(text).join(' ')} `;
   const has = (...phrases: string[]) => phrases.some((p) => said.includes(` ${p} `));
   const covered = new Set(coveredGoalIds);
@@ -155,6 +170,12 @@ export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInpu
       wasPending.id === 'c2-g1' && spanishName ? `Ni ${capitalize(spanishName)} naiz.` : wasPending.exampleEu;
     // Un saludo o una palabra del curso se reconocen, aunque no sean la respuesta
     const isKnown = tokenize(text).every((t) => FILLERS.has(t) || PERSONS.some((p) => p === t || VERB_OF[p] === t) || isKnownProperName(t));
+    const intended =
+      isOpen && !isSpanish
+        ? findIntendedWord(text, EXPECTED_WORDS[wasPending.id] ?? []) ??
+          (wasPending.id === 'c2-g2' ? diagnoseAnswer(text, ['Nola duzu izena', 'Eta zu'])?.textEs : undefined)
+        : undefined;
+    if (intended) return build([wasPending.question.eu], [wasPending.question.es], [intended], { noteKind: 'revisa' });
     const noteKind = isSpanish ? 'en-castellano' : isKnown ? 'no-contesta' : 'no-reconocido';
     return build(
       [wasPending.question.eu],
@@ -235,7 +256,7 @@ export const LESSON_2: ClassLesson = {
     },
     {
       id: 'c2-rec-2',
-      promptEs: '¿Cómo devuelves la pregunta «¿y tú?»?',
+      promptEs: 'Te han preguntado qué tal y ya has contestado. ¿Cómo preguntas «¿y tú?»?',
       options: [
         { id: 'a', label: 'Eta zu?', isCorrect: true },
         { id: 'b', label: 'Zer moduz?', isCorrect: false },
@@ -284,7 +305,7 @@ export const LESSON_2: ClassLesson = {
           { eu: 'izena?', es: 'el nombre' },
         ],
         explainEs: 'Miren pregunta el nombre. Donde el castellano dice «¿cómo te llamas?», el euskera dice, literalmente, «¿cómo tienes el nombre?».',
-        whyEs: 'No hace falta decir «zu», «tú»: ya está en el final de «duzu».',
+        whyEs: 'No hace falta decir «zu», «tú»: ya está en el final de «duzu». Y «izena» es «izen», «nombre», más una -a que hace de «el»: la verás en la clase 3.',
       },
       {
         id: 'c2-t2',
@@ -459,7 +480,7 @@ export const LESSON_2: ClassLesson = {
       '«Hura» también es «aquel» y «aquella».',
     ],
   },
-  sounds: [{ letter: 'h', howEs: 'Muda en el sur; aspirada en el norte. Las dos valen.', words: ['hura'] }],
+  sounds: [{ letter: 'h', howEs: 'Muda en el sur (Hegoalde); aspirada en el norte (Iparralde). Las dos valen, y siempre se escribe.', words: ['hura'] }],
   practice: [
     {
       id: 'c2-p1',
@@ -637,7 +658,7 @@ export const LESSON_2: ClassLesson = {
         {
           ruleId: 'pron-h',
           titleEs: 'La «h» puede sonar o no',
-          textEs: 'Al sur de los Pirineos no se pronuncia; al norte se aspira. Las dos formas son correctas.',
+          textEs: 'En el sur (Hegoalde) no se pronuncia; en el norte (Iparralde) se aspira. Las dos formas son correctas, y la «h» se escribe siempre.',
           example: { eu: 'hura', es: 'él, ella' },
         },
       ],
