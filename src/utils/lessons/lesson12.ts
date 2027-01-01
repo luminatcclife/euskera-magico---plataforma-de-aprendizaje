@@ -244,6 +244,7 @@ export const RULE_CARD: RuleCard = {
   extendedEs: [
     'En euskera, el verbo decide la forma del sujeto. Si la acción recae sobre un objeto (leer un libro, beber agua), quien la hace lleva -k para distinguirse de ese objeto. El objeto va sin marca.',
     'Si el verbo no tiene objeto (ir, venir, ser), el sujeto va sin marca, igual que el objeto de la frase anterior. Por eso se dice que el euskera es una lengua ergativa; el castellano, en cambio, trata igual a los dos sujetos.',
+    'Unos pocos verbos se saltan la regla: llevan -k y «du» o «dut» aunque no digan el objeto. El más útil es «bazkaldu» (comer al mediodía): «Nik bazkaldu dut» es «yo he comido».',
     'Con nombres comunes en singular, la marca es -ak: ikaslea → ikasleak. Ojo: «ikasleak» también puede significar «los estudiantes». El verbo lo aclara: en «Ikasleak liburua erosi du», uno compra; en «Ikasleak joan dira», se van varios.',
   ],
 };
@@ -566,7 +567,7 @@ export const LESSON_12: ClassLesson = {
         {
           ruleId: 'verbo-da-du',
           titleEs: '¿Hay objeto? «du». ¿No hay? «da»',
-          textEs: 'Es la regla general para «él» y «ella». Unos pocos verbos se la saltan; ya los verás.',
+          textEs: 'Es la regla general para «él» y «ella». Unos pocos verbos se la saltan: «Bazkaldu dut» es «he comido», y no dice qué.',
           example: { eu: 'Anderrek ogia jan du.', es: 'Ander ha comido el pan.' },
         },
         {

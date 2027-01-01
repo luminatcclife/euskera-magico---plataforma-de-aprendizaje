@@ -81,7 +81,7 @@
       "capa": "esencial",
       "prerrequisitos": ["decl-nor"],
       "etiquetas": ["casos", "NORK", "ergativo"],
-      "regla": "El sujeto de un verbo con objeto lleva -k (NORK). Tras consonante, -ek. También lo llevan algunos verbos sin objeto: los formados con egin, los de las comidas e irakin.",
+      "regla": "El sujeto de un verbo con objeto lleva -k (NORK). Tras consonante, -ek. También lo llevan algunos verbos sin objeto: los formados con egin, los de las comidas e irakin. Excepción: con los verbos del tiempo no hay -k, aunque lleven du (Euria ari du).",
       "porque": "Quien hace algo sobre algo se marca con -k. Por eso se dice Miren etorri da, pero Mirenek liburua erosi du. Con lan egin, bazkaldu o irakin el sujeto lleva -k aunque no se vea objeto: Nik lan egin dut, Urak irakin du (ver verbo-nork-sin-objeto). Los pronombres siguen la misma regla: ni → nik.",
       "ejemplos": [
         { "eu": "Gizonak liburua erosi du.", "es": "El hombre ha comprado el libro." },
@@ -93,6 +93,7 @@
         "correcto": "Mirenek liburua erosi du.",
         "explicacion": "Si el verbo tiene objeto, el sujeto va en NORK."
       },
+      "noCorregir": [{ "eu": "Euria ari du.", "es": "Está lloviendo." }],
       "anclaVisual": {
         "color": "NORK",
         "esquema": "Esquema 1 · Cada participante aparece dos veces",
@@ -107,12 +108,14 @@
         { "documento": "kb-13-estilo", "seccion": "Errores frecuentes de quien viene del castellano" },
         { "documento": "kb-14-metodo", "seccion": "Trucos para la gramática" },
         { "documento": "kb-08-verbo", "seccion": "Verbos con sujeto en NORK y sin objeto" },
-        { "documento": "kb-08-verbo", "seccion": "El auxiliar depende de si hay objeto" }
+        { "documento": "kb-08-verbo", "seccion": "El auxiliar depende de si hay objeto" },
+        { "documento": "kb-08-verbo", "seccion": "El tiempo atmosférico y las frases impersonales" }
       ],
       "consultadas": [
         { "clave": "EGLB", "ubicacion": "§1.2.2, págs. 8-12, y §8.2, págs. 191-194", "dice": "El ergativo (-k) marca siempre un sujeto (pág. 192), y según el criterio habitual la oración con *edun lo lleva (pág. 8), aunque la obra ve circular ese criterio. No comenta la oración sin -k, ni describe variación.", "postura": "describe" },
         { "clave": "EG2021", "ubicacion": "§18.3.1a, §23.2.2.1c, §23.2.1.3.1i", "dice": "El sujeto transitivo lleva -k y el objeto va sin marca. Lo da sin excepciones para los verbos con sujeto y objeto; las excepciones son de verbos sin objeto. No comenta la oración sin -k, ni describe variación.", "postura": "sin-excepciones" },
-        { "clave": "EGLU", "ubicacion": "II, §6.4, págs. 121-124", "dice": "*edun y *ezan son los auxiliares de las oraciones que necesitan ergativo; izan y *edin se usan sin él. Lo da sin excepciones (págs. 122 y 124). No comenta la oración sin -k, ni describe variación.", "postura": "sin-excepciones" }
+        { "clave": "EGLU", "ubicacion": "II, §6.4, págs. 121-124", "dice": "*edun y *ezan son los auxiliares de las oraciones que necesitan ergativo; izan y *edin se usan sin él. Lo da sin excepciones (págs. 122 y 124). No comenta la oración sin -k, ni describe variación.", "postura": "sin-excepciones" },
+        { "clave": "EBE", "ubicacion": "«eguraldiaren eta argi-orduen iraupenaren gertakariei loturiko aditzak», punto 1", "dice": "Los verbos del tiempo no llevan ergativo, aunque el auxiliar sea du: euria egin du, haizea aldatu du. No comenta los demás verbos.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"
     },

@@ -88,7 +88,7 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 
 | Apartado | Punto | Texto | Ejemplo | Regla |
 | :--- | :--- | :--- | :--- | :--- |
-| Gramática | ¿Hay objeto? «du». ¿No hay? «da» | Es la regla general para «él» y «ella». Unos pocos verbos se la saltan; ya los verás. | *Anderrek ogia jan du.* Ander ha comido el pan. | `verbo-da-du` |
+| Gramática | ¿Hay objeto? «du». ¿No hay? «da» | Es la regla general para «él» y «ella». Unos pocos verbos se la saltan: «Bazkaldu dut» es «he comido», y no dice qué. | *Anderrek ogia jan du.* Ander ha comido el pan. | `verbo-da-du` |
 | Gramática | NORK: la «-k» de quien actúa | Quien hace algo sobre algo lleva «-k». Ane compra un libro, así que «Anek». | *Anek liburu bat erosi du.* Ane ha comprado un libro. | `decl-nork` |
 | Gramática | NOR: sin marca | Sin objeto, el sujeto normalmente no lleva «-k». | *Ane Donostiara joan da.* Ane ha ido a Donostia. | `decl-nor` |
 | Gramática | NORA: «-ra» es adónde | El lugar al que vas lleva «-ra». | *Donostiara* a Donostia | `decl-nora` |
