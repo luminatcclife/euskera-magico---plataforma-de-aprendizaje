@@ -9,6 +9,8 @@
  * habitual con su regla (personAgreement.ts) y la frase vuelve en «Correcciones».
  */
 
+import { diagnoseAnswer, findIntendedWord } from '../answerDiagnosis';
+import { answerThroughTypos } from './typos';
 import type { NoteKind } from '../../types';
 import { isKnownProperName } from '../euskeraGrammar';
 import { FILLERS, PERSONS, VERB_OF, checkPersonVerb, readClauses } from '../personAgreement';
@@ -83,7 +85,20 @@ const GOALS: ClassLesson['task']['goals'] = [
 const POINTS_AT_ANDER = 'Te señala a alguien que está lejos. Es Ander.';
 const ASK_BACK = '¿Quieres saber cómo se llama? Pregúntaselo: «Eta zu?»';
 
-export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInput): TaskTutorTurn {
+/** Las palabras con las que se contesta a cada paso, para reconocerlas con una errata. */
+const EXPECTED_WORDS: Record<string, string[]> = {
+  'c2-g1': ['ni', 'naiz', 'dut', 'izena'],
+  'c2-g2': ['eta', 'zu', 'nola', 'duzu', 'izena', 'nor', 'zara'],
+  'c2-g3': ['hura', 'ander', 'da'],
+};
+
+/** Una errata en «naiz» o en «hura» no impide entender la frase, pero se dice. */
+export function respondLesson2(input: TaskTurnInput): TaskTutorTurn {
+  const pending = GOALS.find((g) => !input.coveredGoalIds.includes(g.id));
+  return answerThroughTypos(input, EXPECTED_WORDS[pending?.id ?? ''] ?? [], respond);
+}
+
+function respond({ text, coveredGoalIds, tutorName }: TaskTurnInput): TaskTutorTurn {
   const said = ` ${tokenize(text).join(' ')} `;
   const has = (...phrases: string[]) => phrases.some((p) => said.includes(` ${p} `));
   const covered = new Set(coveredGoalIds);
@@ -155,6 +170,12 @@ export function respondLesson2({ text, coveredGoalIds, tutorName }: TaskTurnInpu
       wasPending.id === 'c2-g1' && spanishName ? `Ni ${capitalize(spanishName)} naiz.` : wasPending.exampleEu;
     // Un saludo o una palabra del curso se reconocen, aunque no sean la respuesta
     const isKnown = tokenize(text).every((t) => FILLERS.has(t) || PERSONS.some((p) => p === t || VERB_OF[p] === t) || isKnownProperName(t));
+    const intended =
+      isOpen && !isSpanish
+        ? findIntendedWord(text, EXPECTED_WORDS[wasPending.id] ?? []) ??
+          (wasPending.id === 'c2-g2' ? diagnoseAnswer(text, ['Nola duzu izena', 'Eta zu'])?.textEs : undefined)
+        : undefined;
+    if (intended) return build([wasPending.question.eu], [wasPending.question.es], [intended], { noteKind: 'revisa' });
     const noteKind = isSpanish ? 'en-castellano' : isKnown ? 'no-contesta' : 'no-reconocido';
     return build(
       [wasPending.question.eu],

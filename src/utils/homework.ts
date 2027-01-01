@@ -126,6 +126,26 @@ export const INITIAL_HOMEWORK_LIST: HomeworkTask[] = [
   },
   {
     ...blank,
+    id: 'c4-deber',
+    titleEu: 'Zenbat?',
+    titleEs: 'Cantidades: cuántos hay',
+    lessonId: 'c4',
+    steps: [
+      {
+        titleEs: 'Contar y preguntar',
+        introEs: 'Escribe en euskera, con los números en letras.',
+        minutes: 5,
+        fields: [
+          text('a', 'Escribe con letras, en este orden: 3, 7 y 10.'),
+          text('b', 'Una casa.'),
+          text('c', 'Dos médicos.'),
+          text('d', 'Pregunta cuántos estudiantes hay.'),
+        ],
+      },
+    ],
+  },
+  {
+    ...blank,
     id: 'hw-1',
     titleEu: 'NORK ariketa',
     titleEs: 'Ejercicio de NORK: 5 frases con la marca -k',

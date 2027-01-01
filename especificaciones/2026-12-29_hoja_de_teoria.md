@@ -1,6 +1,6 @@
 # Hoja de teoría al final de cada clase
 
-**29-12-2026** · Hecho en las clases 1, 2, 3 y 12.
+**29-12-2026** · Hecho en las clases 1, 2, 3, 4 y 12.
 
 ## Qué es
 
@@ -56,6 +56,15 @@ La misma hoja se abre en A4 para imprimir, desde el cierre y desde Progreso (Hoy
 | Gramática | Con la profesión, lo habitual es la «-a» | En castellano dices «soy profesora», sin artículo. En euskera lo habitual es ponerlo. También oirás «irakasle naiz», y no es un error. | *Ni irakaslea naiz.* Yo soy profesora. | `sint-atributo-articulo` |
 | Gramática | Con un nombre propio, «da» | Si hablas de otra persona, el verbo es «da», igual que con «hura». | *Ane ikaslea da.* Ane es estudiante. | `verbo-concordancia-persona` |
 | Sintaxis | La profesión, delante del verbo | El orden neutro es: quién, qué es y, al final, el verbo. | *Ni medikua naiz.* Yo soy médico. | `orac-verbo-al-final` |
+
+### Clase 4
+
+| Apartado | Punto | Texto | Ejemplo | Regla |
+| :--- | :--- | :--- | :--- | :--- |
+| Gramática | Con un número, el nombre no cambia | Ni la «-a» del artículo ni marca de plural: «zortzi» ya dice cuántos son. | *Zortzi ikasle.* Ocho estudiantes. | `num-bat-detras` |
+| Gramática | La «-a» vuelve cuando no cuentas | «etxea» es «la casa» y «etxe bat», «una casa». La «-a» es «el» o «la»: con «bat» no se pone. | *Etxe bat* Una casa | `sint-articulo-final` |
+| Sintaxis | «bat», detrás; los demás, delante | «bat» va siempre después del nombre. Los otros números van antes. «bi» puede ir también detrás, sobre todo en el oeste. | *Irakasle bat* Una profesora | `num-bat-detras` |
+| Escritura y pronunciación | La «tz» es un solo sonido | Una t y la «z» de «zu», en un solo golpe. | *zortzi* ocho | `pron-tz` |
 
 ### Clase 12
 

@@ -32,6 +32,7 @@ import { regla, respaldo } from './gramatikaRepository';
 import { LESSON_1, greetingForHour } from './lessons/lesson1';
 import { LESSON_2 } from './lessons/lesson2';
 import { LESSON_3 } from './lessons/lesson3';
+import { LESSON_4 } from './lessons/lesson4';
 import { LESSON_12 } from './lessons/lesson12';
 import { isKnownProperName } from './euskeraGrammar';
 import { checkPersonVerb } from './personAgreement';
@@ -83,7 +84,7 @@ test('cada pregunta tiene una sola respuesta buena y su pista no la da', () => {
   }
 });
 
-test('las clases 1 a 3 no preguntan ninguna palabra que no se haya enseñado antes', () => {
+test('las clases 1 a 4 no preguntan ninguna palabra que no se haya enseñado antes', () => {
   // Lo que cada pregunta enseña ella misma en su enunciado también cuenta.
   const basque = (text: string) => [...text.matchAll(/«([^»]+)»/g)].map((m) => m[1]).join(' ');
   const taught = new Set<string>();
@@ -91,7 +92,7 @@ test('las clases 1 a 3 no preguntan ninguna palabra que no se haya enseñado ant
   const assertTaught = (id: string, text: string) =>
     tokenize(text).forEach((word) => assert.ok(taught.has(word), `${id}: «${word}» no se ha enseñado antes`));
 
-  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 3)) {
+  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 4)) {
     assert.ok(lesson.keyExpressions.length > 0, lesson.id);
     lesson.keyExpressions.flatMap((g) => g.items).forEach((item) => {
       learn(item.eu);
@@ -178,7 +179,8 @@ test('la siguiente clase va en orden y nunca salta un hueco', () => {
   assert.equal(getNextLesson(['c12'])?.id, 'c1');
   assert.equal(getNextLesson(['c1'])?.id, 'c2');
   assert.equal(getNextLesson(['c1', 'c2'])?.id, 'c3');
-  assert.equal(getNextLesson(['c1', 'c2', 'c3']), null);
+  assert.equal(getNextLesson(['c1', 'c2', 'c3'])?.id, 'c4');
+  assert.equal(getNextLesson(['c1', 'c2', 'c3', 'c4']), null);
 });
 
 test('quien ya había hecho clases antes de haber varias hizo la 12', () => {
@@ -364,7 +366,7 @@ test('clase 2: el orden marcado se acepta con un comentario, y una mezcla no se 
   assert.match(marked.next.feedbackEs!, /orden neutro/);
   const mixed = evaluateProduction(ane, undefined, 'Ni Ane da', false)!;
   assert.equal(mixed.outcome, 'pista');
-  assert.equal(mixed.next.feedbackEs, ane.hintsEs[0]);
+  assert.equal(mixed.next.feedbackEs, '«da» es «es». Aquí va «soy».');
 });
 
 test('en la conversación: persona y verbo cruzados se ajustan al momento, con su regla y su fuente', () => {
@@ -651,7 +653,7 @@ test('clase 3: lo que no contesta no cumple el objetivo, y se dice por qué', ()
     ['Ni blabla naiz', [], /No reconozco «blabla».*castellano/],
     ['xyz', [], /No reconozco «xyz»/],
     ['Ni … naiz.', [], /a qué te dedicas/],
-    ['ni irakaslia naiz', [], /«irakaslia» no está bien escrito. Casi: «irakaslea»/],
+    ['ni irakaslia naiz', [], /En «irakaslia» va una «e», no una «i»\. Se escribe «irakaslea»/],
     ['Ni irakasleak naiz', [], /lleva -ak.*«irakaslea»/],
     ['Soy marinero', [], /no la tengo/],
     ['Jon etxea da?', G2, /«[Ee]txea» significa «la casa»/],
@@ -743,6 +745,118 @@ test('clase 3: cada respuesta que no vale lleva su clase de aviso', () => {
     ['Ez dakit', [], undefined],
   ];
   for (const [text, covered, kind] of cases) assert.equal(at(text, covered).noteKind, kind, text);
+});
+
+/* Clase 4 */
+
+const H1 = ['c4-g1'];
+const H2 = ['c4-g1', 'c4-g2'];
+const at4 = (text: string, coveredGoalIds: string[] = []) =>
+  LESSON_4.task.respond({ text, coveredGoalIds, turnIndex: 0, hour: 10, tutorName: 'Markel' });
+
+test('clase 4: la conversación completa', () => {
+  const turns = talk(LESSON_4, ['Zortzi ikasle.', 'Irakasle bat.', 'Zenbat mediku?']);
+  assert.deepEqual(turns.map((t) => t.eu), [
+    'Bai, zortzi ikasle. Eta zenbat irakasle?',
+    'Bai, irakasle bat. Ander medikua da.',
+    'Bi mediku. Agur! Gero arte!',
+  ]);
+  assert.equal(turns[2].isComplete, true);
+  assert.ok(turns.every((t) => t.noteKind === undefined));
+  const together = talk(LESSON_4, ['Zortzi ikasle eta irakasle bat', 'Zenbat idazle?']);
+  assert.deepEqual(together[0].coveredGoalIds, H2);
+  assert.match(together[0].eu, /^Bai, zortzi ikasle eta irakasle bat\. Ander/);
+  assert.match(together[1].eu, /^Idazle bat: Jon\./);
+  for (const text of ['Zortzi ikasle. Eta zenbat mediku?', 'Zortzi ikasle, eta zenbat mediku?']) {
+    const turn = at4(text);
+    assert.deepEqual(turn.coveredGoalIds, ['c4-g1', 'c4-g3'], text);
+    assert.equal(turn.eu, 'Bai, zortzi ikasle. Bi mediku. Eta zenbat irakasle?');
+  }
+});
+
+test('clase 4: ninguna respuesta válida se rechaza, aunque no se haya enseñado', () => {
+  for (const text of [
+    'Zortzi', 'Zortzi dira', 'Zortzi ikasle daude', 'Ikasleak zortzi dira', 'Zortzi lagun', 'Zortzi pertsona', 'Bai, zortzi ikasle', 'Kaixo! Zortzi ikasle.',
+    'Zortzi ikasle ditugu', 'Hemen zortzi ikasle daude', 'Guztira zortzi', 'Zortzi guztira', 'Ez zazpi, zortzi', 'ZORTZI IKASLE!',
+    'Bat, bi, hiru, lau, bost, sei, zazpi, zortzi', 'Bat bi hiru lau bost sei zazpi zortzi', 'Zazpi ikasle, zortzi ikasle',
+  ]) assert.deepEqual(at4(text).coveredGoalIds, H1, text);
+  for (const text of [
+    'Bat', 'Bat da', 'Irakasle bat dago', 'Irakasle bat: Miren', 'Irakasle bakar bat', 'Irakasle bat bakarrik', 'Bakarra', 'Irakaslea bat da', 'Bat irakaslea da', 'Irakasle bat eta bi mediku',
+  ]) assert.deepEqual(at4(text, H1).coveredGoalIds, H2, text);
+  for (const text of [
+    'Zenbat mediku', 'Zenbat mediku dira?', 'Zenbat mediku daude?', 'Zenbat mediku dago?', 'Medikuak zenbat dira?', 'Zenbat dira medikuak?', 'Eta zenbat mediku?',
+    'Zenbat sendagile?', 'Eta medikuak?', 'Bi mediku?', 'Mediku bi?', 'Mediku bat?', 'Zenbat sukaldari?', '¿Zenbat mediku?',
+  ]) assert.equal(at4(text, H2).isComplete, true, text);
+  assert.match(at4('Mediku bat?', H2).eu, /^Ez, bi mediku/);
+  assert.match(at4('Zenbat mediku', H2).noteEs!, /añade «\?»/);
+});
+
+test('clase 4: lo que no vale no cumple el objetivo, se dice por qué y lleva su clase de aviso', () => {
+  const cases: [string, string[], RegExp, string | undefined][] = [
+    ['Zazpi ikasle', [], /«siete estudiantes».*Son ocho/, 'no-contesta'],
+    ['Zazpi ikasle eta Ane', [], /Siete y Ane: eso es/, 'no-contesta'],
+    ['Zortzi irakasle', [], /«ocho profesores»/, 'no-contesta'],
+    ['Zortzi ikaslea', [], /sin la -a: «Zortzi ikasle\.»/, 'revisa'],
+    ['Zortzi ikasleak', [], /«los ocho estudiantes»/, 'no-contesta'],
+    ['Ikasle zortzi', [], /va delante del nombre/, 'revisa'],
+    ['Zortzi ikasle bat', [], /aquí sobra/, 'revisa'],
+    ['zortsi ikasle', [], /En «zortsi» va una «z», no una «s»\. Se escribe «zortzi»/, 'revisa'],
+    ['Zortzi ikazle', [], /En «ikazle» va una «s», no una «z»\. Se escribe «ikasle»/, 'revisa'],
+    ['Zortzi blabla', [], /No reconozco «blabla»/, 'no-reconocido'],
+    ['Zortziak', [], /«los ocho».*«las ocho»/, 'no-contesta'],
+    ['8', [], /con letras: 8 es «zortzi»/, 'revisa'],
+    ['Zortzi ikasle?', [], /sin «\?»/, 'no-contesta'],
+    ['Ez dira zortzi', [], /cuántos no son/, 'no-contesta'],
+    ['Ez dago ikaslerik', [], /no hay ninguno/, 'no-contesta'],
+    ['Ikasle', [], /Falta decir cuántos/, 'no-contesta'],
+    ['ocho estudiantes', [], /«Zortzi ikasle\.»/, 'en-castellano'],
+    ['siete estudiantes', [], /«Zazpi ikasle\.».*Son ocho/, 'en-castellano'],
+    ['Zenbat ikasle?', [], /te toca contestar/, 'no-contesta'],
+    ['Ni Sol naiz', [], /Te pregunta cuántos/, 'no-contesta'],
+    ['blabla', [], /No reconozco «blabla»/, 'no-reconocido'],
+    ['Ez dakit', [], /Son ocho/, undefined],
+    ['Irakaslea', H1, /Falta decir cuántos/, 'no-contesta'],
+    ['Irakaslea bat', H1, /sin la -a: «Irakasle bat\.»/, 'revisa'],
+    ['Bat irakaslea', H1, /«Bat» va detrás/, 'revisa'],
+    ['Irakasle bad', H1, /En «bad» va una «t», no una «d»\. Se escribe «bat»/, 'revisa'],
+    ['1 irakasle', H1, /«bat», y va detrás/, 'revisa'],
+    ['Ikasle bat', H1, /un o una estudiante/, 'no-contesta'],
+    ['Miren irakaslea da', H1, /cuántos profesores/, 'no-contesta'],
+    ['una profesora', H1, /«Irakasle bat\.»/, 'en-castellano'],
+    ['Zenbat?', H2, /Falta decir qué cuentas/, 'no-contesta'],
+    ['Zenbat medikua?', H2, /sin la -a/, 'revisa'],
+    ['Zenbat medikuak dira?', H2, /sin -ak/, 'revisa'],
+    ['Mediku zenbat?', H2, /«Zenbat» va delante/, 'revisa'],
+    ['senbat mediku?', H2, /Se escribe «zenbat»/, 'revisa'],
+    ['Zenbat mediko?', H2, /Se escribe «mediku»/, 'revisa'],
+    ['Zenbat blabla?', H2, /No reconozco «blabla»/, 'no-reconocido'],
+    ['Zenbat ikasle?', H2, /eso ya lo sabemos/, 'no-contesta'],
+    ['Zenbat lagun?', H2, /no hemos hablado/, 'no-contesta'],
+    ['cuantos medicos hay', H2, /«Zenbat mediku\?»/, 'en-castellano'],
+    ['Zenbat medico?', H2, /«Zenbat mediku\?»/, 'en-castellano'],
+    ['Bi mediku', H2, /dice cuántos hay/, 'no-contesta'],
+    ['Ba al dago medikurik?', H2, /no cuántos/, 'no-contesta'],
+    ['Nor da Ander?', H2, /preguntas tú/, 'no-contesta'],
+  ];
+  for (const [text, covered, note, kind] of cases) {
+    const turn = at4(text, covered);
+    assert.deepEqual(turn.coveredGoalIds, covered, text);
+    assert.match(turn.noteEs ?? '', note, text);
+    assert.equal(turn.noteKind, kind, text);
+  }
+});
+
+test('clase 4: «bat» delante se ajusta con su regla, y lo correcto o dudoso no se toca', () => {
+  const live = findLiveAdjustment('Bat irakasle', [], LESSON_4.checkSentence);
+  assert.equal(live?.ruleId, 'num-bat-detras');
+  assert.equal(live?.suggested, 'Irakasle bat.');
+  assert.deepEqual(at4('Bat irakasle', H1).coveredGoalIds, H2);
+  assert.equal(findLiveAdjustment('Kaixo, bat etxe', [], LESSON_4.checkSentence)?.suggested, 'Etxe bat.');
+  for (const text of [
+    'Irakasle bat', 'Bat irakaslea da', 'Bat, irakasle', 'Beste bat ikasle da', 'Hamaika ikasle', 'Etxe bi', 'Mediku bi', 'Bi etxe', 'Ikasle zortzi', 'Zortzi ikaslea',
+    'Bat, bi, hiru', 'Hogeita bat ikasle', '«Bat etxe»', 'Bakar bat ikasle da', 'Hamar bat ikasle',
+  ]) assert.deepEqual(collectCorrections([], text, String, LESSON_4.checkSentence), [], text);
+  assert.equal(evaluateProduction(LESSON_4.production[1], undefined, 'Irakasle bat', false)?.outcome, 'correcta');
 });
 
 test('la hoja de teoría solo usa reglas con respaldo y lo que ha salido en la clase', () => {

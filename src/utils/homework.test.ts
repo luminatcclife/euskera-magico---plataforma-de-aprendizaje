@@ -148,7 +148,7 @@ test('lo que no se puede comprobar se dice: ni error ni acierto', () => {
   assert.deepEqual(verdicts(task), ['sin-comprobar', 'sin-comprobar', 'en-parte', 'sin-comprobar']);
   const { fields, adjustments } = reviewHomework(task);
   assert.deepEqual(adjustments, []);
-  assert.match(fields[0].noteEs, /letra por letra/);
+  assert.match(fields[0].noteEs, /va separado: «egun on»/);
   assert.match(fields[2].noteEs, /«miren»/);
   assert.match(fields[3].noteEs, /No digo que esté mal/);
 });
@@ -212,6 +212,21 @@ test('clase 3: profesión, persona y -a final', () => {
   assert.match(crossed.fields[1].noteEs, /iturgina/);
 });
 
+test('clase 4: números en letras, el sitio de «bat» y preguntar cuántos', () => {
+  const good = deliver('c4-deber', ['hiru, zazpi, hamar', 'Etxe bat.', 'Bi mediku', 'Zenbat ikasle?']);
+  assert.deepEqual(verdicts(good), Array(4).fill('bien'));
+  assert.deepEqual(verdicts(deliver('c4-deber', ['Hiru zazpi eta hamar', 'etxe bat', 'Bi sendagile', 'Zenbat ikasle dira?'])), Array(4).fill('bien'));
+  // «Mediku bi» es una variante; lo demás no es lo que se pedía: matices, no errores
+  const nuance = deliver('c4-deber', ['iru, zazpi, hamar', 'Etxea bat', 'Mediku bi', 'Zenbat ikaslea?']);
+  assert.deepEqual(verdicts(nuance), ['en-parte', 'matiz', 'matiz', 'matiz']);
+  assert.deepEqual(reviewHomework(nuance).adjustments, []);
+  assert.match(reviewHomework(deliver('c4-deber', ['3, 7, 10', '', '', ''])).fields[0].noteEs, /con letras/);
+  const wrongPlace = reviewHomework(deliver('c4-deber', ['hiru, zazpi, hamar', 'Bat etxe', 'Bi mediku', 'Zenbat ikasle?']));
+  assert.deepEqual(wrongPlace.fields.map((f) => f.verdict), ['bien', 'ajuste', 'bien', 'bien']);
+  assert.equal(wrongPlace.adjustments[0].ruleId, 'num-bat-detras');
+  assert.equal(wrongPlace.adjustments[0].examples[0].suggested, 'Etxe bat.');
+});
+
 test('clase 12: la falta de -k se corrige con su regla, y lo demás no se da por comprobado', () => {
   const task = deliver('hw-1', ['Ane ura edan du', 'Mirenek liburua irakurri du', 'Hola qué tal', 'Ane etorri da', '']);
   const review = reviewHomework(task);
@@ -228,4 +243,18 @@ test('leer en voz alta se anota como hecho, sin valorar la pronunciación', () =
 
 test('ningún paso pasa de 5 minutos', () => {
   INITIAL_HOMEWORK_LIST.flatMap((t) => t.steps).forEach((s) => assert.ok(s.minutes <= 5, s.titleEs));
+});
+
+test('una letra cambiada se señala, también en los deberes', () => {
+  const notes = (id: string, answers: string[]) => reviewHomework(deliver(id, answers)).fields.map((f) => f.noteEs);
+  const c1 = notes('c1-deber', ['Egun un', 'Arratsalde hon', 'Gavon', 'Gero harte']);
+  [/«un» va una «o», no una «u»/, /«hon» sobra una «h»/, /«gavon» va una «b», no una «v»/, /«harte» sobra una «h»/].forEach((m, i) => assert.match(c1[i], m));
+  const c2 = notes('c2-deber', ['Ni Sol nais', 'Ura Ane da', 'Zu Miren sara?', 'Nola dusu izena?']);
+  [/Se escribe «naiz»/, /«Ura» es «el agua»/, /Se escribe «zara»/, /Se escribe «duzu»/].forEach((m, i) => assert.match(c2[i], m));
+  const c3 = notes('c3-deber', ['Ni irakazlea naiz', 'Jon medicua da']);
+  [/Se escribe «irakaslea»/, /Se escribe «medikua»/].forEach((m, i) => assert.match(c3[i], m));
+  const c4 = notes('c4-deber', ['iru, zaspi, hamar', 'Eche bat', 'Bi medicu', 'Senbat ikazle?']);
+  [/«zazpi»/, /«etxe»/i, /«mediku»/, /«zenbat»/].forEach((m, i) => assert.match(c4[i], m, c4[i]));
+  // Otra manera de despedirse no se corrige
+  assert.match(notes('c1-deber', ['', '', '', 'Laster arte!'])[3], /No digo que esté mal/);
 });

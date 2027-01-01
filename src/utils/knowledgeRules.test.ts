@@ -311,9 +311,11 @@ test('las reglas que pueden marcar error por nivel 2 son las revisadas', () => {
   // orac-ere-detras está porque EG2021 da por no adecuado ponerlo delante y EGLU III lo da «siempre» detrás (26-12-2026).
   // verbo-objeto-plural está por EGLU II, §6.7.4; solo vale con objeto determinado (liburuak): «Hiru liburu erosi dut» es variante.
   // verbo-concordancia-persona está por EGLU I, §2.3: el verbo cambia con el sujeto en toda oración con verbo conjugado.
+  // num-bat-detras está por EG2021, §16.2.2a («beti… ezinbestean»), y solo para «bat etxe»: «etxe bi» es variante (29-12-2026).
   // orac-interrogativo-pegado no está: EG2021 (nota 446) recoge ejemplos con el sujeto en medio.
   assert.deepEqual(rules.filter(puedeMarcarErrorPorNivel2).map((r) => r.id).sort(), [
     'decl-nork',
+    'num-bat-detras',
     'orac-ere-detras',
     'verbo-ari-izan',
     'verbo-ari-vs-egon',
