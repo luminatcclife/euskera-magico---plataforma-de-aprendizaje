@@ -547,16 +547,16 @@ test('clase 1: lo que está bien pero no contesta se reconoce y se dice qué sig
 const respondAtGoodbye = (text: string, hour: number, openingEu: string) =>
   LESSON_1.task.respond({ text, coveredGoalIds: ['c1-g1', 'c1-g2'], turnIndex: 2, hour, tutorName: 'Miren', openingEu });
 
-test('clase 1: «Gabon!» y «Gau on!» también despiden, pero solo de noche', () => {
+test('clase 1: «Gabon!» y «Gau on!» también despiden desde las cinco de la tarde, pero no de día', () => {
   for (const goodbye of ['Gabon!', 'gabon', 'Gabón', 'Gau on!', 'Agur, gabon!', 'Gabon pasa!']) {
-    for (const [hour, openingEu] of [[20, 'Arratsalde on!'], [22, 'Gabon!'], [1, 'Gabon!'], [6, 'Gabon!']] as const) {
+    for (const [hour, openingEu] of [[17, 'Arratsalde on!'], [19, 'Arratsalde on!'], [20, 'Arratsalde on!'], [22, 'Gabon!'], [1, 'Gabon!'], [6, 'Gabon!']] as const) {
       const turn = respondAtGoodbye(goodbye, hour, openingEu);
       assert.equal(turn.isComplete, true, `${goodbye} a las ${hour}`);
       assert.equal(turn.noteEs, undefined, `${goodbye} a las ${hour}`);
     }
   }
   // De día no toca: se dice qué significa y qué decir, sin tratarlo como un error
-  for (const [text, hour, openingEu] of [['Gabon!', 10, 'Egun on!'], ['Gau on!', 17, 'Arratsalde on!'], ['Gabon!', 19, 'Arratsalde on!']] as const) {
+  for (const [text, hour, openingEu] of [['Gabon!', 10, 'Egun on!'], ['Gau on!', 16, 'Arratsalde on!']] as const) {
     const early = respondAtGoodbye(text, hour, openingEu);
     assert.equal(early.isComplete, false, `${text} a las ${hour}`);
     assert.equal(early.noteKind, 'no-contesta');
@@ -567,8 +567,8 @@ test('clase 1: «Gabon!» y «Gau on!» también despiden, pero solo de noche', 
 });
 
 test('clase 1: «Ondo. Gabon!» contesta y se despide', () => {
-  assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo. Gabon!'], 21)[1].isComplete, true);
-  assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo. Gabon!'], 19)[1].isComplete, false);
+  assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo. Gabon!'], 19)[1].isComplete, true);
+  assert.equal(talk(LESSON_1, ['Kaixo!', 'Ondo. Gabon!'], 16)[1].isComplete, false);
   // Pero saludar con «Gabon!» no es despedirse
   assert.equal(talk(LESSON_1, ['Gabon! Ondo, eta zu?'], 22)[0].isComplete, false);
 });

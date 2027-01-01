@@ -17,7 +17,7 @@ Saber gramática no basta: hay que saber qué decir a quién, y cómo escribir p
 | Euskera | Castellano | Cuándo |
 | :--- | :--- | :--- |
 | *Kaixo!* | ¡Hola! | Entre conocidos (coloquial) [EH] |
-| *Aupa!* · *Epa!* | ¡Hola! (informal) | Entre conocidos |
+| *Aupa!* · *Hepa!* | ¡Hola! (informal) | Entre conocidos [EH]. No *epa*: Euskaltzaindia recomienda *hepa* |
 | *Egun on!* | Buenos días | Por la mañana [EH] |
 | *Arratsalde on!* | Buenas tardes | Por la tarde [EH] |
 | *Gabon!* · *Gau on!* | Buenas noches | Por la noche; *gabon* es del sur [EH] |

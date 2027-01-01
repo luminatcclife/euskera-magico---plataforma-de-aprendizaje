@@ -67,7 +67,7 @@ const FROM_SPANISH: [es: string, eu: string][] = [
 const withoutAccents = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '');
 
 /* Lo que contesta a cada paso. Incluye formas correctas que la clase no enseña. */
-const HELLO = ['kaixo', 'aupa', 'epa', 'baita zuri ere', 'zuri ere bai'];
+const HELLO = ['kaixo', 'aupa', 'hepa', 'epa', 'baita zuri ere', 'zuri ere bai'];
 const HOW_ARE_YOU = ['ondo', 'ongi', 'gaizki', 'txarto', 'primeran', 'ederki', 'bikain', 'pozik', 'nekatuta', 'nago'];
 const GOODBYE = ['agur', 'gero arte', 'bihar arte', 'laster arte', 'ikusi arte'];
 const ASK_BACK = ['eta zu', 'ta zu', 'zer moduz'];
@@ -133,7 +133,10 @@ function findMisspelling(tokens: string[]): { distance: number; taught: string; 
 }
 
 const HALF_EXPRESSIONS = new Set(['egun', 'gau', 'arratsalde']);
-const isNightTime = (hour: number, openingEu?: string) => greetingForHour(hour) === GABON || openingEu === GABON.eu;
+
+/** Desde las cinco de la tarde, «gabon» ya se dice aunque sea de día (Azkue, citado en el OEH). */
+const GABON_FROM_HOUR = 17;
+const isGabonTime = (hour: number, openingEu?: string) => hour >= GABON_FROM_HOUR || hour < 6 || openingEu === GABON.eu;
 
 const isRealWord = (word: string) => isCommonWord(word) || isKnownProperName(word) || isCourseWord(word);
 
@@ -142,7 +145,7 @@ const quote = (form: string) => `«${form.charAt(0).toUpperCase()}${form.slice(1
 /**
  * Los saludos con hora también despiden: el EH da «Elkarri gabon esanda abiatu ziren», y el OEH
  * recoge «egun on» como despedida, aunque menos. Cada uno vale solo a su hora: la real o la del saludo
- * de apertura. «Gabon» y «gau on», solo de noche, por indicación del especialista (31-12-2026).
+ * de apertura. «Gabon» y «gau on» no valen de día, por indicación del especialista (31-12-2026).
  */
 function findTimedFarewell(
   said: string,
@@ -155,7 +158,7 @@ function findTimedFarewell(
     const isAfterAnswer =
       coveredGoalIds.includes('c1-g1') && !!feeling && said.lastIndexOf(` ${night} `) > said.indexOf(` ${feeling} `);
     if (!isGoodbyeStep && !isAfterAnswer) return null;
-    return isNightTime(hour, openingEu) ? {} : null;
+    return isGabonTime(hour, openingEu) ? {} : null;
   }
   if (!isGoodbyeStep) return null;
   const day = TIMED.find(
@@ -225,7 +228,7 @@ export function respondLesson1({ text, coveredGoalIds, hour, openingEu }: TaskTu
       expected: 'Te pregunta qué tal estás. «Ondo, eta zu?» es «bien, ¿y tú?».',
       answers: ['ondo', 'eta zu'],
     },
-    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte', ...(isNightTime(hour, openingEu) ? ['gabon', 'gau on'] : [])] },
+    'c1-g3': { said: 'Agur!', expected: 'Se está despidiendo: puedes decir «Agur!» o «Gero arte!»', answers: ['agur', 'gero arte', ...(isGabonTime(hour, openingEu) ? ['gabon', 'gau on'] : [])] },
   }[step]!;
 
   /** Una expresión correcta que no contesta a lo que ha dicho la profesora: qué significa. */

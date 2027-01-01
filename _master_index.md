@@ -1,6 +1,6 @@
 # Índice maestro · Euskera mágico
 
-Actualizado: 31-12-2026
+Actualizado: 01-01-2027
 
 ## Estado actual
 
@@ -589,10 +589,10 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
   - *tx* se enseña como «una t y la x de *kaixo*», no como la «ch» castellana: esa comparación sigue sin aparecer en ninguna obra leída (`pron-tx`, sin tocar).
   - El tutor detecta ya *Ni irakaslea da*, si la profesión está en `src/utils/professions.ts` (contrastada en el EH).
 - **31-12-2026 · Respuestas del especialista, preguntas 8 a 24:**
-  - Las ha preparado con ayuda de un programa de IA y dice que la revisión es suya. No citan obras: no cuentan como `consultadas` ni bastan para pasar una regla a `verificado`. Texto literal en el informe (`especificaciones/2026-12-29_informe_para_el_especialista.docx`).
-  - ***Gabon* y *Gau on* al despedirse, solo de noche** (pregunta 8): de 20:00 a 6:00, o si la profesora ha abierto con *Gabon!*. A otra hora el tutor dice qué significan y propone *Agur!*, sin marcar error. Sustituye a lo del 26-12-2026 (valían siempre, con un comentario antes de las cinco). **Por confirmar:** las 20:00 son nuestras; el especialista solo dice «franja nocturna o al irse a dormir».
+  - Las ha preparado con ayuda de un programa de IA y dice que la revisión es suya. No citan obras: no cuentan como `consultadas` ni bastan para pasar una regla a `verificado`. Texto literal en el informe (`2026-12-29_informe_para_el_especialista.docx`), que no está en el repositorio porque es público.
+  - ***Gabon* y *Gau on* al despedirse, no de día** (pregunta 8): valen desde las cinco de la tarde y hasta las 6:00, o si la profesora ha abierto con *Gabon!*. De día el tutor dice qué significan y propone *Agur!*, sin marcar error. Sustituye a lo del 26-12-2026 (valían siempre, con un comentario antes de las cinco). El especialista solo dice «franja nocturna o al irse a dormir»; las 20:00 que se pusieron el 31-12 eran nuestras y el 01-01-2027 se cambiaron por las 17:00 de Azkue, citado en el OEH.
   - **Fuera de la clase 1 «la forma del sur»** (pregunta 10): *Gabon!* es la forma principal y *Gau on!*, una variante. El dato del EH sigue en el cap. 13 y en las fuentes de `estilo-saludos`.
-  - **`estilo-saludos-informales` pierde el «⚠ comprobar»** (pregunta 12): *aupa* y *epa* son informales. Sigue `pendiente-especialista`, porque no se le ha preguntado si *Kaixo* sirve con desconocidos.
+  - **`estilo-saludos-informales` pierde el «⚠ comprobar»** (pregunta 12): *aupa* y *epa* son informales. **Corregido el 01-01-2027 con el EH:** recomienda no usar *epa* y remite a *hepa*, así que la regla y el cap. 13 enseñan *Hepa!*; el tutor sigue entendiendo *epa*. Sigue `pendiente-especialista`, porque no se le ha preguntado si *Kaixo* sirve con desconocidos.
   - Sin cambios: *Egun on* y *Arratsalde on* como despedida (9), que ya llevaban la aclaración que pide, y *Barkatu* como «perdón» (11).
   - **Las traducciones al pie de la letra se etiquetan siempre** (pregunta 16): faltaba «literalmente» en la hoja de teoría de la clase 1 y en una explicación de la clase 2.
   - **Clase 3: la *tx*, «como la «ch» castellana»** (pregunta 18), con *t* + *x* como truco para verla escrita. Sustituye a lo del 26-12-2026. Encaja con el /tʃ/ de Hualde y otros (2010); ninguna obra leída hace la comparación.
@@ -608,6 +608,6 @@ cd ~/llama.cpp && cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF && cmake --bu
     - No se propone cambiar el *Kaixo!* del tutor en la clase 2: el informe no mostraba que antes contesta *Zu … zara*.
   - **Parte 4, empezada:** pronunciación, ortografía y sintagma nominal, sin cambios (6 de 20 reglas). Faltan declinación, pronombres, numerales, verbo, oración simple y estilo.
     - Propone la norma 87 como apoyo de `pron-tx`. Leída el 31-12-2026: su regla V solo pone la *tx* en la lista de letras que se pronuncian como se escriben; no la compara con la «ch». No se añade a `consultadas`.
-  - **Preguntas para el especialista:** *Nik irakurtzen ari dut* en principiantes; Orixe en EGLU II, pág. 438; el ergativo con los verbos del tiempo; *Euria ari da*; la página de *Ardiak zaintzen dago* en EGLU VII; desde qué hora se despide uno con *Gabon*; si *Eta zu?* es natural tras *Zu … zara. Kaixo!*; la fuente de que *Miren irakasle da* sea más formal; leer en voz alta las frases de las clases, y escuchar cinco audios (*zu / su*, *hotz / hots*, *atzo / atso*, *egoera*, *liburutegi*).
+  - **Preguntas para el especialista:** *Nik irakurtzen ari dut* en principiantes; Orixe en EGLU II, pág. 438; el ergativo con los verbos del tiempo; *Euria ari da*; la página de *Ardiak zaintzen dago* en EGLU VII; desde qué hora se despide uno con *Gabon* (usamos las 17:00 de Azkue); si *Eta zu?* es natural tras *Zu … zara. Kaixo!*; la fuente de que *Miren irakasle da* sea más formal; leer en voz alta las frases de las clases, y escuchar cinco audios (*zu / su*, *hotz / hots*, *atzo / atso*, *egoera*, *liburutegi*).
   - **La prueba del tutor hay que repetirla antes de cerrar la v1:** ha cambiado el texto de varias reglas, que el modelo recibe. Además, `casos.json` está sin regenerar: con las reglas de hoy saldrían 33 casos, por `verbo-concordancia-persona`.
   - `npm test` 220/220; prueba del tutor 20/20; `tsc`, sin errores.

@@ -485,7 +485,7 @@ const FUNCTION_WORDS = words(`
   oso nahiko samar asko gutxi gehiago gutxiago pixka apur ia soilik behintzat gainera bestela
   bi hiru lau bost sei zazpi zortzi bederatzi hamar hamaika hamabi hogei berrogei ehun mila zenbat zenbait hainbat
   hemen hor han hona horra hara nola noiz non nora nondik zergatik hala horrela honela
-  kaixo agur aupa epa mesedez barkatu bikain primeran ederki ondo ongi gaizki txarto hobeto azkar poliki lasai
+  kaixo agur aupa hepa epa mesedez barkatu bikain primeran ederki ondo ongi gaizki txarto hobeto azkar poliki lasai
   agian beharbada noski jakina benetan bezala baino arte gabe bidez buruz batera bakarrik pozik
   nire zure bere gure zuen haien haren hire neure geure beren
 `);
