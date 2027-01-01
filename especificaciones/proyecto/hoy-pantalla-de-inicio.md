@@ -6,6 +6,8 @@
 
 > **Integrado el 23-11-2026** con «Decisiones 19-11»: Hoy es el recibidor, con barra de áreas; «Empezar clase» con tutor a elegir; tarjeta de Deberes; «Esta semana» como conteo que suma; «visibilidad sin castigo» en lugar de «sin culpa». Los móviles 2, 3 y 4 se rehicieron el 19-11 y se corrigieron el 24-12. Las decisiones posteriores viven en `_master_index.md`.
 
+> **Diseño nuevo, 01-01-2027** («C2 · Más viva», del lienzo [Prueba de estilos](https://claude.ai/artifact/4etmLK32V6qeive5FWT6CC)). Donde este documento diga otra cosa, vale §16.
+
 ## 1. Para qué sirve
 
 Decir qué toca ahora y dejar empezar con un clic. Hoy no enseña, no consulta y no mide: **orienta y arranca**.
@@ -224,3 +226,22 @@ Lo que la app todavía no permite cumplir del todo, y qué hace mientras tanto:
 - Perfil de aprendizaje en Ajustes (decisión 9 de la Matriz y 6 del alcance v2, 13-12-2026).
 - Poses de la mascota para Hoy.
 - Pantallas propias de Vocabulario, Fonética, Reglas y Trucos.
+
+## 16. Diseño «C2 · Más viva» (01-01-2027)
+
+Sol pidió aplicar el panel del lienzo «Prueba de estilos». La maqueta solo cubre escritorio; el móvil es una propuesta.
+
+| Zona | Cómo queda |
+| :--- | :--- |
+| Barra de áreas | Lateral, en menta, desde 1280 px; por debajo, arriba. En el Aula sigue arriba y sin color, porque allí el color es de Biok |
+| Áreas visibles | Hoy, Deberes y Vocabulario. Fonética, Reglas y Trucos están ocultas durante la prueba del profesor (`HIDDEN_AREAS`, en `Header.tsx`); sus pantallas siguen en la app. Sol aún puede cambiarlo |
+| Saludo | Según la hora (*Egun on*, *Arratsalde on*, *Gabon*), con las mismas horas que la clase 1 |
+| Tarjeta principal | Fondo ocre suave, título de la clase en euskera con la traducción debajo, y Kimu con su burbuja (en el móvil, la burbuja solo sale el primer día). Cambia la decisión del 24-12 de que no hablara |
+| Objetivo de hoy | El «Puedo…» de la clase propuesta; lleva a Progreso, donde están todas las clases |
+| Deberes y repaso | Tarjetas de color, solo si hay algo |
+
+**Fuera, confirmado por Sol el 01-01-2027:** el conteo de días de la semana con sus círculos (sustituye a la decisión del 19-11), los minutos del día y las medallas. Los días con clase se siguen guardando, porque deciden qué propone la tarjeta.
+
+**De la maqueta, sin programar:** «Entzun», «Hitz egin» y «Hitzak», porque las dos primeras no tienen pantalla y la tercera repite Vocabulario; y la lista de palabras «Para repasar», porque enseñaría las respuestas del repaso.
+
+**Sin desplazamiento:** cabe entero en 1280 × 720, 390 × 844 y 390 × 664 con una tarjeta de color. En un móvil de 360 × 640 con deberes y repaso a la vez sobran unos 30 px; el botón principal se ve siempre.

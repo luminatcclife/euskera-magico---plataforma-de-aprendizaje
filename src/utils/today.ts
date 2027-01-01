@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Lógica pura de «Hoy», la pantalla de inicio: qué propone la tarjeta principal, los caminos
- * de «Tengo poco tiempo» y el conteo de días con clase, que suma y nunca vuelve a cero.
+ * de «Tengo poco tiempo» y el registro de los días con clase.
  * Definición: especificaciones/proyecto/hoy-pantalla-de-inicio.md
  */
 
@@ -50,44 +50,6 @@ export function recordClassDay(days: ClassDays, today: Date, finished: boolean):
     studied: [...days.studied, key],
     finished: finished ? [...days.finished, key] : days.finished,
   });
-}
-
-export interface WeekDay {
-  letter: string;
-  nameEs: string;
-  done: boolean;
-  isToday: boolean;
-}
-
-export interface WeekSummary {
-  days: WeekDay[];
-  weekCount: number;
-  monthCount: number;
-}
-
-const WEEK_DAYS: [letter: string, nameEs: string][] = [
-  ['L', 'lunes'],
-  ['M', 'martes'],
-  ['X', 'miércoles'],
-  ['J', 'jueves'],
-  ['V', 'viernes'],
-  ['S', 'sábado'],
-  ['D', 'domingo'],
-];
-
-export function summarizeClassWeek(days: ClassDays, today: Date): WeekSummary {
-  const todayKey = toDateKey(today);
-  const mondayOffset = (today.getDay() + 6) % 7;
-  const week = WEEK_DAYS.map(([letter, nameEs], index) => {
-    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - mondayOffset + index);
-    const key = toDateKey(date);
-    return { letter, nameEs, done: days.studied.includes(key), isToday: key === todayKey };
-  });
-  return {
-    days: week,
-    weekCount: week.filter((d) => d.done).length,
-    monthCount: days.studied.filter((d) => d.slice(0, 7) === todayKey.slice(0, 7)).length,
-  };
 }
 
 /* ------------------------------------------------------------------ */
