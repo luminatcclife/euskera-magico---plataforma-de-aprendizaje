@@ -63,8 +63,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     <fieldset aria-describedby="ajustes-perfil-nota">
       <legend className="font-rounded font-medium text-[22px]">Cómo aprendes</legend>
       <p id="ajustes-perfil-nota" className="text-[17px] text-plat-muted">
-        Elegir TDAH o altas capacidades no significa que tengas un diagnóstico: solo activa ese tipo de adaptación.
-        Puedes cambiarlo cuando quieras.
+        Elegir una opción orientada a TDAH o altas capacidades no significa que tengas un diagnóstico: solo activa ese
+        tipo de adaptación. Puedes cambiarla cuando quieras.
       </p>
       {(Object.keys(LEARNING_PROFILES) as LearningProfileMode[]).map((mode) => (
         <label key={mode} className={OPTION}>
