@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { INITIAL_HOMEWORK_LIST } from './homework';
 import { createClassSession } from './classSession';
+import { CLASS_LESSONS } from './lessons';
 import { LESSON_1 } from './lessons/lesson1';
 import { LESSON_2 } from './lessons/lesson2';
 import { LESSON_12 } from './lessons/lesson12';
@@ -126,7 +127,7 @@ test('la entrada del aula propone siempre una clase, aunque hoy toque repaso o d
   assert.equal(afterClass.card.kind, 'repaso');
   assert.deepEqual(afterClass.classroom?.action, { type: 'clase', lessonId: 'c2' });
 
-  const all = input({ completedLessons: ['c1', 'c2', 'c3', 'c4', 'c5'] });
+  const all = input({ completedLessons: CLASS_LESSONS.map((l) => l.id) });
   assert.equal(planToday(all).classroom, null);
   assert.deepEqual(planToday({ ...all, lessonsToRepeat: ['c2'] }).classroom?.action, { type: 'clase', lessonId: 'c2' });
 });
