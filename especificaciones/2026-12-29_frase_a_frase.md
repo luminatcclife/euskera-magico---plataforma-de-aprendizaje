@@ -2,7 +2,7 @@
 
 **Qué es:** el paso de la fase «Texto» que explica cada frase antes de la conversación y de sus preguntas. Lo pidió la usuaria tras probar las clases: sin saber qué es *hura* o *nola duzu*, contestar era adivinar.
 
-**Estado:** programado en las clases 1, 2, 3, 4, 5 y 12. El contenido vive en `explainEs` y `whyEs` de cada frase (`src/utils/lessons/`). Falta la revisión del especialista.
+**Estado:** programado en las clases 1 a 6 y 12. El contenido vive en `explainEs` y `whyEs` de cada frase (`src/utils/lessons/`). Falta la revisión del especialista.
 
 ## Cómo funciona
 
@@ -75,6 +75,19 @@ Quien ya lo sabe salta a cualquier paso desde la barra de arriba.
 | `c5-t3` | *Ni ere ez. Ikaslea naiz.* | Ander ha dicho que no es profesor, y Ane tampoco lo es. Por eso termina con «ez». Después dice lo que sí es. |  |
 | `c5-t4` | *Ni ere bai! Nor da irakaslea?* | Ane acaba de decir que es estudiante, e Iker también lo es: por eso termina con «bai». «Nor da» es de la clase 2. |  |
 | `c5-t5` | *Miren. Ni medikua naiz.* | La profesora es Miren. Fíjate: al decir lo que es, Ander pone el verbo al final. Al decir lo que no era, no estaba ahí. |  |
+
+### Clase 6
+
+| Id | Frase | Explicación | El porqué (plegado) |
+| :--- | :--- | :--- | :--- |
+| `c6-t1` | *Kaixo! Ni Amaia naiz. Eta zu?* | Saludo de la clase 1 y nombre de la clase 2. Esta línea ya es tuya. |  |
+| `c6-t2` | *Ni Jon naiz. Nongoa zara?* | Jon contesta y hace una pregunta nueva. Son dos palabras: «de dónde» y «eres». |  |
+| `c6-t3` | *Bilbokoa naiz. Eta zu?* | Lo que en castellano son dos palabras, «de Bilbao», en euskera es una sola: Bilbo + koa. | La -a del final es la misma de «irakaslea». Al pie de la letra, «Bilbokoa» es «la de Bilbao» o «el de Bilbao». |
+| `c6-t4` | *Ni ere bai! Kafe bat nahi duzu?* | Jon también es de Bilbao, y la invita. «Nahi duzu» va junto y quiere decir «quieres». | «Duzu» es el de «Nola duzu izena?», de la clase 2. Por eso no hace falta decir «tú». |
+| `c6-t5` | *Barkatu, ez dut ulertzen. Poliki, mesedez.* | Amaia no lo ha pillado y lo dice sin salir del euskera. Por ahora, «ez dut ulertzen» es una frase hecha: «no entiendo». | Fíjate en «ez dut»: «ez» va pegado al verbo, igual que en «ez naiz». |
+| `c6-t6` | *Kafe bat nahi duzu?* | La misma pregunta, más despacio. Ha funcionado. |  |
+| `c6-t7` | *Bai, eskerrik asko!* | Acepta dando las gracias. Para decir que no, cambia solo la primera palabra: «Ez, eskerrik asko». |  |
+| `c6-t8` | *Ez horregatik!* | La respuesta a «eskerrik asko». Al pie de la letra es «no por eso», parecido a «no hay de qué». |  |
 
 ### Clase 12
 

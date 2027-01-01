@@ -141,9 +141,9 @@ test('structures and unit expressions enter the review when a class ends, withou
   const cards = buildReviewCards([], introduced, day(16));
   assert.equal(cards.length, UNIT_REVIEW_DECK.length);
   assert.equal(cards.filter((c) => c.kind === 'estructura').length, STRUCTURE_REVIEW_DECK.length + IZAN_REVIEW_DECK.length + JOBS_REVIEW_DECK.length + QUANTITY_REVIEW_DECK.length + NEGATION_REVIEW_DECK.length);
-  assert.equal(cards.filter((c) => c.kind === 'expresion').length, 27);
+  assert.equal(cards.filter((c) => c.kind === 'expresion').length, 33);
   assert.ok(cards.every((c) => c.state.dueOn === '2026-11-17'));
-  assert.equal(getReviewSummary(cards, day(17)).dueExpressions, 27);
+  assert.equal(getReviewSummary(cards, day(17)).dueExpressions, 33);
 
   const reviewed = applyReviewOutcome(introduced, cards[0], 'correcta', day(17));
   const again = introduceReviewCards(reviewed, UNIT_CARD_IDS, day(18));

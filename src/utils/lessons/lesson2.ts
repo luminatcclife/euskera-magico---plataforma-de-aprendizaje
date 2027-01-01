@@ -20,7 +20,7 @@ import { tokenize } from './text';
 import type { ClassLesson, TaskTurnInput, TaskTutorTurn } from './types';
 
 /** El nombre propio que dice el alumno, de cualquiera de las maneras habituales. */
-function findOwnName(clauses: NameClause[]): NameClause | undefined {
+export function findOwnName(clauses: NameClause[]): NameClause | undefined {
   return clauses.find((c) => {
     if (!c.name || c.isNegative) return false;
     return c.isBare ? c.name.split(' ').length <= 2 : c.person === 'ni';

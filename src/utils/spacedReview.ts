@@ -78,6 +78,7 @@ const GREETINGS_TOPIC = 'Agurrak · Saludos';
 const INTRODUCTIONS_TOPIC = 'Aurkezpenak · Presentarse';
 const JOBS_TOPIC = 'Lanbideak · Profesiones';
 const NEGATION_TOPIC = 'Ez eta ere · Decir que no y «también»';
+const CONVERSATION_TOPIC = 'Elkarrizketa · Conversar';
 const NUMBERS_TOPIC = 'Zenbakiak · Números';
 
 const structure = (id: string, promptEs: string, clozeEu: string, answer: string, topic = NORK_TOPIC): UnitReviewItem => ({
@@ -160,6 +161,16 @@ export const EXPRESSION_REVIEW_DECK: UnitReviewItem[] = [
     ['ni-ere-ez', 'Yo tampoco', 'Ni ere ez', 'Ezta ni ere'],
   ].map(([slug, promptEs, answer, other]): UnitReviewItem => ({
     id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, alsoAccepted: [other], topic: NEGATION_TOPIC,
+  })),
+  ...[
+    ['nongoa-zara', '¿De dónde eres?', 'Nongoa zara?'],
+    ['bilbokoa-naiz', 'Soy de Bilbao', 'Bilbokoa naiz', 'Ni Bilbokoa naiz'],
+    ['barkatu', 'Perdona', 'Barkatu'],
+    ['ez-dut-ulertzen', 'No entiendo', 'Ez dut ulertzen', 'Nik ez dut ulertzen'],
+    ['kafe-bat-mesedez', 'Un café, por favor', 'Kafe bat, mesedez', 'Mesedez, kafe bat'],
+    ['eskerrik-asko', 'Muchas gracias', 'Eskerrik asko', 'Mila esker'],
+  ].map(([slug, promptEs, answer, ...others]): UnitReviewItem => ({
+    id: `expresion:${slug}`, kind: 'expresion', promptEs, answer, alsoAccepted: others, topic: CONVERSATION_TOPIC,
   })),
   ...[4, 6, 7, 8, 9, 10, 21, 35, 40, 57, 80, 99].map((n): UnitReviewItem => ({
     id: `expresion:zenbakia-${n}`, kind: 'expresion', promptEs: String(n), answer: numberToEuskera(n).text, topic: NUMBERS_TOPIC,

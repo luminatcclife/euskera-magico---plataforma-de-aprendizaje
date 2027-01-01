@@ -74,6 +74,7 @@
       "fuentes": [{ "documento": "kb-13-estilo", "seccion": "Fórmulas imprescindibles" }],
       "consultadas": [
         { "clave": "EH", "ubicacion": "«mesedez», «ez horregatik», «esker», «barkatu»", "dice": "mesedez, para pedir algo con cortesía; eskerrik asko y mila esker, para dar las gracias; ez horregatik, para responder a quien las da. barkatu está solo como verbo (Barka, jauna): no recoge como fórmula el Barkatu suelto.", "postura": "describe" },
+        { "clave": "EGLU", "ubicacion": "II, §3.1.1, pág. 68, ej. (3)a", "dice": "Da «Barkatu!» suelto: en los dialectos occidentales, el participio hace de imperativo.", "postura": "describe" },
         { "clave": "EGLB", "ubicacion": "§23.3, pág. 530", "dice": "Da eskerrik asko como exclamación.", "postura": "describe" }
       ],
       "estado": "pendiente-especialista"

@@ -47,6 +47,13 @@ function getMeanings(): Map<string, Meaning> {
     { eu: 'ere', es: 'también' },
     { eu: 'ni ere bai', es: 'yo también' },
     { eu: 'ni ere ez', es: 'yo tampoco' },
+    // De la clase 6, que también lo usa
+    ...[
+      ['nongoa zara', '¿de dónde eres?'], ['nongoa', 'de dónde'], ['bilbokoa', 'de Bilbao'], ['donostiakoa', 'de San Sebastián'],
+      ['barkatu', 'perdona'], ['ez dut ulertzen', 'no entiendo'], ['ulertzen', 'entender'], ['poliki', 'despacio'], ['mesedez', 'por favor'],
+      ['eskerrik asko', 'muchas gracias'], ['mila esker', 'muchas gracias'], ['ez horregatik', 'de nada'], ['kafe bat', 'un café'], ['kafe', 'café'], ['nahi duzu', '¿quieres?'],
+      ['nahi dut', 'quiero'], ['su', 'fuego'], ['sei', 'seis'],
+    ].map(([eu, es]) => ({ eu, es })),
     ...OFFICIAL_BATUA_DICTIONARY.map((d) => ({ eu: d.wordEu, es: d.wordEs })),
     // De la clase 1, que usa este módulo y por eso no se puede leer aquí
     { eu: 'egun', es: 'día' },
