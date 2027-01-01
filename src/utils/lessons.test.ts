@@ -73,9 +73,10 @@ test('las clases están en orden y no repiten identificadores', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('«Pensarlo paso a paso» está en todos los ejercicios de las clases 1 a 5 y no da la respuesta', () => {
+test('«Pensarlo paso a paso» está en todos los ejercicios y no da la respuesta', () => {
   const has = (text: string, answer: string) => ` ${normalizeAnswer(text)} `.includes(` ${normalizeAnswer(answer)} `);
-  for (const lesson of CLASS_LESSONS.filter((l) => l.number <= 5)) {
+  // La 12, anterior a estos pasos, usa los guiones de los sprints
+  for (const lesson of CLASS_LESSONS.filter((l) => l.id !== 'c12')) {
     for (const item of [...lesson.practice, ...lesson.production]) {
       const steps = item.thinkStepsEs ?? [];
       assert.ok(steps.length >= 2 && steps.length <= 3, item.id);

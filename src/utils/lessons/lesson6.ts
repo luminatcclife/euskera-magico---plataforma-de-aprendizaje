@@ -19,6 +19,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c6-prod-1',
     promptEs: 'Te preguntan «Nongoa zara?». Escribe en euskera: «Soy de Bilbao».',
+    thinkStepsEs: [
+      '¿Cómo se llama Bilbao en euskera?',
+      '¿Qué le añado al nombre para decir de dónde soy?',
+      '¿Dónde va el verbo?',
+    ],
     accepted: ['Bilbokoa naiz', 'Ni Bilbokoa naiz'],
     marked: [
       { forms: ['Bilbotarra naiz', 'Ni bilbotarra naiz'], commentEs: 'También se dice: es «bilbaíno, bilbaína». En la clase usamos «Bilbokoa naiz.»' },
@@ -31,6 +36,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c6-prod-2',
     promptEs: 'Te hablan muy rápido. Escribe en euskera: «Perdona, no entiendo».',
+    thinkStepsEs: [
+      'Son dos partes: primero me disculpo, después digo qué me pasa.',
+      '¿Dónde va el «no» respecto al verbo?',
+      'La digo en voz alta antes de escribirla.',
+    ],
     accepted: ['Barkatu, ez dut ulertzen'],
     marked: [
       { forms: ['Ez dut ulertzen'], commentEs: 'Bien. Con «Barkatu» delante suena más amable: «Barkatu, ez dut ulertzen.»' },
@@ -43,6 +53,11 @@ const PRODUCTION: ClassLesson['production'] = [
   {
     id: 'c6-prod-3',
     promptEs: 'Entras en un bar. Escribe en euskera: «Un café, por favor».',
+    thinkStepsEs: [
+      '¿Qué número hay detrás de «un»?',
+      '¿Ese número va delante o detrás del nombre?',
+      'Falta pedirlo con amabilidad. ¿Qué palabra era?',
+    ],
     accepted: ['Kafe bat, mesedez'],
     marked: [
       { forms: ['Mesedez, kafe bat'], commentEs: 'También vale. Lo de la clase es «Kafe bat, mesedez.»' },
@@ -333,6 +348,10 @@ export const LESSON_6: ClassLesson = {
     {
       id: 'c6-p1',
       promptEs: 'Alguien te dice «Eskerrik asko!». ¿Qué contestas?',
+      thinkStepsEs: [
+        '¿Qué me acaban de decir? Lo paso al castellano.',
+        '¿Qué contesto yo en castellano cuando me dicen eso?',
+      ],
       options: [
         { id: 'a', label: 'Mesedez', isCorrect: false },
         { id: 'b', label: 'Barkatu', isCorrect: false },
@@ -344,6 +363,10 @@ export const LESSON_6: ClassLesson = {
     {
       id: 'c6-p2',
       promptEs: 'Te preguntan «Nongoa zara?». ¿Qué respuesta contesta a eso?',
+      thinkStepsEs: [
+        '¿Qué quiere saber quien pregunta «nongoa»?',
+        'Paso cada opción al castellano. ¿Cuál contesta a eso?',
+      ],
       options: [
         { id: 'a', label: 'Ikaslea naiz.', isCorrect: false },
         { id: 'b', label: 'Donostiakoa naiz.', isCorrect: true },
@@ -355,6 +378,10 @@ export const LESSON_6: ClassLesson = {
     {
       id: 'c6-p3',
       promptEs: 'Completa: «Barkatu, ez ___ ulertzen».',
+      thinkStepsEs: [
+        '¿Qué quiero decir con la frase entera? La paso al castellano.',
+        'Recuerdo cómo era en la conversación y la digo en voz alta.',
+      ],
       options: [
         { id: 'a', label: 'dut', isCorrect: true },
         { id: 'b', label: 'naiz', isCorrect: false },
@@ -366,6 +393,10 @@ export const LESSON_6: ClassLesson = {
     {
       id: 'c6-p4',
       promptEs: 'Quieres devolver la pregunta: «¿y tú?». ¿Cómo lo escribes?',
+      thinkStepsEs: [
+        'Leo las tres despacio, letra a letra. ¿En qué se diferencian?',
+        '¿Qué significa cada una? Recuerdo las parejas de la tabla.',
+      ],
       options: [
         { id: 'a', label: 'Eta su?', isCorrect: false },
         { id: 'b', label: 'Eta zu?', isCorrect: true },
